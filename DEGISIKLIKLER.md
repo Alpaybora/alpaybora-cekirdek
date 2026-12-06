@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 7 (6 Aralık 2026) · Çekirdek metinlerinin eksik çevirileri (ikinci parti)
+- **diller**: 47 dile 37 çekirdek metni eklendi: Kulüp üyeliğinin otomatik yenilenen abonelik açıklaması, Gizlilik politikası ve Kullanım koşulları bağlantıları, VIP Salon ve Kulüp satırları, çarşı sekmeleri (Öne çıkan, Pul ve zar, İnci ve üyelik, Zeminler, İfade paketi), günün bulmacası, dönem vitrini (tarih, taslak), telif satırı, çevrimdışı uyarısı, kardeş oyunlar kartı ve ötekiler.
+- Çevrilmeyen 24 metin bilerek bırakıldı: 13'ü artık hiçbir yerde kullanılmıyor (eski çevrimdışı kese metinleri), 11'i yalnız çapraz ödül açıkken görünüyor (Oyun Ağı ödülleri; Apple 3.2.2(vi) nedeniyle kapalı). Çapraz ödül açılırsa bunlar da çevrilir.
+
+Kurulduğu yerler: Gulbaha, Hapis, Ters Tavla.
+
 ## 6 (6 Aralık 2026) · Menüde Çevrimiçi, önizlemede VIP görünüm
 - **shell.js**: üst menüye, Yeni oyun düğmesinin yanına **Çevrimiçi** düğmesi (kullanıcı: "online butonunu menüye koy"). Yalnız sunucu adresi tanımlıysa (`SERVER` / `KIT_SERVER`, `Kit.net.enabled`) görünür; sunucu yokken çalışmayan düğme gösterilmez (App Store 2.1). Dokununca çevrimiçi lobi açılır (Yeni oyun penceresindeki "Çevrimiçi oyna" ile aynı).
 - **vip.js**: `Kit.vip.gorunum()`: VIP üyelik ya da `TUM_ESYA` önizlemesi. VIP tahtaları önizlemede üyeliksiz kullanılır; VIP masaları, inci indirimi ve hediyeler yine yalnız üyeye. Oyunların `game.js`'i VIP pul, zar, avatar için `vipEsya()` ile buna bağlanır (Hapis, Ters Tavla).
