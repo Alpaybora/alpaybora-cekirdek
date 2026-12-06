@@ -491,5 +491,12 @@ addLang("fi", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Klubin jäsenille: VIP-pöydät, päivittäinen lahja, ei mainoksia",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP-alennus käytössä: helmien hinnat näytetään {0} % alempina.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Tervetuloa! VIP-lounge on auki (testiosto).",
- "Hoş geldin! VIP Salon açıldı.": "Tervetuloa! VIP-lounge on auki."
+ "Hoş geldin! VIP Salon açıldı.": "Tervetuloa! VIP-lounge on auki.",
+ "Bedava inci": "Ilmaiset helmet",
+ "Bugün {0} hakkın kaldı": "Tänään jäljellä {0}",
+ "Reklam izle": "Katso mainos",
+ "Tahtalar": "Laudat",
+ "Avatar": "Avatarit",
+ "Sesler": "Äänet",
+ "Satın al": "Osta"
 });

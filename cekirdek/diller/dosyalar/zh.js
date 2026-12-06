@@ -491,5 +491,12 @@ addLang("zh", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "俱乐部会员专享：VIP桌、每日礼物、无广告",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "已应用VIP折扣：珍珠价格显示低{0}%。",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "欢迎！VIP贵宾厅已开放（测试购买）。",
- "Hoş geldin! VIP Salon açıldı.": "欢迎！VIP贵宾厅已开放。"
+ "Hoş geldin! VIP Salon açıldı.": "欢迎！VIP贵宾厅已开放。",
+ "Bedava inci": "免费珍珠",
+ "Bugün {0} hakkın kaldı": "今天还剩{0}次",
+ "Reklam izle": "观看广告",
+ "Tahtalar": "棋盘",
+ "Avatar": "头像",
+ "Sesler": "音效",
+ "Satın al": "购买"
 });

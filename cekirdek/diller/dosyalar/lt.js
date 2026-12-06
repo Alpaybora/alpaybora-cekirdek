@@ -491,5 +491,12 @@ addLang("lt", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Klubo nariams: VIP stalai, dienos dovana, be reklamų",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Pritaikyta VIP nuolaida: perlų kainos rodomos {0} % mažesnės.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Sveiki atvykę! VIP salonas atidarytas (bandomasis pirkinys).",
- "Hoş geldin! VIP Salon açıldı.": "Sveiki atvykę! VIP salonas atidarytas."
+ "Hoş geldin! VIP Salon açıldı.": "Sveiki atvykę! VIP salonas atidarytas.",
+ "Bedava inci": "Nemokami perlai",
+ "Bugün {0} hakkın kaldı": "Šiandien liko {0}",
+ "Reklam izle": "Žiūrėti reklamą",
+ "Tahtalar": "Lentos",
+ "Avatar": "Avatarai",
+ "Sesler": "Garsai",
+ "Satın al": "Pirkti"
 });

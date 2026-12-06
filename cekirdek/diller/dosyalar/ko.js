@@ -491,5 +491,12 @@ addLang("ko", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "클럽 회원 전용: VIP 테이블, 일일 선물, 광고 없음",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP 할인 적용: 진주 가격이 {0}% 낮게 표시됩니다.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "환영합니다! VIP 라운지가 열렸습니다(테스트 구매).",
- "Hoş geldin! VIP Salon açıldı.": "환영합니다! VIP 라운지가 열렸습니다."
+ "Hoş geldin! VIP Salon açıldı.": "환영합니다! VIP 라운지가 열렸습니다.",
+ "Bedava inci": "무료 진주",
+ "Bugün {0} hakkın kaldı": "오늘 {0}회 남음",
+ "Reklam izle": "광고 보기",
+ "Tahtalar": "보드",
+ "Avatar": "아바타",
+ "Sesler": "사운드",
+ "Satın al": "구매"
 });

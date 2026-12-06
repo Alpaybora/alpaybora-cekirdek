@@ -491,5 +491,12 @@ addLang("lv", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Kluba biedriem: VIP galdi, dienas dāvana, bez reklāmām",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Piemērota VIP atlaide: pērļu cenas rādītas par {0} % zemākas.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Laipni lūdzam! VIP salons ir atvērts (testa pirkums).",
- "Hoş geldin! VIP Salon açıldı.": "Laipni lūdzam! VIP salons ir atvērts."
+ "Hoş geldin! VIP Salon açıldı.": "Laipni lūdzam! VIP salons ir atvērts.",
+ "Bedava inci": "Bezmaksas pērles",
+ "Bugün {0} hakkın kaldı": "Šodien atlikuši {0}",
+ "Reklam izle": "Skatīties reklāmu",
+ "Tahtalar": "Galdiņi",
+ "Avatar": "Avatāri",
+ "Sesler": "Skaņas",
+ "Satın al": "Pirkt"
 });

@@ -491,5 +491,12 @@ addLang("nl", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Voor clubleden: VIP-tafels, dagelijks cadeau, geen advertenties",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP-korting toegepast: parelprijzen worden {0}% lager getoond.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Welkom! De VIP-lounge is open (testaankoop).",
- "Hoş geldin! VIP Salon açıldı.": "Welkom! De VIP-lounge is open."
+ "Hoş geldin! VIP Salon açıldı.": "Welkom! De VIP-lounge is open.",
+ "Bedava inci": "Gratis parels",
+ "Bugün {0} hakkın kaldı": "Nog {0} vandaag",
+ "Reklam izle": "Advertentie bekijken",
+ "Tahtalar": "Borden",
+ "Avatar": "Avatars",
+ "Sesler": "Geluiden",
+ "Satın al": "Kopen"
 });

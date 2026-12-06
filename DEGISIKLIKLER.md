@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 4 (6 Aralık 2026) · Çekirdek metinlerinin eksik çevirileri (ilk parti)
+- **diller**: 47 dile 7 çekirdek metni eklendi: "Bedava inci", "Bugün {0} hakkın kaldı", "Reklam izle" (reklamla bedava inci satırı), "Tahtalar", "Avatar", "Sesler", "Satın al". Çeviriler Ters Tavla'nın dil dosyalarından alındı (orada denetlenmişti). Önceden bu metinler Gulbaha ve Hapis'te Türkçe ve İngilizce dışındaki bütün dillerde İngilizce görünüyordu.
+- Kalan borç: `lang/en.js`'de olup 47 dilde bulunmayan 61 çekirdek metni daha var (çevrimdışı kese, Kulüp üyeliği abonelik metni, gizlilik ve kullanım koşulları bağlantıları, günün bulmacası, dönem vitrini, Oyun Ağı). Sıradaki parti.
+
+Kurulduğu yerler: Gulbaha, Hapis, Ters Tavla (diller modülü masa oyunlarına kurulmaz).
+
 ## 3 (6 Aralık 2026)
 - **shell.js**: günlük galibiyet incisi dolunca yazan metinden "Bedava inci: reklam ve Oyun Ağı" çıktı (Oyun Ağı artık ödül vermiyor). İngilizcesi `lang/en.js`.
 

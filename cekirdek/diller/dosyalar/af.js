@@ -491,5 +491,12 @@ addLang("af", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Vir klublede: VIP-tafels, daaglikse geskenk, geen advertensies nie",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP-afslag toegepas: pêrelpryse word {0}% laer gewys.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Welkom! Die VIP-sitkamer is oop (toetsaankoop).",
- "Hoş geldin! VIP Salon açıldı.": "Welkom! Die VIP-sitkamer is oop."
+ "Hoş geldin! VIP Salon açıldı.": "Welkom! Die VIP-sitkamer is oop.",
+ "Bedava inci": "Gratis pêrels",
+ "Bugün {0} hakkın kaldı": "Vandag nog {0}",
+ "Reklam izle": "Kyk ’n advertensie",
+ "Tahtalar": "Borde",
+ "Avatar": "Avatars",
+ "Sesler": "Klanke",
+ "Satın al": "Koop"
 });

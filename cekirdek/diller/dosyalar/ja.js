@@ -491,5 +491,12 @@ addLang("ja", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "クラブメンバー向け：VIPテーブル、デイリーギフト、広告なし",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP割引適用：真珠の価格が{0}%安く表示されています。",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "ようこそ！ VIPラウンジがオープンしました（テスト購入）。",
- "Hoş geldin! VIP Salon açıldı.": "ようこそ！ VIPラウンジがオープンしました。"
+ "Hoş geldin! VIP Salon açıldı.": "ようこそ！ VIPラウンジがオープンしました。",
+ "Bedava inci": "無料の真珠",
+ "Bugün {0} hakkın kaldı": "今日あと{0}回",
+ "Reklam izle": "広告を見る",
+ "Tahtalar": "ボード",
+ "Avatar": "アバター",
+ "Sesler": "サウンド",
+ "Satın al": "購入"
 });

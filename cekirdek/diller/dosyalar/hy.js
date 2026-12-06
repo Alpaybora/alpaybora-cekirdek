@@ -491,5 +491,12 @@ addLang("hy", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Ակումբի անդամների համար. VIP սեղաններ, օրվա նվեր, առանց գովազդի",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP զեղչը կիրառված է. մարգարիտների գները ցույց են տրվում {0}%-ով ցածր։",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Բարի գալուստ։ VIP սրահը բաց է (փորձնական գնում)։",
- "Hoş geldin! VIP Salon açıldı.": "Բարի գալուստ։ VIP սրահը բաց է։"
+ "Hoş geldin! VIP Salon açıldı.": "Բարի գալուստ։ VIP սրահը բաց է։",
+ "Bedava inci": "Անվճար մարգարիտներ",
+ "Bugün {0} hakkın kaldı": "Այսօր մնացել է {0}",
+ "Reklam izle": "Դիտել գովազդ",
+ "Tahtalar": "Տախտակներ",
+ "Avatar": "Ավատարներ",
+ "Sesler": "Ձայներ",
+ "Satın al": "Գնել"
 });

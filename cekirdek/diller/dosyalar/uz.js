@@ -491,5 +491,12 @@ addLang("uz", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Klub a’zolari uchun: VIP stollar, kunlik sovg‘a, reklamasiz",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP chegirma qo‘llandi: marvarid narxlari {0}% pastroq ko‘rsatiladi.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Xush kelibsan! VIP salon ochiq (sinov xaridi).",
- "Hoş geldin! VIP Salon açıldı.": "Xush kelibsan! VIP salon ochiq."
+ "Hoş geldin! VIP Salon açıldı.": "Xush kelibsan! VIP salon ochiq.",
+ "Bedava inci": "Bepul marvaridlar",
+ "Bugün {0} hakkın kaldı": "Bugun {0} ta qoldi",
+ "Reklam izle": "Reklama ko‘rish",
+ "Tahtalar": "Taxtalar",
+ "Avatar": "Avatarlar",
+ "Sesler": "Ovozlar",
+ "Satın al": "Sotib olish"
 });

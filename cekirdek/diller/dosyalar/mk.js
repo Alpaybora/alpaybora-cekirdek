@@ -491,5 +491,12 @@ addLang("mk", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "За членови на клубот: VIP маси, дневен подарок, без реклами",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Применет VIP попуст: цените во бисери се прикажани {0}% пониски.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Добредојде! VIP салонот е отворен (тест-купување).",
- "Hoş geldin! VIP Salon açıldı.": "Добредојде! VIP салонот е отворен."
+ "Hoş geldin! VIP Salon açıldı.": "Добредојде! VIP салонот е отворен.",
+ "Bedava inci": "Бесплатни бисери",
+ "Bugün {0} hakkın kaldı": "Остануваат {0} денес",
+ "Reklam izle": "Гледај реклама",
+ "Tahtalar": "Табли",
+ "Avatar": "Аватари",
+ "Sesler": "Звуци",
+ "Satın al": "Купи"
 });

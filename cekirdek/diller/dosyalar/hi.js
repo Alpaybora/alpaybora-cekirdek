@@ -491,5 +491,12 @@ addLang("hi", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "क्लब सदस्यों के लिए: VIP मेज़ें, दैनिक उपहार, कोई विज्ञापन नहीं",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP छूट लागू: मोतियों की क़ीमतें {0}% कम दिखाई जाती हैं।",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "स्वागत है! VIP लाउंज खुला है (परीक्षण ख़रीद)।",
- "Hoş geldin! VIP Salon açıldı.": "स्वागत है! VIP लाउंज खुला है।"
+ "Hoş geldin! VIP Salon açıldı.": "स्वागत है! VIP लाउंज खुला है।",
+ "Bedava inci": "मुफ़्त मोती",
+ "Bugün {0} hakkın kaldı": "आज {0} बचे",
+ "Reklam izle": "विज्ञापन देखें",
+ "Tahtalar": "बोर्ड",
+ "Avatar": "अवतार",
+ "Sesler": "ध्वनियाँ",
+ "Satın al": "ख़रीदें"
 });

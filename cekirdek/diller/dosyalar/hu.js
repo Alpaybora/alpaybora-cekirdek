@@ -491,5 +491,12 @@ addLang("hu", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Klubtagoknak: VIP-asztalok, napi ajándék, hirdetések nélkül",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP-kedvezmény alkalmazva: a gyöngyárak {0}%-kal alacsonyabban jelennek meg.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Üdvözlünk! A VIP-szalon megnyílt (tesztvásárlás).",
- "Hoş geldin! VIP Salon açıldı.": "Üdvözlünk! A VIP-szalon megnyílt."
+ "Hoş geldin! VIP Salon açıldı.": "Üdvözlünk! A VIP-szalon megnyílt.",
+ "Bedava inci": "Ingyen gyöngyök",
+ "Bugün {0} hakkın kaldı": "Ma még {0}",
+ "Reklam izle": "Hirdetés megnézése",
+ "Tahtalar": "Táblák",
+ "Avatar": "Avatarok",
+ "Sesler": "Hangok",
+ "Satın al": "Vásárlás"
 });

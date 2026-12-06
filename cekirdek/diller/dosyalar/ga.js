@@ -491,5 +491,12 @@ addLang("ga", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Do bhaill an Chlub: boird VIP, bronntanas laethúil, gan fógraí",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Lascaine VIP curtha i bhfeidhm: taispeántar praghsanna péarlaí {0}% níos ísle.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Fáilte! Tá an Tolglann VIP oscailte (ceannach tástála).",
- "Hoş geldin! VIP Salon açıldı.": "Fáilte! Tá an Tolglann VIP oscailte."
+ "Hoş geldin! VIP Salon açıldı.": "Fáilte! Tá an Tolglann VIP oscailte.",
+ "Bedava inci": "Péarlaí saor in aisce",
+ "Bugün {0} hakkın kaldı": "{0} fágtha inniu",
+ "Reklam izle": "Féach ar fhógra",
+ "Tahtalar": "Cláir",
+ "Avatar": "Abhatáir",
+ "Sesler": "Fuaimeanna",
+ "Satın al": "Ceannaigh"
 });

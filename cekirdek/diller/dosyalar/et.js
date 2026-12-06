@@ -491,5 +491,12 @@ addLang("et", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Klubi liikmetele: VIP-lauad, päevakingitus, reklaamideta",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP-soodustus rakendatud: pärlihinnad on näidatud {0}% madalamad.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Tere tulemast! VIP-salong on avatud (testost).",
- "Hoş geldin! VIP Salon açıldı.": "Tere tulemast! VIP-salong on avatud."
+ "Hoş geldin! VIP Salon açıldı.": "Tere tulemast! VIP-salong on avatud.",
+ "Bedava inci": "Tasuta pärlid",
+ "Bugün {0} hakkın kaldı": "Täna alles {0}",
+ "Reklam izle": "Vaata reklaami",
+ "Tahtalar": "Lauad",
+ "Avatar": "Avatarid",
+ "Sesler": "Helid",
+ "Satın al": "Osta"
 });
