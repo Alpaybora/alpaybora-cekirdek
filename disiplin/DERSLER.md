@@ -1,0 +1,33 @@
+# Dersler: neyi bir daha yaşamayacağız
+
+Her ders: ne oldu → neden → kural. Yeni ders en alta.
+
+## Mimari dersler
+1. **Kopyalanan oyun dosyası aile katmanının yokluğudur.** Hapis'in `game.js`'i Gulbaha'nınkinin %96'sı. Tavla görünümündeki her düzeltme her tavlaya elle işlendi. → Kural: aynı ailede ikinci oyun başlarken ortak görünüm `aileler/<aile>`'ye çıkar (İki oyun kuralı).
+2. **İki ortak depo = iki çekirdek.** `masalar` ve `tavlalar` aynı kit'i taşıdı; 5 dosya ayrıştı. → Kural: çekirdeğin tek evi vardır.
+3. **Belge entegrasyon değildir.** Tintema'nın çarşısı `CEKIRDEK.md`'deki kod parçalarıyla başka oyunlara taşınmaya çalışıldı ve kurulamadı; çünkü Tintema kit dışında, tek dosya (`app.js`, 356 KB). → Kural: ortak olacak her özellik kurulabilir modüldür; belge yalnız modülü anlatır.
+4. **Çarşı kod değil veridir.** Satılan şeyler katalog satırı, ekran motor. Oyuna göre sekme farkı `yetenek`'ten.
+5. **Oyuna özel bayraklar çekirdeğe serpiştirilmez.** `GAME.noDice` gibi tekil bayraklar çoğaldıkça çekirdek her oyunu tanır hâle gelir. → `GAME.yetenek`.
+6. **Tek katalog dosyası.** Oyun Ağı'nın oyun listesi en az üç kopyadaydı. → `cekirdek/ag/oyunlar-katalogu.json` tek kopya.
+7. **Tek düzen, tek betik.** Dört farklı yol düzeni ve iki kurulum betiği her oturumda yeniden öğrenildi. → `www/` düzeni, tek `kur.js`, tek `oyun.json`.
+8. **Bekleyen dosya birikir.** İzkapan'da bir ara 5 dosya bekledi. → 7 gün sınırı, `--denetle` hata verir.
+9. **Deneyim tek yerde.** Proje hafızası, proje belgeleri ve oyun `docs/`'ları dağınıktı. → `disiplin/` tek hafıza; oyunun kendi notu `docs/<oyun>.md`.
+
+## Teknik dersler
+- Bir yayın sürümü (claude.ai web sürümü) en çok **512 dosya** taşır; kurulum betiği sayar. Sınırı en çok zorlayan şey boyut değil dosya sayısıdır: 96 dil betiği iki dosyada birleştirildi (`diller.js`, 29 Kas 2026; tavlalar 506/556 → 412/462). Sayım yalnız yayına girenleri saymalı: eski sayım testleri de sayıyor, Gulbaha'yı 655 gösteriyordu. Sıradaki aday: tahta küçük resimleri ve pul/avatar görsellerinin paketlenmesi.
+- Bulut oturumunda Maven/Google deposu kapalı olabilir: APK GitHub Actions'ta (`[derle]`) ya da yerelde (`npx cap sync android && ./gradlew assembleDebug`).
+- iOS yapı numarası tarih-saat tabanlı (her yüklemede büyür).
+- `.glb` yayınlanmaz, JSON pakete çevrilir. three.js MIT (lisans dosyası kit'te).
+- Görsel kuralı: WebP; tahta ≤ 1200 px; pul/avatar 256 px saydam ve maskeli; pul ile tahta arasında zıtlık; devlet/din simgesi ve kopya görsel denetimi.
+- Betik/stil yollarında `?v=N`, her kurulumda artar (önbellek).
+- Yükleme koruması: 4 sn'de hazır değilse "Yenile".
+- iPhone'da ses ancak ilk dokunuşla açılır (çekirdekte çözüldü; oyunda yeniden yazılmaz).
+
+## Mağaza ve hak
+- **App Store 5.2.1** fikri mülkiyet reddi alındı (Kas 2026): hak sahipliği beyanı hazır tutulur; telifli ad, karakter, marka, kulüp logosu kullanılmaz; "esinlenilen" oyunun adı ve kuralları birebir alınmaz (Triominos → Tintema örneği).
+- Paket kimlikleri tutarsız doğdu (`com.cintemani.cintemani`, `com.izkapan.izkapan`, `com.gulbaha.gulbaha` iOS). Yayından sonra değişmez → yeni oyunda baştan `com.alpaybora.<id>`, tek kayıt `OYUNLAR.md`.
+
+## Ürün dersleri
+- Kullanıcının "3D tahta" isteği gerçek 3B tahtadır (Bizingo'da düz doku "gelmemiş" sayıldı).
+- Zarsız oyunda çarşıda "zar" sözcüğü kalınca yanlış görünür (İzkapan).
+- İlk 3B görsellerin kalitesi düşük bulundu: görsel üretimi istem şablonlarıyla (`varliklar/istemler/`) yapılır, yeni görsel aynı tarzda üretilir.

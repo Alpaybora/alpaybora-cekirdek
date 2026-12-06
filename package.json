@@ -1,0 +1,11 @@
+{
+  "name": "alpaybora-cekirdek",
+  "private": true,
+  "description": "Bütün Alpaybora oyunlarının ortak çekirdeği ve kurulum betiği",
+  "scripts": {
+    "test": "node araclar/test/kur-test.js && node araclar/test/dil-test.js && node araclar/test/duzen-test.js && node araclar/test/takim-test.js",
+    "kur": "node araclar/kur.js",
+    "hepsi": "node araclar/kur.js --hepsi ..",
+    "yerli": "node araclar/yerli-denetle.js"
+  }
+}
