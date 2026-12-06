@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 5 (6 Aralık 2026) · Yayın öncesi bütün eşyalar açık (TUM_ESYA)
+- **economy.js**: `config.js` içinde `TUM_ESYA: true` verilirse oyuncu tam sürüm sahibi gibi bütün tahta, pul, zar, avatar, ses ve zeminleri satın almadan kullanır (kullanıcı: "yayına girene kadar tüm eşyaları kullanıma aç"). Yalnız bellektedir: kayda gerçek sahiplik yazılır, kayıt `onizleme` diye işaretlenir; ayar kapatılınca işaretli kayıt açılışta sıfırlanır (SINIRSIZ_INCI ile aynı düzen). VIP'e özel eşyalar yine VIP üyelikle açılır. Ayar yoksa hiçbir şey değişmez. **Mağaza sürümünde false olmalıdır.**
+
+Kurulduğu yerler: Gulbaha (ayar kapalı, davranış aynı), Hapis ve Ters Tavla (ayar açık).
+
 ## 4 (6 Aralık 2026) · Çekirdek metinlerinin eksik çevirileri (ilk parti)
 - **diller**: 47 dile 7 çekirdek metni eklendi: "Bedava inci", "Bugün {0} hakkın kaldı", "Reklam izle" (reklamla bedava inci satırı), "Tahtalar", "Avatar", "Sesler", "Satın al". Çeviriler Ters Tavla'nın dil dosyalarından alındı (orada denetlenmişti). Önceden bu metinler Gulbaha ve Hapis'te Türkçe ve İngilizce dışındaki bütün dillerde İngilizce görünüyordu.
 - Kalan borç: `lang/en.js`'de olup 47 dilde bulunmayan 61 çekirdek metni daha var (çevrimdışı kese, Kulüp üyeliği abonelik metni, gizlilik ve kullanım koşulları bağlantıları, günün bulmacası, dönem vitrini, Oyun Ağı). Sıradaki parti.
