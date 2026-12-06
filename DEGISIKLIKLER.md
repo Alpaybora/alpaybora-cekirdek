@@ -1,0 +1,14 @@
+# Değişiklikler
+
+## 1 (6 Aralık 2026) · Tek ortak depo (geçiş planı Faz 1)
+
+`tavlalar` ve `masalar` bu depoda birleşti. Kaynak sürümler: masalar 26, tavlalar 9ad0cf9.
+
+- **Tek kurulum betiği** `araclar/kur.js` (masalar/kur.js temel): modüller depodaki `modul.json` dosyalarından bulunur; klasör kaynağı (`game/`) desteklenir; `tavla-ortak.json` okunur ve tavla modüllerine çevrilir (`haric` → bekletme); `game/vitrin.js` 2. satırı korunur; kilit `cekirdek.kilit.json` (eski `masalar.kilit.json` taşınır). Tavla kurulum sonrası adımlar (dil paketi, `?v=N`, 512 sınırı) `araclar/tavla_sonra.py`.
+- **Çekirdek birleşti** (`cekirdek/kit`): 18 dosyanın 10'u zaten aynıydı. Farklı olanlarda masalar sürümü temel alındı (oyun kancaları isteğe bağlı: GAME.puzzle, shopCats, shopTitle, newTop, introArt, noDice, Hemen oyna, Profil'de ad, geçiş reklamı; açık rızalı ölçüm). Tavlalardan: günlük galibiyet incisi satırı (`shell.js`), 48 dil listesi (`i18n.js`; seçicide yalnız yüklü diller görünür), `kit/vendor`.
+- **"Koleksiyonum"**: "Sahip olduklarım" sekmesinin adı bütün oyunlarda Koleksiyonum (masalar 7 kararı); 47 dilin çevirisi aynı kaldı.
+- **Diller**: tr ve en çekirdekte; öteki 47 dil `cekirdek/diller` modülünde, yalnız tavlalara kurulur.
+- **Ölçüm**: varsayılan açık rıza (ikinci oturumda bir kez sorulur). Tavlalarda da böyle; önceki davranış için oyunun config.js'ine `OLCUM_RIZA: false`.
+- **Sınamalar** `araclar/test/`: kur-test yeni betik için yeniden yazıldı; dil, düzen ve takım sınamaları yeni düzene bağlandı.
+
+Kurulduğu yerler (hepsinde `--denetle` temiz, oyun sınamaları geçti, tarayıcıda açılış hatasız): Gulbaha, Hapis, Ters Tavla, İzkapan, Bizingo, Komikan, Tintema (yalnız ag; Tintema'nın kendi çarşısındaki ödüllü ağ kartı ödül kapalıyken gizlendi).

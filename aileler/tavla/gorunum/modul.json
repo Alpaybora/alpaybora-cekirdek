@@ -1,0 +1,19 @@
+{
+ "ad": "tavla",
+ "aile": "tavla",
+ "aciklama": "Tavla ailesinin ortak görünüm katmanı ve dönem vitrini motoru: gorunum.css (game.css'ten sonra), gorunum.js (game.js'ten sonra), donem.js. Kaynak: tavlalar.",
+ "dosyalar": [
+  {
+   "kaynak": "gorunum.css",
+   "hedef": "{kit}/gorunum.css"
+  },
+  {
+   "kaynak": "gorunum.js",
+   "hedef": "{kit}/gorunum.js"
+  },
+  {
+   "kaynak": "donem.js",
+   "hedef": "{kit}/donem.js"
+  }
+ ]
+}

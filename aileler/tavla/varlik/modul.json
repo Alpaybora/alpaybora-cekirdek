@@ -1,0 +1,20 @@
+{
+ "ad": "tavla-varlik",
+ "aile": "tavla",
+ "aciklama": "Tavla görselleri ve 3B paketleri: tahta, pul, zar, avatar, zemin, vitrin (game/img, game/glb, game/vitrin.js, game/donem.js) ve 3B kütüphanesi (kit/3b). Yeni görsel varliklar/tavla/katalog.json'a da yazılır. game/vitrin.js'in 2. satırı oyunun adını taşır, korunur.",
+ "dosyalar": [
+  {
+   "kaynak": "game/",
+   "hedef": "{web}/game/",
+   "koru": {
+    "game/vitrin.js": [
+     2
+    ]
+   }
+  },
+  {
+   "kaynak": "kit/3b/",
+   "hedef": "{kit}/3b/"
+  }
+ ]
+}

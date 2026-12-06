@@ -1,0 +1,10 @@
+{
+ "ad": "tintema-avatarlari",
+ "aciklama": "İsteğe bağlı koleksiyon: Tintema avatarları (tavla oyunlarında çarşı rafı).",
+ "dosyalar": [
+  {
+   "kaynak": "game/",
+   "hedef": "{web}/game/"
+  }
+ ]
+}

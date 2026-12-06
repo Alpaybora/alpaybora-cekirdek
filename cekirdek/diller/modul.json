@@ -1,0 +1,194 @@
+{
+ "aciklama": "Çekirdek metinlerinin Türkçe ve İngilizce dışındaki 47 dili (tavlalardan; 6 Aralık 2026). \"Sahip olduklarım\" anahtarı \"Koleksiyonum\" oldu, çeviriler aynı. Masa oyunlarına kurulmaz (30 Kasım 2026 kararı: diller en sona).",
+ "dosyalar": [
+  {
+   "kaynak": "af.js",
+   "hedef": "{kit}/lang/af.js"
+  },
+  {
+   "kaynak": "ar.js",
+   "hedef": "{kit}/lang/ar.js"
+  },
+  {
+   "kaynak": "az.js",
+   "hedef": "{kit}/lang/az.js"
+  },
+  {
+   "kaynak": "be.js",
+   "hedef": "{kit}/lang/be.js"
+  },
+  {
+   "kaynak": "bg.js",
+   "hedef": "{kit}/lang/bg.js"
+  },
+  {
+   "kaynak": "bs.js",
+   "hedef": "{kit}/lang/bs.js"
+  },
+  {
+   "kaynak": "cnr.js",
+   "hedef": "{kit}/lang/cnr.js"
+  },
+  {
+   "kaynak": "cs.js",
+   "hedef": "{kit}/lang/cs.js"
+  },
+  {
+   "kaynak": "da.js",
+   "hedef": "{kit}/lang/da.js"
+  },
+  {
+   "kaynak": "de.js",
+   "hedef": "{kit}/lang/de.js"
+  },
+  {
+   "kaynak": "el.js",
+   "hedef": "{kit}/lang/el.js"
+  },
+  {
+   "kaynak": "es.js",
+   "hedef": "{kit}/lang/es.js"
+  },
+  {
+   "kaynak": "et.js",
+   "hedef": "{kit}/lang/et.js"
+  },
+  {
+   "kaynak": "fa.js",
+   "hedef": "{kit}/lang/fa.js"
+  },
+  {
+   "kaynak": "fi.js",
+   "hedef": "{kit}/lang/fi.js"
+  },
+  {
+   "kaynak": "fr.js",
+   "hedef": "{kit}/lang/fr.js"
+  },
+  {
+   "kaynak": "ga.js",
+   "hedef": "{kit}/lang/ga.js"
+  },
+  {
+   "kaynak": "he.js",
+   "hedef": "{kit}/lang/he.js"
+  },
+  {
+   "kaynak": "hi.js",
+   "hedef": "{kit}/lang/hi.js"
+  },
+  {
+   "kaynak": "hr.js",
+   "hedef": "{kit}/lang/hr.js"
+  },
+  {
+   "kaynak": "hu.js",
+   "hedef": "{kit}/lang/hu.js"
+  },
+  {
+   "kaynak": "hy.js",
+   "hedef": "{kit}/lang/hy.js"
+  },
+  {
+   "kaynak": "id.js",
+   "hedef": "{kit}/lang/id.js"
+  },
+  {
+   "kaynak": "is.js",
+   "hedef": "{kit}/lang/is.js"
+  },
+  {
+   "kaynak": "it.js",
+   "hedef": "{kit}/lang/it.js"
+  },
+  {
+   "kaynak": "ja.js",
+   "hedef": "{kit}/lang/ja.js"
+  },
+  {
+   "kaynak": "ka.js",
+   "hedef": "{kit}/lang/ka.js"
+  },
+  {
+   "kaynak": "kk.js",
+   "hedef": "{kit}/lang/kk.js"
+  },
+  {
+   "kaynak": "ko.js",
+   "hedef": "{kit}/lang/ko.js"
+  },
+  {
+   "kaynak": "lt.js",
+   "hedef": "{kit}/lang/lt.js"
+  },
+  {
+   "kaynak": "lv.js",
+   "hedef": "{kit}/lang/lv.js"
+  },
+  {
+   "kaynak": "mk.js",
+   "hedef": "{kit}/lang/mk.js"
+  },
+  {
+   "kaynak": "ms.js",
+   "hedef": "{kit}/lang/ms.js"
+  },
+  {
+   "kaynak": "nl.js",
+   "hedef": "{kit}/lang/nl.js"
+  },
+  {
+   "kaynak": "no.js",
+   "hedef": "{kit}/lang/no.js"
+  },
+  {
+   "kaynak": "pl.js",
+   "hedef": "{kit}/lang/pl.js"
+  },
+  {
+   "kaynak": "pt.js",
+   "hedef": "{kit}/lang/pt.js"
+  },
+  {
+   "kaynak": "ro.js",
+   "hedef": "{kit}/lang/ro.js"
+  },
+  {
+   "kaynak": "ru.js",
+   "hedef": "{kit}/lang/ru.js"
+  },
+  {
+   "kaynak": "sl.js",
+   "hedef": "{kit}/lang/sl.js"
+  },
+  {
+   "kaynak": "sq.js",
+   "hedef": "{kit}/lang/sq.js"
+  },
+  {
+   "kaynak": "sr.js",
+   "hedef": "{kit}/lang/sr.js"
+  },
+  {
+   "kaynak": "sv.js",
+   "hedef": "{kit}/lang/sv.js"
+  },
+  {
+   "kaynak": "ta.js",
+   "hedef": "{kit}/lang/ta.js"
+  },
+  {
+   "kaynak": "uk.js",
+   "hedef": "{kit}/lang/uk.js"
+  },
+  {
+   "kaynak": "uz.js",
+   "hedef": "{kit}/lang/uz.js"
+  },
+  {
+   "kaynak": "zh.js",
+   "hedef": "{kit}/lang/zh.js"
+  }
+ ],
+ "ad": "diller"
+}
