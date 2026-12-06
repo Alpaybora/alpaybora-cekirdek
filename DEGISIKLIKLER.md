@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 3 (6 Aralık 2026)
+- **shell.js**: günlük galibiyet incisi dolunca yazan metinden "Bedava inci: reklam ve Oyun Ağı" çıktı (Oyun Ağı artık ödül vermiyor). İngilizcesi `lang/en.js`.
+
+Kurulduğu yerler: bütün oyunlar.
+
 ## 2 (6 Aralık 2026) · Mağaza incelemesi (Ters Tavla yayın hazırlığı)
 - **native.js**: mağazadan teklifi gelmeyen ürün (App Store Connect ya da Play Console'da açılmamış, onaylanmamış) satıştan kalkar; `Kit.eco.cfg.products[i].satista = false`, düğmesi ve tamamı satış dışı olan satırı gizlenir (`urun`, `vip-uye`, `eksik-al`). Bozuk satın alma düğmesi inceleme reddi sebebidir (App Store 2.1). Tarayıcı ve deneme modunda değişiklik yok.
 - **olcum.js**: verinin cihaz dışına gidebileceği bir yol yoksa (KIT_OLC ya da Firebase eklentisi) rıza penceresi açılmaz ve Profil'de "Kullanım verisi gönder" ayarı görünmez (`Kit.olcTasiyici()`). Gizlilik etiketi "Veri toplanmıyor" ile tutarlı.
