@@ -491,5 +491,12 @@ addLang("ro", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Pentru membrii clubului: mese VIP, cadou zilnic, fără reclame",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Reducere VIP aplicată: prețurile perlelor sunt afișate cu {0}% mai mici.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Bun venit! Salonul VIP e deschis (cumpărare de test).",
- "Hoş geldin! VIP Salon açıldı.": "Bun venit! Salonul VIP e deschis."
+ "Hoş geldin! VIP Salon açıldı.": "Bun venit! Salonul VIP e deschis.",
+ "Bedava inci": "Perle gratuite",
+ "Bugün {0} hakkın kaldı": "Mai sunt {0} azi",
+ "Reklam izle": "Urmărește o reclamă",
+ "Tahtalar": "Table",
+ "Avatar": "Avatare",
+ "Sesler": "Sunete",
+ "Satın al": "Cumpără"
 });

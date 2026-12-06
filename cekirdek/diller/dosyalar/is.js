@@ -491,5 +491,12 @@ addLang("is", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Fyrir klúbbmeðlimi: VIP-borð, dagleg gjöf, engar auglýsingar",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP-afsláttur notaður: perluverð er sýnt {0}% lægra.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Velkomin/n! VIP-stofan er opin (prufukaup).",
- "Hoş geldin! VIP Salon açıldı.": "Velkomin/n! VIP-stofan er opin."
+ "Hoş geldin! VIP Salon açıldı.": "Velkomin/n! VIP-stofan er opin.",
+ "Bedava inci": "Ókeypis perlur",
+ "Bugün {0} hakkın kaldı": "{0} eftir í dag",
+ "Reklam izle": "Horfa á auglýsingu",
+ "Tahtalar": "Borð",
+ "Avatar": "Myndir",
+ "Sesler": "Hljóð",
+ "Satın al": "Kaupa"
 });

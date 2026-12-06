@@ -491,5 +491,12 @@ addLang("kk", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Клуб мүшелеріне: VIP үстелдер, күнделікті сыйлық, жарнамасыз",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP жеңілдік қолданылды: інжу бағалары {0}% төмен көрсетіледі.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Қош келдің! VIP салон ашық (сынақ сатып алу).",
- "Hoş geldin! VIP Salon açıldı.": "Қош келдің! VIP салон ашық."
+ "Hoş geldin! VIP Salon açıldı.": "Қош келдің! VIP салон ашық.",
+ "Bedava inci": "Тегін інжулер",
+ "Bugün {0} hakkın kaldı": "Бүгін {0} қалды",
+ "Reklam izle": "Жарнама көру",
+ "Tahtalar": "Тақталар",
+ "Avatar": "Аватарлар",
+ "Sesler": "Дыбыстар",
+ "Satın al": "Сатып алу"
 });

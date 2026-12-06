@@ -491,5 +491,12 @@ addLang("fa", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "برای اعضای باشگاه: میزهای VIP، هدیه روزانه، بدون تبلیغ",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "تخفیف VIP اعمال شد: قیمت‌های مروارید {0}٪ کمتر نشان داده می‌شوند.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "خوش آمدی! سالن VIP باز است (خرید آزمایشی).",
- "Hoş geldin! VIP Salon açıldı.": "خوش آمدی! سالن VIP باز است."
+ "Hoş geldin! VIP Salon açıldı.": "خوش آمدی! سالن VIP باز است.",
+ "Bedava inci": "مروارید رایگان",
+ "Bugün {0} hakkın kaldı": "امروز {0} مانده",
+ "Reklam izle": "تماشای تبلیغ",
+ "Tahtalar": "تخته‌ها",
+ "Avatar": "آواتارها",
+ "Sesler": "صداها",
+ "Satın al": "بخر"
 });

@@ -491,5 +491,12 @@ addLang("ar", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "لأعضاء النادي: طاولات VIP، هدية يومية، بلا إعلانات",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "طُبّق خصم VIP: تُعرض أسعار اللؤلؤ أقل بنسبة {0}%.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "أهلًا بك! صالة VIP مفتوحة (شراء تجريبي).",
- "Hoş geldin! VIP Salon açıldı.": "أهلًا بك! صالة VIP مفتوحة."
+ "Hoş geldin! VIP Salon açıldı.": "أهلًا بك! صالة VIP مفتوحة.",
+ "Bedava inci": "لؤلؤ مجاني",
+ "Bugün {0} hakkın kaldı": "تبقّى {0} اليوم",
+ "Reklam izle": "شاهد إعلانًا",
+ "Tahtalar": "اللوحات",
+ "Avatar": "الصورة الرمزية",
+ "Sesler": "الأصوات",
+ "Satın al": "شراء"
 });

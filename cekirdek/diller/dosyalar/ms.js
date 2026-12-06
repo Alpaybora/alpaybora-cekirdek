@@ -491,5 +491,12 @@ addLang("ms", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Untuk ahli klub: meja VIP, hadiah harian, tanpa iklan",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Diskaun VIP diterapkan: harga mutiara dipaparkan {0}% lebih rendah.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Selamat datang! Lounge VIP terbuka (pembelian uji).",
- "Hoş geldin! VIP Salon açıldı.": "Selamat datang! Lounge VIP terbuka."
+ "Hoş geldin! VIP Salon açıldı.": "Selamat datang! Lounge VIP terbuka.",
+ "Bedava inci": "Mutiara percuma",
+ "Bugün {0} hakkın kaldı": "Sisa {0} hari ini",
+ "Reklam izle": "Tonton iklan",
+ "Tahtalar": "Papan",
+ "Avatar": "Avatar",
+ "Sesler": "Suara",
+ "Satın al": "Beli"
 });

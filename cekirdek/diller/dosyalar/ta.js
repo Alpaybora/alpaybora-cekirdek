@@ -491,5 +491,12 @@ addLang("ta", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "கிளப் உறுப்பினர்களுக்கு: VIP மேசைகள், தினசரிப் பரிசு, விளம்பரம் இல்லை",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP தள்ளுபடி பயன்படுத்தப்பட்டது: முத்து விலைகள் {0}% குறைவாகக் காட்டப்படுகின்றன.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "வருக! VIP அரங்கம் திறந்துள்ளது (சோதனை வாங்குதல்).",
- "Hoş geldin! VIP Salon açıldı.": "வருக! VIP அரங்கம் திறந்துள்ளது."
+ "Hoş geldin! VIP Salon açıldı.": "வருக! VIP அரங்கம் திறந்துள்ளது.",
+ "Bedava inci": "இலவச முத்துகள்",
+ "Bugün {0} hakkın kaldı": "இன்று {0} மீதம்",
+ "Reklam izle": "விளம்பரம் பார்",
+ "Tahtalar": "பலகைகள்",
+ "Avatar": "அவதாரங்கள்",
+ "Sesler": "ஒலிகள்",
+ "Satın al": "வாங்கு"
 });

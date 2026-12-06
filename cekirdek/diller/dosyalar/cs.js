@@ -491,5 +491,12 @@ addLang("cs", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Pro členy klubu: VIP stoly, denní dárek, bez reklam",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP sleva uplatněna: ceny perel jsou zobrazeny o {0} % nižší.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Vítej! VIP salonek je otevřen (testovací nákup).",
- "Hoş geldin! VIP Salon açıldı.": "Vítej! VIP salonek je otevřen."
+ "Hoş geldin! VIP Salon açıldı.": "Vítej! VIP salonek je otevřen.",
+ "Bedava inci": "Perly zdarma",
+ "Bugün {0} hakkın kaldı": "Dnes zbývá {0}",
+ "Reklam izle": "Shlédnout reklamu",
+ "Tahtalar": "Desky",
+ "Avatar": "Avatary",
+ "Sesler": "Zvuky",
+ "Satın al": "Koupit"
 });

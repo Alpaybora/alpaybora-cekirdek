@@ -491,5 +491,12 @@ addLang("hr", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Za članove kluba: VIP stolovi, dnevni poklon, bez oglasa",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Primijenjen VIP popust: cijene u biserima prikazane su {0}% niže.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Dobro došao! VIP salon je otvoren (testna kupnja).",
- "Hoş geldin! VIP Salon açıldı.": "Dobro došao! VIP salon je otvoren."
+ "Hoş geldin! VIP Salon açıldı.": "Dobro došao! VIP salon je otvoren.",
+ "Bedava inci": "Besplatni biseri",
+ "Bugün {0} hakkın kaldı": "Preostaje {0} danas",
+ "Reklam izle": "Gledaj oglas",
+ "Tahtalar": "Ploče",
+ "Avatar": "Avatari",
+ "Sesler": "Zvukovi",
+ "Satın al": "Kupi"
 });

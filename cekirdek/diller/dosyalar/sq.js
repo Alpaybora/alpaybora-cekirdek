@@ -491,5 +491,12 @@ addLang("sq", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Për anëtarët e klubit: tavolina VIP, dhuratë ditore, pa reklama",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "U zbatua zbritja VIP: çmimet me perla shfaqen {0}% më të ulëta.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Mirë se erdhe! Salloni VIP është i hapur (blerje prove).",
- "Hoş geldin! VIP Salon açıldı.": "Mirë se erdhe! Salloni VIP është i hapur."
+ "Hoş geldin! VIP Salon açıldı.": "Mirë se erdhe! Salloni VIP është i hapur.",
+ "Bedava inci": "Perla falas",
+ "Bugün {0} hakkın kaldı": "Mbeten {0} sot",
+ "Reklam izle": "Shiko reklamë",
+ "Tahtalar": "Tabela",
+ "Avatar": "Avatarë",
+ "Sesler": "Tingujt",
+ "Satın al": "Bli"
 });

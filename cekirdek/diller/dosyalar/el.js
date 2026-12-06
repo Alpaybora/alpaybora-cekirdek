@@ -491,5 +491,12 @@ addLang("el", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "Για μέλη της λέσχης: τραπέζια VIP, καθημερινό δώρο, χωρίς διαφημίσεις",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "Εφαρμόστηκε έκπτωση VIP: οι τιμές των μαργαριταριών εμφανίζονται {0}% χαμηλότερες.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "Καλώς ήρθες! Το VIP σαλόνι είναι ανοιχτό (δοκιμαστική αγορά).",
- "Hoş geldin! VIP Salon açıldı.": "Καλώς ήρθες! Το VIP σαλόνι είναι ανοιχτό."
+ "Hoş geldin! VIP Salon açıldı.": "Καλώς ήρθες! Το VIP σαλόνι είναι ανοιχτό.",
+ "Bedava inci": "Δωρεάν μαργαριτάρια",
+ "Bugün {0} hakkın kaldı": "Απομένουν {0} σήμερα",
+ "Reklam izle": "Δες διαφήμιση",
+ "Tahtalar": "Ταμπλό",
+ "Avatar": "Άβαταρ",
+ "Sesler": "Ήχοι",
+ "Satın al": "Αγορά"
 });

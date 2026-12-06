@@ -491,5 +491,12 @@ addLang("he", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "לחברי מועדון: שולחנות VIP, מתנה יומית, ללא פרסומות",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "הנחת VIP הופעלה: מחירי הפנינים מוצגים נמוכים ב־{0}%.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "ברוך הבא! טרקלין ה־VIP פתוח (רכישת ניסיון).",
- "Hoş geldin! VIP Salon açıldı.": "ברוך הבא! טרקלין ה־VIP פתוח."
+ "Hoş geldin! VIP Salon açıldı.": "ברוך הבא! טרקלין ה־VIP פתוח.",
+ "Bedava inci": "פנינים בחינם",
+ "Bugün {0} hakkın kaldı": "נותרו היום {0}",
+ "Reklam izle": "צפה בפרסומת",
+ "Tahtalar": "לוחות",
+ "Avatar": "אווטרים",
+ "Sesler": "צלילים",
+ "Satın al": "קנה"
 });

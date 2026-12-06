@@ -491,5 +491,12 @@ addLang("ka", {
  "Kulüp üyelerine: VIP masaları, günlük hediye, reklamsız oyun": "კლუბის წევრებისთვის: VIP მაგიდები, დღიური საჩუქარი, რეკლამის გარეშე",
  "VIP indirimi uygulanıyor: inci fiyatları %{0} düşük yazıldı.": "VIP ფასდაკლება გამოყენებულია: მარგალიტის ფასები {0}%-ით დაბლა ჩანს.",
  "Hoş geldin! VIP Salon açıldı (deneme alımı).": "კეთილი იყოს შენი მობრძანება! VIP დარბაზი გახსნილია (სატესტო შესყიდვა).",
- "Hoş geldin! VIP Salon açıldı.": "კეთილი იყოს შენი მობრძანება! VIP დარბაზი გახსნილია."
+ "Hoş geldin! VIP Salon açıldı.": "კეთილი იყოს შენი მობრძანება! VIP დარბაზი გახსნილია.",
+ "Bedava inci": "უფასო მარგალიტები",
+ "Bugün {0} hakkın kaldı": "დღეს დარჩა {0}",
+ "Reklam izle": "რეკლამის ნახვა",
+ "Tahtalar": "დაფები",
+ "Avatar": "ავატარები",
+ "Sesler": "ხმები",
+ "Satın al": "ყიდვა"
 });
