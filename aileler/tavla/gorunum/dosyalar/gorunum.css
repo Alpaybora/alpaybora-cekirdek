@@ -247,3 +247,11 @@ body.tamekran .scores.ust #chip1{justify-self:end}
    Tam ekranda kartlar genişlediği için orada tek satır sürer. */
 body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))),body:not(.tamekran) .scores.ust #chip1:not(:has(.lv:not(:empty))){grid-template-areas:"nm nm" "lv sc"}
 body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.tamekran) .scores.ust #chip1:not(:has(.lv:not(:empty))) .sc{align-self:end}
+/* Menüde Çevrimiçi düğmesi (çekirdek 6; yalnız sunucu tanımlıysa vardır). Dik telefonda Hediye kesenin yanına geçer, dört yazılı düğme alt sırada sığar;
+   yatıkta düğmeler biraz daralır. */
+.scores.ust .top:has(#bOnline) .giftb{order:1}
+.scores.ust .top #bOnline span{display:block!important;white-space:nowrap;text-overflow:clip;overflow:visible;font-size:9px;letter-spacing:-.03em}
+@media (min-aspect-ratio:4/3) and (min-width:540px){
+  .top:has(#bOnline) .lnk.tl{padding:6px 7px}
+  .top:has(#bOnline) .lnk.tl span{font-size:12.5px}
+}
