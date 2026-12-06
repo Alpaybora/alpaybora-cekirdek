@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 6 (6 Aralık 2026) · Menüde Çevrimiçi, önizlemede VIP görünüm
+- **shell.js**: üst menüye, Yeni oyun düğmesinin yanına **Çevrimiçi** düğmesi (kullanıcı: "online butonunu menüye koy"). Yalnız sunucu adresi tanımlıysa (`SERVER` / `KIT_SERVER`, `Kit.net.enabled`) görünür; sunucu yokken çalışmayan düğme gösterilmez (App Store 2.1). Dokununca çevrimiçi lobi açılır (Yeni oyun penceresindeki "Çevrimiçi oyna" ile aynı).
+- **vip.js**: `Kit.vip.gorunum()`: VIP üyelik ya da `TUM_ESYA` önizlemesi. VIP tahtaları önizlemede üyeliksiz kullanılır; VIP masaları, inci indirimi ve hediyeler yine yalnız üyeye. Oyunların `game.js`'i VIP pul, zar, avatar için `vipEsya()` ile buna bağlanır (Hapis, Ters Tavla).
+
+Kurulduğu yerler: Gulbaha, Hapis, Ters Tavla.
+
 ## 5 (6 Aralık 2026) · Yayın öncesi bütün eşyalar açık (TUM_ESYA)
 - **economy.js**: `config.js` içinde `TUM_ESYA: true` verilirse oyuncu tam sürüm sahibi gibi bütün tahta, pul, zar, avatar, ses ve zeminleri satın almadan kullanır (kullanıcı: "yayına girene kadar tüm eşyaları kullanıma aç"). Yalnız bellektedir: kayda gerçek sahiplik yazılır, kayıt `onizleme` diye işaretlenir; ayar kapatılınca işaretli kayıt açılışta sıfırlanır (SINIRSIZ_INCI ile aynı düzen). VIP'e özel eşyalar yine VIP üyelikle açılır. Ayar yoksa hiçbir şey değişmez. **Mağaza sürümünde false olmalıdır.**
 
