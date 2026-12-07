@@ -38,6 +38,15 @@
    "ayar": "tavla-ortak.json"
   },
   {
+   "id": "brade",
+   "ad": "Viking Tavlası",
+   "aile": "tavla",
+   "durum": "geliştirmede",
+   "depo": "github.com/Alpaybora/brade",
+   "klasor": "brade",
+   "ayar": "tavla-ortak.json"
+  },
+  {
    "id": "tintema",
    "ad": "Tintema",
    "depo": "github.com/Alpaybora/Tintema",

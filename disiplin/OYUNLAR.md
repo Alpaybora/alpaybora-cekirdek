@@ -8,7 +8,7 @@ Tek yer. Yeni oyun açılınca satır eklenir; durum değişince güncellenir. P
 | hapis | Hapis | tavla | mağaza hazırlığı (7 Ara; `docs/MAGAZA.md`) | Alpaybora/Hapis | `com.alpaybora.hapis` | `oyun/kit` ← çekirdek (kur.js) |
 | terstavla | Ters Tavla | tavla | mağaza hazırlığı | Alpaybora/TersTavla | `com.alpaybora.terstavla` | `oyun/kit` ← çekirdek (kur.js) |
 | limuzin | Limuzin Tavla | tavla | mağaza hazırlığı (7 Aralık 2026; Ters Tavla deposundan türedi, klasik tavla) | Alpaybora/Limuzin | `com.alpaybora.limuzin` | `oyun/kit` ← çekirdek (kur.js) |
-| brade | Viking Tavlası (Bräde, İsveç tavlası) | tavla | Aşama 1: kural belgesi, kullanıcı onayı bekliyor (7 Ara 2026); gri kutu prototip ve kural sınamaları depoda | Alpaybora/brade | `com.alpaybora.brade` | henüz kurulmadı (Aşama 2'de Limuzin tabanından; `oyunlar.json`'a iskeletle birlikte girer) |
+| brade | Viking Tavlası (Bräde, İsveç tavlası) | tavla | geliştirmede: Aşama 3 gri kutu (7 Ara 2026; Limuzin deposundan türedi; kural motoru, sekiz ders ve seviyeler çekirdekte çalışıyor; kullanıcı denemesi bekliyor) | Alpaybora/brade | `com.alpaybora.brade` | `oyun/kit` ← çekirdek (kur.js) |
 | tintema | Tintema (eski Çintemani) | masa | **yayında** (28 Kas) | Alpaybora/Tintema | `com.cintemani.cintemani` | kit dışı (`www/js/app.js`); çekirdekten yalnız Oyun Ağı |
 | izkapan | İzkapan (Trike'tan) | masa | geliştirmede | Alpaybora/izkapan | `com.izkapan.izkapan` | `kit` (kökte) ← çekirdek (kur.js) |
 | bizingo | Bizingo | masa | geliştirmede | Alpaybora/bizingo | `com.bizingo.bizingo` (kesinleşmedi) | `www/kit` ← çekirdek (kur.js) |

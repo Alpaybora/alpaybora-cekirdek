@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 10 (7 Aralık 2026) · Yeni tavla oyunu: Viking Tavlası (Bräde)
+- **oyunlar.json**, **disiplin/OYUNLAR.md**: Viking Tavlası kaydı (`brade`, `com.alpaybora.brade`, depo Alpaybora/brade, aile tavla, ayar `tavla-ortak.json`). İsveç tavlası; Limuzin Tavla deposundan türetildi (kırma ve bar altyapısı).
+- **ag** (Oyun Ağı): katalogda `brade`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_brade`, `b_brade` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer. Kayıt olmadan maç sonunda `maSonrasi` hata veriyordu (katalogda olmayan oyun).
+
+Kurulduğu yerler: Viking Tavlası. Öteki oyunlarda yalnız katalog değişir (gizli oyun görünmez); bir sonraki kurulumlarıyla gider.
+
 ## 9 (7 Aralık 2026) · Yeni tavla oyunu: Limuzin Tavla
 - **oyunlar.json**, **disiplin/OYUNLAR.md**: Limuzin Tavla kaydı (`limuzin`, `com.alpaybora.limuzin`, depo Alpaybora/Limuzin, aile tavla, ayar `tavla-ortak.json`). Klasik tavla; Ters Tavla deposundan türetildi. Kullanıcı: "yayına hazırla".
 - **ag** (Oyun Ağı): katalogda `limuzin`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_limuzin`, `b_limuzin` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer.
