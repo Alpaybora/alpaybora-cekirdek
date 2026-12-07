@@ -6,13 +6,13 @@ Amaç tek cümle: **yeni bir oyunda yalnız oyunun kuralı, görünüm bağdaşt
 
 ## Oturum başlangıcı (her seferinde, bu sırayla)
 
-1. Bu dosya.
+1. Bu dosya, sonra `YOL-HARITASI.md` (aşamalar, kapılar, Claude / ChatGPT / Codex iş bölümü, oturum kalıpları).
 2. `OYUNLAR.md`: üzerinde çalışılan oyunun satırı (aile, durum, depo, paket kimliği, çekirdek düzeni).
 3. Oyun deposundaki `oyun.json` (eski oyunlarda `masalar.json` / `tavla-ortak.json`) ve `CLAUDE.md`.
 
 Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` ve `masalar` burada birleşti). Kurulum: `node araclar/kur.js <oyun>`; bütün oyunlar: `--hepsi ..`; denetim: `--denetle`.
 4. İşin türüne göre:
-   - Yeni oyun → `YENI-OYUN-RECETESI.md`
+   - Yeni oyun → `YOL-HARITASI.md` (hangi aşamadayız, kapı ne) + `YENI-OYUN-RECETESI.md` (teknik adımlar)
    - Bir oyunda geliştirme ya da düzeltme → `KARAR-AGACI.md` (kod nereye gider?)
    - Ortak arayüz (GAME) ile ilgili iş → `SOZLESME.md`
    - Ürün kararı (ekonomi, eğitim, diller, telif) → `KARARLAR.md`

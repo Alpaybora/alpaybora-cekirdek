@@ -1,6 +1,6 @@
 # alpaybora-cekirdek: bütün Alpaybora oyunlarının tek ortak deposu
 
-> **Önce `disiplin/00-OKU-BENI.md`.** Mimari, çalışma kuralları ve kullanıcı kararları oradadır.
+> **Önce `disiplin/00-OKU-BENI.md`, sonra `disiplin/YOL-HARITASI.md`.** Mimari, çalışma kuralları, kullanıcı kararları, oyun yapım aşamaları ve Claude / ChatGPT / Codex iş bölümü oradadır. Codex aynı kuralları `AGENTS.md`'den okur.
 
 - Ortak her düzenleme önce bu depoda yapılır, oyunlara `node araclar/kur.js <oyun klasörü>` ile kurulur, sonra `node araclar/kur.js --hepsi <üst klasör>` ile bütün oyunlara uygulanır. Oyunun içinde ortak dosya elle düzenlenmez (`cekirdek.kilit.json`).
 - Her değişiklikte `SURUM` artar, `DEGISIKLIKLER.md` yazılır, sınamalar koşulur: `npm test` (kurulum, dil, düzen, takım).
