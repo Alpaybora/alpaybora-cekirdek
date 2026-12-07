@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 8 (7 Aralık 2026) · Oyun yapım yol haritası (Claude, ChatGPT, Codex)
+- **disiplin/YOL-HARITASI.md** (yeni): fikirden yayına 8 aşama ve her aşamanın kapısı (bitti ölçüsü), `YENI-OYUN-RECETESI.md` adımlarıyla eşleşmiş. Koddan önce kural belgesi (`docs/<oyun>.md`, şablonuyla), gri kutuda "eğlenceli mi" durağı, aynı anda en çok iki aktif oyun. İş bölümü: kod, kural, test ve metin Claude'da; görseller ChatGPT'de (istem `varliklar/<aile>/istemler/` altında); Codex kullanıcının verdiği kod işlerinde aynı kurallarla; bir oyunda aynı anda tek ajan. Oturum açılış/kapanış kalıbı, hata bildirim biçimi, kontrol listeleri, ChatGPT'ye yapıştırılacak talimat. Kullanıcı: "bana oyun yapmak için sağlam bir yol haritası çıkar", "bunu chatgpt ve codex'te kullansın".
+- **AGENTS.md** (yeni): Codex ve öteki ajanlar için `CLAUDE.md`'nin eşi.
+- **CLAUDE.md**, **00-OKU-BENI.md**: oturum başlangıcına yol haritası eklendi.
+
+Kurulduğu yerler: yok (yalnız disiplin belgeleri; oyunlara kurulmaz).
+
 ## 7 (6 Aralık 2026) · Çekirdek metinlerinin eksik çevirileri (ikinci parti)
 - **diller**: 47 dile 37 çekirdek metni eklendi: Kulüp üyeliğinin otomatik yenilenen abonelik açıklaması, Gizlilik politikası ve Kullanım koşulları bağlantıları, VIP Salon ve Kulüp satırları, çarşı sekmeleri (Öne çıkan, Pul ve zar, İnci ve üyelik, Zeminler, İfade paketi), günün bulmacası, dönem vitrini (tarih, taslak), telif satırı, çevrimdışı uyarısı, kardeş oyunlar kartı ve ötekiler.
 - Çevrilmeyen 24 metin bilerek bırakıldı: 13'ü artık hiçbir yerde kullanılmıyor (eski çevrimdışı kese metinleri), 11'i yalnız çapraz ödül açıkken görünüyor (Oyun Ağı ödülleri; Apple 3.2.2(vi) nedeniyle kapalı). Çapraz ödül açılırsa bunlar da çevrilir.
