@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 9 (7 Aralık 2026) · Yeni tavla oyunu: Limuzin Tavla
+- **oyunlar.json**, **disiplin/OYUNLAR.md**: Limuzin Tavla kaydı (`limuzin`, `com.alpaybora.limuzin`, depo Alpaybora/Limuzin, aile tavla, ayar `tavla-ortak.json`). Klasik tavla; Ters Tavla deposundan türetildi. Kullanıcı: "yayına hazırla".
+- **ag** (Oyun Ağı): katalogda `limuzin`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_limuzin`, `b_limuzin` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer.
+
+Kurulduğu yerler: Limuzin Tavla. Öteki oyunlarda yalnız katalog değişir (gizli oyun görünmez); bir sonraki kurulumlarıyla gider.
+
 ## 8 (7 Aralık 2026) · Oyun yapım yol haritası (Claude, ChatGPT, Codex)
 - **disiplin/YOL-HARITASI.md** (yeni): fikirden yayına 8 aşama ve her aşamanın kapısı (bitti ölçüsü), `YENI-OYUN-RECETESI.md` adımlarıyla eşleşmiş. Koddan önce kural belgesi (`docs/<oyun>.md`, şablonuyla), gri kutuda "eğlenceli mi" durağı, aynı anda en çok iki aktif oyun. İş bölümü: kod, kural, test ve metin Claude'da; görseller ChatGPT'de (istem `varliklar/<aile>/istemler/` altında); Codex kullanıcının verdiği kod işlerinde aynı kurallarla; bir oyunda aynı anda tek ajan. Oturum açılış/kapanış kalıbı, hata bildirim biçimi, kontrol listeleri, ChatGPT'ye yapıştırılacak talimat. Kullanıcı: "bana oyun yapmak için sağlam bir yol haritası çıkar", "bunu chatgpt ve codex'te kullansın".
 - **AGENTS.md** (yeni): Codex ve öteki ajanlar için `CLAUDE.md`'nin eşi.
