@@ -39,6 +39,7 @@
     // gizli: oyun kataloğa kayıtlıdır (kendi kopyası çalışsın diye) ama öteki oyunların listesinde ve yerel sorgularında görünmez. Paket kimliği kesinleşip oyun yayına yaklaşınca kaldırılır.
     { id: 'bizingo', ad: 'Bizingo', paket: 'com.bizingo.bizingo', ikon: '▲', renk: '#1e4442', yayin: { android: false, ios: false }, ios: null, gizli: true },
     { id: 'komikan', ad: 'Komikan', paket: 'com.alpaybora.komikan', ikon: '◆', renk: '#b3261e', yayin: { android: false, ios: false }, ios: null, gizli: true },
+    { id: 'limuzin', ad: 'Limuzin Tavla', paket: 'com.alpaybora.limuzin', ikon: '♜', renk: '#6b4226', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 7 Aralık 2026: mağaza hazırlığında; yayına yaklaşınca gizli kalkar
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -99,7 +100,7 @@
   T['sr-ME'] = T.cnr;
   const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo',
     'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo', 'd_komikan', 'b_komikan',
-    'altSade', 'hatirSade'];
+    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin'];
   // Son 4 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
@@ -125,6 +126,9 @@
   // Ödülsüz ağ metinleri (6 Aralık 2026, Apple 3.2.2(vi)): yalnız tr ve en; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Kardeş oyunlarımızı keşfet. Hepsi ayrı bir tavla ya da masa oyunu.', 'Kardeş oyunlarımıza göz attın mı? Keşfet\'te hepsi bir arada.');
   T.en.push('Discover our sister games. Each one is a different backgammon or board game.', 'Have you seen our sister games? They are all in Discover.');
+  // d_limuzin, b_limuzin (7 Aralık 2026): yalnız tr ve en; öteki diller İngilizceye düşer.
+  T.tr.push('Arka kabinde klasik tavla', 'Lüks bir arabanın arka kabininde, 3B ceviz tahtada klasik tavla. Rakibin Şoför Bey; kır, kapı kur, ilk sen topla.');
+  T.en.push('Classic backgammon in the back seat', 'Classic backgammon on a 3D walnut board in the back cabin of a luxury car. Your opponent is the chauffeur: hit, make points and bear off first.');
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
