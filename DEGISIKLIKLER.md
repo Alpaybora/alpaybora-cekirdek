@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 14 (9 Aralık 2026) · Standart ses seti: her oyuncuya kayıtlı tavla sesleri
+Kullanıcı: "çekirdeğe yolla. tüm oyunlara geçsin. oyuncuya standart verilsin". 18 kayıtlı ses (zar sallama, zar atma, zar dönme döngüsü, zar durma, çift zar, düğme, pul koyma, pul kayma, pul toplama, pul kırma, kapı alma, oyun kazanma, mars, kıl payı, kırılma, sıra değişimi, skor sayacı). Sentezle üretildi, telifsiz; kumar/casino çağrışımı yok (Apple incelemesi).
+- **cekirdek/kit/ses/*.mp3** (yaklaşık 300 KB): çekirdek modülüne eklendi, bütün oyunlara `kit/ses/` altına kurulur. Kaynak betik: `araclar/ses-uret.py` (depo kökünden `python3 araclar/ses-uret.py`; numpy, scipy, ffmpeg).
+- **core.js**: `Kit.SES_STD` ad tablosu; `Kit.sfx(ad)` önce standart dosyayı çalar, dosya yüklenmemişse ya da açılamazsa eski tona (`Kit.SFX`) düşer. Dosyalar ses motoru ilk dokunuşta açılınca yüklenir. Eski adlar eşlendi: `place`, `opp`, `tak`, `tik` → pul koyma; `dice` → zar atma; `take`, `tap` → düğme; `good`, `bonus` → pul kırma ezgisi; `bad`, `lose` → kırılma; `pass` → kıl payı; `round`, `chime` → sıra değişimi; `coins` → skor sayacı; `win`, `fanfare` → oyun kazanma. Eşlenmeyenler (`thud`, `applause`, `doom`, `intro`, `tick`, `star`, `ad`, oyuna özel adlar) oyunun kendi sesiyle kalır.
+- Yeni adlar (yeni oyunlar bunları kullanır): `zarSalla`, `zarAt`, `zarDon`, `zarDur`, `zarDur2`, `cift`, `dugme`, `pulKoy`, `pulKay`, `pulTopla`, `pulKir`, `kapi`, `kazan`, `mars`, `kilPayi`, `kirilma`, `sira`, `skor`. Döngü: `const dur = Kit.sesDongu('zarDon'); … dur();`
+- **Kanca** `Kit.sesOzel(ad)`: oyuncu çarşıdan başka bir ses seçtiyse oyun `true` döndürür, o ad için oyunun sesi çalar (satın alınan taş sesi paketleri ezilmez). Tanımlanmazsa her ad standart çalar. Ses ayarı kapalıysa hiçbir şey çalmaz.
+
 ## 13 (8 Aralık 2026) · Tavla ailesi: tahta oynarken boy değiştirmiyor
 Kullanıcı (Jacquet denemesi): "oynarken bazen tahta hafifçe büyüyüp küçülüyor". Ölçüm: tek sütunlu düzende (dik telefon, dik tablet) tahtanın altındaki satırların boyu oyun sırasında değişiyor, sahne ve tahta büyüyüp küçülüyor ya da zıplıyordu. Yedi tavla oyununun hepsinde vardı (çift şeridi 26–58 px, uzun durum cümlesi 100–150 px, süre çubuğu 4 px).
 - **tavla/gorunum.css §10** (yalnız tek sütunlu düzen; yan sütunlu yatık düzen aynı kalır):
