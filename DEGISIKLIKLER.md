@@ -7,6 +7,8 @@ Kullanıcı: "çekirdeğe yolla. tüm oyunlara geçsin. oyuncuya standart verils
 - Yeni adlar (yeni oyunlar bunları kullanır): `zarSalla`, `zarAt`, `zarDon`, `zarDur`, `zarDur2`, `cift`, `dugme`, `pulKoy`, `pulKay`, `pulTopla`, `pulKir`, `kapi`, `kazan`, `mars`, `kilPayi`, `kirilma`, `sira`, `skor`. Döngü: `const dur = Kit.sesDongu('zarDon'); … dur();`
 - **Kanca** `Kit.sesOzel(ad)`: oyuncu çarşıdan başka bir ses seçtiyse oyun `true` döndürür, o ad için oyunun sesi çalar (satın alınan taş sesi paketleri ezilmez). Tanımlanmazsa her ad standart çalar. Ses ayarı kapalıysa hiçbir şey çalmaz.
 
+Kurulduğu yerler: Gulbaha, Hapis, Ters Tavla, Limuzin, Viking Tavlası, Trictrac, Jacquet (her birinin `game.js`'ine `Kit.sesOzel` kancası eklendi: çarşıdan alınan taş sesi paketi seçiliyse pul ve zar sesi o paketten çalar), İzkapan, Bizingo, Komikan/Adugo. Tintema yalnız `ag` kurduğu için ses seti gitmedi. Bizingo ve Komikan/Adugo geride kaldıkları önceki çekirdek değişikliklerini de (economy, shell, vip) bu kurulumla aldı; sınamaları temiz.
+
 ## 13 (8 Aralık 2026) · Tavla ailesi: tahta oynarken boy değiştirmiyor
 Kullanıcı (Jacquet denemesi): "oynarken bazen tahta hafifçe büyüyüp küçülüyor". Ölçüm: tek sütunlu düzende (dik telefon, dik tablet) tahtanın altındaki satırların boyu oyun sırasında değişiyor, sahne ve tahta büyüyüp küçülüyor ya da zıplıyordu. Yedi tavla oyununun hepsinde vardı (çift şeridi 26–58 px, uzun durum cümlesi 100–150 px, süre çubuğu 4 px).
 - **tavla/gorunum.css §10** (yalnız tek sütunlu düzen; yan sütunlu yatık düzen aynı kalır):
