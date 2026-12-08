@@ -255,3 +255,30 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
   .top:has(#bOnline) .lnk.tl{padding:6px 7px}
   .top:has(#bOnline) .lnk.tl span{font-size:12.5px}
 }
+
+/* ---------- §10 Tahta oynarken boy değiştirmesin (kullanıcı, 8 Aralık 2026; çekirdek 13) ----------
+   Tek sütunlu düzende (dik telefon, dik tablet) tahtanın altındaki satırlar belirip kaybolunca ya da uzayınca sahnenin boyu değişiyor,
+   tahta büyüyüp küçülüyor ya da zıplıyordu. Yatık düzende bu satırlar yan sütundadır, tahtayı etkilemez; orada eski düzen sürer.
+   · Süre çubuğu yerini hep tutar (kapalıyken görünmez).
+   · Çift göstergesi (.ladder) şeridi (#extra) büyütmez. Tek basamaklı gösterge (çiftin dört kez oynandığı oyunlar) şeridin üstünde, sahnenin alt kenarında yüzer; yer tutmaz.
+     Çok basamaklı merdiven (Gulbaha) tek satırda kalır; o oyun şeridin yerini --serit-boy ile hep ayırır (.app{--serit-boy:26px}).
+   · Durum satırı sabit boydadır (--durum-boy; oyun kendi satır boyunu bu değişkenle bildirir). Satıra sığmayan cümle satırı büyütmez; gorunum.js ölçer:
+     sıkı yazıyla sığıyorsa satıra .sik koyar (yazı yerinde küçülür), yine sığmıyorsa .uzun koyar; yazı satırın üstüne oturan tam enli bir bilgi kutusunda
+     görünür (hiçbir sözü kesilmez; dokunuşlar alttaki düğmelere geçer). */
+@media not all and (min-aspect-ratio:4/3) and (min-width:540px){
+  .app > .timer{display:block}
+  .app > .extra,.app > .extra:empty{display:block;position:relative;min-height:var(--serit-boy,0px)}
+  .ladder .step{line-height:18px}
+  .ladder:not(:has(.step + .step)){position:absolute;inset:auto 0 calc(100% + 5px) 0;z-index:5;pointer-events:none}
+  .ladder:not(:has(.step + .step)) .step{background:var(--bg,#1b1210);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .ladder:has(.step:nth-child(5)){flex-wrap:nowrap;gap:3px}
+  .ladder:has(.step:nth-child(5)) .step{padding:3px 5px;gap:3px;white-space:nowrap}
+  .ladder:has(.step:nth-child(5)) .step b i{width:5px;height:5px}
+  .app > .srow{height:var(--durum-boy,40px);min-height:0;position:relative}
+  .srow.sik .status{font-size:11.5px;line-height:1.14}
+  .srow.uzun .status{position:absolute;inset:auto 0 0 0;z-index:6;flex:none;padding:9px 12px;border-radius:12px;background:var(--bg,#1b1210);border:1px solid var(--line,rgba(128,128,128,.4));box-shadow:0 8px 22px rgba(0,0,0,.4);pointer-events:none}
+  .srow.uzun .status + *{margin-inline-start:auto}
+}
+@media (max-width:340px){
+  .ladder:has(.step:nth-child(6)) .step b i{width:4px;height:4px}
+}
