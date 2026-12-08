@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 12 (8 Aralık 2026) · Yeni tavla oyunu: Jacquet
+- **oyunlar.json**, **disiplin/OYUNLAR.md**: Jacquet kaydı (`jacquet`, `com.alpaybora.jacquet`, depo Alpaybora/jacquet, aile tavla, ayar `tavla-ortak.json`). Ulaklı Fransız tavlası; Gulbaha deposundan türetildi (kırmasız, iki taraf aynı yönde).
+- **ag** (Oyun Ağı): katalogda `jacquet`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_jacquet`, `b_jacquet` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer. Kayıt olmadan Çarşı ve maç sonu hata veriyordu; oyun bunu `game.js` içinde yerel bir gizli satırla aşıyordu, o satır artık gereksiz (katalogda varsa eklenmez).
+
+Kurulduğu yerler: tavla oyunları (Jacquet, Gulbaha, Hapis, Ters Tavla, Limuzin, Viking Tavlası, Trictrac). Masa oyunlarında yalnız katalog değişir (gizli oyun görünmez); bir sonraki kurulumlarıyla gider.
+
 ## 11 (8 Aralık 2026) · Yeni tavla oyunu: Trictrac
 - **oyunlar.json**, **disiplin/OYUNLAR.md**: Trictrac kaydı (`trictrac`, `com.alpaybora.trictrac`, depo Alpaybora/trictrac, aile tavla, ayar `oyun.json`). Fransız puan tavlası (Le Grand Trictrac); kural motoru ve arayüzü oyuna özeldir.
 - **ag** (Oyun Ağı): katalogda `trictrac`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_trictrac`, `b_trictrac` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer. Kayıt olmadan Çarşı ve maç sonu hata veriyordu (katalogda olmayan oyun).
