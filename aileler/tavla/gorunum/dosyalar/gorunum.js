@@ -18,5 +18,21 @@
   if (MQ) { if (MQ.addEventListener) MQ.addEventListener('change', ustKur); else if (MQ.addListener) MQ.addListener(ustKur); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ustKur); else ustKur();
   setTimeout(ustKur, 300);   // oyun üst şeridi kurduktan sonra bir kez daha
-  if (window.Kit) Kit.gorunum = { ustKur };
+  // Durum satırı tek sütunlu düzende sabit boydadır (gorunum.css §10; kullanıcı, 8 Aralık 2026: tahta oynarken büyüyüp küçülmesin).
+  // Satıra sığmayan cümle önce sıkı yazıyla (.sik) yerinde denenir; yine sığmazsa satıra .uzun konur, yazı satırın üstüne oturan bilgi kutusuna geçer. Satırın boyu değişmez.
+  // Ölçüm değişikliğin hemen ardından, çizimden önce yapılır (gözle görülen sıçrama olmaz). Yan sütunlu düzende satır serbest boydadır, .uzun hiç konmaz.
+  function durumKur() {
+    const st = document.getElementById('status'), row = st && st.closest ? st.closest('.srow') : null;
+    if (!row || !window.MutationObserver || row._durum) return; row._durum = 1;
+    const olc = () => {   // üç kademe: olduğu gibi sığıyor → dokunma; sıkı yazıyla (.sik) sığıyor → yerinde küçülür; yine sığmıyor → bilgi kutusu (.uzun)
+      row.classList.remove('uzun', 'sik'); const h = row.clientHeight + 1; if (st.scrollHeight <= h) return;
+      row.classList.add('sik'); if (st.scrollHeight <= h) return;
+      row.classList.remove('sik'); row.classList.add('uzun');
+    };
+    new MutationObserver(olc).observe(st, { childList: true, characterData: true, subtree: true });
+    addEventListener('resize', olc); if (MQ) { if (MQ.addEventListener) MQ.addEventListener('change', olc); else if (MQ.addListener) MQ.addListener(olc); }
+    olc();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', durumKur); else durumKur();
+  if (window.Kit) Kit.gorunum = { ustKur, durumKur };
 })();

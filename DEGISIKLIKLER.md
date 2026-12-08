@@ -1,5 +1,18 @@
 # Değişiklikler
 
+## 13 (8 Aralık 2026) · Tavla ailesi: tahta oynarken boy değiştirmiyor
+Kullanıcı (Jacquet denemesi): "oynarken bazen tahta hafifçe büyüyüp küçülüyor". Ölçüm: tek sütunlu düzende (dik telefon, dik tablet) tahtanın altındaki satırların boyu oyun sırasında değişiyor, sahne ve tahta büyüyüp küçülüyor ya da zıplıyordu. Yedi tavla oyununun hepsinde vardı (çift şeridi 26–58 px, uzun durum cümlesi 100–150 px, süre çubuğu 4 px).
+- **tavla/gorunum.css §10** (yalnız tek sütunlu düzen; yan sütunlu yatık düzen aynı kalır):
+  - Süre çubuğu yerini hep tutar.
+  - Çift göstergesi (`.ladder`) şeridi (`#extra`) büyütmez. Tek basamaklı gösterge (çiftin dört kez oynandığı oyunlar: Hapis, Ters Tavla, Limuzin, Viking Tavlası) şeridin üstünde, sahnenin alt kenarında yüzer; yer tutmaz, tahta boyu hiçbir ekranda değişmez. Çok basamaklı merdiven (Gulbaha) tek satırda kalır (beş-altı basamakta sıkışır); o oyun şeridin yerini `.app{--serit-boy:26px}` ile hep ayırır.
+  - Durum satırı sabit boydadır (`--durum-boy`, 40 px). Dik telefonda satırı 36 px olan oyun (`game.css`) bunu `.app{--durum-boy:36px}` ile bildirir.
+- **tavla/gorunum.js** `durumKur`: durum yazısı değişince ölçer. Satıra sığmayan cümle önce sıkı yazıyla yerinde denenir (`.sik`, 11,5 px); yine sığmazsa satıra `.uzun` konur, yazı satırın üstüne oturan tam enli bilgi kutusunda görünür (söz kesilmez, satır büyümez, dokunuşlar alttaki düğmelere geçer; kutu o sırada satırdaki görünüm düğmelerini örter).
+- Bedel yalnız Gulbaha'da: boyu eninin iki katından kısa ekranda (16:9) tahta, merdiven şeridinin yeri kadar (26 px, yaklaşık %6) kalıcı küçülür; karşılığında oynamaz (kullanıcı kararı, 8 Aralık 2026). Uzun telefonda tahta boyu değişmez. Öteki oyunlarda yer ayrılmaz: Ters Tavla ailesinde 26 px'lik kayıp kısa telefonda tahtayı dikeyden yataya düşürüyordu (ölçüldü), bu yüzden gösterge yüzer yapıldı.
+- Oyunların `game.css` dosyalarındaki eski `.timer:not(.on){display:none}` ve `.extra:empty{display:none}` kuralları bu bölümle geçersiz kalır (gorunum.css sonra yüklenir); silinmeleri gerekmez.
+- Oyuna kalan: şeridi kendi içeriğiyle dolduran oyun (Jacquet ulak şeridi, Trictrac puan dökümü) o içeriğin boyunu kendi sabitler.
+
+Kurulduğu yerler: Jacquet, Gulbaha, Hapis, Ters Tavla, Limuzin, Viking Tavlası, Trictrac. Oyuna özel ekler: Gulbaha `--serit-boy:26px`; Gulbaha, Hapis, Jacquet `--durum-boy:36px`; Trictrac puan dökümü tek satır ve `--serit-boy:78.4px`; Hapis çift şeridinde yalnız atılan sayı.
+
 ## 12 (8 Aralık 2026) · Yeni tavla oyunu: Jacquet
 - **oyunlar.json**, **disiplin/OYUNLAR.md**: Jacquet kaydı (`jacquet`, `com.alpaybora.jacquet`, depo Alpaybora/jacquet, aile tavla, ayar `tavla-ortak.json`). Ulaklı Fransız tavlası; Gulbaha deposundan türetildi (kırmasız, iki taraf aynı yönde).
 - **ag** (Oyun Ağı): katalogda `jacquet`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_jacquet`, `b_jacquet` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer. Kayıt olmadan Çarşı ve maç sonu hata veriyordu; oyun bunu `game.js` içinde yerel bir gizli satırla aşıyordu, o satır artık gereksiz (katalogda varsa eklenmez).
