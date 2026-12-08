@@ -56,6 +56,15 @@
    "ayar": "oyun.json"
   },
   {
+   "id": "jacquet",
+   "ad": "Jacquet",
+   "aile": "tavla",
+   "durum": "geliştirmede",
+   "depo": "github.com/Alpaybora/jacquet",
+   "klasor": "jacquet",
+   "ayar": "tavla-ortak.json"
+  },
+  {
    "id": "tintema",
    "ad": "Tintema",
    "depo": "github.com/Alpaybora/Tintema",
