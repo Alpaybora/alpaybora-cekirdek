@@ -47,6 +47,15 @@
    "ayar": "tavla-ortak.json"
   },
   {
+   "id": "trictrac",
+   "ad": "Trictrac",
+   "aile": "tavla",
+   "durum": "geliştirmede",
+   "depo": "github.com/Alpaybora/trictrac",
+   "klasor": "trictrac",
+   "ayar": "oyun.json"
+  },
+  {
    "id": "tintema",
    "ad": "Tintema",
    "depo": "github.com/Alpaybora/Tintema",
