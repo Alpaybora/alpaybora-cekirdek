@@ -1,5 +1,5 @@
 {
- "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim ve çekirdek metinlerinin İngilizce çevirisi (lang/en.js; öteki diller 30 Kasım 2026'da kaldırıldı, en sona kalır). Birleşik çekirdek (6 Aralık 2026): masalar 26 + tavlalar. Kaynağı Gulbaha çekirdeği v99; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop, GAME.puzzle (günün bulmacası), GAME.introArt (giriş resmi) (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js, shell.js), GAMECFG.OLCUM_RIZA (olcum.js).",
+ "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim ve çekirdek metinlerinin İngilizce çevirisi (lang/en.js; öteki diller 30 Kasım 2026'da kaldırıldı, en sona kalır). Birleşik çekirdek (6 Aralık 2026): masalar 26 + tavlalar. Kaynağı Gulbaha çekirdeği v99; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop, GAME.puzzle (günün bulmacası), GAME.introArt (giriş resmi) (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js, shell.js), GAMECFG.OLCUM_RIZA (olcum.js). Standart ses seti (8 Aralık 2026): ses/*.mp3, her oyuncuya bedava; Kit.sfx önce bunu çalar (core.js).",
  "dosyalar": [
   {
    "kaynak": "ai.js",
@@ -116,6 +116,78 @@
   {
    "kaynak": "vendor/html-to-image.LICENSE.txt",
    "hedef": "{kit}/vendor/html-to-image.LICENSE.txt"
+  },
+  {
+   "kaynak": "ses/cift_zar.mp3",
+   "hedef": "{kit}/ses/cift_zar.mp3"
+  },
+  {
+   "kaynak": "ses/dugme.mp3",
+   "hedef": "{kit}/ses/dugme.mp3"
+  },
+  {
+   "kaynak": "ses/kapi_alma.mp3",
+   "hedef": "{kit}/ses/kapi_alma.mp3"
+  },
+  {
+   "kaynak": "ses/kil_payi.mp3",
+   "hedef": "{kit}/ses/kil_payi.mp3"
+  },
+  {
+   "kaynak": "ses/kirilma.mp3",
+   "hedef": "{kit}/ses/kirilma.mp3"
+  },
+  {
+   "kaynak": "ses/mars.mp3",
+   "hedef": "{kit}/ses/mars.mp3"
+  },
+  {
+   "kaynak": "ses/oyun_kazanma.mp3",
+   "hedef": "{kit}/ses/oyun_kazanma.mp3"
+  },
+  {
+   "kaynak": "ses/pul_kayma.mp3",
+   "hedef": "{kit}/ses/pul_kayma.mp3"
+  },
+  {
+   "kaynak": "ses/pul_kirma.mp3",
+   "hedef": "{kit}/ses/pul_kirma.mp3"
+  },
+  {
+   "kaynak": "ses/pul_koyma.mp3",
+   "hedef": "{kit}/ses/pul_koyma.mp3"
+  },
+  {
+   "kaynak": "ses/pul_toplama.mp3",
+   "hedef": "{kit}/ses/pul_toplama.mp3"
+  },
+  {
+   "kaynak": "ses/sira_degisimi.mp3",
+   "hedef": "{kit}/ses/sira_degisimi.mp3"
+  },
+  {
+   "kaynak": "ses/skor_sayaci.mp3",
+   "hedef": "{kit}/ses/skor_sayaci.mp3"
+  },
+  {
+   "kaynak": "ses/zar_atma.mp3",
+   "hedef": "{kit}/ses/zar_atma.mp3"
+  },
+  {
+   "kaynak": "ses/zar_donme_dongu.mp3",
+   "hedef": "{kit}/ses/zar_donme_dongu.mp3"
+  },
+  {
+   "kaynak": "ses/zar_durma_1.mp3",
+   "hedef": "{kit}/ses/zar_durma_1.mp3"
+  },
+  {
+   "kaynak": "ses/zar_durma_2.mp3",
+   "hedef": "{kit}/ses/zar_durma_2.mp3"
+  },
+  {
+   "kaynak": "ses/zar_sallama.mp3",
+   "hedef": "{kit}/ses/zar_sallama.mp3"
   }
  ],
  "kapsam_disi": "Dil dosyaları (tr ve en dışındakiler) ayrı modüldür: diller. 3B kütüphanesi (kit/3b) tavla varlık modülündedir.",
