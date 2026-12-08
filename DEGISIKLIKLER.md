@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 11 (8 Aralık 2026) · Yeni tavla oyunu: Trictrac
+- **oyunlar.json**, **disiplin/OYUNLAR.md**: Trictrac kaydı (`trictrac`, `com.alpaybora.trictrac`, depo Alpaybora/trictrac, aile tavla, ayar `oyun.json`). Fransız puan tavlası (Le Grand Trictrac); kural motoru ve arayüzü oyuna özeldir.
+- **ag** (Oyun Ağı): katalogda `trictrac`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_trictrac`, `b_trictrac` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer. Kayıt olmadan Çarşı ve maç sonu hata veriyordu (katalogda olmayan oyun).
+
+Kurulduğu yerler: Trictrac. Öteki oyunlarda yalnız katalog değişir (gizli oyun görünmez); bir sonraki kurulumlarıyla gider.
+
 ## 10 (7 Aralık 2026) · Yeni tavla oyunu: Viking Tavlası (Bräde)
 - **oyunlar.json**, **disiplin/OYUNLAR.md**: Viking Tavlası kaydı (`brade`, `com.alpaybora.brade`, depo Alpaybora/brade, aile tavla, ayar `tavla-ortak.json`). İsveç tavlası; Limuzin Tavla deposundan türetildi (kırma ve bar altyapısı).
 - **ag** (Oyun Ağı): katalogda `brade`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_brade`, `b_brade` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer. Kayıt olmadan maç sonunda `maSonrasi` hata veriyordu (katalogda olmayan oyun).

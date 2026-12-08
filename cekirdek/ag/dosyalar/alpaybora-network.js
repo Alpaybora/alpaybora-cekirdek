@@ -41,6 +41,7 @@
     { id: 'komikan', ad: 'Komikan', paket: 'com.alpaybora.komikan', ikon: '◆', renk: '#b3261e', yayin: { android: false, ios: false }, ios: null, gizli: true },
     { id: 'limuzin', ad: 'Limuzin Tavla', paket: 'com.alpaybora.limuzin', ikon: '♜', renk: '#6b4226', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 7 Aralık 2026: mağaza hazırlığında; yayına yaklaşınca gizli kalkar
     { id: 'brade', ad: 'Viking Tavlası', paket: 'com.alpaybora.brade', ikon: '♛', renk: '#3f2715', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 7 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
+    { id: 'trictrac', ad: 'Trictrac', paket: 'com.alpaybora.trictrac', ikon: '⚄', renk: '#1e4d3c', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 8 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -101,8 +102,8 @@
   T['sr-ME'] = T.cnr;
   const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo',
     'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo', 'd_komikan', 'b_komikan',
-    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade'];
-  // Son 6 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
+    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade', 'd_trictrac', 'b_trictrac'];
+  // Son 8 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
   T.tr.push('Üç yandan çevir, taşı al'); T.en.push('Surround on three sides to capture');   // d_bizingo (öteki diller İngilizceye düşer)
@@ -133,6 +134,9 @@
   // d_brade, b_brade (7 Aralık 2026): yalnız tr ve en; öteki diller İngilizceye düşer.
   T.tr.push('Bräde · İsveç tavlası', 'Pullarını toplamadan da kazanılan İsveç tavlası. İki taraf aynı yönde döner; rakibini içeri sokmazsan Jan, pullarını dizersen güzel oyun. Rakibin Kaptan.');
   T.en.push('Bräde · Swedish tables', 'Swedish tables, where you can win without bearing off. Both sides move the same way; keep your opponent from entering for Jan, or arrange your checkers for a handsome game.');
+  // d_trictrac, b_trictrac (8 Aralık 2026): yalnız tr ve en; öteki diller İngilizceye düşer.
+  T.tr.push('Trictrac · Fransız puan tavlası', 'Yarış değil, puan oyunu. Pulu kırmadan vurursun, jan doldurursun; 12 puan bir delik eder. Deliği kazanınca kalır mısın, kalkar mısın?');
+  T.en.push('Trictrac · the French game of points', 'Not a race but a game of points. You hit without removing checkers and fill your jans; 12 points make a hole. Win a hole, then decide: stay or go.');
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
