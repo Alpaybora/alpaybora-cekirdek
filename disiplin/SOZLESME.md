@@ -48,6 +48,9 @@ Yeni kod yalnız `yetenek`'e bakar. Çekirdekte `GAME.id`'ye göre dallanma **ya
 ### Zorunlu kancaların sınaması
 `sozlesme-test.js` her oyunda: zorunlu alanlar var mı, `api` destekleniyor mu, `lessons` boş değil mi, `logic.js` DOM/`Kit` kullanıyor mu (kullanmamalı), `create → act → over` ile rastgele 200 oyun sonlanıyor mu.
 
+### Ses (çekirdek 14)
+`Kit.sfx(ad)` önce standart ses setini (`kit/ses/*.mp3`, ad tablosu `Kit.SES_STD`) çalar, yoksa oyunun `Kit.SFX[ad]` tonuna düşer. Yeni oyun Türkçe adları kullanır: `zarSalla`, `zarAt`, `zarDon` (döngü: `Kit.sesDongu`), `zarDur`, `zarDur2`, `cift`, `dugme`, `pulKoy`, `pulKay`, `pulTopla`, `pulKir`, `kapi`, `kazan`, `mars`, `kilPayi`, `kirilma`, `sira`, `skor`. Çarşıda ses paketi satan oyun `Kit.sesOzel = ad => …` tanımlar; seçili paketin çalacağı adlar için `true` döndürür.
+
 ## 2. Olay yolu (oyun ile modüller arasında)
 Modüller oyunu çağırmaz, olay dinler. Oyun yalnız olayı yayar; Oyun Ağı, ölçüm, görevler, avatar duygusu kendileri bağlanır.
 
