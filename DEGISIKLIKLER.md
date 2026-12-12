@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 15 (12 Aralık 2026) · Yeni tavla oyunu: Tabula
+- **oyunlar.json**, **disiplin/OYUNLAR.md**: Tabula kaydı (`tabula`, `com.alpaybora.tabula`, depo Alpaybora/tabula, aile tavla, ayar `tavla-ortak.json`). Tavlanın Bizans'taki atası: üç zar, tahta boş başlar, iki taraf aynı yoldan koşar. Viking Tavlası deposundan türetildi (aynı yönde dönüş, kırma ve giriş altyapısı). Kullanıcı: "çekirdekten son güncellemeleri al, yayına hazır hale getir".
+- **ag** (Oyun Ağı): katalogda `tabula`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_tabula`, `b_tabula` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer.
+
+Kurulduğu yerler: Tabula. Öteki oyunlarda yalnız katalog değişir (gizli oyun görünmez); bir sonraki kurulumlarıyla gider.
+
 ## 14 (9 Aralık 2026) · Standart ses seti: her oyuncuya kayıtlı tavla sesleri
 Kullanıcı: "çekirdeğe yolla. tüm oyunlara geçsin. oyuncuya standart verilsin". 18 kayıtlı ses (zar sallama, zar atma, zar dönme döngüsü, zar durma, çift zar, düğme, pul koyma, pul kayma, pul toplama, pul kırma, kapı alma, oyun kazanma, mars, kıl payı, kırılma, sıra değişimi, skor sayacı). Sentezle üretildi, telifsiz; kumar/casino çağrışımı yok (Apple incelemesi).
 - **cekirdek/kit/ses/*.mp3** (yaklaşık 300 KB): çekirdek modülüne eklendi, bütün oyunlara `kit/ses/` altına kurulur. Kaynak betik: `araclar/ses-uret.py` (depo kökünden `python3 araclar/ses-uret.py`; numpy, scipy, ffmpeg).

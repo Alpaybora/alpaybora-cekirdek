@@ -43,6 +43,7 @@
     { id: 'brade', ad: 'Viking Tavlası', paket: 'com.alpaybora.brade', ikon: '♛', renk: '#3f2715', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 7 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
     { id: 'trictrac', ad: 'Trictrac', paket: 'com.alpaybora.trictrac', ikon: '⚄', renk: '#1e4d3c', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 8 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
     { id: 'jacquet', ad: 'Jacquet', paket: 'com.alpaybora.jacquet', ikon: '★', renk: '#1f5d49', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 8 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
+    { id: 'tabula', ad: 'Tabula', paket: 'com.alpaybora.tabula', ikon: '⚃', renk: '#4a2a5e', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 12 Aralık 2026: mağaza hazırlığında; yayına yaklaşınca gizli kalkar
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -103,7 +104,7 @@
   T['sr-ME'] = T.cnr;
   const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo',
     'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo', 'd_komikan', 'b_komikan',
-    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade', 'd_trictrac', 'b_trictrac', 'd_jacquet', 'b_jacquet'];
+    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade', 'd_trictrac', 'b_trictrac', 'd_jacquet', 'b_jacquet', 'd_tabula', 'b_tabula'];
   // Son 10 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
@@ -141,6 +142,9 @@
   // d_jacquet, b_jacquet (8 Aralık 2026): yalnız tr ve en; öteki diller İngilizceye düşer.
   T.tr.push('Jacquet · ulaklı Fransız tavlası', 'Kırma yok. Önce ulağını son çeyreğe ulaştır, sonra öteki pullar yola çıksın. Dört lig, dört ayrı ulak kuralı.');
   T.en.push('Jacquet · the French courier game', 'No hitting. Get your courier to the last quarter first, then the other checkers may set out. Four leagues, four courier rules.');
+  // d_tabula, b_tabula (12 Aralık 2026): yalnız tr ve en; öteki diller İngilizceye düşer.
+  T.tr.push('Tabula · tavlanın Bizans’taki atası', 'Üç zarla oynanan kadim tavla. Tahta boş başlar, iki taraf aynı yoldan koşar; arkadan gelen öndekini kırar. Rakibin İmparator Zenon.');
+  T.en.push('Tabula · the Byzantine ancestor of backgammon', 'The ancient game of tables, played with three dice. The board starts empty and both sides race down the same track; whoever comes from behind hits the checker in front.');
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';

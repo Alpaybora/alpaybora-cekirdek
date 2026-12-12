@@ -65,6 +65,15 @@
    "ayar": "tavla-ortak.json"
   },
   {
+   "id": "tabula",
+   "ad": "Tabula",
+   "aile": "tavla",
+   "durum": "mağaza hazırlığı",
+   "depo": "github.com/Alpaybora/tabula",
+   "klasor": "tabula",
+   "ayar": "tavla-ortak.json"
+  },
+  {
    "id": "tintema",
    "ad": "Tintema",
    "depo": "github.com/Alpaybora/Tintema",
