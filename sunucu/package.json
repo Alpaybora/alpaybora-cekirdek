@@ -1,0 +1,15 @@
+{
+  "name": "alpaybora-sunucu",
+  "private": true,
+  "description": "Alpaybora oyunlarının ortak sunucusu: mağaza makbuzu doğrulaması (App Store, Google Play) ve arkadaşlar arası sohbet, sesli görüşme buluşturması",
+  "main": "sunucu.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node sunucu.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@apple/app-store-server-library": "3.1.0",
+    "ws": "8.23.2"
+  }
+}
