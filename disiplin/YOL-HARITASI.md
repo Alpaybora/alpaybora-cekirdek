@@ -99,7 +99,7 @@ Yapılmayacak: <yazı, logo, gerçek marka, devlet/din simgesi, kopya görsel yo
 
 ### Yayın (Aşama 6)
 - [ ] `YAYIN: true`, `TUM_ESYA: false`
-- [ ] Mağaza metinleri TR + EN, simge ve ekran görüntüleri (ChatGPT)
+- [ ] Mağaza metinleri TR + EN, simge ve ekran görüntüleri (ChatGPT); oyuna özel tanıtım kimliği, tanıtım seti ve ad kartı: `TANITIM.md`
 - [ ] `GAMECFG.YASAL` gizlilik adresi dolu; veri toplama beyanı tutarlı
 - [ ] Hak sahipliği beyanı (5.2.1); künye Alpaybora
 - [ ] Ödüller Apple 3.2.2(vi) ile uyumlu (başka uygulama karşılığı ödül yok)

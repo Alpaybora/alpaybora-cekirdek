@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 16 (12 Aralık 2026) · Oyuna özel tanıtım kimliği
+Kullanıcı: "her oyun ekran görüntüleri başka görseller le yapılmalı. her oyunun giriş animasyonu farklı olmalı. birbirine benzememeli. tanıtım yazıları farklı olmalı. sadece bir tavla oyunu değil zeka strateji yönetim ve liderlik oyunlarıdır bağlamında anlatılmalı", sonra "bundan sonraki oyunlar içinde bunu bir beceri olarak tut" ve "bunları çekirdeğe gönder".
+- **disiplin/TANITIM.md**: yöntem (karşılaştır, kimlik seç, TR + EN yazılar ve uzunluk sınırları, tanıtım seti, ad kartı, ChatGPT istemleri, belgeleri bağla, denetle, göster) ve seride kullanılan altı kimliğin tablosu. Bağlantılar: `00-OKU-BENI.md` (işin türüne göre), `YOL-HARITASI.md` Aşama 6, `YENI-OYUN-RECETESI.md` §12, `KARARLAR.md` (kullanıcı kararı).
+- **.claude/skills/oyun-tanitim-kimligi/SKILL.md**: aynı yöntem, Claude Code becerisi olarak.
+- **araclar/tanitim/**: `motor.py` (ortak çizim motoru, Türkçe kurallı `buyuk()`), `son.py` (TR/EN × kareler; iOS 1290 × 2796, Play 1080 × 1920), `ornek-tema.py`, `kur-tanitim.py` (motor + tema + çalıştırıcıdan `<oyun>/tools/tanitim-gorsel.py` yazar; tema verilmezse oyunun tema bölümünü korur), `tanitim-plani-sablon.md`, `ad-karti-sablon.css`. Bunlar araçtır, `kur.js` modülü değildir; oyuna dosya kurmaz.
+
+Kurulduğu yerler: Hapis, Ters Tavla, Viking Tavlası, Trictrac, Jacquet'in `tools/tanitim-gorsel.py` betikleri `kur-tanitim.py` ile yeniden yazıldı (bölüm işaretleri geldi, temalar aynı; Hapis'te yeniden üretilen görseller bayt bayt aynı). Limuzin'in ham ekran görüntüsü olmadığından betiği yok. Öteki oyunlara kurulacak bir şey yok.
+
 ## 15 (12 Aralık 2026) · Yeni tavla oyunu: Tabula
 - **oyunlar.json**, **disiplin/OYUNLAR.md**: Tabula kaydı (`tabula`, `com.alpaybora.tabula`, depo Alpaybora/tabula, aile tavla, ayar `tavla-ortak.json`). Tavlanın Bizans'taki atası: üç zar, tahta boş başlar, iki taraf aynı yoldan koşar. Viking Tavlası deposundan türetildi (aynı yönde dönüş, kırma ve giriş altyapısı). Kullanıcı: "çekirdekten son güncellemeleri al, yayına hazır hale getir".
 - **ag** (Oyun Ağı): katalogda `tabula`, `gizli: true` (öteki oyunların listesinde ve yerel sorgularında görünmez; yayına yaklaşınca kalkar). `ag_yerel.py` OYUNLAR ve GIZLI aynı. `d_tabula`, `b_tabula` metinleri yalnız TR ve EN; öteki diller İngilizceye düşer.
