@@ -29,6 +29,7 @@ Kullanıcının verdiği, her oyunda geçerli kararlar. Yeni karar tarihiyle en 
 - "3D" istendiğinde gerçek 3B kastedilir; düz doku yetmez.
 - Zarsız oyunda çarşıda ve metinlerde zar geçmez; taşa "Pul" denir.
 - **Standart ses seti (8-9 Aralık 2026):** kullanıcı: "çekirdeğe yolla. tüm oyunlara geçsin. oyuncuya standart verilsin". Kayıtlı 18 tavla sesi (`kit/ses/`) her oyuncuya bedava ve varsayılandır; çarşıdan satın alınan ses paketi seçiliyse o paket çalar (`Kit.sesOzel`). Seslerde ve adlarında kumar/casino çağrışımı olmaz (slot, jackpot, jeton, siren yok), Apple incelemesine takılmamak için.
+- **Oyuna özel tanıtım kimliği (12 Aralık 2026):** kullanıcı: "her oyun ekran görüntüleri başka görseller le yapılmalı. her oyunun giriş animasyonu farklı olmalı. birbirine benzememeli. tanıtım yazıları farklı olmalı. sadece bir tavla oyunu değil zeka strateji yönetim ve liderlik oyunlarıdır bağlamında anlatılmalı." Her oyunun tanıtım seti, ad kartı ve mağaza yazıları ötekilerden ayrıdır; amaç oyuncuyu indirmeye ikna etmektir; bilişsel fayda iddiası yazılmaz. Yöntem: `TANITIM.md`.
 
 ## Ekonomi ve ticari yapı
 - İki para: **akçe** (kazanılır) ve **inci** (değerli, satın alınır). Günlük tavanlar, seri bonusu, teselli kesesi, günlük hediye.

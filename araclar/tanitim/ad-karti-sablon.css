@@ -1,0 +1,17 @@
+/* ---------- Kimlik kartı: <Oyun> "<kimlik>" (<tarih>) ----------
+   ŞABLON (disiplin/TANITIM.md, adım 5). Oyunun game.css dosyasının EN SONUNA eklenir; çekirdek ortak kartı (#gbSplash .yz, .dev) bu bölümle ezilir.
+   Kural: renk, yer ve giriş hareketi oyuna özel olur ve seri içinde başka oyunla aynı olmaz. Gömülü yazı tipi yalnız Figtree'dir;
+   yığındaki öteki yazı tipleri iOS'ta sistemde vardır, Android'de sistem yazısına düşer. Bu yüzden ayrımı renk, yer ve hareket taşır.
+   Sahnenin zamanlaması (gecikmeler, .yazi sınıfı ile açılan başlık) değiştirilmez; sakin açılış için .sabit gecikmeleri kısa tutulur.
+   Mevcut örnekler: Hapis (mühür), Ters Tavla (ayna yansıması), Limuzin (üstte, harf aralığı kapanır), Viking (sol alt, aşağıdan yükselir),
+   Trictrac (ortada, tüy kalemle yazılır), Jacquet (emaye tabela iner). */
+#gbSplash.OYUN{background:radial-gradient(80% 60% at 50% 40%,#RENK1 0%,#RENK2 60%,#RENK3 100%)}
+#gbSplash.OYUN .yz{gap:14px /* yer: bottom / top / translate ile alt, üst, orta, sol alt */}
+#gbSplash.OYUN .yz b{font-family:'IOS_YAZI_TIPI',var(--display),sans-serif;font-weight:700;letter-spacing:.12em;padding-left:.12em;
+  background:linear-gradient(100deg,#A 0%,#B 50%,#C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:OYUNGiris 1s 0s cubic-bezier(.2,.8,.2,1) forwards /* gecikmeyi sahnenin mevcut gecikmesiyle aynı tut */}
+#gbSplash.OYUN .yz small{color:#ALT_YAZI;letter-spacing:.3em}
+#gbSplash.OYUN .dev b{color:#KUNYE /* "Geliştirici Alpaybora" kalır */}
+#gbSplash.sabit.OYUN .yz b{animation-delay:.1s}
+@keyframes OYUNGiris{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+@media (orientation:landscape) and (max-height:480px){#gbSplash.OYUN .yz b{font-size:clamp(24px,8vh,46px)}}

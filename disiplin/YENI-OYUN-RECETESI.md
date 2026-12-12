@@ -62,4 +62,5 @@ npm test
 ## 12 · Yayın
 - [ ] `config.js`: `YAYIN: true` (test anahtarlarını tek anahtarla kapatır, günlükleri sunucu saatine bağlar).
 - [ ] Gizlilik metni, mağaza metinleri, hak sahipliği beyanı (5.2.1 dersi), 512 dosya sınırı.
+- [ ] Tanıtım kimliği (`TANITIM.md`): seride kullanılmamış bir kimlik, TR + EN mağaza yazıları, `tools/tanitim-gorsel.py` ile tanıtım seti (`araclar/tanitim/kur-tanitim.py`), oyuna özel ad kartı, `docs/tanitim-plani.md`.
 - [ ] `OYUNLAR.md`'de durum "yayında", tarih.
