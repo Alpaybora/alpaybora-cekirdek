@@ -1,5 +1,18 @@
 # Değişiklikler
 
+## 17 (12 Aralık 2026) · Doğrulanmış oyun içi satın alma ve kurallara uygun oyuncu sohbeti
+Kullanıcı: "ayrıca ödeme yapıp oyuniçi satın almaya mesajlaşma uygulamasınıda kuralım.google play ve app store için uyumlu hale getirelim." Hiçbir şey gerçek cihazda, gerçek App Store ya da Google Play hesabıyla sınanmadı.
+- **native.js** (satın alma): ürün, makbuz sunucuda doğrulandıktan sonra verilir (`store.validator`). Adres `STORE.validator` ile verilir; verilmezse `SERVER` adresinden türetilir (`wss://alan/ag` → `https://alan/dogrula?oyun=<id>`). Aynı işlem iki kez verilmez (son 200 işlem kimliği oyuncu kaydında). Bekleyen ödeme (Play "beklemede", Apple "Ask to Buy") ürün vermez, oyuncuya onay beklediği söylenir. Doğrulanamayan alımda oyuncuya "Satın alımları geri yükle" düğmesi gösterilir. Hesap bağlama için oyuncu kimliği `applicationUsername` olarak, kişisel bilgi olmadan (UUID'ye çevrilerek) gider.
+- **net.js**: `Kit.net.mac` (çevrimiçi maç açık mı). Sunucu bağlıyken bile `MAC: false` ile maç düğmeleri gizlenir, sohbet ve arkadaşlık çalışır. Sunucunun yeni hata kodları (üyelik, engel, içerik, hız, susturma, yasak, kapalı, alıcı üye değil, ad) Türkçe ve İngilizce iletiye bağlandı. Sunucu arkadaş kodunu değiştirirse (`kod`) oyun yenisini alır.
+- **shell.js**: Çevrimiçi düğmeleri (lobi, üst menü, kaldığın yerden) `Kit.net.mac`'e bağlı.
+- **ek.js** (sohbet): ilk açılışta kurallar ve doğum yılı sorulur; 13 yaşından küçüğe sohbet kapalıdır (doğum yılı cihazda tutulur, sunucuya gitmez). İletişim bilgisi (bağlantı, e-posta, telefon, site adı) içeren ileti gönderilmez. İleti en çok 200 harf; cihazda her arkadaşla son 50 ileti tutulur, sunucu 30 saniyede en çok 8 ileti geçirir. Şikayet "incelenecek" diye onaylanır. Arkadaş ekleme, silme ve engelleme sunucuya bildirilir (sunucu yalnız karşılıklı arkadaşa ve engellemeyene iletir).
+- **lang/en.js**: yeni iletilerin İngilizceleri.
+- **sunucu/** (yeni, oyunlara kurulmaz): Node 22 sunucusu. `POST /dogrula` makbuz doğrulama (Apple App Store Server API, Google Play Developer API v3; abonelikte son kullanma günü), `/ag` WebSocket (oyuncu adı, arkadaş kodu, sohbet, sesli görüşme aktarımı, hediye), sohbet süzgeci (küfür maskelenir, iletişim bilgisi engellenir), şikayet (son 20 ileti kanıt olarak saklanır; 7 günde 3 ayrı şikayette otomatik susturma), yönetim (`/yonetim/sikayetler`, `/yonetim/karar`), hesap silme. Ayrılmış oyuncu adları sunucuda da korunur. Kurulum ve anahtarlar: `sunucu/KURULUM.md`. Sınama: `cd sunucu && npm install && npm test` (28 sınama).
+
+Oyuna kalan: `game.js`'teki çevrimiçi düğmesi `Kit.net.mac`'e bağlanır; `config.js`'e `MAC: false` (sunucu açılınca maç düğmeleri kendiliğinden çıkmasın diye). `SERVER` sunucu kurulup anahtarlar girilene kadar boş kalır; boşken oyun bugünkü gibi çalışır (sohbet ve doğrulama kapalı).
+
+Kurulduğu yerler: Hapis, Ters Tavla, Limuzin Tavla, Viking Tavlası, Trictrac, Jacquet.
+
 ## 16 (12 Aralık 2026) · Oyuna özel tanıtım kimliği
 Kullanıcı: "her oyun ekran görüntüleri başka görseller le yapılmalı. her oyunun giriş animasyonu farklı olmalı. birbirine benzememeli. tanıtım yazıları farklı olmalı. sadece bir tavla oyunu değil zeka strateji yönetim ve liderlik oyunlarıdır bağlamında anlatılmalı", sonra "bundan sonraki oyunlar içinde bunu bir beceri olarak tut" ve "bunları çekirdeğe gönder".
 - **disiplin/TANITIM.md**: yöntem (karşılaştır, kimlik seç, TR + EN yazılar ve uzunluk sınırları, tanıtım seti, ad kartı, ChatGPT istemleri, belgeleri bağla, denetle, göster) ve seride kullanılan altı kimliğin tablosu. Bağlantılar: `00-OKU-BENI.md` (işin türüne göre), `YOL-HARITASI.md` Aşama 6, `YENI-OYUN-RECETESI.md` §12, `KARARLAR.md` (kullanıcı kararı).

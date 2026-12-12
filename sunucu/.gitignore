@@ -1,0 +1,6 @@
+node_modules/
+veri/
+*.p8
+*.cer
+hizmet-hesabi*.json
+.env
