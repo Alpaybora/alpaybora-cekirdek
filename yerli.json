@@ -10,15 +10,21 @@
   "gradle": "8.14.3",
   "agp": "8.13.0",
   "kosucu": "ubuntu-latest",
-  "sdkPaketleri": ["platform-tools", "platforms;android-36", "build-tools;36.0.0"],
-  "sdkNotu": "Koşucu imajında bulunmayabilir; iş akışı sdkmanager ile kurar (Ters Tavla'nın 22 Kasım 2026'daki derlemesi bu yüzden düşmüştü)."
+  "sdkPaketleri": [
+   "platform-tools",
+   "platforms;android-36",
+   "build-tools;36.0.0"
+  ],
+  "sdkNotu": "Koşucu imajında bulunmayabilir; iş akışı sdkmanager ile kurar (Ters Tavla'nın 22 Kasım 2026'daki derlemesi bu yüzden düşmüştü).",
+  "enAzWebView": 105,
+  "webViewNotu": "capacitor.config.json android.minWebViewVersion. Android 7-9'da WebView'ı Chrome verir ve Play Store'dan güncellenir; daha eski WebView'da server.errorPath = kit/eski-webview.html açılır (güncelleme çağrısı). 105: CSS kapsayıcı birimleri ve :has(). Ayrıntı: disiplin/UYUM.md."
  },
  "ios": {
   "kosucu": "xcode-27",
   "enAzSdk": 27,
-  "enAzSurum": "15.0",
+  "enAzSurum": "15.5",
   "enCokSurum": "18.0",
-  "surumNotu": "IPHONEOS_DEPLOYMENT_TARGET uygulamanın ÇALIŞTIĞI en düşük iOS'tur; SDK ile karıştırılmamalı. Capacitor 8 varsayılanı 15.0'dır ve öyle kalır: 27.0 yapılırsa oyun yalnız iOS 27 telefonlara kurulur (Tintema'da 30 Kasım 2026'da böyle bulundu ve geri alındı). Yeni SDK ile derlemek bu sayıyı yükseltmeyi gerektirmez.",
+  "surumNotu": "IPHONEOS_DEPLOYMENT_TARGET uygulamanın ÇALIŞTIĞI en düşük iOS'tur; SDK ile karıştırılmamalı. 13 Aralık 2026'dan beri 15.5 (çekirdek 22, disiplin/UYUM.md): iOS 15'i alan her cihaz (iPhone 6s, 7, SE 1 ve üstü) 15.8'e güncellenebildiği için hiçbir cihaz dışarıda kalmaz; 15.4 ile gelen :has(), dvh ve Array.at güvenle kullanılır. iOS 16+ özellikleri için yedekler araclar/uyum-duzelt.js'tedir. 27.0 gibi yüksek bir değer oyunu yalnız yeni telefonlara kurdurur (Tintema'da 30 Kasım 2026'da görüldü).",
   "neden": "En yeni SDK ile derlenir (kullanıcı, 30 Kasım 2026: 'ios son sürüm 27 sdk'): xcode-27 koşucusu iOS 27 SDK verir. Apple'ın alt sınırı 28 Nisan 2026'dan beri Xcode 26 / iOS 26 SDK'dır; Nisan 2027'de 27'ye çıkması bekleniyor, ölçüt şimdiden orada. macos-15 imajındaki en yeni Xcode 16.4'tür (iOS 18 SDK) ve yüklemeler geri çevrilir; xcode-27 etiketi 16 Ekim 2026'dan beri genel kullanımdadır. Kaynak: developer.apple.com/news/upcoming-requirements",
   "sdkDenetimi": "İş akışı derlemeden önce iphoneos SDK'sının ana sürümünü okur ve enAzSdk'dan küçükse anlaşılır bir hatayla düşer; koşucu etiketi yanlışsa eski SDK ile sessizce derlenmesin."
  },

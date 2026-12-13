@@ -1,6 +1,14 @@
 {
- "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim ve çekirdek metinlerinin İngilizce çevirisi (lang/en.js; öteki diller 30 Kasım 2026'da kaldırıldı, en sona kalır). Birleşik çekirdek (6 Aralık 2026): masalar 26 + tavlalar. Kaynağı Gulbaha çekirdeği v99; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop, GAME.puzzle (günün bulmacası), GAME.introArt (giriş resmi) (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js, shell.js), GAMECFG.OLCUM_RIZA (olcum.js). Standart ses seti (8 Aralık 2026): ses/*.mp3, her oyuncuya bedava; Kit.sfx önce bunu çalar (core.js).",
+ "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim ve çekirdek metinlerinin İngilizce çevirisi (lang/en.js; öteki diller 30 Kasım 2026'da kaldırıldı, en sona kalır). Birleşik çekirdek (6 Aralık 2026): masalar 26 + tavlalar. Kaynağı Gulbaha çekirdeği v99; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop, GAME.puzzle (günün bulmacası), GAME.introArt (giriş resmi) (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js, shell.js), GAMECFG.OLCUM_RIZA (olcum.js). Standart ses seti (8 Aralık 2026): ses/*.mp3, her oyuncuya bedava; Kit.sfx önce bunu çalar (core.js). Eski cihaz uyumu (13 Aralık 2026, çekirdek 22): uyum.js sayfanın ilk betiğidir (eksik JS işlevleri, CSS kapsayıcı birimi yedeği); bkz. disiplin/UYUM.md.",
  "dosyalar": [
+  {
+   "kaynak": "uyum.js",
+   "hedef": "{kit}/uyum.js"
+  },
+  {
+   "kaynak": "eski-webview.html",
+   "hedef": "{kit}/eski-webview.html"
+  },
   {
    "kaynak": "ai.js",
    "hedef": "{kit}/ai.js"

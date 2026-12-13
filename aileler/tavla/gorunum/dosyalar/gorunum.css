@@ -170,10 +170,12 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 #sheet .vitrin .vt b{font-size:17px;text-shadow:0 2px 4px #000}
 
 /* ---------- 6. Tahtadaki oyuncu adları: 3B düğme ---------- */
-.gb .vname{padding:.35cqmax 1.1cqmax .45cqmax;border-radius:999px;color:#fff6e0!important;text-decoration:none!important;
+.gb .vname{/*uyum*/padding:calc(.35 * var(--cqmax, 1vmax)) calc(1.1 * var(--cqmax, 1vmax)) calc(.45 * var(--cqmax, 1vmax));padding:.35cqmax 1.1cqmax .45cqmax;border-radius:999px;color:#fff6e0!important;text-decoration:none!important;
   background:linear-gradient(180deg,#6a4a5c 0%,#43293a 60%,#2c1824 100%);border:1px solid rgba(255,230,190,.45);
+  /*uyum*/box-shadow:0 calc(.25 * var(--cqmax, 1vmax)) 0 #150a10,0 calc(.5 * var(--cqmax, 1vmax)) calc(1 * var(--cqmax, 1vmax)) rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);
   box-shadow:0 .25cqmax 0 #150a10,0 .5cqmax 1cqmax rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);text-shadow:0 1px 1px rgba(0,0,0,.6);letter-spacing:.06em}
 .gb .vname.on{color:var(--g3-ink)!important;background:linear-gradient(180deg,var(--g3-gold1),var(--g3-gold2) 55%,var(--g3-gold3));border-color:#fff0bf;
+  /*uyum*/box-shadow:0 calc(.25 * var(--cqmax, 1vmax)) 0 var(--g3-gold4),0 calc(.5 * var(--cqmax, 1vmax)) calc(1.2 * var(--cqmax, 1vmax)) rgba(200,150,30,.55),inset 0 1px 0 rgba(255,255,255,.7);
   box-shadow:0 .25cqmax 0 var(--g3-gold4),0 .5cqmax 1.2cqmax rgba(200,150,30,.55),inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(255,255,255,.5)}
 /* Seviye satırı olmayan kartta (Ters Tavla) ad ve puan tek satır */
 #chip0:not(:has(.lv:not(:empty))),#chip1:not(:has(.lv:not(:empty))){grid-template-areas:"nm sc"}

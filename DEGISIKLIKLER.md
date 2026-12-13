@@ -1,5 +1,15 @@
 # Değişiklikler
 
+## 22 (13 Aralık 2026) · Eski telefon, tablet ve Apple cihazlarına uyum
+Kullanıcı: "eski sürüm makinalar, telefonlar, Apple ürünlerine uyumu". Capacitor 8 iOS 15 ve Android 7'de kurulur, ama oyunlar daha yeni tarayıcı özellikleri kullanıyordu: kapsayıcı birimleri (cqw/cqh/cqmax, iOS 16), `color-mix` (iOS 16.2), `overflow: clip` (iOS 16), öneksiz `backdrop-filter` (iOS 18), import map (iOS 16.4). iPhone 6s, 7, SE (1. kuşak) ve aynı dönemin iPad'leri iOS 15.8'de kalır; bu cihazlarda tavla tahtası boyutsuz kalırdı, 3B sahne hiç açılmazdı. Ayrıntı: `disiplin/UYUM.md`.
+- **Taban** (`yerli.json`): iOS dağıtım hedefi **15.5** (iOS 15 çalıştıran her cihaz 15.8'e güncellenebilir, hiçbir cihaz dışarıda kalmaz); Android en düşük WebView **105**. Daha eski WebView'da oyun yerine güncelleme isteyen sayfa açılır (`kit/eski-webview.html`, `server.errorPath`).
+- **`kit/uyum.js`** (yeni, sayfanın ilk betiği): eksikse dolgular (`at`, `findLast`, `toSorted`, `Object.hasOwn`, `structuredClone`, `crypto.randomUUID`, `replaceAll`, `AbortSignal.timeout`, `requestIdleCallback` …) ve kapsayıcı birimi yedeği: tarayıcı `cqw` bilmiyorsa kapsayıcı kutuların ölçüsünü `--cqw/--cqh/--cqmin/--cqmax` değişkenlerine yazar. `?uyum=zorla` yeni tarayıcıda da açar (sınama için).
+- **`araclar/uyum-duzelt.js`** (yeni): oyunun CSS, JS ve HTML'ine yedekler ekler. Her yeni özelliğin önüne `/*uyum*/` işaretli eski karşılık gelir (cq → `calc(N * var(--cqX, 1vX))`, dvh → vh, clip → hidden, color-mix → en yakın renk, `-webkit-backdrop-filter`); `'three'` içe aktarmaları göreli yola çevrilir; `uyum.js` sayfaya eklenir; `capacitor.config.json` ve Xcode projesi tabana çekilir. İkinci çalıştırma değişiklik yapmaz. `--benzet <hedef>` yeni özellikleri silerek iOS 15 benzetimi kurar.
+- **`araclar/uyum-denetle.js`** (yeni): tabanın üstündeki her özelliği bulur; yedeği ya da dolgusu olmayanı "kırıcı" sayar, varsa 1 ile çıkar. **`yerli-denetle.js`**: WebView alt sınırı ve hata sayfası denetlenir.
+- Çekirdekte düzeltilen ortak dosyalar: `kit.css`, tavla `gorunum.css`, masa `ortak-duzen.css`, tavla 3B modülleri (`goster.js`, `GLTFLoader`, `RoomEnvironment`, `BufferGeometryUtils`; import map gerekmez).
+- **Sınama**: `araclar/test/uyum-test.js` (dönüşümler, ikinci çalıştırma, denetim, yerli ayar, benzetim, `uyum.js` sahte pencerede); `npm test`'e eklendi.
+- Doğrulama (Marki): 126 yedek, 0 kırıcı; iOS 15 benzetiminde (`--benzet` + `?uyum=zorla`) 375×667 ve 320×568'de tahta ve 3B sahne açıldı, konsol hatası yok, görünüm normal sürümle aynı.
+
 ## 21 (13 Aralık 2026) · Aile aile toplu işlem ve tek kaynaktan uygulama adı
 - **`araclar/toplu.js`** (yeni): `indir`, `liste`, `denetle`, `kur`, `yama`, `ad`, `komut`. Seçim `--aile tavla|masa`, `--oyun`, `--haric`; `--gonder` sınaması geçen oyunu `[skip ci]` ile gönderir, `--fark` yalnız gösterir. Yayındaki oyunlar `--yayindakiler` olmadan, kirli depolar ve prototipler hiç değiştirilmez. Kullanım ve karar sırası: `disiplin/TOPLU.md`.
 - **`kur.js --hepsi`**: `--aile` süzgeci; prototipler atlanır.

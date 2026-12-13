@@ -80,6 +80,10 @@ function oyunDenetle(kok) {
     bak(say('targetSdkVersion') >= Y.android.hedefApi, 'android/variables.gradle hedef API', 'şu an ' + say('targetSdkVersion'));
     bak(say('compileSdkVersion') >= Y.android.derlemeApi, 'android/variables.gradle derleme API', 'şu an ' + say('compileSdkVersion'));
     bak(say('minSdkVersion') >= Y.android.enAzApi, 'android/variables.gradle en az API', 'şu an ' + say('minSdkVersion'));
+    if (Y.android.enAzWebView) { let cc = {}; try { cc = JSON.parse(fs.readFileSync(path.join(kok, 'capacitor.config.json'), 'utf8')); } catch (e) { /* yok */ }
+      const mw = (cc.android || {}).minWebViewVersion || 60;
+      bak(mw >= Y.android.enAzWebView, 'capacitor.config.json android.minWebViewVersion en az ' + Y.android.enAzWebView, 'şu an ' + mw);
+      bak(!!(cc.server || {}).errorPath, 'capacitor.config.json server.errorPath (eski WebView sayfası)', (cc.server || {}).errorPath || 'yok'); }
     const gw = oku(path.join(kok, 'android', 'gradle', 'wrapper', 'gradle-wrapper.properties')) || '';
     const gv = (gw.match(/gradle-([0-9.]+)-/) || [])[1];
     bak(!gv || enaz(gv, Y.android.gradle), 'Gradle en az ' + Y.android.gradle, 'şu an ' + gv);

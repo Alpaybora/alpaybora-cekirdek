@@ -1,6 +1,6 @@
 // 3B inceleme: bir GLB modelini küçük bir tuvalde gösterir; parmakla ya da fareyle döner.
 // Tek bir WebGL bağlamı kullanılır (telefonlarda bağlam sayısı sınırlı); tuval belgeden çıkınca çizim durur.
-import * as THREE from 'three';
+import * as THREE from './three.module.min.js';
 import { GLTFLoader } from './addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from './addons/environments/RoomEnvironment.js';

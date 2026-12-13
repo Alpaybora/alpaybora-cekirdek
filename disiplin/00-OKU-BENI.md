@@ -23,6 +23,7 @@ Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` 
    - Mağaza tanıtımı, ekran görüntüleri, ad kartı, mağaza yazıları → `TANITIM.md`
    - Reklam kuşağı, AdMob kimlikleri, app-ads.txt → `REKLAM.md`
    - Bir güncellemeyi ya da düzeltmeyi bir ailenin bütün oyunlarına uygulamak, uygulama adı → `TOPLU.md`
+   - Eski telefon, tablet ve Apple cihazlarına uyum (iOS 15.5, Android WebView 105 tabanı) → `UYUM.md`
 
 ## On yasa
 

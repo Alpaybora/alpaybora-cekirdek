@@ -27,6 +27,7 @@ node araclar/toplu.js kur --aile tavla --gonder      # kur + sına + geçenleri 
 node araclar/toplu.js yama duzeltme.patch --aile tavla --gonder
 node araclar/toplu.js ad --oyun trictrac --gonder    # mağaza adını oyunun bütün ad noktalarına yaz
 node araclar/toplu.js komut "npm run yayin" --aile tavla
+node araclar/toplu.js komut "node ../alpaybora-cekirdek/araclar/uyum-duzelt.js . && node ../alpaybora-cekirdek/araclar/uyum-denetle.js ." --gonder   # eski cihaz uyumu (UYUM.md)
 ```
 
 Seçim: `--aile tavla|masa`, `--oyun a,b`, `--haric a,b`. Sonunda her oyun için tek satırlık rapor çıkar; sorun varsa çıkış kodu 1'dir.
