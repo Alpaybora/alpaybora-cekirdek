@@ -1,5 +1,14 @@
 # Değişiklikler
 
+## 20 (13 Aralık 2026) · Mikrofon beyanı ve yayından önce sabitlenen adlar
+Kullanıcı: "eksikleri tamamen gider". Sesli görüşme (çekirdek 17) mikrofon ister; iki mağaza da izni ve açıklamayı derlemede ister. Gulbaha'nın App Store kaydı ve açılış dosyası yayından önce başka adla sabitlendiği için denetim onu yanlış hata sayıyordu.
+- **yayin-denetle.js**: iOS `NSMicrophoneUsageDescription` ve Android `RECORD_AUDIO` + `MODIFY_AUDIO_SETTINGS` denetlenir. Oyun ayarında (`oyun.json`, `tavla-ortak.json` ya da `masalar.json`) `yayin.iosKimlik` ve `yayin.giris` verilirse iOS paket kimliği ve açılış sahnesi bu adlarla denetlenir; verilmezse eskisi gibi `com.alpaybora.<id>` ve `giris-<id>.js`.
+- **yayin-test.js**: üç yeni sınama (ayarsız farklı ad hata, `yayin` alanı kabul, mikrofon eksikse hata).
+
+Oyunlarda: sekiz tavla oyununa mikrofon açıklaması (Info.plist) ve izinleri (AndroidManifest) eklendi; Gulbaha 1.0.6 ile çekirdek 14'ten bu sürüme geçti ve `tavla-ortak.json`'a `yayin` alanı yazıldı.
+
+Kurulduğu yerler: Gulbaha, Hapis, Ters Tavla, Limuzin Tavla, Viking Tavlası, Trictrac, Jacquet, Tabula.
+
 ## 19 (13 Aralık 2026) · AdMob yayıncı numarası düzeltildi
 Kullanıcı: "AdSense pub-8301625235583389". AdMob ve AdSense aynı yayıncı numarasını kullanır; 18'de araca yazılan numara yayıncı numarası değildi.
 - **reklam-kur.js**: kabul edilen yayıncı `pub-8301625235583389`. **disiplin/REKLAM.md**: hesap ve `app-ads.txt` satırı bu numarayla. **yayin-test.js** aynı numarayla.

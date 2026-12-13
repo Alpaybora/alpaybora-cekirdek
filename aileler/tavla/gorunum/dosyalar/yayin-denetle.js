@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ortak yayın denetimi (çekirdek 18, alpaybora-cekirdek/aileler/tavla). Oyunda elle düzenlenmez; kur.js ile gelir.
+// Ortak yayın denetimi (çekirdek 18, 20: alpaybora-cekirdek/aileler/tavla). Oyunda elle düzenlenmez; kur.js ile gelir.
 // Mağaza sürümünde olması gereken ayarları, kimlikleri, sürümleri, belgeleri ve mağaza metinlerini sınar. Kullanım: npm run yayin
 // Oyuna özel ek sınamalar tools/yayin-ek.js içinde durur: module.exports = ({ bak, uyar, oku, var: varMi, C, KOK, KIMLIK }) => { ... }
 // Çıkış: kod tarafında HATA varsa 1. "BEKLİYOR" satırları sahibin işidir (hesap, kimlik, imza); çıkışı bozmaz.
@@ -16,6 +16,11 @@ const DENEME_ADMOB = /ca-app-pub-3940256099942544/;
 const cap = JSON.parse(oku('capacitor.config.json'));
 const KIMLIK = cap.appId;
 const id = C.id;
+// Yayından önce verilmiş ve artık değişmeyen adlar için oyunun ayar dosyasında "yayin" alanı (çekirdek 20):
+// { "iosKimlik": "<App Store'daki paket kimliği>", "giris": "<giris-*.js dosyasının adı>" }. Örnek: Gulbaha (iOS com.gulbaha.gulbaha, kayıt anahtarı gulbahar).
+const AYAR = ['oyun.json', 'tavla-ortak.json', 'masalar.json'].filter(varMi).map(f => { try { return JSON.parse(oku(f)); } catch (e) { return {}; } })[0] || {};
+const Y = AYAR.yayin || {};
+const IOS_KIMLIK = Y.iosKimlik || KIMLIK, GIRIS = Y.giris || id;
 
 console.log('Ayarlar (oyun/config.js) · ' + id);
 bak(!!id && /^[a-z0-9]+$/.test(id), 'oyun kimliği', id);
@@ -41,6 +46,9 @@ const ads = C.STORE.ads, gercek = x => !!(x && (x.banner || x.rewarded) && !DENE
 bak(!!gad && !!andApp, 'AdMob uygulama kimliği alanları projelerde var (Info.plist, AndroidManifest)');
 bak(/NSUserTrackingUsageDescription/.test(plist), 'iOS izleme izni açıklaması (ATT)');
 bak(/SKAdNetworkItems/.test(plist), 'iOS SKAdNetwork listesi');
+// Sesli görüşme (çekirdek ek.js, sunucu ve Kulüp üyeliğiyle açılır) mikrofon ister: açıklama yoksa iOS uygulamayı kapatır, izin yoksa Android sessiz kalır (çekirdek 20).
+bak(/NSMicrophoneUsageDescription/.test(plist), 'iOS mikrofon açıklaması (sesli görüşme)');
+bak(/android\.permission\.RECORD_AUDIO/.test(manifest) && /android\.permission\.MODIFY_AUDIO_SETTINGS/.test(manifest), 'Android mikrofon izni (sesli görüşme)');
 if (ads) {
   bak(gercek(ads.ios) && gercek(ads.android), 'reklam birimleri gerçek kimliklerle', 'iOS ve Android');
   bak(!DENEME_ADMOB.test(gad) && !DENEME_ADMOB.test(andApp), 'AdMob uygulama kimlikleri gerçek (Google deneme kimliği değil)', gad + ' / ' + andApp);
@@ -52,7 +60,7 @@ console.log('Kimlik ve sürüm');
 const gradle = oku('android/app/build.gradle'), pbx = oku('ios/App/App.xcodeproj/project.pbxproj'), pkg = JSON.parse(oku('package.json'));
 bak(/^com\.[a-z0-9]+\.[a-z0-9]+$/.test(KIMLIK || ''), 'Capacitor appId', KIMLIK);
 bak(new RegExp('applicationId "' + KIMLIK.replace(/\./g, '\\.') + '"').test(gradle), 'Android applicationId');
-bak(pbx.includes('PRODUCT_BUNDLE_IDENTIFIER = ' + KIMLIK + ';'), 'iOS paket kimliği');
+bak(pbx.includes('PRODUCT_BUNDLE_IDENTIFIER = ' + IOS_KIMLIK + ';'), 'iOS paket kimliği', IOS_KIMLIK !== KIMLIK ? IOS_KIMLIK + ' (App Store kaydı, değişmez)' : '');
 const vn = (gradle.match(/versionName "([^"]+)"/) || [])[1], vc = (gradle.match(/versionCode (\d+)/) || [])[1], mv = (pbx.match(/MARKETING_VERSION = ([^;]+);/) || [])[1];
 const kisa = v => String(v || '').replace(/(\.0)+$/, '');
 bak(vn && mv && kisa(vn) === kisa(mv), 'Android ve iOS sürüm adı aynı', vn + ' / ' + mv + ' (kod ' + vc + ')');
@@ -68,8 +76,8 @@ console.log('İçerik');
 const html = oku('oyun/index.html'), oyun = oku('oyun/game/game.js');
 const baslik = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
 bak(!!baslik.trim(), 'sayfa başlığı', baslik);
-const giris = varMi('oyun/game/giris-' + id + '.js') ? oku('oyun/game/giris-' + id + '.js') : '';
-bak(!!giris, 'oyuna özel açılış sahnesi', 'oyun/game/giris-' + id + '.js');
+const giris = varMi('oyun/game/giris-' + GIRIS + '.js') ? oku('oyun/game/giris-' + GIRIS + '.js') : '';
+bak(!!giris, 'oyuna özel açılış sahnesi', 'oyun/game/giris-' + GIRIS + '.js');
 bak(!/Aparial/i.test(oyun + html + oku('oyun/config.js') + giris), 'künye: oyunda yalnız Alpaybora');
 bak(/Geliştirici/.test(oyun + giris) && /Alpaybora/.test(oyun + giris), 'açılışta "Geliştirici Alpaybora"');
 const say = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? (['tools', 'tests', 'lang'].includes(e.name) ? 0 : say(path.join(d, e.name))) : 1), 0);

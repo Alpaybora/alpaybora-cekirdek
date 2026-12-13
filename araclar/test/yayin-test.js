@@ -25,8 +25,8 @@ function ornek() {
   yaz('package.json', JSON.stringify({ version: '1.0.0' }));
   yaz('android/app/build.gradle', 'applicationId "com.alpaybora.ornek"\nversionCode 1\nversionName "1.0.0"\n');
   yaz('android/variables.gradle', 'ext {\n    targetSdkVersion = 36\n}\n');
-  yaz('android/app/src/main/AndroidManifest.xml', '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>');
-  yaz('ios/App/App/Info.plist', '<key>GADApplicationIdentifier</key>\n\t<string>ca-app-pub-3940256099942544~1458002511</string>\n<key>SKAdNetworkItems</key><key>NSUserTrackingUsageDescription</key>');
+  yaz('android/app/src/main/AndroidManifest.xml', '<uses-permission android:name="android.permission.RECORD_AUDIO" /><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" /><meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>');
+  yaz('ios/App/App/Info.plist', '<key>GADApplicationIdentifier</key>\n\t<string>ca-app-pub-3940256099942544~1458002511</string>\n<key>SKAdNetworkItems</key><key>NSUserTrackingUsageDescription</key><key>NSMicrophoneUsageDescription</key>');
   yaz('ios/App/App/PrivacyInfo.xcprivacy', '<plist/>');
   yaz('ios/App/App.xcodeproj/project.pbxproj', 'PRODUCT_BUNDLE_IDENTIFIER = com.alpaybora.ornek;\nMARKETING_VERSION = 1.0;\nIPHONEOS_DEPLOYMENT_TARGET = 15.0;\n');
   yaz('oyun/index.html', '<title>Örnek</title>');
@@ -88,6 +88,20 @@ ok(r.status === 1 && /HATA\s+DENEME_ALIM/.test(r.stdout), 'denetim: DENEME_ALIM 
 fs.writeFileSync(path.join(d, 'docs/MAGAZA.md'), '- **Ad (≤30):** `' + 'x'.repeat(31) + '`\n[gizlilik sayfasının adresi]');
 r = kos(d, 'yayin-denetle.js');
 ok(/uzunluk sınırında · 31 \/ 30/.test(r.stdout) && /HATA\s+gizlilik adresi yer tutucusu/.test(r.stdout), 'denetim: uzun mağaza alanı ve yer tutucu yakalanır');
+
+// Yayından önce verilmiş adlar (çekirdek 20): App Store paket kimliği ve açılış dosyası ayar dosyasından
+const pbxYol = path.join(d, 'ios/App/App.xcodeproj/project.pbxproj');
+fs.writeFileSync(pbxYol, fs.readFileSync(pbxYol, 'utf8').replace('com.alpaybora.ornek;', 'com.eski.ornek;'));
+fs.renameSync(path.join(d, 'oyun/game/giris-ornek.js'), path.join(d, 'oyun/game/giris-eski.js'));
+r = kos(d, 'yayin-denetle.js');
+ok(/HATA\s+iOS paket kimliği/.test(r.stdout) && /HATA\s+oyuna özel açılış sahnesi/.test(r.stdout), 'denetim: ayar yokken başka iOS kimliği ve açılış adı hata');
+fs.writeFileSync(path.join(d, 'tavla-ortak.json'), JSON.stringify({ oyun: 'ornek', yayin: { iosKimlik: 'com.eski.ornek', giris: 'eski' } }));
+r = kos(d, 'yayin-denetle.js');
+ok(/tamam\s+iOS paket kimliği · com\.eski\.ornek/.test(r.stdout) && /tamam\s+oyuna özel açılış sahnesi · oyun\/game\/giris-eski\.js/.test(r.stdout), 'denetim: ayar dosyasındaki yayin alanı kabul edilir');
+const manYol = path.join(d, 'android/app/src/main/AndroidManifest.xml');
+fs.writeFileSync(manYol, fs.readFileSync(manYol, 'utf8').replace(/<uses-permission[^>]*RECORD_AUDIO[^>]*\/>/, ''));
+r = kos(d, 'yayin-denetle.js');
+ok(r.status === 1 && /HATA\s+Android mikrofon izni/.test(r.stdout), 'denetim: mikrofon izni yoksa hata');
 
 fs.rmSync(d, { recursive: true, force: true });
 console.log(hata ? hata + ' HATA' : 'Yayın araçları sınaması temiz.');
