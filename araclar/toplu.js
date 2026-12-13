@@ -15,7 +15,8 @@
 //   --zorla (kur.js'e geçer), --ileti "<metin>" (gönderim iletisi; [skip ci] kendiliğinden eklenir), --yayindakiler (yayındaki oyunlara da dokun).
 //
 // Kurallar: kirli (gönderilmemiş değişikliği olan) depoya dokunulmaz. Sınaması düşen oyun gönderilmez. Prototip oyunlar (kurulum: "prototip")
-// kur/denetle/yama/ad işlerinden atlanır. Yayındaki oyunlar (durumu "yayında" ile başlayan) yalnız --yayindakiler verilirse değiştirilir.
+// kur/denetle/yama/ad işlerinden atlanır. Yayındaki oyunlar (durumu "yayında" ile başlayan) yalnız --yayindakiler verilirse değiştirilir;
+// kayıtta durumu yazılmamış oyuna hiç yazılmaz (yayında olup olmadığı bilinmez).
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const KOK = path.join(__dirname, '..');
@@ -142,7 +143,7 @@ const ISLER = {
   },
   kur(o, g, d) {
     const r = calis(KUR + ' ' + JSON.stringify(d) + (o.fark ? ' --fark' : '') + (o.zorla ? ' --zorla' : ''), KOK, true);
-    const ozet = (r.cikti.match(/^(kuruldu|değişiklik yok|KURULMADI|[0-9]+ dosya)[^\n]*/m) || [''])[0];
+    const ozet = ((r.cikti.match(/^\s*özet:\s*([^\n]*)/m) || [])[1] || '').trim();
     if (r.kod !== 0) { process.stdout.write(r.cikti.split('\n').slice(-15).map(s => '    | ' + s).join('\n') + '\n'); return { ok: false, not: 'KURULMADI' }; }
     if (o.fark) return { ok: true, not: 'fark: ' + (ozet || 'bak yukarı') };
     const s = sina(d, g); return { ok: s.ok, not: (ozet || 'kuruldu') + ' · ' + s.not };
@@ -177,6 +178,7 @@ function main() {
         if (!var_(d)) r = { ok: false, not: 'yerelde yok (önce: toplu.js indir)', atla: true };
         else if (prototip(g) && o.komut !== 'komut') r = { ok: true, not: 'prototip, atlandı', atla: true };
         else if (!ayarVar(d) && o.komut !== 'komut') r = { ok: false, not: 'oyun ayarı yok (oyun.json / masalar.json / tavla-ortak.json)', atla: true };
+        else if (YAZAN.has(o.komut) && !o.fark && !g.durum) r = { ok: false, not: 'kayıtta durum yok; yayında olup olmadığı bilinmediği için dokunulmadı (oyunlar.json "durum")', atla: true };
         else if (YAZAN.has(o.komut) && !o.fark && yayinda(g) && !o.yayindakiler) r = { ok: true, not: 'yayında, atlandı (--yayindakiler ile dahil edilir)', atla: true };
         else if (YAZAN.has(o.komut) && !o.fark && kirli(d)) r = { ok: false, not: 'depoda gönderilmemiş değişiklik var, dokunulmadı', atla: true };
       }

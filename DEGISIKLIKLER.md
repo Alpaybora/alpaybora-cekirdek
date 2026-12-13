@@ -7,7 +7,9 @@
 - **Ad değişikliği** (telif ve mağaza adı taraması, `TOPLU.md`): Trictrac → **Marki**, Jacquet → **Peyk**, Tabula → **Taht**. Oyun Ağı kataloğu (`ag`) yeni adlarla; tanıtım satırında oyun türü adı ayraç içinde kalır. Paket kimlikleri değişmedi.
 - **Sınama**: `araclar/test/toplu-test.js` (seçim, kayıt bütünlüğü, ad noktaları, kural metnine dokunmama); `npm test`'e eklendi.
 
-Kurulduğu yerler: bkz. aynı gün `toplu.js kur --gonder` raporu (yayındaki Gulbaha ve Tintema hariç).
+- **Güvenlik**: kayıtta `durum` yazılmamış oyuna toplu iş yazmaz (Tintema'nın durumu boştu; ilk denemede kuruluma alındı, gönderilmeden durduruldu, yerel değişiklik geri alındı). Bütün kayıtlara `durum` yazıldı; sınama bunu denetler.
+
+Kurulduğu yerler (`toplu.js kur --gonder`; hepsinde `--denetle` temiz, oyun sınamaları geçti): Hapis, Ters Tavla, Limuzin Tavla, Viking Tavlası, Marki, Peyk, Taht (1 dosya: Oyun Ağı kataloğu); İzkapan, Bizingo, Komikan (7 dosya: çekirdek 14'ten bu yana birikenler). Bekleyen: Gulbaha ve Tintema (yayında; bir sonraki sürümleriyle, `--yayindakiler`).
 
 ## 20 (13 Aralık 2026) · Mikrofon beyanı ve yayından önce sabitlenen adlar
 Kullanıcı: "eksikleri tamamen gider". Sesli görüşme (çekirdek 17) mikrofon ister; iki mağaza da izni ve açıklamayı derlemede ister. Gulbaha'nın App Store kaydı ve açılış dosyası yayından önce başka adla sabitlendiği için denetim onu yanlış hata sayıyordu.

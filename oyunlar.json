@@ -165,7 +165,8 @@
    ],
    "aile": "masa",
    "ayar": "masalar.json (yalnız ag)",
-   "kurulum": "kendi"
+   "kurulum": "kendi",
+   "durum": "yayında (Google Play)"
   },
   {
    "id": "izkapan",
@@ -183,7 +184,8 @@
    ],
    "aile": "masa",
    "ayar": "masalar.json",
-   "kurulum": "cekirdek"
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
   },
   {
    "id": "bizingo",
@@ -201,7 +203,8 @@
    ],
    "aile": "masa",
    "ayar": "masalar.json",
-   "kurulum": "cekirdek"
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
   },
   {
    "id": "komikan",
@@ -219,7 +222,8 @@
    ],
    "aile": "masa",
    "ayar": "masalar.json",
-   "kurulum": "cekirdek"
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
   }
  ]
 }

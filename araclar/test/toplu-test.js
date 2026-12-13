@@ -13,7 +13,8 @@ bak(!T.sec(o('liste --aile tavla --haric gulbaha')).some(g => g.id === 'gulbaha'
 let hata = ''; try { T.sec(o('liste --aile masa --oyun gulbaha')); } catch (e) { hata = e.message; }
 bak(/Kayıtta/.test(hata), 'seçim: başka ailedeki oyun istenince hata');
 const hepsi = T.sec(o('liste'));
-bak(hepsi.every(g => g.ad && g.aile && g.kurulum && g.klasor && g.depo), 'kayıt: her oyunda ad, aile, kurulum, klasor, depo');
+bak(hepsi.every(g => g.ad && g.aile && g.kurulum && g.klasor && g.depo && g.durum), 'kayıt: her oyunda ad, aile, kurulum, durum, klasor, depo');
+bak(['gulbaha', 'tintema'].every(id => /^yayında/.test(hepsi.find(g => g.id === id).durum)), 'kayıt: yayındaki oyunlar (Gulbaha, Tintema) yayında yazılı');
 bak(new Set(hepsi.map(g => g.id)).size === hepsi.length && new Set(hepsi.map(g => g.klasor)).size === hepsi.length, 'kayıt: kimlik ve klasör tekil');
 
 // Sahte oyun: ad noktaları
