@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 24 (13 Aralık 2026) · Windows derlemesi: ödeme eklentisi 0.10.0-rc.10
+Gulbaha'nın ilk bulut derlemesinde Mac paketi çıktı, Windows düştü: tauri-plugin-iap 0.9.1 `windows` 0.61 kullanıyor ve `Win32_UI_Shell` özelliğini açmıyor. Tauri 2.13 ise `windows` 0.62 kullanıyor, pencere tutamacı türleri uyuşmuyor. Çözüm: eklenti `=0.10.0-rc.10`'a sabitlendi (`windows` 0.62, özellik açık, komutlar aynı; köprü bu sürümün kaynağına göre yazılmıştı); `Cargo.lock` yenilendi. Kararlı 0.10 çıkınca ona geçilir.
+
 ## 23 (13 Aralık 2026) · Mac ve Windows sürümü (masaüstü kabuğu)
 Kullanıcı: "mac, windows, tablet vb tüm platformlara ve eski sürümlere uygun olmalı. benim 2019 mac'imde gulbaha app store'dan inmedi." İki seçenek değerlendirildi:
 - App Store, iPad uygulamalarını yalnız Apple Silicon Mac'lere verir; 2019 Mac Intel işlemcilidir.
@@ -7,7 +10,7 @@ Kullanıcı: "mac, windows, tablet vb tüm platformlara ve eski sürümlere uygu
 
 Kullanıcı kararı: Mac ve Windows için tek masaüstü kabuğu (Tauri 2). Ayrıntı: `disiplin/PLATFORMLAR.md`.
 - **Modül `cekirdek/masaustu`** (yeni):
-  - Rust kabuğu `masaustu/src-tauri` (Tauri 2.13.1, opener, tauri-plugin-iap 0.9.1, `Cargo.lock` sabit)
+  - Rust kabuğu `masaustu/src-tauri` (Tauri 2.13.1, opener, tauri-plugin-iap, `Cargo.lock` sabit)
   - `hazirla.js`: web kopyası, `tauri.conf.json` (Mac en az 13.0, evrensel ikili), MSIX bildirimi
   - `msix.ps1`, `BENIOKU.md`
   - `.github/workflows/masaustu.yml`: gizlisiz imzasız deneme DMG ve Windows kurulumu Releases'e gider; gizlilerle Mac App Store yüklemesi ve Microsoft Store MSIX

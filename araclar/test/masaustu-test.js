@@ -11,7 +11,7 @@ const M = JSON.parse(fs.readFileSync(path.join(KOK, 'cekirdek/masaustu/modul.jso
 bak(M.dosyalar.every(d => fs.existsSync(path.join(KOK, 'cekirdek/masaustu/dosyalar', d.kaynak))), 'modül: bütün kaynak dosyalar var (' + M.dosyalar.length + ')');
 bak(M.dosyalar.every(d => !/^\{kok\}|^\.\//.test(d.hedef)), 'modül: hedefler oyun köküne göre yazılı');
 const cargo = fs.readFileSync(path.join(KOK, 'cekirdek/masaustu/dosyalar/src-tauri/Cargo.toml'), 'utf8'), kilit = fs.readFileSync(path.join(KOK, 'cekirdek/masaustu/dosyalar/src-tauri/Cargo.lock'), 'utf8');
-const iap = (/tauri-plugin-iap = "=([\d.]+)"/.exec(cargo) || [])[1];
+const iap = (/tauri-plugin-iap = "=([\w.-]+)"/.exec(cargo) || [])[1];
 bak(iap && kilit.includes('name = "tauri-plugin-iap"\nversion = "' + iap + '"'), 'Cargo: ödeme eklentisi sabit sürüm ve kilitte aynı (' + iap + ')');
 
 // 2. hazirla.js (sahte oyunda)
