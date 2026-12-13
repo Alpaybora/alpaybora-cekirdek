@@ -1,5 +1,14 @@
 # Değişiklikler
 
+## 21 (13 Aralık 2026) · Aile aile toplu işlem ve tek kaynaktan uygulama adı
+- **`araclar/toplu.js`** (yeni): `indir`, `liste`, `denetle`, `kur`, `yama`, `ad`, `komut`. Seçim `--aile tavla|masa`, `--oyun`, `--haric`; `--gonder` sınaması geçen oyunu `[skip ci]` ile gönderir, `--fark` yalnız gösterir. Yayındaki oyunlar `--yayindakiler` olmadan, kirli depolar ve prototipler hiç değiştirilmez. Kullanım ve karar sırası: `disiplin/TOPLU.md`.
+- **`kur.js --hepsi`**: `--aile` süzgeci; prototipler atlanır.
+- **`oyunlar.json`**: her oyunda `ad` (uygulama/mağaza adı, tek kaynak), `kurulum` (cekirdek | prototip | kendi), gerekirse `oyun_turu`. Yeni kayıtlar (prototip): kovalama (Hornaskella), ikibir, rustavlasi, hypergammon, nackgammon, hollanda, uzunnardi.
+- **Ad değişikliği** (telif ve mağaza adı taraması, `TOPLU.md`): Trictrac → **Marki**, Jacquet → **Peyk**, Tabula → **Taht**. Oyun Ağı kataloğu (`ag`) yeni adlarla; tanıtım satırında oyun türü adı ayraç içinde kalır. Paket kimlikleri değişmedi.
+- **Sınama**: `araclar/test/toplu-test.js` (seçim, kayıt bütünlüğü, ad noktaları, kural metnine dokunmama); `npm test`'e eklendi.
+
+Kurulduğu yerler: bkz. aynı gün `toplu.js kur --gonder` raporu (yayındaki Gulbaha ve Tintema hariç).
+
 ## 20 (13 Aralık 2026) · Mikrofon beyanı ve yayından önce sabitlenen adlar
 Kullanıcı: "eksikleri tamamen gider". Sesli görüşme (çekirdek 17) mikrofon ister; iki mağaza da izni ve açıklamayı derlemede ister. Gulbaha'nın App Store kaydı ve açılış dosyası yayından önce başka adla sabitlendiği için denetim onu yanlış hata sayıyordu.
 - **yayin-denetle.js**: iOS `NSMicrophoneUsageDescription` ve Android `RECORD_AUDIO` + `MODIFY_AUDIO_SETTINGS` denetlenir. Oyun ayarında (`oyun.json`, `tavla-ortak.json` ya da `masalar.json`) `yayin.iosKimlik` ve `yayin.giris` verilirse iOS paket kimliği ve açılış sahnesi bu adlarla denetlenir; verilmezse eskisi gibi `com.alpaybora.<id>` ve `giris-<id>.js`.

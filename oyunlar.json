@@ -1,5 +1,5 @@
 {
- "not": "Bütün Alpaybora oyunlarının kaydı (tek yer). klasor: depoların yan yana indirildiği üst klasördeki ad (araclar/kur.js --hepsi bunu kullanır). Yeni oyun buraya eklenir.",
+ "not": "Bütün Alpaybora oyunlarının kaydı (tek yer). klasor: depoların yan yana indirildiği üst klasördeki ad. ad: uygulama ve mağaza adı (tek kaynak; oyuna 'node araclar/toplu.js ad' yazar). oyun_turu: oyunun geleneksel adı (kurallarda geçer, ürün adı değildir). kurulum: cekirdek (kur.js ile kurulur) | prototip (toplu işlerden atlanır) | kendi (kendi kodu, çekirdekten yalnız seçili modüller). Yeni oyun buraya eklenir.",
  "oyunlar": [
   {
    "id": "gulbaha",
@@ -8,7 +8,8 @@
    "durum": "yayında (App Store)",
    "depo": "github.com/Alpaybora/Gulbaha",
    "klasor": "gulbaha",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "hapis",
@@ -17,7 +18,8 @@
    "durum": "geliştirmede",
    "depo": "github.com/Alpaybora/Hapis",
    "klasor": "hapis",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "terstavla",
@@ -26,7 +28,8 @@
    "durum": "mağaza hazırlığı",
    "depo": "github.com/Alpaybora/TersTavla",
    "klasor": "terstavla",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "limuzin",
@@ -35,7 +38,8 @@
    "durum": "mağaza hazırlığı",
    "depo": "github.com/Alpaybora/Limuzin",
    "klasor": "limuzin",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "brade",
@@ -44,34 +48,111 @@
    "durum": "geliştirmede",
    "depo": "github.com/Alpaybora/brade",
    "klasor": "brade",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "trictrac",
-   "ad": "Trictrac",
+   "ad": "Marki",
    "aile": "tavla",
    "durum": "geliştirmede",
    "depo": "github.com/Alpaybora/trictrac",
    "klasor": "trictrac",
-   "ayar": "oyun.json"
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "oyun_turu": "Trictrac (Fransız puan tavlası)"
   },
   {
    "id": "jacquet",
-   "ad": "Jacquet",
+   "ad": "Peyk",
    "aile": "tavla",
    "durum": "mağaza hazırlığı",
    "depo": "github.com/Alpaybora/jacquet",
    "klasor": "jacquet",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek",
+   "oyun_turu": "Jacquet (ulaklı Fransız tavlası)"
   },
   {
    "id": "tabula",
-   "ad": "Tabula",
+   "ad": "Taht",
    "aile": "tavla",
    "durum": "mağaza hazırlığı",
    "depo": "github.com/Alpaybora/tabula",
    "klasor": "tabula",
-   "ayar": "tavla-ortak.json"
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek",
+   "oyun_turu": "Tabula (Bizans tavlası)"
+  },
+  {
+   "id": "kovalama",
+   "ad": "Hornaskella",
+   "oyun_turu": "Kızları Kovalama (İzlanda kovalamaca tavlası)",
+   "aile": "tavla",
+   "durum": "prototip (depo boş; taşıma planı oyunlar/kizlari-kovalama.md)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/hornaskella",
+   "klasor": "hornaskella"
+  },
+  {
+   "id": "ikibir",
+   "ad": "İki-Bir",
+   "oyun_turu": "Acey-Deucey",
+   "aile": "tavla",
+   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/ikibir",
+   "klasor": "ikibir"
+  },
+  {
+   "id": "rustavlasi",
+   "ad": "Rus Tavlası",
+   "oyun_turu": "Rus tavlası",
+   "aile": "tavla",
+   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/Rus-Tavlasi",
+   "klasor": "rus-tavlasi"
+  },
+  {
+   "id": "hypergammon",
+   "ad": "Şimşek",
+   "oyun_turu": "Hypergammon (üç pullu tavla)",
+   "aile": "tavla",
+   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/Hypergammon",
+   "klasor": "hypergammon"
+  },
+  {
+   "id": "nackgammon",
+   "ad": "Siper",
+   "oyun_turu": "Nackgammon (dört geri pullu tavla)",
+   "aile": "tavla",
+   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/Nackgammon",
+   "klasor": "nackgammon"
+  },
+  {
+   "id": "hollanda",
+   "ad": "Hollanda Tavlası",
+   "oyun_turu": "Hollanda tavlası",
+   "aile": "tavla",
+   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/Hollanda-Tavlasi",
+   "klasor": "hollanda-tavlasi"
+  },
+  {
+   "id": "uzunnardi",
+   "ad": "Kaf Yolu",
+   "oyun_turu": "Uzun Nardi",
+   "aile": "tavla",
+   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
+   "kurulum": "prototip",
+   "depo": "github.com/Alpaybora/Uzun-Nardi",
+   "klasor": "uzun-nardi"
   },
   {
    "id": "tintema",
@@ -83,7 +164,8 @@
     "ag"
    ],
    "aile": "masa",
-   "ayar": "masalar.json (yalnız ag)"
+   "ayar": "masalar.json (yalnız ag)",
+   "kurulum": "kendi"
   },
   {
    "id": "izkapan",
@@ -100,7 +182,8 @@
     "takim"
    ],
    "aile": "masa",
-   "ayar": "masalar.json"
+   "ayar": "masalar.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "bizingo",
@@ -117,7 +200,8 @@
     "takim"
    ],
    "aile": "masa",
-   "ayar": "masalar.json"
+   "ayar": "masalar.json",
+   "kurulum": "cekirdek"
   },
   {
    "id": "komikan",
@@ -134,7 +218,8 @@
     "takim"
    ],
    "aile": "masa",
-   "ayar": "masalar.json"
+   "ayar": "masalar.json",
+   "kurulum": "cekirdek"
   }
  ]
 }

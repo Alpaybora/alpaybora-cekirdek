@@ -11,6 +11,7 @@ Amaç tek cümle: **yeni bir oyunda yalnız oyunun kuralı, görünüm bağdaşt
 3. Oyun deposundaki `oyun.json` (eski oyunlarda `masalar.json` / `tavla-ortak.json`) ve `CLAUDE.md`.
 
 Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` ve `masalar` burada birleşti). Kurulum: `node araclar/kur.js <oyun>`; bütün oyunlar: `--hepsi ..`; denetim: `--denetle`.
+   **Toplu iş (aile aile güncelleme, hata düzeltme, ad):** `node araclar/toplu.js` → `TOPLU.md`.
 4. İşin türüne göre:
    - Yeni oyun → `YOL-HARITASI.md` (hangi aşamadayız, kapı ne) + `YENI-OYUN-RECETESI.md` (teknik adımlar)
    - Bir oyunda geliştirme ya da düzeltme → `KARAR-AGACI.md` (kod nereye gider?)
@@ -21,6 +22,7 @@ Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` 
    - Güncel/dönemsel tahta, pul, zar, avatar → `DONEM.md`
    - Mağaza tanıtımı, ekran görüntüleri, ad kartı, mağaza yazıları → `TANITIM.md`
    - Reklam kuşağı, AdMob kimlikleri, app-ads.txt → `REKLAM.md`
+   - Bir güncellemeyi ya da düzeltmeyi bir ailenin bütün oyunlarına uygulamak, uygulama adı → `TOPLU.md`
 
 ## On yasa
 

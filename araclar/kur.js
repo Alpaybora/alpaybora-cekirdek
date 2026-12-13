@@ -5,7 +5,8 @@
 //   node araclar/kur.js <oyun klasörü> --fark      ne değişeceğini göster, hiçbir şey yazma
 //   node araclar/kur.js <oyun klasörü> --denetle   ortak dosyalar oyunda elle değişmiş mi, ortak depo ilerlemiş mi (sorun varsa çıkış 1)
 //   node araclar/kur.js <oyun klasörü> --al <yol>  oyunda düzenlenmiş ortak dosyayı ortak depoya geri al (yol: oyundaki hedef yolu)
-//   node araclar/kur.js --hepsi <üst klasör>       oyunlar.json'daki, üst klasörde bulunan bütün oyunlara uygula (öteki bayraklarla)
+//   node araclar/kur.js --hepsi <üst klasör>       oyunlar.json'daki, üst klasörde bulunan bütün oyunlara uygula (öteki bayraklarla; --aile tavla|masa ile yalnız bir aile)
+//   Toplu iş (indir, kur + sına + gönder, yama, ad): araclar/toplu.js
 //   Bayraklar: --zorla (oyunda farklı ya da elle değişmiş dosyanın üstüne yaz), --komutsuz (kurulum sonrası komutları çalıştırma)
 //
 // Oyunun ayarı (ilk bulunan okunur):
@@ -156,18 +157,20 @@ function al(oyunKok, yol) {
 function main() {
   const a = process.argv.slice(2), o = { fark: a.includes('--fark'), zorla: a.includes('--zorla'), komutsuz: a.includes('--komutsuz') || a.includes('--fark') };
   const deger = b => { const i = a.indexOf(b); return i >= 0 ? a[i + 1] : null; }, hepsi = deger('--hepsi'), alYol = deger('--al');
-  const yer = a.filter((x, i) => !x.startsWith('--') && a[i - 1] !== '--al' && a[i - 1] !== '--hepsi');
+  const yer = a.filter((x, i) => !x.startsWith('--') && a[i - 1] !== '--al' && a[i - 1] !== '--hepsi' && a[i - 1] !== '--aile');
   const bir = kok => (a.includes('--denetle') ? denetle(kok) : alYol ? al(kok, alYol) : kur(kok, o));
   if (hepsi) {
-    const R = json(path.join(KOK, 'oyunlar.json')); let kod = 0, n = 0;
+    const R = json(path.join(KOK, 'oyunlar.json')), aile = deger('--aile'); let kod = 0, n = 0;
     for (const g of R.oyunlar) {
+      if (aile && g.aile !== aile) continue;
+      if (g.kurulum === 'prototip') { console.log('atlandı: ' + g.id + ' (prototip)'); continue; }
       const kok = path.join(hepsi, g.klasor);
       if (!['oyun.json', 'masalar.json', 'tavla-ortak.json'].some(f => var_(path.join(kok, f)))) { console.log('atlandı: ' + g.id + ' (' + kok + ' içinde oyun ayarı yok)'); continue; }
       n++; try { kod = Math.max(kod, bir(kok)); } catch (e) { console.log('HATA ' + g.id + ': ' + e.message); kod = 1; } console.log('');
     }
     console.log(n + ' oyun işlendi' + (kod ? ', sorun var' : '')); process.exit(kod);
   }
-  if (!yer.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 10).map(s => s.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
+  if (!yer.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 11).map(s => s.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
   try { process.exit(bir(path.resolve(yer[0]))); } catch (e) { console.log('HATA: ' + e.message); process.exit(1); }
 }
 if (require.main === module) main(); else module.exports = { plan, kur, denetle, al, moduller, ayar };

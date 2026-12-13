@@ -3,9 +3,10 @@
   "private": true,
   "description": "Bütün Alpaybora oyunlarının ortak çekirdeği ve kurulum betiği",
   "scripts": {
-    "test": "node araclar/test/kur-test.js && node araclar/test/dil-test.js && node araclar/test/duzen-test.js && node araclar/test/takim-test.js && node araclar/test/yayin-test.js",
+    "test": "node araclar/test/kur-test.js && node araclar/test/dil-test.js && node araclar/test/duzen-test.js && node araclar/test/takim-test.js && node araclar/test/yayin-test.js && node araclar/test/toplu-test.js",
     "kur": "node araclar/kur.js",
     "hepsi": "node araclar/kur.js --hepsi ..",
+    "toplu": "node araclar/toplu.js",
     "yerli": "node araclar/yerli-denetle.js"
   }
 }
