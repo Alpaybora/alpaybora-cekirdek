@@ -18,9 +18,10 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2.13", features = [] }
 tauri-plugin-opener = "2"
 # Mac: App Store (StoreKit 2, macOS 13+). Windows: Microsoft Store (Windows.Services.Store).
-# 0.10.0-rc.10 (13 Aralık 2026): kararlı 0.9.1 Windows'ta derlenmiyor; windows 0.61 kullanıyor, Tauri 2.13 windows 0.62
-# kullanıyor (pencere tutamacı türleri uyuşmaz) ve Win32_UI_Shell özelliği eksik. Kararlı 0.10 çıkınca ona geçilir.
-tauri-plugin-iap = "=0.10.0-rc.10"
+# Ana dalın sabit commit'i (12 Aralık 2026, sürüm adı 0.10.0-rc.10). crates.io'daki 0.9.1 ve 0.10.0-rc.10 Windows'ta derlenmiyor:
+# windows 0.61 kullanıyorlar, Tauri 2.13 windows 0.62 kullanıyor (pencere tutamacı türleri uyuşmaz) ve Win32_UI_Shell özelliği eksik.
+# Ana dalda ikisi de düzeltilmiş. Düzeltmeyi içeren kararlı sürüm crates.io'ya çıkınca ona geçilir (çekirdek 25).
+tauri-plugin-iap = { git = "https://github.com/Choochmeque/tauri-plugin-iap", rev = "51f529c8d3a6f84317ccfed5de8992a234430fad" }
 serde_json = "1"
 
 [profile.release]

@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 25 (13 Aralık 2026) · Ödeme eklentisi: GitHub ana dalının sabit commit'i
+24'ün ikinci bulut derlemesinde Windows yine düştü: crates.io'daki 0.10.0-rc.10 paketi, GitHub'daki aynı adlı sürümden eski (hâlâ `windows` 0.61, `Win32_UI_Shell` yok). Eklenti ana dalın `51f529c` commit'ine sabitlendi (git bağımlılığı, `Cargo.lock` yenilendi; kilitte tek `windows` sürümü kaldı). Köprü zaten bu commit'in kaynağına göre yazılmıştı. Sınama: kilitte tek `windows` sürümü olduğu denetlenir.
+
 ## 24 (13 Aralık 2026) · Windows derlemesi: ödeme eklentisi 0.10.0-rc.10
 Gulbaha'nın ilk bulut derlemesinde Mac paketi çıktı, Windows düştü: tauri-plugin-iap 0.9.1 `windows` 0.61 kullanıyor ve `Win32_UI_Shell` özelliğini açmıyor. Tauri 2.13 ise `windows` 0.62 kullanıyor, pencere tutamacı türleri uyuşmuyor. Çözüm: eklenti `=0.10.0-rc.10`'a sabitlendi (`windows` 0.62, özellik açık, komutlar aynı; köprü bu sürümün kaynağına göre yazılmıştı); `Cargo.lock` yenilendi. Kararlı 0.10 çıkınca ona geçilir.
 

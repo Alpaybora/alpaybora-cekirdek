@@ -97,4 +97,4 @@ Derleme bulutta yapılır (Actions > Masaüstü ya da iletide `[derle]`):
 - **WebView2:** Windows 10'da çoğu bilgisayarda kuruludur. MSIX WebView2 kurmaz; deneme kurulumu (NSIS) eksikse indirir.
 - **Mac'te ilk açılış:** imzasız deneme DMG'si için Sistem Ayarları > Gizlilik ve Güvenlik > Yine de Aç.
 - **Ayrı işlem:** Mac App Store sürümü yayınlanınca Apple Silicon Mac'lerde iPad sürümünün yerini alır.
-- **Ödeme eklentisi:** tauri-plugin-iap topluluk eklentisidir (MIT, 0.10.0-rc.10; kararlı 0.9.1 Windows'ta derlenmiyor: windows 0.61 / Tauri'nin 0.62'si uyuşmaz). Kararlı 0.10 çıkınca geçilir. Sürüm yükseltmesi `Cargo.toml` + `Cargo.lock` ile çekirdekte yapılır, sınama yeniden koşulur.
+- **Ödeme eklentisi:** tauri-plugin-iap topluluk eklentisidir (MIT). GitHub ana dalının sabit commit'i kullanılır (51f529c, 12 Aralık 2026): crates.io'daki 0.9.1 ve 0.10.0-rc.10 Windows'ta derlenmiyor (windows 0.61 / Tauri'nin 0.62'si uyuşmaz, Win32_UI_Shell eksik). Düzeltmeyi içeren kararlı sürüm crates.io'ya çıkınca ona geçilir. Sürüm yükseltmesi `Cargo.toml` + `Cargo.lock` ile çekirdekte yapılır, sınama yeniden koşulur.
