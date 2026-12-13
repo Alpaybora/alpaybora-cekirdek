@@ -1,0 +1,121 @@
+# Masaüstü sürümü: Mac (Intel + Apple Silicon, macOS 13+) ve Windows 10/11. Ortak dosya: alpaybora-cekirdek/cekirdek/masaustu.
+# Yalnız elle (Actions > Masaüstü > Run workflow) ya da gönderim iletisinde [derle] varken çalışır.
+#
+# Gizliler yokken: imzasız DENEME paketleri üretilir ve "masaustu-deneme" sürümüne (Releases) konur:
+#   Mac: <Oyun>_<sürüm>_universal.dmg  (ilk açılışta sağ tık > Aç; ödeme çalışmaz, ürünler satıştan kalkar)
+#   Windows: <Oyun>_<sürüm>_x64-setup.exe  (SmartScreen uyarısında "Yine de çalıştır"; ödeme çalışmaz)
+# Mac App Store'a yüklemek için (Settings > Secrets and variables > Actions; iOS iş akışındakilere ek olarak):
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8   (iOS ile aynı)
+#   MAC_DIST_P12      : "Apple Distribution" sertifikası (.p12, base64)
+#   MAC_INSTALLER_P12 : "Mac Installer Distribution" sertifikası (.p12, base64)
+#   MAC_P12_PAROLA    : iki .p12'nin parolası (aynı parola)
+#   MAC_PROFIL        : Mac App Store hazırlama profili (.provisionprofile, base64; paket kimliği mobil ile aynı, platform macOS)
+# Windows mağaza paketi (MSIX) için oyun ayarında masaustu.windows.kimlik ve yayinci (Partner Center) dolu olmalı; MSIX elle yüklenir.
+name: Masaüstü
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+env:
+  TAURI_CLI: "@tauri-apps/cli@2.13.1"
+jobs:
+  mac:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[derle]') }}
+    runs-on: macos-15
+    env:
+      MAGAZA: ${{ secrets.MAC_DIST_P12 != '' && secrets.MAC_INSTALLER_P12 != '' && secrets.MAC_PROFIL != '' && secrets.ASC_KEY_P8 != '' }}
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-apple-darwin,x86_64-apple-darwin" }
+      - name: Hazırla (web dosyaları, Tauri ayarı, simgeler)
+        run: |
+          node masaustu/hazirla.js
+          npx -y $TAURI_CLI icon "$(node masaustu/hazirla.js --simge)" -o masaustu/src-tauri/icons
+      - name: Deneme paketi (imzasız, DMG)
+        if: ${{ env.MAGAZA != 'true' }}
+        working-directory: masaustu
+        run: |
+          echo '{"bundle":{"macOS":{"signingIdentity":"-"}}}' > deneme.json
+          npx -y $TAURI_CLI build --target universal-apple-darwin --bundles dmg --config deneme.json
+          mkdir -p cikti && cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg cikti/
+      - name: Mac App Store paketi (imzalı, yükle)
+        if: ${{ env.MAGAZA == 'true' }}
+        working-directory: masaustu
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.MAC_DIST_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MAC_P12_PAROLA }}
+          MAC_INSTALLER_P12: ${{ secrets.MAC_INSTALLER_P12 }}
+          MAC_PROFIL: ${{ secrets.MAC_PROFIL }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -eo pipefail
+          KIMLIK=$(node -e "console.log(require('./src-tauri/tauri.conf.json').identifier)")
+          AD=$(node -e "console.log(require('./src-tauri/tauri.conf.json').productName)")
+          echo "$MAC_PROFIL" | base64 --decode > src-tauri/embedded.provisionprofile
+          cp src-tauri/Entitlements.plist src-tauri/Entitlements-magaza.plist
+          /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM.$KIMLIK" src-tauri/Entitlements-magaza.plist
+          /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string $TEAM" src-tauri/Entitlements-magaza.plist
+          BUILD=$((100 + GITHUB_RUN_NUMBER))
+          cat > magaza.json <<JS
+          {"bundle":{"macOS":{"entitlements":"./Entitlements-magaza.plist","bundleVersion":"$BUILD","files":{"embedded.provisionprofile":"./embedded.provisionprofile"}}}}
+          JS
+          npx -y $TAURI_CLI build --target universal-apple-darwin --bundles app --config magaza.json
+          # Yükleyici sertifikası ayrı bir anahtarlığa (Tauri yalnız uygulama sertifikasını alır)
+          KC=$RUNNER_TEMP/yukleyici.keychain-db; security create-keychain -p x "$KC"; security unlock-keychain -p x "$KC"
+          echo "$MAC_INSTALLER_P12" | base64 --decode > $RUNNER_TEMP/y.p12
+          security import $RUNNER_TEMP/y.p12 -k "$KC" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/productbuild
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          YUK=$(security find-identity -v "$KC" | grep -E "Installer Distribution|3rd Party Mac Developer Installer" | head -1 | sed -E 's/.*"(.*)"/\1/')
+          mkdir -p cikti
+          xcrun productbuild --sign "$YUK" --component "src-tauri/target/universal-apple-darwin/release/bundle/macos/$AD.app" /Applications "cikti/$AD.pkg"
+          mkdir -p ~/.appstoreconnect/private_keys; printf '%s\n' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8
+          xcrun altool --upload-app --type macos --file "cikti/$AD.pkg" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+          echo "Yüklendi: $AD Mac ($BUILD). App Store Connect > TestFlight (macOS) içinde görünür."
+          rm -f ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8 src-tauri/embedded.provisionprofile cikti/*.pkg
+      - name: Paketi Releases'e koy
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view masaustu-deneme >/dev/null 2>&1 || gh release create masaustu-deneme --prerelease --title "Masaüstü deneme paketleri" --notes "İmzasız deneme paketleri (Mac DMG, Windows kurulum). Mağaza ödemesi bu paketlerde çalışmaz."
+          gh release upload masaustu-deneme masaustu/cikti/* --clobber
+
+  windows:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[derle]') }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Hazırla (web dosyaları, Tauri ayarı, simgeler)
+        shell: bash
+        run: |
+          node masaustu/hazirla.js
+          npx -y $TAURI_CLI icon "$(node masaustu/hazirla.js --simge)" -o masaustu/src-tauri/icons
+      - name: Derle (exe ve deneme kurulumu)
+        shell: bash
+        working-directory: masaustu
+        run: |
+          npx -y $TAURI_CLI build --bundles nsis
+          mkdir -p cikti && cp src-tauri/target/release/bundle/nsis/*.exe cikti/
+      - name: Microsoft Store paketi (MSIX)
+        shell: pwsh
+        run: |
+          [xml]$x = Get-Content masaustu/msix/AppxManifest.xml
+          if ($x.Package.Identity.Name -like "BEKLIYOR*") { Write-Host "::warning::Windows kimliği yok (Partner Center); MSIX üretilmedi, yalnız deneme kurulumu var."; exit 0 }
+          ./masaustu/msix.ps1 -Cikti masaustu/cikti
+      - name: Paketi Releases'e koy
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in 1 2 3 4 5 6; do gh release view masaustu-deneme >/dev/null 2>&1 && break; sleep 20; done
+          gh release view masaustu-deneme >/dev/null 2>&1 || gh release create masaustu-deneme --prerelease --title "Masaüstü deneme paketleri" --notes "İmzasız deneme paketleri (Mac DMG, Windows kurulum). Mağaza ödemesi bu paketlerde çalışmaz."
+          gh release upload masaustu-deneme masaustu/cikti/* --clobber

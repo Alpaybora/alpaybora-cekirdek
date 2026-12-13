@@ -1,5 +1,32 @@
 # Değişiklikler
 
+## 23 (13 Aralık 2026) · Mac ve Windows sürümü (masaüstü kabuğu)
+Kullanıcı: "mac, windows, tablet vb tüm platformlara ve eski sürümlere uygun olmalı. benim 2019 mac'imde gulbaha app store'dan inmedi." İki seçenek değerlendirildi:
+- App Store, iPad uygulamalarını yalnız Apple Silicon Mac'lere verir; 2019 Mac Intel işlemcilidir.
+- Mac Catalyst engelli: Capacitor 8'in hazır kütüphanesinde Mac parçası yok.
+
+Kullanıcı kararı: Mac ve Windows için tek masaüstü kabuğu (Tauri 2). Ayrıntı: `disiplin/PLATFORMLAR.md`.
+- **Modül `cekirdek/masaustu`** (yeni):
+  - Rust kabuğu `masaustu/src-tauri` (Tauri 2.13.1, opener, tauri-plugin-iap 0.9.1, `Cargo.lock` sabit)
+  - `hazirla.js`: web kopyası, `tauri.conf.json` (Mac en az 13.0, evrensel ikili), MSIX bildirimi
+  - `msix.ps1`, `BENIOKU.md`
+  - `.github/workflows/masaustu.yml`: gizlisiz imzasız deneme DMG ve Windows kurulumu Releases'e gider; gizlilerle Mac App Store yüklemesi ve Microsoft Store MSIX
+- **`kit/native.js`** masaüstü bölümü:
+  - `KIT_MASAUSTU` değişkeni ve `masaustu` sınıfı.
+  - Masaüstü `KIT_BILLING`: App Store (StoreKit 2) ve Microsoft Store; ürün kimlikleri mobil ile aynı.
+  - Teslim kuralları: aynı işlem iki kez verilmez; Windows'ta tüketilen ürün bildirilir.
+  - Mağazaya ulaşılamazsa satış kapanır. Reklamsız oyun masaüstünde satılmaz.
+  - Dış bağlantılar sistem tarayıcısında açılır.
+- **`kit/shell.js`**: ödeme notu mağazanın adını gösterir ("Ödeme {0} üzerinden yapılır."); en.js çevirisi eklendi.
+- **Sınama** `araclar/test/masaustu-test.js` (26 madde, sahte mağaza ile); `npm test`'e eklendi.
+- Doğrulama (Linux, Gulbaha 1.0.7):
+  - kabuk derlendi ve sanal ekranda açıldı, oyun oynanabildi
+  - köprü kuruldu; mağaza olmadığı için 107 ürün satıştan kalktı
+  - geniş ve dar pencerede düzen doğru
+  - Gerçek Mac / Windows ve mağaza sandbox denemesi açık.
+
+Kurulduğu yerler: Gulbaha (masaüstü modülüyle, sürüm 1.0.7). Öteki oyunlara bu sürümde yalnız kit değişiklikleri kuruldu; masaüstü modülü Gulbaha gerçek Mac'te denendikten sonra eklenecek.
+
 ## 22 (13 Aralık 2026) · Eski telefon, tablet ve Apple cihazlarına uyum
 Kullanıcı: "eski sürüm makinalar, telefonlar, Apple ürünlerine uyumu". Capacitor 8 iOS 15 ve Android 7'de kurulur, ama oyunlar daha yeni tarayıcı özellikleri kullanıyordu: kapsayıcı birimleri (cqw/cqh/cqmax, iOS 16), `color-mix` (iOS 16.2), `overflow: clip` (iOS 16), öneksiz `backdrop-filter` (iOS 18), import map (iOS 16.4). iPhone 6s, 7, SE (1. kuşak) ve aynı dönemin iPad'leri iOS 15.8'de kalır; bu cihazlarda tavla tahtası boyutsuz kalırdı, 3B sahne hiç açılmazdı. Ayrıntı: `disiplin/UYUM.md`.
 - **Taban** (`yerli.json`): iOS dağıtım hedefi **15.5** (iOS 15 çalıştıran her cihaz 15.8'e güncellenebilir, hiçbir cihaz dışarıda kalmaz); Android en düşük WebView **105**. Daha eski WebView'da oyun yerine güncelleme isteyen sayfa açılır (`kit/eski-webview.html`, `server.errorPath`).

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mac sürümünün ek Info.plist anahtarları (Tauri bunları uygulamanın Info.plist'ine katar). Ortak dosya: cekirdek/masaustu. -->
+<plist version="1.0">
+<dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Arkadaşlarınla sesli görüşme yapmak için kullanılır. Mikrofon yalnız görüşme sırasında açılır; ses kaydedilmez.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>tr</string>
+		<string>en</string>
+	</array>
+	<key>NSHumanReadableCopyright</key>
+	<string>© Alpaybora</string>
+</dict>
+</plist>

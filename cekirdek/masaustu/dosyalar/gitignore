@@ -1,0 +1,12 @@
+# Masaüstü paketinin üretilen dosyaları (hazirla.js, tauri icon, tauri build). Ortak dosya: cekirdek/masaustu.
+web/
+cikti/
+msix/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icons/
+src-tauri/tauri.conf.json
+src-tauri/Entitlements-magaza.plist
+src-tauri/embedded.provisionprofile
+deneme.json
+magaza.json

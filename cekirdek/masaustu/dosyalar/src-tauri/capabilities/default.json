@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Oyun penceresinin izinleri: dış bağlantıyı tarayıcıda açmak ve mağaza ödemesi. Dosya, kabuk ve sistem komutu izni yoktur.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "opener:allow-default-urls",
+    "opener:allow-open-url",
+    "iap:default"
+  ]
+}

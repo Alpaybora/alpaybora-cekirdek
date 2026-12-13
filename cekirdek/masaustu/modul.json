@@ -1,0 +1,19 @@
+{
+ "ad": "masaustu",
+ "aciklama": "Masaüstü sürümü (çekirdek 23, 13 Aralık 2026): Mac (Intel + Apple Silicon, macOS 13+) ve Windows 10/11 için Tauri 2 kabuğu. Oyunun web dosyaları sistemin web görünümünde açılır (Mac WKWebView, Windows WebView2); ödeme tauri-plugin-iap ile Mac'te App Store (aynı paket kimliği, mobil ile ortak ürünler), Windows'ta Microsoft Store. Köprü kit/native.js'tedir (KIT_MASAUSTU). Oyunun ayarında \"masaustu\" bölümü gerekir; derleme .github/workflows/masaustu.yml. Bkz. disiplin/PLATFORMLAR.md.",
+ "dosyalar": [
+  { "kaynak": "src-tauri/Cargo.toml", "hedef": "masaustu/src-tauri/Cargo.toml" },
+  { "kaynak": "src-tauri/Cargo.lock", "hedef": "masaustu/src-tauri/Cargo.lock" },
+  { "kaynak": "src-tauri/build.rs", "hedef": "masaustu/src-tauri/build.rs" },
+  { "kaynak": "src-tauri/src/main.rs", "hedef": "masaustu/src-tauri/src/main.rs" },
+  { "kaynak": "src-tauri/src/lib.rs", "hedef": "masaustu/src-tauri/src/lib.rs" },
+  { "kaynak": "src-tauri/capabilities/default.json", "hedef": "masaustu/src-tauri/capabilities/default.json" },
+  { "kaynak": "src-tauri/Info.plist", "hedef": "masaustu/src-tauri/Info.plist" },
+  { "kaynak": "src-tauri/Entitlements.plist", "hedef": "masaustu/src-tauri/Entitlements.plist" },
+  { "kaynak": "hazirla.js", "hedef": "masaustu/hazirla.js" },
+  { "kaynak": "msix.ps1", "hedef": "masaustu/msix.ps1" },
+  { "kaynak": "gitignore", "hedef": "masaustu/.gitignore" },
+  { "kaynak": "BENIOKU.md", "hedef": "masaustu/BENIOKU.md" },
+  { "kaynak": "masaustu.yml", "hedef": ".github/workflows/masaustu.yml" }
+ ]
+}

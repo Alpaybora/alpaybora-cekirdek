@@ -8,7 +8,8 @@ Bütün Alpaybora oyunları eski telefonlarda, tabletlerde ve Apple cihazlarınd
 |---|---|---|
 | iOS / iPadOS | **15.5** (dağıtım hedefi) | Capacitor 8 iOS 15 ister. iOS 15 çalıştıran her cihaz 15.8'e güncellenebilir, bu yüzden 15.5 hiçbir cihazı dışarıda bırakmaz. En eski cihazlar: iPhone 6s / 6s Plus / SE (1. kuşak) / 7, iPad Air 2, iPad mini 4, iPad (5. kuşak), iPod touch (7. kuşak). |
 | Android | **7.0 (API 24)** + **WebView 105** | Capacitor 8 Android 7 ister. WebView, Play Store'dan güncellenir; 105'ten eski WebView'da oyun yerine `kit/eski-webview.html` açılır ve güncelleme ister. |
-| Mac | Apple Silicon Mac'te iPad uygulaması olarak | App Store Connect'te "Mac'te kullanılabilir" seçimi sahibin işidir. |
+| Mac | macOS 13 (Intel ve Apple Silicon) | Masaüstü kabuğu (Tauri), çekirdek 23; bkz. `PLATFORMLAR.md`. Intel Mac iPad uygulamasını hiç çalıştıramaz. |
+| Windows | 10 (1809) ve 11 | Masaüstü kabuğu (Tauri), Microsoft Store; bkz. `PLATFORMLAR.md`. |
 
 iOS'ta oyunun tarayıcısı cihazın Safari'sidir: iOS 15.8 = Safari 15.6. Android'de WebView ayrı güncellenir.
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mac App Store yetkileri: kum havuzu (zorunlu), internet (çevrimiçi oyun, mağaza), mikrofon (sesli görüşme).
+     Mağaza derlemesinde iş akışı (masaustu.yml) bunun bir kopyasına application-identifier ve team-identifier anahtarlarını ekler. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+</dict>
+</plist>
