@@ -20,6 +20,7 @@ Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` 
    - Mevcut oyunları yeni düzene geçirme → `GECIS-PLANI.md`
    - Güncel/dönemsel tahta, pul, zar, avatar → `DONEM.md`
    - Mağaza tanıtımı, ekran görüntüleri, ad kartı, mağaza yazıları → `TANITIM.md`
+   - Reklam kuşağı, AdMob kimlikleri, app-ads.txt → `REKLAM.md`
 
 ## On yasa
 

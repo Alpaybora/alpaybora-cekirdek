@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// Yayın araçları sınaması (çekirdek 18): reklam-kur.js kimlikleri doğru yazar, yanlışları reddeder, geri alır;
+// yayin-denetle.js mağaza ayarındaki örnek oyunu temiz bulur, bozuk ayarı yakalar.
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
+const KAYNAK = path.join(__dirname, '../../aileler/tavla/gorunum/dosyalar');
+let hata = 0; const ok = (k, ad) => { console.log((k ? 'tamam  ' : 'HATA   ') + ad); if (!k) hata++; };
+
+function ornek() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'zy-yayin-'));
+  const yaz = (p, s) => { fs.mkdirSync(path.dirname(path.join(d, p)), { recursive: true }); fs.writeFileSync(path.join(d, p), s); };
+  yaz('oyun/config.js', `window.GAMECFG = {
+  id: 'ornek', DEV_TOOLS: false, DENEME_ALIM: false, TUM_ESYA: false,
+  YASAL: { gizlilik: 'https://ornek.com/gizlilik', kosullar: '' }, SERVER: '', MAC: false,
+  STORE: {
+    test: false,
+    products: {
+      tam: 'com.alpaybora.ornek.tam',
+      inci60: 'com.alpaybora.ornek.inci60'
+    },
+    ads: null   // açıklama
+  }
+};`);
+  yaz('capacitor.config.json', JSON.stringify({ appId: 'com.alpaybora.ornek', android: { webContentsDebuggingEnabled: false } }));
+  yaz('package.json', JSON.stringify({ version: '1.0.0' }));
+  yaz('android/app/build.gradle', 'applicationId "com.alpaybora.ornek"\nversionCode 1\nversionName "1.0.0"\n');
+  yaz('android/variables.gradle', 'ext {\n    targetSdkVersion = 36\n}\n');
+  yaz('android/app/src/main/AndroidManifest.xml', '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>');
+  yaz('ios/App/App/Info.plist', '<key>GADApplicationIdentifier</key>\n\t<string>ca-app-pub-3940256099942544~1458002511</string>\n<key>SKAdNetworkItems</key><key>NSUserTrackingUsageDescription</key>');
+  yaz('ios/App/App/PrivacyInfo.xcprivacy', '<plist/>');
+  yaz('ios/App/App.xcodeproj/project.pbxproj', 'PRODUCT_BUNDLE_IDENTIFIER = com.alpaybora.ornek;\nMARKETING_VERSION = 1.0;\nIPHONEOS_DEPLOYMENT_TARGET = 15.0;\n');
+  yaz('oyun/index.html', '<title>Örnek</title>');
+  yaz('oyun/game/game.js', '// oyun');
+  yaz('oyun/game/giris-ornek.js', "const k = 'Geliştirici Alpaybora';");
+  ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => yaz('oyun/' + f, 'x'));
+  yaz('TELIF.md', 'Alpay Bora Altıntaş');
+  yaz('docs/yayin.md', '#'); yaz('docs/urunler.csv', 'id');
+  yaz('docs/MAGAZA.md', ['- **Ad (≤30):** `Örnek`', '- **Alt başlık (≤30):** `Kısa`', '- **Kısa açıklama (≤80):** `Kısa`',
+    '- **Tanıtım metni (≤170):** `Kısa`', '- **Anahtar sözcükler (≤100):** `a,b`', '- **Name (≤30):** `Sample`', '- **Subtitle (≤30):** `Short`',
+    '- **Keywords (≤100):** `a,b`', 'Reklam kuşağı var. Gizlilik: https://ornek.com/gizlilik'].join('\n'));
+  fs.mkdirSync(path.join(d, 'tools'));
+  ['yayin-denetle.js', 'reklam-kur.js'].forEach(f => fs.copyFileSync(path.join(KAYNAK, f), path.join(d, 'tools', f)));
+  return d;
+}
+const kos = (d, arac, ...a) => spawnSync(process.execPath, [path.join(d, 'tools', arac), ...a], { encoding: 'utf8' });
+const P = '8301625235583389';
+const GECERLI = ['--ios-uygulama', `ca-app-pub-${P}~1111111111`, '--android-uygulama', `ca-app-pub-${P}~2222222222`,
+  '--ios-kusak', `ca-app-pub-${P}/3333333333`, '--android-kusak', `ca-app-pub-${P}/4444444444`,
+  '--ios-odullu', `ca-app-pub-${P}/5555555555`, '--android-odullu', `ca-app-pub-${P}/6666666666`];
+
+const d = ornek();
+let r = kos(d, 'yayin-denetle.js');
+ok(r.status === 1 && /"Reklamsız oyun" ürünü listede/.test(r.stdout) && /BEKLİYOR/.test(r.stdout), 'denetim: reklamsız ürünü yokken hata, reklam kimliği beklemede');
+
+r = kos(d, 'reklam-kur.js', ...GECERLI.map(x => x.replace(P, '3940256099942544')));
+ok(r.status === 1 && /deneme kimliği/.test(r.stderr), 'reklam-kur: Google deneme kimlikleri reddedilir');
+r = kos(d, 'reklam-kur.js', ...GECERLI.map(x => x.replace(P, '1234567890123456')));
+ok(r.status === 1 && /Alpaybora AdMob hesabına/.test(r.stderr), 'reklam-kur: başka AdMob hesabının kimlikleri reddedilir');
+r = kos(d, 'reklam-kur.js', ...GECERLI.slice(0, 2));
+ok(r.status === 1 && /Eksik/.test(r.stderr), 'reklam-kur: eksik birim reddedilir');
+const yanlis = GECERLI.slice(); yanlis[3] = `ca-app-pub-${P}~1111111111`;
+r = kos(d, 'reklam-kur.js', ...yanlis);
+ok(r.status === 1 && /iki ayrı uygulama/.test(r.stderr), 'reklam-kur: iOS ve Android aynı uygulama kimliği reddedilir');
+
+r = kos(d, 'reklam-kur.js', ...GECERLI);
+const cfg = fs.readFileSync(path.join(d, 'oyun/config.js'), 'utf8');
+const w = {}; new Function('window', cfg)(w);
+ok(r.status === 0 && w.GAMECFG.STORE.ads.ios.banner === `ca-app-pub-${P}/3333333333` && w.GAMECFG.STORE.ads.android.rewarded === `ca-app-pub-${P}/6666666666`, 'reklam-kur: birimler config.js\'e yazılır ve dosya çalışır');
+ok(w.GAMECFG.STORE.products.reklamsiz === 'com.alpaybora.ornek.reklamsiz', 'reklam-kur: "Reklamsız oyun" ürünü eklenir');
+ok(fs.readFileSync(path.join(d, 'ios/App/App/Info.plist'), 'utf8').includes(`ca-app-pub-${P}~1111111111`), 'reklam-kur: Info.plist uygulama kimliği');
+ok(fs.readFileSync(path.join(d, 'android/app/src/main/AndroidManifest.xml'), 'utf8').includes(`ca-app-pub-${P}~2222222222`), 'reklam-kur: AndroidManifest uygulama kimliği');
+r = kos(d, 'yayin-denetle.js');
+ok(r.status === 0 && !/BEKLİYOR/.test(r.stdout), 'denetim: reklam açık örnek oyun temiz' + (r.status ? '\n' + r.stdout : ''));
+
+r = kos(d, 'reklam-kur.js', ...GECERLI);
+const cfg2 = fs.readFileSync(path.join(d, 'oyun/config.js'), 'utf8');
+ok(r.status === 0 && (cfg2.match(/reklamsiz:/g) || []).length === 1, 'reklam-kur: ikinci kez çalışınca ürün çiftlenmez');
+
+r = kos(d, 'reklam-kur.js', '--kaldir');
+const w2 = {}; new Function('window', fs.readFileSync(path.join(d, 'oyun/config.js'), 'utf8'))(w2);
+ok(r.status === 0 && w2.GAMECFG.STORE.ads === null && fs.readFileSync(path.join(d, 'ios/App/App/Info.plist'), 'utf8').includes('3940256099942544'), 'reklam-kur --kaldir: reklam kapanır, deneme kimliği geri gelir');
+r = kos(d, 'yayin-denetle.js');
+ok(r.status === 0 && /BEKLİYOR/.test(r.stdout), 'denetim: reklam kapalıyken kod temiz, kimlik beklemede');
+
+fs.writeFileSync(path.join(d, 'oyun/config.js'), fs.readFileSync(path.join(d, 'oyun/config.js'), 'utf8').replace('DENEME_ALIM: false', 'DENEME_ALIM: true'));
+r = kos(d, 'yayin-denetle.js');
+ok(r.status === 1 && /HATA\s+DENEME_ALIM/.test(r.stdout), 'denetim: DENEME_ALIM açıksa hata');
+fs.writeFileSync(path.join(d, 'docs/MAGAZA.md'), '- **Ad (≤30):** `' + 'x'.repeat(31) + '`\n[gizlilik sayfasının adresi]');
+r = kos(d, 'yayin-denetle.js');
+ok(/uzunluk sınırında · 31 \/ 30/.test(r.stdout) && /HATA\s+gizlilik adresi yer tutucusu/.test(r.stdout), 'denetim: uzun mağaza alanı ve yer tutucu yakalanır');
+
+fs.rmSync(d, { recursive: true, force: true });
+console.log(hata ? hata + ' HATA' : 'Yayın araçları sınaması temiz.');
+process.exit(hata ? 1 : 0);

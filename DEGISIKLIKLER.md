@@ -1,5 +1,17 @@
 # Değişiklikler
 
+## 18 (13 Aralık 2026) · Ortak yayın denetimi ve reklam kurulum aracı
+Kullanıcı: "tavla oyunlarını bitirelim." Üç oyunda (Viking Tavlası, Trictrac, Jacquet) ayrı ayrı duran yayın denetimi iki oyun kuralıyla tavla ailesine taşındı; Hapis, Ters Tavla ve Limuzin'de hiç yoktu.
+- **aileler/tavla/gorunum** (`tavla` modülü) iki araç kurar: `tools/yayin-denetle.js` ve `tools/reklam-kur.js`.
+  - `yayin-denetle.js`: mağaza ayarı, ürün kimlikleri, "Reklamsız oyun" ürünü, sunucu ve maç anahtarı, reklam kuşağı alanları (ATT açıklaması, SKAdNetwork, AdMob uygulama kimlikleri; reklam açıksa deneme kimliği yasak), paket kimliği ve sürümler, Android hedef API 36, iOS en düşük sürüm, açılış sahnesi, künye, 512 dosya sınırı, simgeler, PrivacyInfo, TELIF.md, belgeler, mağaza metninde gizlilik yer tutucusu ve adres eşliği, alan uzunlukları. Sahibin işi olan maddeler HATA değil BEKLİYOR yazılır. Oyuna özel sınamalar `tools/yayin-ek.js`.
+  - `reklam-kur.js`: AdMob iOS/Android uygulama kimlikleri ve kuşak/ödüllü (isteğe bağlı geçiş) birimlerini `config.js` STORE.ads, `Info.plist`, `AndroidManifest.xml`'e yazar; biçimi, Google deneme kimliklerini, iki platformda aynı uygulama kimliğini ve başka AdMob hesabını reddeder (yayıncı pub-8301625235583389; başka hesap `--yayinci`). `--kaldir`, `--goster`.
+- **disiplin/REKLAM.md** (yeni): AdMob hesabı, app-ads.txt satırı, oyun başına adımlar, hesap düzeyi ayarlar, mağaza formları. `00-OKU-BENI.md`'den bağlı.
+- **araclar/test/yayin-test.js** (yeni, `npm test`'e girdi): 15 sınama.
+
+Oyunlarda: `npm run yayin` ve `npm run reklam` betikleri; Viking Tavlası, Trictrac, Jacquet'in kendi denetimleri silindi (Jacquet'in özel sınamaları `tools/yayin-ek.js`'e taşındı); altı oyunda `reklamsiz` ürünü listeye girdi (12 Aralık kararı; reklam çalışmadan görünmez), `docs/urunler.csv` yeniden üretildi; dört oyunda mağaza metnindeki gizlilik yer tutucusu dolduruldu; Hapis, Ters Tavla, Limuzin'e `docs/yayin.md` yazıldı. Altı oyunda denetim temiz, tek bekleyen AdMob kimlikleri.
+
+Kurulduğu yerler: Hapis, Ters Tavla, Limuzin Tavla, Viking Tavlası, Trictrac, Jacquet.
+
 ## 17 (12 Aralık 2026) · Doğrulanmış oyun içi satın alma ve kurallara uygun oyuncu sohbeti
 Kullanıcı: "ayrıca ödeme yapıp oyuniçi satın almaya mesajlaşma uygulamasınıda kuralım.google play ve app store için uyumlu hale getirelim." Hiçbir şey gerçek cihazda, gerçek App Store ya da Google Play hesabıyla sınanmadı.
 - **native.js** (satın alma): ürün, makbuz sunucuda doğrulandıktan sonra verilir (`store.validator`). Adres `STORE.validator` ile verilir; verilmezse `SERVER` adresinden türetilir (`wss://alan/ag` → `https://alan/dogrula?oyun=<id>`). Aynı işlem iki kez verilmez (son 200 işlem kimliği oyuncu kaydında). Bekleyen ödeme (Play "beklemede", Apple "Ask to Buy") ürün vermez, oyuncuya onay beklediği söylenir. Doğrulanamayan alımda oyuncuya "Satın alımları geri yükle" düğmesi gösterilir. Hesap bağlama için oyuncu kimliği `applicationUsername` olarak, kişisel bilgi olmadan (UUID'ye çevrilerek) gider.
