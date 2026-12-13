@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 19 (13 Aralık 2026) · AdMob yayıncı numarası düzeltildi
+Kullanıcı: "AdSense pub-8301625235583389". AdMob ve AdSense aynı yayıncı numarasını kullanır; 18'de araca yazılan numara yayıncı numarası değildi.
+- **reklam-kur.js**: kabul edilen yayıncı `pub-8301625235583389`. **disiplin/REKLAM.md**: hesap ve `app-ads.txt` satırı bu numarayla. **yayin-test.js** aynı numarayla.
+
+Kurulduğu yerler: Hapis, Ters Tavla, Limuzin Tavla, Viking Tavlası, Trictrac, Jacquet.
+
 ## 18 (13 Aralık 2026) · Ortak yayın denetimi ve reklam kurulum aracı
 Kullanıcı: "tavla oyunlarını bitirelim." Üç oyunda (Viking Tavlası, Trictrac, Jacquet) ayrı ayrı duran yayın denetimi iki oyun kuralıyla tavla ailesine taşındı; Hapis, Ters Tavla ve Limuzin'de hiç yoktu.
 - **aileler/tavla/gorunum** (`tavla` modülü) iki araç kurar: `tools/yayin-denetle.js` ve `tools/reklam-kur.js`.
