@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 32 (14 Aralık 2026) · 3B açılış yapı taşları (`kit/3b/tavla3b.js`)
+Kullanıcı: "reklam ve tanıtım seviyesinde çekirdekteki 3d tahtaları zarları kullan. her oyunun ki farklı olsun."
+- **`aileler/tavla/varlik/dosyalar/kit/3b/tavla3b.js`** (yeni): açılış ve tanıtım sahneleri için ortak parçalar. `tavlaKur({ tahta, pul, zar })` gerçek görselli tahtayı (game/img/tahta, ortak hane geometrisi CGEO) 3B kutuya giydirir, pul modellerini (game/glb paketleri) tahtaya göre ölçekleyip yatırır (modelin en ince ekseni yukarı), zar yüzlerini (game/img/zar) küpe giydirir; `yer(g, s, kat)` hane konumu, `zarAt` yuvarlanma, `ortamKur` yansıma ortamı (RoomEnvironment). Sahnenin kurgusu oyunun kendi `giris-<oyun>.js` dosyasında kalır.
+- İlk kullanan: Peyk ("Kafile": Fas tahtası, İznik fildişi ve obsidyen-bakır seramik pullar, fildişi-altın zarlar).
+
 ## 31 (14 Aralık 2026) · Ağız bütün tavla oyunlarında
 Kullanıcı: "kalanları tamamlayalım" → "Ağız seslerini yay". Limuzin'deki deneme ortak dosyaya taşındı.
 - **`aileler/tavla/gorunum/dosyalar/agiz.js`** (yeni, `{kit}/agiz.js`): ağız tablosu (Yok, Kibar bedava; Arkadaş, Ev, Kahvehane, Sokak 40 inci), söz havuzu, anlatıcı olayı → ağız olayı eşlemesi, ağız başına hız ve ton. Sözler bütün tavla türlerine uyacak biçimde yazıldı ("toplayamadın" gibi toplamalı oyuna özgü sözler genelleştirildi). `window.AGIZ`.
