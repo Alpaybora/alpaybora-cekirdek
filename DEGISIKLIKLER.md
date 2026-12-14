@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 29 (14 Aralık 2026) · Yedi tavla oyunu çekirdekte
+Kullanıcı (14 Aralık 2026): "Prototipler: Hornaskella, İki-Bir, Rus Tavlası, Şimşek, Siper, Hollanda Tavlası ve Kaf Yolu henüz prototip, onlarıda hazırla." Yedisi de oyun depolarında çekirdeğe taşındı ve mağaza ayarına getirildi.
+- **`oyunlar.json`**: Siper (nackgammon), Kaf Yolu (uzunnardi), İki-Bir (ikibir), Hollanda Tavlası (hollanda), Rus Tavlası (rustavlasi), Hornaskella (kovalama) `kurulum: cekirdek`, `ayar: tavla-ortak.json`, durum "mağaza hazırlığı". Toplu işler artık bunları da seçer (`--aile tavla`).
+- **`disiplin/OYUNLAR.md`**: yedi satır güncellendi (durum, paket kimliği, çekirdek düzeni).
+- Oyun Ağı kataloğunda yedisi `gizli: true` kalır; yayın günü kaldırılır.
+
 ## 28 (14 Aralık 2026) · Yedi tavla oyunu yayın hazırlığına alındı
 Kullanıcı: "Prototipler: Hornaskella, İki-Bir, Rus Tavlası, Şimşek, Siper, Hollanda Tavlası ve Kaf Yolu henüz prototip, onlarıda hazırla."
 - **Oyun Ağı kataloğu** (`ag`): yedi oyun `gizli: true` satırıyla eklendi (hypergammon, nackgammon, uzunnardi, ikibir, hollanda, rustavlasi, kovalama; paketler `com.alpaybora.<id>`), tanıtım satırları TR + EN. `ag_yerel.py` aynı liste.
