@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 33 (14 Aralık 2026) · Gerçek 3B tahta modelleri (GLB)
+Kullanıcı: "biz hep 3d tahta kullanıyoruz" → ChatGPT'ye kodla GLB ürettirildi (`varliklar/tavla/3B-TAHTA-GLB-CHATGPT.md`).
+- **`tavla3b.js`**: `tavlaKur({ glb })` şartnameye göre yapılmış GLB tahtayı (48 x 35,55 cm, keçe y = 0) genişliğe ölçekler, keçeyi `TH`'ye oturtur; hane yerleri (`yer`) değişmeden tutar. `tavlaKur({ model: { tema } })` ve `modelTahta()` aynı tahtayı kodla kurar (GLB yoksa yedek). Görselli kutu eski yol olarak durur.
+- **`varliklar/tavla/tahtalar-3b/`**: ChatGPT'nin ilk teslimi, 11 GLB (Gulbaha, Hapis, Ters Tavla, Limuzin, Viking, Marki, Peyk, Taht, Şimşek, Siper + genel `Tavla.glb`). On birinde 24 hanenin tabanı ve ucu şartnameyle bire bir. Eksik: Kaf Yolu, İki-Bir, Hollanda, Rus, Hornaskella (Paket 3).
+- İlk kullanan: Peyk (`game/glb/tahta_jacquet.glb`).
+
 ## 32 (14 Aralık 2026) · 3B açılış yapı taşları (`kit/3b/tavla3b.js`)
 Kullanıcı: "reklam ve tanıtım seviyesinde çekirdekteki 3d tahtaları zarları kullan. her oyunun ki farklı olsun."
 - **`aileler/tavla/varlik/dosyalar/kit/3b/tavla3b.js`** (yeni): açılış ve tanıtım sahneleri için ortak parçalar. `tavlaKur({ tahta, pul, zar })` gerçek görselli tahtayı (game/img/tahta, ortak hane geometrisi CGEO) 3B kutuya giydirir, pul modellerini (game/glb paketleri) tahtaya göre ölçekleyip yatırır (modelin en ince ekseni yukarı), zar yüzlerini (game/img/zar) küpe giydirir; `yer(g, s, kat)` hane konumu, `zarAt` yuvarlanma, `ortamKur` yansıma ortamı (RoomEnvironment). Sahnenin kurgusu oyunun kendi `giris-<oyun>.js` dosyasında kalır.
