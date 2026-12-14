@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 34 (14 Aralık 2026) · Gül Bahçesi tahtası
+Kullanıcı: "prompt ver. kod yok. tasarım istiyorum" → ChatGPT tasarım istemleriyle (`varliklar/tavla/3B-TAHTA-TASARIM-ISTEMLERI.md`) ilk tahta geldi.
+- **`game/img/tahta/gulbahce.webp`** (+ `_k`): Gulbaha'nın imza tahtası. Ortak hane geometrisinde (CGEO) 24 hane, orta çubuk ve oluklar birebir; `katalog.json`'a `gulbahce3` ve `tahta_gulbahce` eklendi.
+- Kodla üretilen GLB tahtalar (sürüm 33) kullanıcı tarafından beğenilmedi ("kötü"); `varliklar/tavla/tahtalar-3b/` yalnız kayıt olarak durur.
+
 ## 33 (14 Aralık 2026) · Gerçek 3B tahta modelleri (GLB)
 Kullanıcı: "biz hep 3d tahta kullanıyoruz" → ChatGPT'ye kodla GLB ürettirildi (`varliklar/tavla/3B-TAHTA-GLB-CHATGPT.md`).
 - **`tavla3b.js`**: `tavlaKur({ glb })` şartnameye göre yapılmış GLB tahtayı (48 x 35,55 cm, keçe y = 0) genişliğe ölçekler, keçeyi `TH`'ye oturtur; hane yerleri (`yer`) değişmeden tutar. `tavlaKur({ model: { tema } })` ve `modelTahta()` aynı tahtayı kodla kurar (GLB yoksa yedek). Görselli kutu eski yol olarak durur.

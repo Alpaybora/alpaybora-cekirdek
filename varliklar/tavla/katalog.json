@@ -6181,6 +6181,70 @@
    ],
    "yazi": "",
    "yrenk": "#e3c47e"
+  },
+  "gulbahce3": {
+   "name": "✦ Gül Bahçesi",
+   "desc": "Gül ve sedef çiçek kakmalı açık ceviz çerçeve, köşelerde oyma güller, sarmaşık oymalı orta çubukta pirinç gül rozeti, gül kurusu ve krem haneler, zümrüt kadife. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/gulbahce.webp",
+   "thumb": "game/img/tahta/gulbahce_k.webp",
+   "vars": {
+    "--frame": "#8a4a22",
+    "--frame-hi": "#e0b06a",
+    "--frame-lo": "#2a1408",
+    "--field": "#16422f",
+    "--recess": "#0f3022",
+    "--pt-a": "#d98090",
+    "--pt-a-lo": "#9a4a58",
+    "--pt-a-hi": "#f0b0bc",
+    "--pt-b": "#efe6d6",
+    "--pt-b-lo": "#9c917b",
+    "--pt-b-hi": "#fffaf0",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
   }
  },
  "aks": {
@@ -13224,6 +13288,18 @@
    "desc": "250 <i class=\"inci\"></i>",
    "price": "₺79,99",
    "inci": 250
+  },
+  {
+   "id": "tahta_gulbahce",
+   "name": "✦ Gül Bahçesi",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "gulbahce3"
+    ]
+   },
+   "shelf": "tas"
   }
  ]
 }
