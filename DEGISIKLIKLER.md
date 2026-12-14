@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 26 (14 Aralık 2026) · Ad aracında Türkçe büyük harf
+Tavla ailesinin yayın denetiminde (`toplu.js ad --fark`) görüldü: oyunun içindeki büyük başlık (`GAME.name`) İngilizce kuralla büyütülüyordu; araç çalıştırılsaydı "VİKİNG TAVLASI" ve "LİMUZİN TAVLA" noktasız I ile yazılacaktı.
+- **`araclar/toplu.js`**: başlık `toLocaleUpperCase('tr')` ile büyütülür.
+- **`oyunlar.json`**: başlığı bugün Latin büyük harfle yazılan iki oyuna `oyunAdi` (Hapis "HAPIS", Marki "MARKI"); görünen ad değişmez.
+- Sınama: `npm test`; `toplu.js ad --aile tavla --fark` ile oyunların `game.js` başlıklarında değişiklik çıkmadığı görüldü.
+
 ## 25 (13 Aralık 2026) · Ödeme eklentisi: GitHub ana dalının sabit commit'i
 24'ün ikinci bulut derlemesinde Windows yine düştü: crates.io'daki 0.10.0-rc.10 paketi, GitHub'daki aynı adlı sürümden eski (hâlâ `windows` 0.61, `Win32_UI_Shell` yok). Eklenti ana dalın `51f529c` commit'ine sabitlendi (git bağımlılığı, `Cargo.lock` yenilendi; kilitte tek `windows` sürümü kaldı). Köprü zaten bu commit'in kaynağına göre yazılmıştı. Sınama: kilitte tek `windows` sürümü olduğu denetlenir.
 

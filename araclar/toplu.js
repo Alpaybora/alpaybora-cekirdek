@@ -92,7 +92,7 @@ function adNoktalari(d, g) {
   const A = (() => { for (const f of ['oyun.json', 'tavla-ortak.json', 'masalar.json']) { const p = path.join(d, f); if (var_(p)) return json(p); } return {}; })();
   const web = (A.yollar && A.yollar.web) || (var_(path.join(d, 'oyun')) ? 'oyun' : var_(path.join(d, 'www')) ? 'www' : '.');
   const oyun = (A.yollar && A.yollar.oyun) || path.join(web, 'game');
-  const ust = g.oyunAdi || g.ad.toLocaleUpperCase('en');
+  const ust = g.oyunAdi || g.ad.toLocaleUpperCase('tr');   // Türkçe büyük harf: Viking → VİKİNG (en kuralı İ'yi I yapardı)
   const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return [
     { dosya: path.join(web, 'index.html'), re: /<title>[^<]*<\/title>/, yeni: '<title>' + xml(g.ad) + '</title>' },
