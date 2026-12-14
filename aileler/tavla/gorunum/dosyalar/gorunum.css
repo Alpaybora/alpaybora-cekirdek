@@ -286,3 +286,6 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
 }
 
 .agzv b{font:800 20px/1 var(--display,system-ui)}   /* ağız rafı: baş harf (kit/agiz.js, 14 Aralık 2026) */
+/* Zar eli tahta sınırları içinde kalır ve hamleleri engellemez. */
+.zarAtisKat { position:absolute; inset:0; width:100%; height:100%; z-index:501; pointer-events:none }
+#gbDice.zarEliGizle { opacity:var(--zar-op,0) }

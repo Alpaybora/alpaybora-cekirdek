@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 36 (14 Aralık 2026) · Tavlada isteğe bağlı 3B el
+- Diğer ayarlar altında Klasik (varsayılan) ve 3B el seçenekleri eklenir. Seçim cihazda saklanır.
+- Parmaklar zarları kavrar, başparmak önce açılır ve her zar avuçtan kendi konumuyla ayrılır. Oyun sonucu ve tur süresi korunur. Three.js sahnesinde zarlar ikinci kez çizilmez.
+- Hareketi azaltma tercihine uyulur. Türkçe ve İngilizce metinler ve kurulum sınaması eklendi. Görsel WebXR Input Profiles generic-hand modeli üzerine özel doku ve pozlarla Blender’da üretildi.
+
 ## 35 (14 Aralık 2026) · Kuşatma tahtası
 - **`game/img/tahta/kusatma.webp`** (+ `_k`): Hapis'in imza tahtası (ChatGPT tasarımı, iki denemeden ikincisi; birincisinde haneler yarım hane kaymıştı). Görsel 1496 x 1051 geldi, 1,35 orana getirildi; haneler, orta çubuk ve oluklar CGEO'ya oturuyor (sağ alt çeyrekte uçlar birkaç piksel sağda). `katalog.json`: `kusatma3`, `tahta_kusatma`.
 - `varliklar/tavla/tahta-tasarim/`: Gül Bahçesi'nin ikinci vitrin görseli.

@@ -257,6 +257,7 @@
       + '<div class="fld"><span id="prefL">' + tx('Ses ve titreşim') + '</span><div class="seg" role="group" aria-labelledby="prefL"><button type="button" id="pref-sound" data-act="tercih" data-val="sound" aria-pressed="' + !!s.sound + '">' + (s.sound ? tx('Ses açık') : tx('Ses kapalı'))
       + '</button><button type="button" id="pref-haptic" data-act="tercih" data-val="haptic" aria-pressed="' + !!s.haptic + '">' + (s.haptic ? tx('Titreşim açık') : tx('Titreşim kapalı')) + '</button></div></div>'
       + (Kit.full && Kit.full.can && Kit.full.can() ? '<div class="fld"><span id="tamL">' + tx('Görünüm') + '</span><div class="seg" role="group" aria-labelledby="tamL"><button type="button" data-act="tamekran" aria-pressed="' + Kit.full.on() + '">' + (Kit.full.on() ? tx('Tam ekran açık') : tx('Tam ekran kapalı')) + '</button></div></div>' : '')
+      + (Kit.zarTercihi ? Kit.zarTercihi.html() : '')
       + (Kit.yon ? Kit.yon.html() : '')   // ekran yönü (Profil'de de var)
       + '</details>'
       + '<div class="fld"><label for="dLang">' + tx('Dil') + (I18N.lang === 'en' ? '' : ' · Language') + '</label><select id="dLang" class="sel" data-change="dil">' + LANG_LIST.filter(r => r[0] === 'tr' || LANGS[r[0]]).map(r => '<option value="' + r[0] + '"' + (r[0] === I18N.lang ? ' selected' : '') + '>' + r[1] + '</option>').join('') + '</select></div>'
@@ -275,6 +276,7 @@
   Kit.on('kat', b => { S.opts.k = +b.dataset.val; S.opts.lig = ligOf(S.opts.k); refocus(showNew, b); });
   Kit.on('masa', b => { if (b.dataset.val === '1' && !(Kit.vip && Kit.vip.on())) { Kit.vip.show(); return; } S.opts.vip = b.dataset.val === '1'; saveOpts(); refocus(showNew, b); });
   Kit.on('rakip', b => { S.opts.mode = b.dataset.val; refocus(showNew, b); });
+  if (Kit.zarTercihi) Kit.on('zar-atis', b => { Kit.zarTercihi.sec(b.dataset.val); refocus(showNew, b); });
   Kit.on('tercih', b => { const k = b.dataset.val; Kit.settings[k] = !Kit.settings[k]; Kit.saveSettings(); if (Kit.settings[k]) { if (k === 'haptic') Kit.buzz('tap'); else Kit.sfx('take'); } refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b); });
   Kit.on('tamekran', b => { Kit.full.toggle(); setTimeout(() => refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b), 120); });   // pencere içinden de açılır: çok dar ekranda üst şeritteki düğme gizlenir
   Kit.on('dil', sel => { Kit.settings.lang = sel.value; Kit.saveSettings(); saveGame(); location.reload(); });   // süren oyun kayıtlıdır, kaldığı yerden gelir

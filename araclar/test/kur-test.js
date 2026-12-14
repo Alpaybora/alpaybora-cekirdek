@@ -34,6 +34,7 @@ yaz(path.join(tav, 'oyun/game/vitrin.js'), '// ilk\n// HAPIS · vitrin\nx\n');
 r = calis('"' + tav + '" --komutsuz --zorla');
 const vit = fs.readFileSync(path.join(tav, 'oyun/game/vitrin.js'), 'utf8').split('\n');
 bak(r.kod === 0 && fs.existsSync(path.join(tav, 'oyun/kit/gorunum.js')) && fs.existsSync(path.join(tav, 'oyun/kit/lang/de.js')) && fs.existsSync(path.join(tav, 'oyun/kit/3b/goster.js')), 'tavla oyununa çekirdek, diller, tavla görünümü ve varlıklar kurulur', r.cikti.slice(-400));
+bak(fs.existsSync(path.join(tav, 'oyun/kit/zar-eli.webp')) && !fs.existsSync(path.join(masa, 'www/kit/zar-eli.webp')), 'zar eli yalnız tavla ailesine kurulur');
 bak(!fs.existsSync(path.join(tav, 'oyun/kit/ui.js')) && /BEKLİYOR/.test(r.cikti), 'tavla-ortak.json "haric" dosyası bekletilir');
 bak(vit[1] === '// HAPIS · vitrin', 'game/vitrin.js 2. satırı (oyunun adı) korunur', vit[1]);
 r = calis('"' + tav + '" --denetle'); bak(r.kod === 0, 'tavla kurulumu sonrası denetim temiz', r.cikti.slice(-300));

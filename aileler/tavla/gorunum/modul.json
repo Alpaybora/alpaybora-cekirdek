@@ -12,6 +12,10 @@
    "hedef": "{kit}/gorunum.js"
   },
   {
+   "kaynak": "zar-eli.webp",
+   "hedef": "{kit}/zar-eli.webp"
+  },
+  {
    "kaynak": "donem.js",
    "hedef": "{kit}/donem.js"
   },
