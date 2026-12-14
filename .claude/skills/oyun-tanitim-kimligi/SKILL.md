@@ -14,6 +14,7 @@ Kullanıcı kararı (12 Aralık 2026): her oyunun ekran görüntüleri, giriş a
 - Her oyun eğitimle başlar; tanıtımda eğitim ayrı bir kare olarak gösterilir.
 - Ortak dosyalar `Alpaybora/alpaybora-cekirdek`'ten gelir, oyun deposunda elle değiştirilmez. Tanıtım işi yalnız oyuna özel dosyalara dokunur: `oyun/game/game.css`, `oyun/game/game.js` (ad kartı), `docs/MAGAZA.md`, `docs/tanitim-plani.md`, `magaza-gorselleri/`, `tools/tanitim-gorsel.py`.
 - Bilişsel fayda iddiası yazılmaz ("zekânı geliştirir" gibi). Oyunun gerçekten yaptırdığı kararlar anlatılır. Oyunda açık olmayan özellik (ör. oyun tekrarı) yazılmaz.
+- **Düşünce derinliği** (kullanıcı, 14 Aralık 2026: "sadece bir tavla oyunu gibi algılanmasını engelle; çok daha derin, felsefi, stratejik ve zekâ içeren yazılar yaz"): her oyuna kuralından doğan tek bir düşünce verilir (ör. belirsizlik karşısında karar, beklemek de bir hamledir, yıkmadan kazanmak, şans kapıyı açar sen seçersin, önce kur sonra vur, önün hedef arkan tehdit, kovalayan da kovalanır). Açıklama bu düşünceyle açılır, kuralı ancak ikinci paragrafta anlatır; strateji bölümü seçeneklerin bedelini söyler; bir "yönetim / liderlik" bölümü oyunun kararını hayattaki bir ikileme bağlar. Mağaza adı "X Tavlası" yerine düşünceyi taşır ("Siper: Sabır ve Zamanlama"); "tavla" anahtar sözcüklerde kalır. Tanıtım kareleri de aynı düşünceyi taşır. Bilişsel fayda iddiası yasağı sürer.
 - Telifli ad, logo ve karakter yok. Çeviriler en son yapılır (TR + EN).
 
 ## Adımlar

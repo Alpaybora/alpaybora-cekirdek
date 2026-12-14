@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 30 (14 Aralık 2026) · Tanıtımda düşünce derinliği
+Kullanıcı: "bunları tanıtım yazıları vs yazarken sadece bir tavla oyunu gibi algılanmasını engelle. çok daha derin felsefi stratejik ve zekilik içeren yazılar yaz."
+- **`disiplin/TANITIM.md`** ve **`oyun-tanitim-kimligi`** becerisi: "Düşünce derinliği" kuralı eklendi (her oyuna kuralından doğan tek düşünce; açıklama düşünceyle açılır; mağaza adı düşünceyi taşır; bilişsel fayda iddiası yasağı sürer).
+- Uygulandığı oyunlar: Şimşek, Siper, Kaf Yolu, İki-Bir, Hollanda Tavlası, Rus Tavlası, Hornaskella (mağaza metinleri TR + EN, tanıtım kareleri, öne çıkan görsel). Aynı oyunlara ChatGPT simgeleri yerleşti.
+
 ## 29 (14 Aralık 2026) · Yedi tavla oyunu çekirdekte
 Kullanıcı (14 Aralık 2026): "Prototipler: Hornaskella, İki-Bir, Rus Tavlası, Şimşek, Siper, Hollanda Tavlası ve Kaf Yolu henüz prototip, onlarıda hazırla." Yedisi de oyun depolarında çekirdeğe taşındı ve mağaza ayarına getirildi.
 - **`oyunlar.json`**: Siper (nackgammon), Kaf Yolu (uzunnardi), İki-Bir (ikibir), Hollanda Tavlası (hollanda), Rus Tavlası (rustavlasi), Hornaskella (kovalama) `kurulum: cekirdek`, `ayar: tavla-ortak.json`, durum "mağaza hazırlığı". Toplu işler artık bunları da seçer (`--aile tavla`).
