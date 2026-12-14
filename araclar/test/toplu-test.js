@@ -37,7 +37,7 @@ bak(oku('oyun/icon.svg').includes('<title>Yeni &amp; Ad</title>'), 'ad: icon.svg
 bak(/app_name">Yeni &amp; Ad</.test(oku('android/app/src/main/res/values/strings.xml')) && /title_activity_main">Yeni &amp; Ad</.test(oku('android/app/src/main/res/values/strings.xml')), 'ad: Android strings.xml');
 bak(JSON.parse(oku('capacitor.config.json')).appName === 'Yeni & Ad', 'ad: capacitor.config.json');
 bak(oku('ios/App/App/Info.plist').includes('<string>Yeni &amp; Ad</string>'), 'ad: iOS Info.plist');
-bak(oku('oyun/game/game.js').includes("name: 'YENI & AD'") && oku('oyun/game/game.js').includes("ek: { ad: 'Yeni & Ad'"), 'ad: GAME.name ve ek.ad');
+bak(oku('oyun/game/game.js').includes("name: 'YENİ & AD'") && oku('oyun/game/game.js').includes("ek: { ad: 'Yeni & Ad'"), 'ad: GAME.name (Türkçe büyük harf) ve ek.ad');
 bak(oku('oyun/game/game.js').includes("kurallar: Eski'de"), 'ad: kural metnindeki oyun türü adına dokunmaz');
 bak(JSON.parse(oku('oyun.json')).ad === 'Yeni & Ad', 'ad: oyun.json');
 bak(/zaten/.test(T.adYaz(d, g, false).not), 'ad: ikinci çalıştırmada değişiklik yok');
