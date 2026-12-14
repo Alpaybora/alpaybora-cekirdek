@@ -44,6 +44,13 @@
     { id: 'trictrac', ad: 'Marki', paket: 'com.alpaybora.trictrac', ikon: '⚄', renk: '#1e4d3c', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 8 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
     { id: 'jacquet', ad: 'Peyk', paket: 'com.alpaybora.jacquet', ikon: '★', renk: '#1f5d49', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 8 Aralık 2026: geliştirmede; yayına yaklaşınca gizli kalkar
     { id: 'tabula', ad: 'Taht', paket: 'com.alpaybora.tabula', ikon: '⚃', renk: '#4a2a5e', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 12 Aralık 2026: mağaza hazırlığında; yayına yaklaşınca gizli kalkar
+    { id: 'hypergammon', ad: 'Şimşek', paket: 'com.alpaybora.hypergammon', ikon: '⚡', renk: '#1d2a44', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
+    { id: 'nackgammon', ad: 'Siper', paket: 'com.alpaybora.nackgammon', ikon: '⚀', renk: '#3a3f2a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
+    { id: 'uzunnardi', ad: 'Kaf Yolu', paket: 'com.alpaybora.uzunnardi', ikon: '⚁', renk: '#5a3a1e', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
+    { id: 'ikibir', ad: 'İki-Bir', paket: 'com.alpaybora.ikibir', ikon: '⚂', renk: '#2e4a3a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
+    { id: 'hollanda', ad: 'Hollanda Tavlası', paket: 'com.alpaybora.hollanda', ikon: '⚃', renk: '#1e3a5a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
+    { id: 'rustavlasi', ad: 'Rus Tavlası', paket: 'com.alpaybora.rustavlasi', ikon: '⚄', renk: '#4a1e2a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
+    { id: 'kovalama', ad: 'Hornaskella', paket: 'com.alpaybora.kovalama', ikon: '⚅', renk: '#2a3a4a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 14 Aralık 2026: yayın hazırlığına alındı; yayına yaklaşınca gizli kalkar
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -104,7 +111,7 @@
   T['sr-ME'] = T.cnr;
   const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo',
     'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo', 'd_komikan', 'b_komikan',
-    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade', 'd_trictrac', 'b_trictrac', 'd_jacquet', 'b_jacquet', 'd_tabula', 'b_tabula'];
+    'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade', 'd_trictrac', 'b_trictrac', 'd_jacquet', 'b_jacquet', 'd_tabula', 'b_tabula', 'd_hypergammon', 'b_hypergammon', 'd_nackgammon', 'b_nackgammon', 'd_uzunnardi', 'b_uzunnardi', 'd_ikibir', 'b_ikibir', 'd_hollanda', 'b_hollanda', 'd_rustavlasi', 'b_rustavlasi', 'd_kovalama', 'b_kovalama'];
   // Son 10 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
@@ -145,6 +152,14 @@
   // d_tabula, b_tabula (12 Aralık 2026): yalnız tr ve en; öteki diller İngilizceye düşer.
   T.tr.push('Taht · tavlanın Bizans’taki atası (Tabula)', 'Üç zarla oynanan kadim tavla. Tahta boş başlar, iki taraf aynı yoldan koşar; arkadan gelen öndekini kırar. Rakibin İmparator Zenon.');
   T.en.push('Taht · tabula, the Byzantine ancestor of backgammon', 'The ancient game of tables, played with three dice. The board starts empty and both sides race down the same track; whoever comes from behind hits the checker in front.');
+  // 14 Aralık 2026: yayın hazırlığına alınan yedi tavla oyunu (d_/b_); yalnız tr ve en, öteki diller İngilizceye düşer.
+  T.tr.push('Şimşek · üç pullu tavla (Hypergammon)', "Klasik kurallar, yalnız üç pul. Oyun birkaç dakika sürer; her zar, her hamle sonucu değiştirir. Rakibin Yıldırım Ağa."); T.en.push("Şimşek · three-checker backgammon (hypergammon)", "Classic rules with only three checkers. A game lasts minutes; every roll and every move changes the outcome.");
+  T.tr.push('Siper · dört geri pullu tavla (Nackgammon)', "Klasik tavla, ama arkada dört pulla: oyun uzar, siper kazmak ve beklemek önem kazanır."); T.en.push("Siper · backgammon with four back checkers (nackgammon)", "Classic backgammon with four back checkers: longer games where holding and timing matter.");
+  T.tr.push('Kaf Yolu · uzun nardi', "Kırma yok. Bütün pullar tek köşeden çıkar, aynı yönde yürür; tek pul bile haneyi kapatır."); T.en.push("Kaf Yolu · long nardy", "No hitting. All checkers start from one corner and move the same way; a single checker blocks a point.");
+  T.tr.push('İki-Bir · Acey-Deucey tavlası', "Boş tahta, istediğin an pul sok. 1-2 gelirse seçtiğin çifti de oynarsın."); T.en.push("İki-Bir · acey-deucey", "An empty board; enter checkers whenever you like. Roll a 1-2 and you also play any double you choose.");
+  T.tr.push('Hollanda Tavlası · bütün pullar dışarıdan girer', "Pullar tahtaya dışarıdan girer; hepsi girmeden kimse kırılmaz."); T.en.push("Dutch Backgammon · all checkers enter from off the board", "Checkers enter from off the board; no hitting until all of yours are in.");
+  T.tr.push('Rus Tavlası · aynı yönde yarış', "İki taraf aynı yönde yürür, pullar dışarıdan girer; kırma vardır."); T.en.push("Russian Backgammon · a race in the same direction", "Both sides move the same way and enter from off the board; hitting is allowed.");
+  T.tr.push('Hornaskella · İzlanda kovalamaca tavlası', "Kızları kovalama: rakibin pullarını kovala, kırmaya çalış."); T.en.push("Hornaskella · the Icelandic chasing game", "Chase your opponent’s checkers and try to hit them.");
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';

@@ -121,8 +121,8 @@
    "ad": "Şimşek",
    "oyun_turu": "Hypergammon (üç pullu tavla)",
    "aile": "tavla",
-   "durum": "prototip (16 Kasım 2026 kit'i; çekirdeğe taşınmadı)",
-   "kurulum": "prototip",
+   "durum": "mağaza hazırlığı",
+   "kurulum": "cekirdek",
    "depo": "github.com/Alpaybora/Hypergammon",
    "klasor": "hypergammon"
   },

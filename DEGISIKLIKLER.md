@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 28 (14 Aralık 2026) · Yedi tavla oyunu yayın hazırlığına alındı
+Kullanıcı: "Prototipler: Hornaskella, İki-Bir, Rus Tavlası, Şimşek, Siper, Hollanda Tavlası ve Kaf Yolu henüz prototip, onlarıda hazırla."
+- **Oyun Ağı kataloğu** (`ag`): yedi oyun `gizli: true` satırıyla eklendi (hypergammon, nackgammon, uzunnardi, ikibir, hollanda, rustavlasi, kovalama; paketler `com.alpaybora.<id>`), tanıtım satırları TR + EN. `ag_yerel.py` aynı liste.
+- **`oyunlar.json`**: Şimşek (hypergammon) `kurulum: cekirdek`, durum "mağaza hazırlığı" (Limuzin Tavla'nın klasik motorundan türetildi). Ötekiler sırayla taşınınca güncellenir.
+
 ## 27 (14 Aralık 2026) · Açılış duman sınaması
 Kullanıcı: "kalan işleri tamamla ve tüm tavla oyunlarını yayına hazırlığını kontrol et." Denetimde Taht'ın hiç açılmadığı görüldü (13 Aralık ad işi: tanıtım turunun ilk kartı `window.GAME` kurulmadan `GAME.name` okuyordu). Node sınamaları, çeviri denetimi, yayın, uyum ve yerli denetimleri temizdi; hiçbiri sayfayı açmıyor. Oyun deposunda düzeltildi (Taht `d2a2f1f`).
 - **`araclar/acilis-sina.py`** (yeni): oyunu yerel sunucuda gerçek tarayıcıda (Playwright, Chromium) dik ve yatık açar, açılış sahnesini geçer; sayfa hatası, konsol hatası ya da kurulmayan `window.GAME` varsa 1 ile çıkar. Ağ istekleri hata sayılmaz. Hatalı sürümde 6 hata buldu, düzeltilmiş sürümde temiz.

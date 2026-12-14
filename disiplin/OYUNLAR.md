@@ -15,7 +15,7 @@ Tek yer. Yeni oyun açılınca satır eklenir; durum değişince güncellenir. M
 | kovalama | Hornaskella (oyun türü: Kızları Kovalama) | tavla | prototip; depo boş, taşıma planı proje belgesi oyunlar/kizlari-kovalama.md | Alpaybora/hornaskella | öneri `com.alpaybora.kovalama` | yok |
 | ikibir | İki-Bir (Acey-Deucey) | tavla | prototip (15 Kas 2026, tek sayfa) | Alpaybora/ikibir | — | yok |
 | rustavlasi | Rus Tavlası | tavla | prototip (eski kit) | Alpaybora/Rus-Tavlasi | — | eski prototip kit'i |
-| hypergammon | Şimşek (öneri; oyun türü: Hypergammon) | tavla | prototip (eski kit) | Alpaybora/Hypergammon | — | eski prototip kit'i |
+| hypergammon | Şimşek (öneri; oyun türü: Hypergammon) | tavla | mağaza hazırlığı (14 Ara 2026; Limuzin Tavla'nın klasik motorundan türetildi, üç pul; açılış "Fırtına masası", rakip Yıldırım Ağa) | Alpaybora/Hypergammon | — | eski prototip kit'i |
 | nackgammon | Siper (öneri; oyun türü: Nackgammon) | tavla | prototip (eski kit) | Alpaybora/Nackgammon | — | eski prototip kit'i |
 | hollanda | Hollanda Tavlası | tavla | prototip (eski kit) | Alpaybora/Hollanda-Tavlasi | — | eski prototip kit'i |
 | uzunnardi | Kaf Yolu (oyun türü: Uzun Nardi) | tavla | prototip (tek sayfa) | Alpaybora/Uzun-Nardi | — | yok |
