@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 31 (14 Aralık 2026) · Ağız bütün tavla oyunlarında
+Kullanıcı: "kalanları tamamlayalım" → "Ağız seslerini yay". Limuzin'deki deneme ortak dosyaya taşındı.
+- **`aileler/tavla/gorunum/dosyalar/agiz.js`** (yeni, `{kit}/agiz.js`): ağız tablosu (Yok, Kibar bedava; Arkadaş, Ev, Kahvehane, Sokak 40 inci), söz havuzu, anlatıcı olayı → ağız olayı eşlemesi, ağız başına hız ve ton. Sözler bütün tavla türlerine uyacak biçimde yazıldı ("toplayamadın" gibi toplamalı oyuna özgü sözler genelleştirildi). `window.AGIZ`.
+- **`gorunum.css`**: ağız rafının baş harf biçimi (`.agzv`).
+- Oyunların `game.js`'ine aynı kancalar kuruldu (çarşıda Sesler rafı, Dinle, tek maçlık hediye, maç başı hatırlatma, olayı yaşayan tarafın konuşması, maç sonu); `index.html` `kit/agiz.js`'i `game.js`'ten önce yükler. Kırması olmayan oyunlarda (Gulbaha, Hapis, Marki, Peyk) iki kişilik oyunda kırma ve oyun sonu sözü yoktur; yapay zekâya karşı maçta ağız bütün olaylarda konuşur.
+- Çevrimiçi maçta ağzı odayı kuranın belirlemesi sunucu değişikliği ister (`G.agiz` sunucudan gelmeli); o zamana dek her oyuncu kendi seçtiği ağzı duyar.
+
 ## 30 (14 Aralık 2026) · Tanıtımda düşünce derinliği
 Kullanıcı: "bunları tanıtım yazıları vs yazarken sadece bir tavla oyunu gibi algılanmasını engelle. çok daha derin felsefi stratejik ve zekilik içeren yazılar yaz."
 - **`disiplin/TANITIM.md`** ve **`oyun-tanitim-kimligi`** becerisi: "Düşünce derinliği" kuralı eklendi (her oyuna kuralından doğan tek düşünce; açıklama düşünceyle açılır; mağaza adı düşünceyi taşır; bilişsel fayda iddiası yasağı sürer).

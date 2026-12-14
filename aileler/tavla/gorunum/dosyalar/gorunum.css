@@ -284,3 +284,5 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
 @media (max-width:340px){
   .ladder:has(.step:nth-child(6)) .step b i{width:4px;height:4px}
 }
+
+.agzv b{font:800 20px/1 var(--display,system-ui)}   /* ağız rafı: baş harf (kit/agiz.js, 14 Aralık 2026) */
