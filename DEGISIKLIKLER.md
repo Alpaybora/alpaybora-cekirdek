@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 35 (14 Aralık 2026) · Kuşatma tahtası
+- **`game/img/tahta/kusatma.webp`** (+ `_k`): Hapis'in imza tahtası (ChatGPT tasarımı, iki denemeden ikincisi; birincisinde haneler yarım hane kaymıştı). Görsel 1496 x 1051 geldi, 1,35 orana getirildi; haneler, orta çubuk ve oluklar CGEO'ya oturuyor (sağ alt çeyrekte uçlar birkaç piksel sağda). `katalog.json`: `kusatma3`, `tahta_kusatma`.
+- `varliklar/tavla/tahta-tasarim/`: Gül Bahçesi'nin ikinci vitrin görseli.
+
 ## 34 (14 Aralık 2026) · Gül Bahçesi tahtası
 Kullanıcı: "prompt ver. kod yok. tasarım istiyorum" → ChatGPT tasarım istemleriyle (`varliklar/tavla/3B-TAHTA-TASARIM-ISTEMLERI.md`) ilk tahta geldi.
 - **`game/img/tahta/gulbahce.webp`** (+ `_k`): Gulbaha'nın imza tahtası. Ortak hane geometrisinde (CGEO) 24 hane, orta çubuk ve oluklar birebir; `katalog.json`'a `gulbahce3` ve `tahta_gulbahce` eklendi.

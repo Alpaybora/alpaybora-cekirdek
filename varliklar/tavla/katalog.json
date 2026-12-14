@@ -6245,6 +6245,70 @@
     "os": 14,
     "mid": 697
    }
+  },
+  "kusatma3": {
+   "name": "✦ Kuşatma",
+   "desc": "Mazgallı kızıl gül ağacı sur çerçeve, köşelerde burçlar, perçinli demir kafes orta çubuk, yakut ve fildişi haneler, gece laciverti kadife. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/kusatma.webp",
+   "thumb": "game/img/tahta/kusatma_k.webp",
+   "vars": {
+    "--frame": "#5a1a14",
+    "--frame-hi": "#b0a090",
+    "--frame-lo": "#120806",
+    "--field": "#0f1a3a",
+    "--recess": "#0a1228",
+    "--pt-a": "#c8202e",
+    "--pt-a-lo": "#7a1018",
+    "--pt-a-hi": "#f05060",
+    "--pt-b": "#e9e0cc",
+    "--pt-b-lo": "#9c917b",
+    "--pt-b-hi": "#fffaf0",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
   }
  },
  "aks": {
@@ -13297,6 +13361,18 @@
    "give": {
     "set": [
      "gulbahce3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_kusatma",
+   "name": "✦ Kuşatma",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "kusatma3"
     ]
    },
    "shelf": "tas"
