@@ -189,12 +189,13 @@
     "duzen",
     "renk-tas",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
    "kurulum": "cekirdek",
-   "durum": "geliştirmede"
+   "durum": "mağaza hazırlığı"
   },
   {
    "id": "bizingo",

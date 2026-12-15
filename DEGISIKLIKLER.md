@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 39 (15 Aralık 2026) · Yayın araçları masa oyunlarında
+Kullanıcı: "izkapanı yayına hazır hale getir. çekirdeği kullan". Yayın denetimi ve reklam kurulumu yalnız tavla ailesinde vardı (`aileler/tavla/gorunum`); İzkapan ikinci aile olduğu için iki oyun kuralıyla çekirdeğe taşındı.
+- **Yeni modül `yayin`** (`cekirdek/yayin/`): `tools/yayin-denetle.js` ve `tools/reklam-kur.js` artık burada durur (tek kaynak). Tavla ailesi aynı dosyaları kendi `gorunum` modülüyle almaya devam eder (modül aynı kaynağa bakar; tavla oyunlarında değişen bir şey yok). Masa oyunları `masalar.json` içinde `"yayin": true` ile ister.
+- **`yayin-denetle.js`**: web klasörü artık sabit `oyun/` değil: oyunun ayarındaki `yollar.web` (masa oyununda ör. `"."`), mağaza sürümü ayrı bir derleme klasöründe hazırlanıyorsa `yayin.derleme` (İzkapan: `tools/www.py --yayin` → `www/`). Derleme klasörü yoksa ne yapılacağını söyler (`yayin.derlemeKomutu`). Oyuna özel ek (`tools/yayin-ek.js`) `WEB` ve `W()` da alır. `STORE` boşken çökmez.
+- **`reklam-kur.js`**: `config.js` yolunu `yollar.web`'den alır; mağaza kimlikleri `STORE` boşsa `STORE_YAYIN`'dan okunur (masa oyunlarında geliştirme sürümü `STORE: null` taşır).
+- Sınama: `yayin-test.js` üç yeni adım (masa düzeni: derleme klasörünü okuma, klasör yokken yönlendirme, kökteki config.js'e reklam yazma); `npm test` temiz.
+- Kurulduğu yer: İzkapan.
+
 ## 38 (15 Aralık 2026) · Çevrimiçi maç ve ücretli maç sohbeti
 Kullanıcı: "multiplayer da konuşma ve mesajlaşma olsun. bu hizmet mağazada ücretli olsun"; kademeler "a düşük ücret c orta seviye ücret b yüksek ücretle"; barındırma "Render, Railway, Fly"; "ok .yap". İlk oyun Gulbaha.
 - **Sunucu · `sunucu/mac.js`**: çevrimiçi maç artık sunucuda. Sunucu hakemdir: kuralı oyunun kendi `logic.js` dosyası işletir (`sunucu/kurallar/gulbaha.js`, uyarlayıcı `sunucu/oyunlar.js`). Zarı sunucu atar; istemciye giden durumda tohum `0`, zar sayıları `state.m.z` ile gelir. Hızlı eşleşme (puanlı, Elo), oda kodu (puansız), hamle süresi (dolunca tur rastgele yasal hamlelerle oynanır, üçüncüde kayıp), kopan oyuncuya 60 sn, çekilme, rövanş (koltuk değişir), tepki iletisi.

@@ -1,0 +1,14 @@
+{
+ "ad": "yayin",
+ "aciklama": "Yayın araçları (çekirdek 39): tools/yayin-denetle.js (mağaza sürümü denetimi; oyuna özel ekler tools/yayin-ek.js) ve tools/reklam-kur.js (AdMob kimliklerini oyuna yazar). Tek kaynak burasıdır; tavla ailesi aynı dosyaları kendi gorunum modülüyle alır, masa oyunları bu modülü ister (\"yayin\": true). Web klasörü oyunun ayarındaki yollar.web (yoksa oyun/); mağaza derlemesi ayrı klasörde hazırlanıyorsa yayin.derleme (ör. www).",
+ "dosyalar": [
+  {
+   "kaynak": "yayin-denetle.js",
+   "hedef": "{araclar}/yayin-denetle.js"
+  },
+  {
+   "kaynak": "reklam-kur.js",
+   "hedef": "{araclar}/reklam-kur.js"
+  }
+ ]
+}

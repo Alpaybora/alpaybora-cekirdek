@@ -60,3 +60,4 @@ Kullanıcı kararı (12 Aralık 2026): her oyunun ekran görüntüleri, giriş a
 | Viking Tavlası | Saga | liderlik, mürettebatı yönetmek | sol altta bronz, aşağıdan yükselir |
 | Trictrac | Salon | puan ekonomisi, yatırım kararı | ortada italik, tüy kalemle yazılır |
 | Jacquet | Kafile | öncülük, yolu açmak | emaye tabela iner |
+| İzkapan | Miras | ortak kaynağı yönetmek, bıraktığın konumun bedeli | altta altın, iz çizgisi soldan sağa çizilir |
