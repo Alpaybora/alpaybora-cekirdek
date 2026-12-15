@@ -104,6 +104,7 @@ Yapılmayacak: <yazı, logo, gerçek marka, devlet/din simgesi, kopya görsel yo
 - [ ] Hak sahipliği beyanı (5.2.1); künye Alpaybora
 - [ ] Ödüller Apple 3.2.2(vi) ile uyumlu (başka uygulama karşılığı ödül yok)
 - [ ] Kardeş oyunlar kataloğuna kayıt; `OYUNLAR.md` durum "yayında"
+- [ ] Mağazaya çıkınca: çekirdekte katalogda "yayında" işareti ve kardeş oyun görevleri havuza; `SURUM` artar; `kur.js --hepsi ..` ile yayındaki öteki oyunlar güncellenir (bütün oyunların yayını beklenmez; `ILK-GENEL-GUNCELLEME.md`)
 
 ## 6 · Kural belgesi şablonu (`docs/<oyun>.md`)
 

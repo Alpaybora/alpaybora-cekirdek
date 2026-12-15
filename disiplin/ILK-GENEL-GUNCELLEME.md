@@ -1,10 +1,13 @@
-# İlk genel güncelleme: sıra (bütün tavla oyunları yayına girince)
+# Genel güncelleme sırası: kardeş oyun işleri (oyunlar yayına girdikçe)
 
-Bu dosya, **15 tavla oyununun hepsi mağazaya çıktıktan sonra** bütün oyunlara birlikte gidecek ilk ortak güncellemenin iş sırasıdır. Buradaki işler o güne kadar oyunlara kurulmaz; tasarımı ve sırası şimdiden yazılır. Gün gelince sıra yukarıdan aşağı işlenir; her madde bitince `DEGISIKLIKLER.md`'ye ve bu dosyadaki "Durum"a yazılır.
+Bu dosya, kardeş oyunları birbirine bağlayan ortak işlerin sırasıdır. Sıra yukarıdan aşağı işlenir; her madde bitince `DEGISIKLIKLER.md`'ye ve bu dosyadaki "Durum"a yazılır.
 
-**Başlama kapısı:** `OYUNLAR.md`'de 15 tavla oyununun durumu "yayında". Biri eksikse güncelleme başlamaz. Bekleyen oyun önce yayına girer.
+**Şart (kullanıcı, 15 Aralık 2026: "15 tavla oyununun hepsi mağazada olmak zorunda değil. yayına giren oyunu çekirdekten diğer oyunları güncelleyerek ekleriz. sen çekirdeğe bu şartı koy"):**
+- Bütün oyunların yayına girmesi beklenmez. İş, yayında en az iki oyun olunca başlayabilir.
+- Kardeş oyun olarak yalnız **yayına girmiş** oyunlar gösterilir: oyun `oyunlar.json` / Oyun Ağı kataloğunda o platformda satışta işaretli olmalı (`alpaybora-network.js` `satista`: iOS'ta `yayin.ios` ve App Store kimliği, Android'de `yayin.android`). Yayında olmayan oyunun görevi hiçbir oyunda görünmez.
+- **Her yeni yayında:** oyun mağazaya çıkınca çekirdekte kataloğa "yayında" yazılır, görevleri havuza eklenir, `SURUM` artar. Sonra `kur.js --hepsi ..` ile yayındaki bütün oyunlar güncellenir; yeni oyun öteki oyunların Fırsat alanında görünmeye başlar. Bu her yayında tekrarlanan sabit adımdır (`YOL-HARITASI.md` Aşama 6 sonrası).
 
-**Dağıtım:** her madde önce çekirdekte yapılır, `SURUM` artar, sınamalar geçer. Sonra `node araclar/kur.js --hepsi ..` ile bütün oyunlara kurulur, her oyunda `npm test` ve `npm run yayin` temiz olmalıdır. Gönderim kullanıcı onayından sonra yapılır. Yayındaki her oyun ayrı sürüm numarası ve sürüm notuyla gider.
+**Dağıtım:** her madde ve her yeni yayın önce çekirdekte yapılır, `SURUM` artar, sınamalar geçer. Sonra `node araclar/kur.js --hepsi ..` ile bütün oyunlara kurulur, her oyunda `npm test` ve `npm run yayin` temiz olmalıdır. Gönderim kullanıcı onayından sonra yapılır. Yayındaki her oyun ayrı sürüm numarası ve sürüm notuyla gider.
 
 ## Sıra
 
@@ -26,13 +29,13 @@ Kullanıcı (15 Aralık 2026): "fırsat bölümünde kardeş oyunlardan görevle
 3. **Fırsat alanında:** `alpaybora-network.js` `firsat()` kardeş oyunların açık görevlerini döndürür (kurulu olanlar önce, mağazada olanlar "indir" bağlantısıyla). `agVitrin` ve `agKart` bunları ödülsüz satırlar olarak gösterir. Satır kardeş oyunu açar (Oyun Ağı geçişi, `kesfetAc`). Hangi görevin yapıldığı oyunlar arası geçiş kaydından ya da sunucudan okunur ve ✓ ile işaretlenir; ✓ ödül değildir.
 4. **Metin:** "Kardeş oyunlarda görevler" başlığı. Ödül yazısı yalnız görevin kendi oyununda görünür. TR + EN, öteki diller en son.
 5. **Ölçüm:** `ag_gorev_goster`, `ag_gorev_ac`, `ag_gorev_bitti` (oyun, görev).
-6. **Sınama:** çekirdek `npm test` (havuz şeması, her tavla oyununda en az üç görev, metinlerin İngilizcesi). Tarayıcıda: bir oyunda Fırsat'ta görev satırı görünür, kardeş oyunda görev biter, ödül orada verilir, ilk oyunda ✓ olur ve ödül verilmez.
-7. **Kurulum:** `kur.js --hepsi ..`, 15 oyunda sınamalar ve yayın denetimi; mağaza sürüm notu ("Kardeş oyunlarda görevler").
+6. **Sınama:** çekirdek `npm test` (havuz şeması, her tavla oyununda en az üç görev, metinlerin İngilizcesi, yayında olmayan oyunun görevinin hiçbir yerde görünmemesi). Tarayıcıda: bir oyunda Fırsat'ta görev satırı görünür, kardeş oyunda görev biter, ödül orada verilir, ilk oyunda ✓ olur ve ödül verilmez.
+7. **Kurulum:** `kur.js --hepsi ..`, bütün oyunlarda sınamalar ve yayın denetimi; yayındaki oyunlar için mağaza sürüm notu ("Kardeş oyunlarda görevler"). Sonraki her yayında yukarıdaki "Her yeni yayında" adımı.
 
-**Durum:** Sırada. Başlama kapısı açık değil (yayında olmayan tavla oyunları var).
+**Durum:** Sırada. Yayında en az iki oyun olunca başlanabilir.
 
 ## Durum özeti
 
 | Sıra | İş | Durum |
 |---|---|---|
-| 1 | Fırsat bölümünde kardeş oyun görevleri | Sırada, kapı bekleniyor |
+| 1 | Fırsat bölümünde kardeş oyun görevleri | Sırada; yayındaki oyunlarla başlar, her yeni yayında genişler |

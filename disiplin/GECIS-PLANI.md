@@ -65,7 +65,7 @@ Kullanıcının 12 maddelik listesi fazlara şöyle bağlanır. Sıra: **A → B
 | C · Tavla aile motoru | 8 pul, taş, zar seçimi (tekli ve takım, oyuncu ve rakip için ayrı zar, 3B modeller, seçim maçta hemen görünür) · 9 24° görünüm, kasa kalınlığı, pul gövdesi, temas gölgesi, özgün renk, WebGL yoksa yedek görünüm · 7 onaylı tahta koleksiyonu (24 hane, pul ve toplama alanı görselin ölçüsüne bağlı) · 10 isteğe bağlı el ile zar atma (Profil ayarı, varsayılan kapalı, tercih saklanır, gösterilen sayı gerçek zar sonucundan) | Faz 3 | B; madde 7 için onaylı katalog (yılbaşı tahtasının çıktığı), madde 10 için ALPGAMMON paketi kullanıcıdan gelir |
 | D · Sunucu | 2 ortak hesap, tek oyuncu adı ve avatar, ad tekliği, ayrılmış adlar · ortak inci (oyunlar arası) · 6 çevrimiçi düğmesi (Yeni oyun yanında), hızlı eşleşme, oda kodu, maç sonu arkadaş kaydı, davet, arkadaş odasında rakip çekilirse kalana bir kez akçe | yeni | Sunucu (barındırma kararı kullanıcıda) |
 
-**Bütün tavla oyunları yayına girince:** ilk ortak güncellemenin sırası `ILK-GENEL-GUNCELLEME.md`'dedir (1: Fırsat'ta kardeş oyun görevleri).
+**Kardeş oyun işleri:** sırası `ILK-GENEL-GUNCELLEME.md`'dedir (1: Fırsat'ta kardeş oyun görevleri). Bütün oyunlar beklenmez; yalnız yayındaki oyunlar görünür, her yeni yayında çekirdekten öteki oyunlar güncellenir.
 
 **Madde 4 (kardeş oyun ödülü) değişti:** başka oyunda maç ya da görev bitirmeye bağlı ödül verilmez (App Store 3.2.2(vi)). Yerine: her oyunun ilk maç ve görev ödülleri, nereden gelirse gelsin bütün yeni oyunculara verilir; inci ortak olduğu için kardeş oyunda kazanılan inci öteki oyunlarda da görünür (D'den sonra). Akçe ve seviye oyuna özeldir.
 
