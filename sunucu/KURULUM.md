@@ -95,10 +95,13 @@ Kullanıcı kararı (15 Aralık 2026): maç içi konuşma ve yazışma mağazada
 | Kademe | Ürün | Örnek fiyat | Oda (arkadaş) maçı | Hızlı eşleşme (tanımadığın rakip) |
 |---|---|---|---|---|
 | Bronz | `sohbet_bronz` | ₺29,99 / ay | yazı + ses | yok |
-| Gümüş | `sohbet_gumus` | ₺59,99 / ay | yazı + ses | yazı |
-| Altın | `sohbet_altin` | ₺99,99 / ay | yazı + ses | yazı + ses |
+| Gümüş | `sohbet_gumus` | ₺59,99 / ay | yazı + ses | yazı (rakip kabul ederse) |
+| Altın | `sohbet_altin` | ₺99,99 / ay | yazı + ses | yazı + ses (rakip kabul ederse) |
 
-- Yazmak için gönderenin kademesi yeter; sesli görüşmede iki tarafın kademesi de o maça izin vermelidir (değilse arayana "rakibin kademesi izin vermiyor" döner).
+- **Kulüp şartı** (kullanıcı, 15 Aralık 2026): kademe yalnız Kulüp üyeliği sürerken geçerlidir; uygulama da kademeyi yalnız Kulüp üyesine satar.
+- **Tanımadığın rakip yalnız rastgele** (hızlı eşleşme) gelir. Arkadaş listesinden biri doğrudan davet edilebilir (`davet`, `davet-yanit`; yalnız karşılıklı arkadaşa, oyunu açıkken, 1 dakika). Arkadaş maçı oda maçı sayılır.
+- **Rastgele maçta karşılıklı kabul:** yazışma ancak iki taraf da kabul edince açılır (`mistek`); reddedilen istek aynı maçta yinelenmez. Sesli görüşme çaldır / kabul et ile açılır.
+- Yazmak için gönderenin kademesi yeter (kabul eden okur); sesli görüşmede iki tarafın kademesi de o maça izin vermelidir (değilse arayana "rakibin kademesi izin vermiyor" döner).
 - Kademe mağaza makbuzundan bu sunucuda yazılır (`dogrulama.js`, `V.katman`); Kulüp üyeliğinden ayrı tutulur. Ürün kimliği önekli gelebilir (`com.alpaybora.gulbaha.sohbet_altin`): sondaki ad kademeyi verir.
 - **App Store Connect:** Kulüp grubundan ayrı yeni bir abonelik grubu ("Maç sohbeti"), içinde üç ürün; grup içi sıra Altın > Gümüş > Bronz (yükseltme ve düşürme Apple'ca yönetilir).
 - **Google Play:** üç abonelik ürünü (her biri aylık bir temel plan) ya da tek abonelik ve üç temel plan. Oyun ürün kimliğini istediği için üç ayrı ürün daha basittir.

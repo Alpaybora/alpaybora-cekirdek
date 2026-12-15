@@ -556,6 +556,7 @@
       + '<div class="fld"><label for="nName">' + tx('Takma adın') + '</label><input id="nName" class="sel" maxlength="16" autocomplete="nickname" value="' + esc(N.name) + '"></div>'
       + '<div class="fld"><button class="btn pri" data-act="net-hizli" type="button" data-focus>' + tx('Hızlı eşleşme') + '</button></div>'
       + '<div class="fld"><button class="btn" data-act="net-oda" type="button">' + tx('Arkadaşınla oyna: oda kur') + '</button></div>'
+      + (Kit.ek && Kit.ek.davetHtml ? Kit.ek.davetHtml() : '')   // arkadaş listesinden davet (ek.js)
       + '<div class="fld"><label for="nCode">' + tx('Arkadaşının oda kodu') + '</label><div class="netrow"><input id="nCode" class="sel" maxlength="5" autocapitalize="characters" autocomplete="off"><button class="btn" data-act="net-katil" type="button">' + tx('Katıl') + '</button></div></div>'
       + '<p class="note">' + tx('Hızlı eşleşme puanlıdır; odalı oyun puanı etkilemez. Çevrimiçi oyun akçe kazandırmaz ve seviyelerini etkilemez.') + (N.rating ? ' ' + tx('Çevrimiçi puanın: {0}.', N.rating) : '') + '</p>'
       + '<div class="foot"><button class="btn" data-act="kapat" type="button">' + tx('Vazgeç') + '</button></div>', 'cevrimici', { back: backToResult() });

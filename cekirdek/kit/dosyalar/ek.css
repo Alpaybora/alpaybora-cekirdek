@@ -57,10 +57,11 @@ button.vipban:active{transform:translateY(1px)}
 /* Oyuncu adı alanı (Yeni oyun). Kural Gulbaha oyun dosyasındaydı; alan çekirdekte çizildiği için kural da çekirdeğe alındı (masalar 3). */
 .adin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--ink,#222)}
 /* Maç sohbeti (çekirdek 38): çevrimiçi maçta rakiple yazışma ve ses. Tahtayı kapatmayan yüzer pencere. */
-.msbtn{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:55;width:52px;height:52px;border-radius:50%;border:0;background:#1f2a24;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+/* Pencereler (.ov, z-index 30) sohbet düğmesini ve penceresini örter. */
+.msbtn{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:28;width:52px;height:52px;border-radius:50%;border:0;background:#1f2a24;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 .msbtn[hidden],.mspanel[hidden]{display:none}
 .msbtn .msnew{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c0392b;color:#fff;font:700 12px/20px system-ui,sans-serif}
-.mspanel{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:56;width:min(360px,calc(100vw - 20px));max-height:min(62vh,520px);display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:var(--panel,#fff);color:var(--ink,#1a1a1a);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.mspanel{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:29;width:min(360px,calc(100vw - 20px));max-height:min(62vh,520px);display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:var(--panel,#fff);color:var(--ink,#1a1a1a);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .mspanel .mshead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mspanel .mshead b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mspanel .msses{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px}

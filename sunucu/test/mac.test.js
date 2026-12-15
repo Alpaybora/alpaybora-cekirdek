@@ -33,10 +33,11 @@ function ortam(rndDeger = 0.9) {
     if (kod) ag.ileti(b, { t: 'social', code: kod, friends: [], blocked: [] });
     return b;
   };
-  const kademe = (b, urun) => { depo.v.katman[b.pidim] = { anahtar: 'a:' + b.kod, urun, bitis: saat + 30 * GUN }; };
+  const kulup = b => { depo.v.haklar[b.pidim] = { anahtar: 'k:' + b.kod, bitis: saat + 30 * GUN }; };
+  const kademe = (b, urun, kulupsuz) => { depo.v.katman[b.pidim] = { anahtar: 'a:' + b.kod, urun, bitis: saat + 30 * GUN }; if (!kulupsuz) kulup(b); };
   const son = (b, t) => { for (let i = b.gelen.length - 1; i >= 0; i--) if (!t || b.gelen[i].t === t) return b.gelen[i]; return null; };
   const hepsi = (b, t) => b.gelen.filter(m => m.t === t);
-  return { depo, ag, oyuncu, kademe, son, hepsi, ilerle, simdi: () => saat };
+  return { depo, ag, oyuncu, kademe, kulup, son, hepsi, ilerle, simdi: () => saat };
 }
 function eslestir(E, a, b) {
   E.ag.ileti(a, { t: 'queue' }); assert.strictEqual(E.son(a).t, 'queued');
@@ -166,6 +167,12 @@ test('maç içi yazışma: kademe, süzgeç, engel, şikayet', () => {
   E.kademe(a, 'sohbet_bronz');
   E.ag.ileti(a, { t: 'mchat', x: 'merhaba' }); assert.strictEqual(E.son(a, 'error').code, 'katman');   // Bronz yalnız oda maçında
   E.kademe(a, 'sohbet_gumus');
+  // rastgele maçta yazışma iki tarafın kabulüyle açılır
+  E.ag.ileti(a, { t: 'mchat', x: 'selam' }); assert.strictEqual(E.son(a, 'error').code, 'onay');
+  E.ag.ileti(a, { t: 'mistek', k: 'yazi' });
+  assert.strictEqual(E.son(a, 'mistek').durum, 'bekliyor'); assert.strictEqual(E.son(b, 'mistek').durum, 'istek');
+  E.ag.ileti(b, { t: 'mistek', k: 'yazi' });   // kabul (b'nin kademesi yok: okur ama yazamaz)
+  assert.strictEqual(E.son(a, 'mistek').durum, 'acik'); assert.strictEqual(E.son(b, 'mistek').durum, 'acik');
   E.ag.ileti(a, { t: 'mchat', x: 'iyi oyunlar www.ornek.com' });
   assert.strictEqual(E.son(b, 'mchat'), null);
   E.ag.ileti(a, { t: 'mchat', x: 'iyi oyunlar' });
@@ -237,4 +244,41 @@ test('anlık not olayları: gerçek adlar, gizli ve ayrılmış adlar duyurulmaz
   const h = { gelen: [], gonder: m => h.gelen.push(m), kapat() {} };
   E.ag.ileti(h, { t: 'hello', v: 1, game: 'gulbaha', pid: 'f0000000-0000-4000-8000-000000000000' });
   for (const ad of ['Alpay Bora', 'N3slihan', 'Boran Semi', 'Süleyman']) { h.gelen = []; E.ag.ileti(h, { t: 'name', name: ad }); assert.strictEqual(E.son(h, 'error').code, 'ad', ad); }
+});
+
+test('kademe Kulüp üyeliği olmadan geçmez', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB');
+  E.kademe(a, 'sohbet_altin', true);   // Kulüp yok
+  E.ag.ileti(a, { t: 'create' }); E.ag.ileti(b, { t: 'join', code: E.son(a, 'room').code });
+  assert.strictEqual(E.son(a, 'start').game.sohbet.katman, 0);
+  E.ag.ileti(a, { t: 'mchat', x: 'selam' }); assert.strictEqual(E.son(a, 'error').code, 'katman');
+  E.kulup(a);
+  E.ag.ileti(a, { t: 'mchat', x: 'selam' }); assert.strictEqual(E.son(b, 'mchat').x, 'selam');   // arkadaş (oda) maçında onay gerekmez
+});
+
+test('rastgele maçta yazışma isteği reddedilirse aynı maçta yinelenmez', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB');
+  E.kademe(a, 'sohbet_gumus'); eslestir(E, a, b);
+  E.ag.ileti(a, { t: 'mistek', k: 'yazi' }); E.ag.ileti(b, { t: 'mistek', k: 'yazi', red: true });
+  assert.strictEqual(E.son(a, 'mistek').durum, 'red');
+  E.ag.ileti(a, { t: 'mistek', k: 'yazi' }); assert.strictEqual(E.son(a, 'error').code, 'onay');
+  E.ag.ileti(a, { t: 'mchat', x: 'selam' }); assert.strictEqual(E.son(b, 'mchat'), null);
+});
+
+test('arkadaş daveti: yalnız karşılıklı arkadaşa; kabul edilince puansız arkadaş maçı başlar', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB'), c = E.oyuncu('c', 'CCCCCCCC');
+  E.ag.ileti(a, { t: 'davet', to: 'BBBBBBBB' }); assert.strictEqual(E.son(a, 'error').code, 'engel');   // henüz arkadaş değiller
+  E.ag.ileti(a, { t: 'social', code: 'AAAAAAAA', friends: ['BBBBBBBB'], blocked: [] });
+  E.ag.ileti(b, { t: 'social', code: 'BBBBBBBB', friends: ['AAAAAAAA'], blocked: [] });
+  E.ag.ileti(a, { t: 'davet', to: 'BBBBBBBB' });
+  assert.deepStrictEqual(E.son(b, 'davet'), { t: 'davet', from: 'AAAAAAAA', ad: 'Ali' });
+  E.ag.ileti(c, { t: 'davet-yanit', from: 'AAAAAAAA', ok: true }); assert.strictEqual(E.son(c, 'error').code, 'davetyok');   // başkası kabul edemez
+  E.ag.ileti(b, { t: 'davet-yanit', from: 'AAAAAAAA', ok: true });
+  const M = E.ag.mac.maclar.get(a.pidim); assert.ok(M && M.oda && !M.rated); assert.strictEqual(E.ag.mac.maclar.get(b.pidim), M);
+  // reddedilen davet
+  const d = E.oyuncu('d', 'DDDDDDDD');
+  E.ag.ileti(c, { t: 'social', code: 'CCCCCCCC', friends: ['DDDDDDDD'], blocked: [] });
+  E.ag.ileti(d, { t: 'social', code: 'DDDDDDDD', friends: ['CCCCCCCC'], blocked: [] });
+  E.ag.ileti(c, { t: 'davet', to: 'DDDDDDDD' }); E.ag.ileti(d, { t: 'davet-yanit', from: 'CCCCCCCC', ok: false });
+  assert.strictEqual(E.son(c, 'davet-ret').t, 'davet-ret'); assert.strictEqual(E.ag.mac.maclar.get(c.pidim), undefined);
 });

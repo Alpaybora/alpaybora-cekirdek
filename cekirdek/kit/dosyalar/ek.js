@@ -372,15 +372,15 @@
   // Satışa yalnız çevrimiçi maç açıkken çıkar (Kit.net.mac: sunucu adresi var ve config.js MAC kapalı değil).
   const SOH = { sohbet_bronz: 1, sohbet_gumus: 2, sohbet_altin: 3 };
   const sohId = () => { const s = rec().sohbet; return s && s.until > Kit.now() ? s.id : ''; };
-  const sohK = () => SOH[sohId()] || 0;
+  const sohK = () => (isSub() ? SOH[sohId()] || 0 : 0);   // kullanıcı, 15 Aralık 2026: "ses ve mesaj satın alabilmek için aylık klüp üyesi olman gerek"
   const sohIzin = (k, oda) => ({ yazi: k >= 1 && (oda || k >= 2), ses: k >= 1 && (oda || k >= 3) });
   const SOHP = [
-    { id: 'sohbet_bronz', sub: true, grup: 'sohbet', days: 30, name: tx('Maç sohbeti · Bronz'), desc: tx('Oda koduyla açtığın arkadaş maçlarında rakibinle yazışma ve sesli görüşme. Her ay yenilenir.'), price: tx('{0} / ay', '₺29,99'), owned: () => sohId() === 'sohbet_bronz' },
-    { id: 'sohbet_gumus', sub: true, grup: 'sohbet', days: 30, name: tx('Maç sohbeti · Gümüş'), desc: tx('Bütün çevrimiçi maçlarda rakibinle yazışma; arkadaş maçlarında sesli görüşme. Her ay yenilenir.'), price: tx('{0} / ay', '₺59,99'), owned: () => sohId() === 'sohbet_gumus' },
-    { id: 'sohbet_altin', sub: true, grup: 'sohbet', days: 30, name: tx('Maç sohbeti · Altın'), desc: tx('Bütün çevrimiçi maçlarda, tanımadığın rakiple de yazışma ve sesli görüşme. Her ay yenilenir.'), price: tx('{0} / ay', '₺99,99'), owned: () => sohId() === 'sohbet_altin' }];
+    { id: 'sohbet_bronz', sub: true, grup: 'sohbet', days: 30, name: tx('Maç sohbeti · Bronz'), desc: tx('Arkadaş maçlarında rakibinle yazışma ve sesli görüşme. Kulüp üyeliği gerekir. Her ay yenilenir.'), price: tx('{0} / ay', '₺29,99'), owned: () => sohId() === 'sohbet_bronz' },
+    { id: 'sohbet_gumus', sub: true, grup: 'sohbet', days: 30, name: tx('Maç sohbeti · Gümüş'), desc: tx('Arkadaş maçlarında yazışma ve sesli görüşme; rastgele rakiple, o da kabul ederse yazışma. Kulüp üyeliği gerekir. Her ay yenilenir.'), price: tx('{0} / ay', '₺59,99'), owned: () => sohId() === 'sohbet_gumus' },
+    { id: 'sohbet_altin', sub: true, grup: 'sohbet', days: 30, name: tx('Maç sohbeti · Altın'), desc: tx('Bütün maçlarda yazışma ve sesli görüşme; rastgele rakiple, o da kabul ederse. Kulüp üyeliği gerekir. Her ay yenilenir.'), price: tx('{0} / ay', '₺99,99'), owned: () => sohId() === 'sohbet_altin' }];
   X.sohbetUrunleri = () => (Kit.net && Kit.net.mac ? SOHP : []);
   X.sohbetKatman = sohK;
-  const MS = { on: false, oda: false, acik: false, L: [], yeni: 0, sus: false, ses: { pc: null, stream: null, remote: null, state: '', muted: false, ice: [], timer: 0 } };
+  const MS = { on: false, oda: false, acik: false, L: [], yeni: 0, sus: false, yazi: '', ses: { pc: null, stream: null, remote: null, state: '', muted: false, ice: [], timer: 0 } };
   if (Kit.cfg.DEV_TOOLS) window.__gbMS = MS;   // yalnız sınama için
   const msGorunur = () => { const G = Kit.shell && Kit.shell.G; return MS.on && !!G && G.mode === 'online'; };
   const dugmeGizli = () => !msGorunur() || MS.acik || !!(Kit.dlg && Kit.dlg.kind);   // pencere açıkken (maç sonu, çarşı) düğme onu örtmesin
@@ -404,12 +404,23 @@
     p.innerHTML = '<div class="mshead"><b>' + tx('{0} ile sohbet', rakip) + '</b><button class="btn sm" data-ms="kapa" type="button" aria-label="' + tx('Kapat') + '">✕</button></div>'
       + '<div class="msses">' + sesSat + '<audio id="gbMsAudio" autoplay></audio></div>'
       + '<div class="chat mslist" id="msList" aria-live="polite">' + (liste || '<p class="note">' + (MS.sus ? tx('Rakibin mesajlarını gizledin.') : tx('Henüz mesaj yok. Selam ver, iyi oyunlar dile.')) + '</p>') + '</div>'
-      + (iz.yazi ? '<div class="chrow"><input id="msMsg" class="sel" maxlength="' + CHAT_LEN + '" autocomplete="off" aria-label="' + tx('Mesajın') + '"><button class="btn pri" data-ms="gonder" type="button">' + tx('Gönder') + '</button></div>'
-        : '<p class="note">' + (MS.oda ? tx('Yazmak için maç sohbeti aboneliği gerekir.') : tx('Tanımadığın rakiple yazışmak Gümüş ve Altın kademede açıktır.')) + ' <button class="lnk" data-ms="sat" type="button">' + tx('Kademeleri gör') + '</button></p>')
+      + msYaziAlani(iz)
       + '<div class="msfoot"><button class="lnk" data-ms="gizle" type="button">' + (MS.sus ? tx('Mesajlarını göster') : tx('Mesajlarını gizle')) + '</button> · <button class="lnk" data-ms="sikayet" type="button">' + tx('Şikayet et') + '</button></div>';
     if (S.remote) el('gbMsAudio').srcObject = S.remote;
     const box = el('msList'); if (box) box.scrollTop = box.scrollHeight;
     const inp = el('msMsg'); if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); msGonder(); } });
+  }
+  // Yazı alanı. Rastgele maçta yazışma iki tarafın kabulüyle açılır (MS.yazi: '' | bekliyor | istek | acik | red; sunucu: mistek).
+  function msYaziAlani(iz) {
+    const sat = ' <button class="lnk" data-ms="sat" type="button">' + tx('Kademeleri gör') + '</button>';
+    const kutu = '<div class="chrow"><input id="msMsg" class="sel" maxlength="' + CHAT_LEN + '" autocomplete="off" aria-label="' + tx('Mesajın') + '"><button class="btn pri" data-ms="gonder" type="button">' + tx('Gönder') + '</button></div>';
+    if (MS.oda) return iz.yazi ? kutu : '<p class="note">' + (isSub() ? tx('Yazmak için maç sohbeti aboneliği gerekir.') : tx('Maç sohbeti Kulüp üyelerine açıktır.')) + sat + '</p>';
+    if (MS.yazi === 'acik') return iz.yazi ? kutu : '<p class="note">' + tx('Rakibinin yazdıklarını okuyabilirsin; yazmak için Gümüş ya da Altın kademe gerekir.') + sat + '</p>';
+    if (MS.yazi === 'istek') return '<div class="msses"><span>' + tx('Rakibin seninle yazışmak istiyor.') + '</span><button class="btn sm pri" data-ms="yazi-kabul" type="button">' + tx('Kabul et') + '</button><button class="btn sm" data-ms="yazi-red" type="button">' + tx('Reddet') + '</button></div>';
+    if (MS.yazi === 'bekliyor') return '<p class="note">' + tx('İsteğin gönderildi; rakibinin kabul etmesi bekleniyor.') + '</p>';
+    if (MS.yazi === 'red') return '<p class="note">' + tx('Rakibin bu maçta yazışmak istemedi.') + '</p>';
+    return iz.yazi ? '<p class="note">' + tx('Rastgele eşleşmede yazışma iki taraf kabul edince açılır.') + '</p><button class="btn sm pri" data-ms="iste" type="button">' + tx('Yazışma iste') + '</button>'
+      : '<p class="note">' + (isSub() ? tx('Rastgele rakiple yazışmak Gümüş ve Altın kademede açıktır.') : tx('Maç sohbeti Kulüp üyelerine açıktır.')) + sat + '</p>';
   }
   // Kurallar ve yaş sorusu (arkadaş sohbetiyle aynı kayıt): kabul edilmeden yazışma ve ses açılmaz.
   function msKural(msg) {
@@ -433,10 +444,16 @@
   function msSat() {
     const K = sohK(), satir = (p, i) => '<div class="mskad' + (SOH[p.id] === K ? ' on' : '') + '"><b>' + p.name + '</b><span>' + p.desc + '</span>'
       + (SOH[p.id] === K ? '<em>' + tx('Seninki') + '</em>' : '<button class="btn sm' + (i === 2 ? ' pri' : '') + '" data-act="ms-al" data-val="' + p.id + '" type="button">' + p.price + '</button>') + '</div>';
+    const kulupP = E.cfg.products.find(x => x.id === 'kulup');
     Kit.openDlg('<h2 id="dlgT">' + tx('Maç sohbeti') + '</h2><p>' + tx('Çevrimiçi maçta rakibinle yazış, sesli konuş. Üç kademe vardır; dilediğin zaman değiştirip iptal edebilirsin.') + '</p>'
+      + (isSub() ? '' : '<div class="mskad on"><b>' + tx('Önce Kulüp üyeliği') + '</b><span>' + tx('Maç sohbeti Kulüp üyelerine satılır.') + '</span>'
+        + (kulupP ? '<button class="btn sm pri" data-act="ms-al" data-val="kulup" type="button">' + kulupP.price + '</button>' : '') + '</div>')
       + SOHP.map(satir).join('') + X.yasal() + '<div class="foot"><button class="btn" data-act="kapat" type="button" data-focus>' + tx('Kapat') + '</button></div>', 'mssat');
   }
-  Kit.on('ms-al', b => { const p = E.cfg.products.find(x => x.id === b.dataset.val); if (!p) return; E.purchase(p, ok => { if (ok) { Kit.toast(tx('{0} açıldı.', p.name), 3500); Kit.closeDlg(); msCiz(); } }); });
+  Kit.on('ms-al', b => { const p = E.cfg.products.find(x => x.id === b.dataset.val); if (!p) return; E.purchase(p, ok => { if (ok) { Kit.toast(tx('{0} açıldı.', p.name), 3500); if (p.grup === 'sohbet') Kit.closeDlg(); else msSat(); msCiz(); } }); });
+  // Maç sohbeti kademeleri yalnız Kulüp üyesine satılır (çarşıdan da olsa).
+  const satinAl0 = E.purchase;
+  E.purchase = function (p, done) { if (p && p.grup === 'sohbet' && !isSub()) { msSat(); if (done) done(false); return; } return satinAl0.apply(this, arguments); };
   function msGonder() {
     const inp = el('msMsg'); if (!inp) return;
     const x = clean((inp.value || '').trim().slice(0, CHAT_LEN)); if (!x) return;
@@ -484,6 +501,9 @@
     if (a === 'ac') { if (msKural()) return; MS.acik = true; MS.yeni = 0; msCiz(); const i = el('msMsg'); if (i) try { i.focus(); } catch (x) {} return; }
     if (a === 'kapa') { MS.acik = false; msCiz(); return; }
     if (a === 'gonder') return msGonder();
+    if (a === 'iste') { Kit.net.send({ t: 'mistek', k: 'yazi' }); return; }
+    if (a === 'yazi-kabul') { if (msKural()) return; Kit.net.send({ t: 'mistek', k: 'yazi' }); return; }
+    if (a === 'yazi-red') { Kit.net.send({ t: 'mistek', k: 'yazi', red: true }); MS.yazi = ''; msCiz(); return; }
     if (a === 'sat') return msSat();
     if (a === 'gizle') { MS.sus = !MS.sus; msCiz(); return; }
     if (a === 'sikayet') {
@@ -504,7 +524,14 @@
   });
   if (Kit.net && Kit.net.dinle) {
     const N = Kit.net;
-    N.dinle('start', g => { msSesBitir(false); MS.on = true; MS.oda = !!(g && g.oda); MS.L = []; MS.yeni = 0; MS.sus = false; MS.acik = false; msCiz(); });
+    N.dinle('start', g => { msSesBitir(false); MS.on = true; MS.oda = !!(g && g.oda); MS.L = []; MS.yeni = 0; MS.sus = false; MS.acik = false; MS.yazi = ''; msCiz(); });
+    N.dinle('mistek', m => {
+      if (!MS.on || !m || m.k !== 'yazi') return;
+      MS.yazi = m.durum === 'red' ? 'red' : m.durum || '';
+      if (m.durum === 'istek' && !MS.acik) { MS.yeni++; Kit.toast('💬 ' + tx('Rakibin seninle yazışmak istiyor.'), 3500); }
+      if (m.durum === 'acik') Kit.toast(tx('Yazışma açıldı.'), 2500);
+      msCiz();
+    });
     N.dinle('mchat', m => {
       if (!MS.on || !m || typeof m.x !== 'string') return;
       MS.L.push({ m: m.ben ? 1 : 0, x: m.x }); if (MS.L.length > CHAT_MAX) MS.L.shift();
@@ -576,6 +603,35 @@
     },
     goster: notGoster
   };
+
+  // ---------- Arkadaşını maça davet et (15 Aralık 2026; kullanıcı: "yabancıyla oynama random olmalı. ancak arkadaş listesinde olanları seçebilmeli") ----------
+  // Tanımadığın rakip yalnız hızlı (rastgele) eşleşmeyle gelir. Arkadaş listesinden biri seçilip doğrudan çağrılır; sunucu (sunucu/mac.js davet) yalnız
+  // karşılıklı arkadaşa ve bu oyunu açıkken iletir. Kabul edilince puansız arkadaş maçı başlar (oda maçı gibi).
+  const arkadasAd = code => { const f = friends().find(x => x.code === code); return f ? f.name : ''; };
+  X.davetHtml = () => (Kit.net && Kit.net.mac && friends().some(f => !blocked(f.code)) ? '<div class="fld"><button class="btn" data-act="net-davet" type="button">' + tx('Arkadaşını davet et') + '</button></div>' : '');
+  Kit.on('net-davet', () => {
+    const L = friends().filter(f => !blocked(f.code));
+    Kit.openDlg('<h2 id="dlgT">' + tx('Arkadaşını davet et') + '</h2><p class="note">' + tx('Davet, arkadaşın bu oyunu açıkken ona ulaşır ve bir dakika geçerlidir. Arkadaşının da seni listesine eklemiş olması gerekir.') + '</p>'
+      + L.map(f => '<div class="fld"><button class="btn" data-act="davet-git" data-val="' + esc(f.code) + '" type="button">' + esc(f.name || f.code) + '</button></div>').join('')
+      + '<div class="foot"><button class="btn" data-act="kapat" type="button">' + tx('Vazgeç') + '</button></div>', 'davet');
+  });
+  Kit.on('davet-git', b => { const c = b.dataset.val; online(() => Kit.net.send({ t: 'davet', to: c })); });
+  Kit.on('davet-iptal', () => { Kit.net.waiting = false; Kit.net.send({ t: 'davet-iptal' }); Kit.closeDlg(); });
+  if (Kit.net && Kit.net.dinle) {
+    const N = Kit.net;
+    N.dinle('davet-gitti', m => {
+      N.waiting = true;   // maç başlayınca pencere kendiliğinden kapanır (net.js 'start')
+      Kit.openDlg('<h2 id="dlgT">' + tx('Arkadaşını davet et') + '</h2><p aria-live="polite">' + tx('{0} davet edildi; yanıtı bekleniyor.', esc(arkadasAd(m.to) || m.to)) + '</p><div class="foot"><button class="btn" data-act="davet-iptal" type="button">' + tx('Vazgeç') + '</button></div>', 'davetbek');
+      setTimeout(() => { if (Kit.dlg.kind === 'davetbek') { N.waiting = false; N.send({ t: 'davet-iptal' }); Kit.closeDlg(); Kit.toast(tx('Arkadaşın yanıt vermedi.'), 3500); } }, 60000);
+    });
+    N.dinle('davet', m => {
+      if (!m || typeof m.from !== 'string' || blocked(m.from) || !arkadasAd(m.from)) { if (m && m.from) N.send({ t: 'davet-yanit', from: m.from, ok: false }); return; }
+      Kit.sfx('good');
+      Kit.confirm(tx('Maç daveti'), tx('{0} seni bir maça çağırıyor.', esc(arkadasAd(m.from))), tx('Kabul et'), ok => N.send({ t: 'davet-yanit', from: m.from, ok: !!ok }));
+    });
+    N.dinle('davet-ret', () => { N.waiting = false; if (Kit.dlg.kind === 'davetbek') Kit.closeDlg(); Kit.toast(tx('Arkadaşın daveti kabul etmedi.'), 3500); });
+    N.dinle('davet-iptal', () => Kit.toast(tx('Davet geri alındı.'), 3000));
+  }
 
   // ---------- Arkadaşa hediye: gönderen inciyle öder, alıcıya özel bir kod üretilir (kullanıcı, 19 Kasım 2026) ----------
   // Kod alıcının arkadaş koduna bağlıdır: başkası kullanamaz, aynı kod bir cihazda bir kez kullanılır. Sunucu varsa kod doğrudan iletilir ({ t: 'gift', to, code }).
@@ -688,6 +744,6 @@
     if (!Kit.net) return;
     Kit.net.on('chat', onChat); Kit.net.on('rtc', onRtc); Kit.net.on('gift', onGift);
     Kit.net.on('kod', () => { rec().fcode = ''; myCode(); online(); });   // arkadaş kodu başka oyuncuda çıktı (çok seyrek): yeni kod
-    if (netOn() && isSub() && E.p.kmax >= FR_LEVEL()) online();   // üye, uygulama açıkken mesaj ve arama alır
+    if (netOn() && ((isSub() && E.p.kmax >= FR_LEVEL()) || (Kit.net.mac && friends().length))) online();   // üye mesaj ve arama alır; arkadaşı olan maç davetini alır (15 Aralık 2026)
   };
 })();
