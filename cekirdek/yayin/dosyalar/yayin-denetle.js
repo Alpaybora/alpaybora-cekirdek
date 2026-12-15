@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ortak yayın denetimi (çekirdek 18, 20: alpaybora-cekirdek/aileler/tavla). Oyunda elle düzenlenmez; kur.js ile gelir.
+// Ortak yayın denetimi (çekirdek 18, 20, 40: alpaybora-cekirdek/cekirdek/yayin; tavla ve masa aileleri). Oyunda elle düzenlenmez; kur.js ile gelir.
 // Mağaza sürümünde olması gereken ayarları, kimlikleri, sürümleri, belgeleri ve mağaza metinlerini sınar. Kullanım: npm run yayin
 // Oyuna özel ek sınamalar tools/yayin-ek.js içinde durur: module.exports = ({ bak, uyar, oku, var: varMi, C, KOK, KIMLIK }) => { ... }
 // Çıkış: kod tarafında HATA varsa 1. "BEKLİYOR" satırları sahibin işidir (hesap, kimlik, imza); çıkışı bozmaz.
@@ -7,7 +7,6 @@
 const fs = require('fs'), path = require('path'), KOK = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const varMi = p => fs.existsSync(path.join(KOK, p));
 const oku = p => fs.readFileSync(path.join(KOK, p), 'utf8');
-const window = {}; new Function('window', oku('oyun/config.js'))(window); const C = window.GAMECFG;
 let hata = 0, bekleyen = 0;
 const bak = (kosul, ad, ek) => { console.log((kosul ? '  tamam    ' : '  HATA     ') + ad + (ek ? ' · ' + ek : '')); if (!kosul) hata++; return kosul; };
 const uyar = (kosul, ad, ek) => { console.log((kosul ? '  tamam    ' : '  BEKLİYOR ') + ad + (ek ? ' · ' + ek : '')); if (!kosul) bekleyen++; return kosul; };
@@ -15,14 +14,19 @@ const DENEME_ADMOB = /ca-app-pub-3940256099942544/;
 
 const cap = JSON.parse(oku('capacitor.config.json'));
 const KIMLIK = cap.appId;
-const id = C.id;
 // Yayından önce verilmiş ve artık değişmeyen adlar için oyunun ayar dosyasında "yayin" alanı (çekirdek 20):
 // { "iosKimlik": "<App Store'daki paket kimliği>", "giris": "<giris-*.js dosyasının adı>" }. Örnek: Gulbaha (iOS com.gulbaha.gulbaha, kayıt anahtarı gulbahar).
 const AYAR = ['oyun.json', 'tavla-ortak.json', 'masalar.json'].filter(varMi).map(f => { try { return JSON.parse(oku(f)); } catch (e) { return {}; } })[0] || {};
 const Y = AYAR.yayin || {};
+// Web klasörü (çekirdek 40): tavla oyunlarında oyun/. Masa oyunlarında yollar.web (ör. "." kökte); mağaza sürümü ayrı bir
+// derleme klasöründe hazırlanıyorsa (İzkapan: tools/www.py --yayin → www/) yayin.derleme o klasördür ve denetim onu okur.
+const WEB = (Y.derleme || (AYAR.yollar || {}).web || 'oyun').replace(/\/+$/, '') || '.';
+const W = p => (WEB === '.' ? '' : WEB + '/') + p;
+if (!varMi(W('config.js'))) { console.log('  HATA     ' + W('config.js') + ' yok' + (Y.derleme ? ' · önce mağaza derlemesini hazırla (' + (Y.derlemeKomutu || 'derleme klasörü') + ')' : '')); process.exit(1); }
+const window = {}; new Function('window', oku(W('config.js')))(window); const C = window.GAMECFG, id = C.id;
 const IOS_KIMLIK = Y.iosKimlik || KIMLIK, GIRIS = Y.giris || id;
 
-console.log('Ayarlar (oyun/config.js) · ' + id);
+console.log('Ayarlar (' + W('config.js') + ') · ' + id);
 bak(!!id && /^[a-z0-9]+$/.test(id), 'oyun kimliği', id);
 bak(C.DEV_TOOLS === false, 'DEV_TOOLS kapalı');
 bak(C.DENEME_ALIM === false, 'DENEME_ALIM kapalı (yoksa her şey bedava alınır)');
@@ -32,17 +36,17 @@ bak(C.STORE && C.STORE.test === false, 'STORE.test kapalı');
 bak(C.YASAL && /^https:\/\//.test(C.YASAL.gizlilik || ''), 'gizlilik politikası adresi dolu', C.YASAL && C.YASAL.gizlilik);
 bak(C.SERVER === '' || /^wss:\/\//.test(C.SERVER || ''), 'sunucu adresi boş ya da wss://', C.SERVER || 'boş: sohbet ve makbuz doğrulaması kapalı');
 bak(C.MAC === false || !!C.SERVER, 'çevrimiçi maç yalnız sunucu varken açık');
-const U = Object.entries(C.STORE.products || {});
+const U = Object.entries((C.STORE || {}).products || {});
 bak(U.length > 0 && U.every(([k, v]) => v === KIMLIK + '.' + k), 'ürün kimlikleri ' + KIMLIK + '.<ad> biçiminde', U.length + ' ürün');
 bak(new Set(U.map(u => u[1])).size === U.length, 'ürün kimlikleri tekil');
-bak(!!C.STORE.products.reklamsiz, '"Reklamsız oyun" ürünü listede (reklam çalışmadan oyunda görünmez)');
+bak(!!((C.STORE || {}).products || {}).reklamsiz, '"Reklamsız oyun" ürünü listede (reklam çalışmadan oyunda görünmez)');
 
 console.log('Reklam kuşağı (kullanıcı kararı 12 Aralık 2026: "reklam barı kalsın")');
 const plist = varMi('ios/App/App/Info.plist') ? oku('ios/App/App/Info.plist') : '';
 const manifest = varMi('android/app/src/main/AndroidManifest.xml') ? oku('android/app/src/main/AndroidManifest.xml') : '';
 const gad = (plist.match(/<key>GADApplicationIdentifier<\/key>\s*<string>([^<]*)<\/string>/) || [])[1] || '';
 const andApp = (manifest.match(/gms\.ads\.APPLICATION_ID"\s+android:value="([^"]*)"/) || [])[1] || '';
-const ads = C.STORE.ads, gercek = x => !!(x && (x.banner || x.rewarded) && !DENEME_ADMOB.test(JSON.stringify(x)));
+const ads = (C.STORE || {}).ads, gercek = x => !!(x && (x.banner || x.rewarded) && !DENEME_ADMOB.test(JSON.stringify(x)));
 bak(!!gad && !!andApp, 'AdMob uygulama kimliği alanları projelerde var (Info.plist, AndroidManifest)');
 bak(/NSUserTrackingUsageDescription/.test(plist), 'iOS izleme izni açıklaması (ATT)');
 bak(/SKAdNetworkItems/.test(plist), 'iOS SKAdNetwork listesi');
@@ -73,16 +77,16 @@ const ios = (pbx.match(/IPHONEOS_DEPLOYMENT_TARGET = ([\d.]+);/) || [])[1];
 bak(!!ios, 'iOS en düşük sürüm tanımlı', ios);
 
 console.log('İçerik');
-const html = oku('oyun/index.html'), oyun = oku('oyun/game/game.js');
+const html = oku(W('index.html')), oyun = oku(W('game/game.js'));
 const baslik = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
 bak(!!baslik.trim(), 'sayfa başlığı', baslik);
-const giris = varMi('oyun/game/giris-' + GIRIS + '.js') ? oku('oyun/game/giris-' + GIRIS + '.js') : '';
-bak(!!giris, 'oyuna özel açılış sahnesi', 'oyun/game/giris-' + GIRIS + '.js');
-bak(!/Aparial/i.test(oyun + html + oku('oyun/config.js') + giris), 'künye: oyunda yalnız Alpaybora');
+const giris = varMi(W('game/giris-' + GIRIS + '.js')) ? oku(W('game/giris-' + GIRIS + '.js')) : '';
+bak(!!giris, 'oyuna özel açılış sahnesi', W('game/giris-' + GIRIS + '.js'));
+bak(!/Aparial/i.test(oyun + html + oku(W('config.js')) + giris), 'künye: oyunda yalnız Alpaybora');
 bak(/Geliştirici/.test(oyun + giris) && /Alpaybora/.test(oyun + giris), 'açılışta "Geliştirici Alpaybora"');
 const say = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? (['tools', 'tests', 'lang'].includes(e.name) ? 0 : say(path.join(d, e.name))) : 1), 0);
-const n = say(path.join(KOK, 'oyun')); bak(n <= 512, 'yayın dosya sayısı 512 sınırında', n + ' dosya');
-['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi('oyun/' + f), 'simge ' + f));
+const n = say(path.join(KOK, WEB)); bak(n <= 512, 'yayın dosya sayısı 512 sınırında', n + ' dosya');
+['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));
 bak(varMi('ios/App/App/PrivacyInfo.xcprivacy'), 'iOS gizlilik bildirimi (PrivacyInfo.xcprivacy)');
 bak(varMi('TELIF.md'), 'hak sahipliği belgesi (TELIF.md)');
 ['docs/yayin.md', 'docs/MAGAZA.md', 'docs/urunler.csv'].forEach(f => bak(varMi(f), 'belge ' + f));
@@ -106,7 +110,7 @@ if (varMi('docs/MAGAZA.md')) {
 
 if (varMi('tools/yayin-ek.js')) {
   console.log('Oyuna özel (tools/yayin-ek.js)');
-  require(path.join(KOK, 'tools/yayin-ek.js'))({ bak, uyar, oku, var: varMi, C, KOK, KIMLIK });
+  require(path.join(KOK, 'tools/yayin-ek.js'))({ bak, uyar, oku, var: varMi, C, KOK, KIMLIK, WEB, W });
 }
 
 console.log(hata ? '\n' + hata + ' HATA: mağaza sürümüne hazır değil.'

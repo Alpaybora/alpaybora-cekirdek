@@ -3,7 +3,7 @@
 // yayin-denetle.js mağaza ayarındaki örnek oyunu temiz bulur, bozuk ayarı yakalar.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
-const KAYNAK = path.join(__dirname, '../../aileler/tavla/gorunum/dosyalar');
+const KAYNAK = path.join(__dirname, '../../cekirdek/yayin/dosyalar');
 let hata = 0; const ok = (k, ad) => { console.log((k ? 'tamam  ' : 'HATA   ') + ad); if (!k) hata++; };
 
 function ornek() {
@@ -104,5 +104,20 @@ r = kos(d, 'yayin-denetle.js');
 ok(r.status === 1 && /HATA\s+Android mikrofon izni/.test(r.stdout), 'denetim: mikrofon izni yoksa hata');
 
 fs.rmSync(d, { recursive: true, force: true });
+
+// Masa oyunu düzeni (çekirdek 40): web kökte (yollar.web "."), mağaza sürümü ayrı derleme klasöründe (yayin.derleme)
+const m = ornek();
+fs.renameSync(path.join(m, 'oyun'), path.join(m, 'www'));
+fs.writeFileSync(path.join(m, 'masalar.json'), JSON.stringify({ oyun: 'ornek', yollar: { kit: 'kit', oyun: 'game', web: '.', araclar: 'tools' }, yayin: { derleme: 'www', derlemeKomutu: 'npm run www -- --yayin' } }));
+r = kos(m, 'yayin-denetle.js');
+ok(/Ayarlar \(www\/config\.js\)/.test(r.stdout) && /tamam\s+oyuna özel açılış sahnesi · www\/game\/giris-ornek\.js/.test(r.stdout), 'masa: denetim derleme klasörünü (www) okur');
+fs.renameSync(path.join(m, 'www'), path.join(m, 'web'));
+r = kos(m, 'yayin-denetle.js');
+ok(r.status === 1 && /www\/config\.js yok · önce mağaza derlemesini hazırla \(npm run www -- --yayin\)/.test(r.stdout), 'masa: derleme klasörü yoksa ne yapılacağını söyler');
+fs.renameSync(path.join(m, 'web', 'config.js'), path.join(m, 'config.js'));
+r = kos(m, 'reklam-kur.js', ...GECERLI);
+const wm = {}; new Function('window', fs.readFileSync(path.join(m, 'config.js'), 'utf8'))(wm);
+ok(r.status === 0 && wm.GAMECFG.STORE.ads.ios.banner === `ca-app-pub-${P}/3333333333`, 'masa: reklam-kur kökteki config.js\'e yazar (yollar.web ".")');
+fs.rmSync(m, { recursive: true, force: true });
 console.log(hata ? hata + ' HATA' : 'Yayın araçları sınaması temiz.');
 process.exit(hata ? 1 : 0);
