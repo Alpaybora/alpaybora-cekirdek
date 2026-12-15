@@ -3,6 +3,7 @@
  "oyunlar": [
   {
    "id": "gulbaha",
+   "kayit": "gulbahar",
    "ad": "Gulbaha",
    "aile": "tavla",
    "durum": "yayında (App Store)",

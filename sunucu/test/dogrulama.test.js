@@ -1,6 +1,6 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert');
-const { yeniDogrulama, uyeMi } = require('../dogrulama');
+const { yeniDogrulama, uyeMi, katmanBul } = require('../dogrulama');
 const { Depo } = require('../depo');
 const { GeciciHata } = require('../magaza');
 
@@ -97,4 +97,14 @@ test('Google Play: abonelik süresi ve Kulüp hakkı', async () => {
   const r = await dogrula('hapis', play(fis));
   assert.strictEqual(r.govde.data.collection[0].isExpired, false);
   assert.ok(uyeMi(depo, PID, SIMDI));
+});
+
+test('Maç sohbeti kademesi Kulüpten ayrı tutulur; ürün kimliği önekli gelse de tanınır', async () => {
+  const kulup = { transactionId: '9', originalTransactionId: '5', productId: 'com.alpaybora.hapis.kulup', bundleId: 'com.alpaybora.hapis', type: 'Auto-Renewable Subscription', expiresDate: SIMDI + 10 * GUN };
+  const soh = { transactionId: '19', originalTransactionId: '15', productId: 'com.alpaybora.hapis.sohbet_gumus', bundleId: 'com.alpaybora.hapis', type: 'Auto-Renewable Subscription', expiresDate: SIMDI + 20 * GUN };
+  const { dogrula, depo } = kur({ apple: appleSahte([kulup, soh], [{ durum: 1, islem: kulup }, { durum: 1, islem: soh }]) });
+  await dogrula('hapis', ios('9'));
+  assert.ok(uyeMi(depo, PID, SIMDI));
+  assert.strictEqual(katmanBul(depo, PID, SIMDI), 2);
+  assert.strictEqual(katmanBul(depo, PID, SIMDI + 21 * GUN), 0);
 });

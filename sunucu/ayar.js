@@ -9,10 +9,13 @@ const oku = f => (f ? fs.readFileSync(f, 'utf8') : '');
 function ayarYukle(env = process.env) {
   // Oyunlar: çekirdeğin oyunlar.json kaydı. Paket kimliği varsayılan com.alpaybora.<id>; farklıysa PAKETLER=oyun:paket,...
   const kayit = path.resolve(env.OYUNLAR || path.join(__dirname, '..', 'oyunlar.json'));
-  const ids = (JSON.parse(fs.readFileSync(kayit, 'utf8')).oyunlar || []).map(o => o.id);
+  const L = JSON.parse(fs.readFileSync(kayit, 'utf8')).oyunlar || [], ids = L.map(o => o.id);
+  // Oyunun cihazdaki kimliği (config.js id) kayıttakinden farklıysa (Gulbaha: 'gulbahar') "kayit" alanında yazar; sunucu ikisini de tanır.
+  const takma = {}; for (const o of L) if (o.kayit && o.kayit !== o.id) takma[o.kayit] = o.id;
   const paket = esle(env.PAKETLER), appleNo = esle(env.APPLE_UYGULAMA_NO);
   const oyunlar = {};
   for (const id of ids) oyunlar[id] = { paket: paket[id] || 'com.alpaybora.' + id, appleNo: appleNo[id] ? Number(appleNo[id]) : 0 };
+  for (const [k, id] of Object.entries(takma)) oyunlar[k] = oyunlar[id];
   const apple = env.APPLE_ISSUER_ID && env.APPLE_KEY_ID && env.APPLE_KEY_P8 && env.APPLE_ROOT_CA ? {
     issuer: env.APPLE_ISSUER_ID, keyId: env.APPLE_KEY_ID, p8: oku(env.APPLE_KEY_P8),
     kokler: liste(env.APPLE_ROOT_CA).map(f => fs.readFileSync(f)),

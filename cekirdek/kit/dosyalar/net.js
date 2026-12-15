@@ -17,7 +17,7 @@
     // Sohbet ve sesli görüşme (sunucu/sohbet.js)
     uye: tx('Kulüp üyeliğin sunucuda doğrulanamadı. Satın alımları geri yükleyip tekrar dene.'), engel: tx('Bu kişiye şu an mesaj gönderilemiyor. İkinizin de birbirini arkadaş listesine eklemiş olması gerekir.'),
     icerik: tx('Mesaj gönderilmedi: bağlantı, telefon numarası, e-posta ve uygunsuz söz paylaşılamaz.'), hiz: tx('Çok hızlı yazıyorsun. Biraz bekleyip tekrar dene.'),
-    susturuldu: tx('Sohbetin şikayetler incelenene kadar kapatıldı.'), aliciuye: tx('Arkadaşının Kulüp üyeliği şu an sürmüyor; mesaj iletilemedi.'), ad: tx('Bu ad kullanılamıyor. Başka bir ad seç.'), yasak: tx('Kurallar çiğnendiği için sohbetin kapatıldı.'), kapali: tx('Çevrimiçi maç bu sürümde kapalı.') };
+    susturuldu: tx('Sohbetin şikayetler incelenene kadar kapatıldı.'), katman: tx('Maç sohbeti aboneliğin bu maçta yazışmaya ya da sesli görüşmeye yetmiyor.'), kapali: tx('Bu oyunda çevrimiçi maç henüz açık değil.'), aliciuye: tx('Arkadaşının Kulüp üyeliği şu an sürmüyor; mesaj iletilemedi.'), ad: tx('Bu ad kullanılamıyor. Başka bir ad seç.'), yasak: tx('Kurallar çiğnendiği için sohbetin kapatıldı.'), kapali: tx('Çevrimiçi maç bu sürümde kapalı.') };
   const uuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16));
   // Kimlik cihazda üretilir; sunucunun verdiği anahtarı bilmeyen başkasının kimliğini kullanamaz.
   (function () { const v = Kit.store.get('ag', null); if (v && typeof v.pid === 'string') { N.pid = v.pid; N.token = v.token || ''; N.name = v.name || ''; } if (!N.pid) N.pid = uuid(); })();
@@ -25,7 +25,10 @@
   N.send = m => { if (N.ws && N.ws.readyState === 1) N.ws.send(JSON.stringify(m)); };
   // Oyun, sunucu iletilerini dinler: Kit.net.on('start', game => ...), 'state', 'over', 'opp', 'rematch', 'wait', 'down'.
   N.on = (type, fn) => { N.handlers[type] = fn; };
-  const emit = (type, m) => { const f = N.handlers[type]; if (f) f(m); };
+  // Ek dinleyici (çekirdek 38): oyunun dinleyicisini değiştirmeden çekirdeğin kendi katmanları da aynı iletiyi alır (ek.js: maç sohbeti).
+  N.ek = {};
+  N.dinle = (type, fn) => { (N.ek[type] = N.ek[type] || []).push(fn); };
+  const emit = (type, m) => { const f = N.handlers[type]; if (f) f(m); (N.ek[type] || []).forEach(g => { try { g(m); } catch (e) {} }); };
 
   N.open = function (after) {
     N.after = after || null;

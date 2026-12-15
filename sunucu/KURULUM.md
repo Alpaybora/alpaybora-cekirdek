@@ -1,15 +1,17 @@
 # Alpaybora sunucusu: kurulum
 
-Bu sunucu iki iş yapar:
+Bu sunucu üç iş yapar:
 
 1. **Satın alma doğrulaması.** Uygulama her alımda makbuzu `POST /dogrula?oyun=<id>` adresine yollar. Sunucu App Store ya da Google Play'e sorar; ürün ancak doğrulanınca oyuncuya verilir. Kulüp aboneliği burada oyuncu kimliğine yazılır.
 2. **Arkadaşlar arası sohbet ve sesli görüşme buluşturması** (`wss://<adres>/ag`). Kurallar: yalnız birbirini ekleyen arkadaşlar, gönderen Kulüp üyesi, süzgeç, hız sınırı, şikayet, engelleme, kayıt silme. Ses iki cihaz arasında doğrudan akar; sunucu yalnız tarafları buluşturur.
 
-Çevrimiçi maç bu sunucuda yoktur. Oyunların `config.js` dosyasında `MAC: false` kalır; maç ve izleme düğmeleri görünmez.
+3. **Çevrimiçi maç ve maç sohbeti** (aynı `wss://<adres>/ag`; `mac.js`, çekirdek 38). Sunucu hakemdir: kuralı oyunun kendi `logic.js` dosyası işletir (`kurallar/<oyun>.js`, `oyunlar.js`), zarı sunucu atar, tohum cihaza gitmez. Hızlı eşleşme (puanlı), oda kodu (arkadaşla, puansız), hamle süresi (üç kez dolan kaybeder), kopan oyuncuya 60 sn bekleme, rövanş. Maç içi yazışma ve sesli görüşme üç ücretli kademeyle açılır (aşağıda 9). Şimdilik yalnız Gulbaha'da açıktır; öteki oyunlar `MAC: false` kalır.
 
 ## 1. Gerekenler
 
-- Node.js 22 ya da üstü, kalıcı disk (kayıt `veri/kayit.json`), https ve wss veren bir adres (barındırma kararı senin: kalıcı diski olan herhangi bir Node barındırması ya da sanal sunucu olur).
+- Node.js 22 ya da üstü, kalıcı disk (kayıt `veri/kayit.json`), https ve wss veren bir adres.
+- **Tek kopya çalışır.** Süren maçlar, kuyruk ve odalar sunucunun belleğindedir; iki kopya açılırsa iki oyuncu ayrı kopyalara düşüp eşleşemez. Barındırmada örnek sayısı 1, otomatik ölçekleme kapalı.
+- Seçilen barındırma (kullanıcı kararı, 15 Aralık 2026): hazır barındırma (Render, Railway ya da Fly). Üçü de WebSocket taşır. Uyumamalı (ücretsiz katmanlar boşta uyur; uyuyan sunucuda maç kopar) ve kalıcı diski olmalı: Render'da "Disk", Railway'de "Volume", Fly'da `fly volumes`. Diskin bağlandığı klasör `VERI_DIZINI` ile verilir.
 - Apple ve Google anahtarları (aşağıda). Anahtarlar depoya girmez; dosya olarak sunucuya konur.
 
 ## 2. Apple anahtarları (App Store Connect)
@@ -51,7 +53,7 @@ npm install --omit=dev
 npm start
 ```
 
-Sınama: `npm test` (28 sınama; mağazaya gerçek istek yapmaz). Sağlık: `GET /saglik`.
+Sınama: `npm test` (41 sınama; mağazaya gerçek istek yapmaz; maç sınamaları Gulbaha'nın kurallarıyla bütün bir maçı oynar). Sağlık: `GET /saglik`.
 
 ## 6. Oyunlara bağlama
 
@@ -59,7 +61,7 @@ Sunucu ayakta ve anahtarlar girilmişken her oyunun `oyun/config.js` dosyasında
 
 ```
 SERVER: 'wss://<adres>/ag',
-MAC: false,
+MAC: false,   // Gulbaha'da true (sunucuda kuralı olan oyun)
 ```
 
 Doğrulayıcı adresi bundan türetilir (`https://<adres>/dogrula?oyun=<id>`). Farklıysa `STORE.validator` ile verilir. `YASAL.kosullar` alanına Kullanım koşulları sayfasının adresi yazılır (sohbet kuralları penceresinde ve Profil'de görünür).
@@ -84,3 +86,23 @@ Kararlar: `kapat` (şikayet yersiz), `sustur` (`gun` kadar; 0 süresiz), `yasak`
 - Mesajlar saklanmaz. Alıcı çevrimdışıyken en çok 7 gün bekler, iletilince silinir. Şikayet edilen hesabın son mesajları şikayetle birlikte tutulur.
 - Ses ve görüntü sunucudan geçmez.
 - "Çevrimiçi kaydımı sil" bunların hepsini siler (yapılan şikayetlerden şikayet edenin kimliği çıkar).
+- Çevrimiçi puan (oyun başına), maç içi yazışmalar yalnız maç sürerken bellekte (şikayette son 20 yazı kanıt olarak kaydedilir). Maç sohbeti kademesi ve bitiş tarihi.
+
+## 9. Maç sohbeti: kademeler, mağaza ve ses
+
+Kullanıcı kararı (15 Aralık 2026): maç içi konuşma ve yazışma mağazada ücretli, üç aylık abonelik.
+
+| Kademe | Ürün | Örnek fiyat | Oda (arkadaş) maçı | Hızlı eşleşme (tanımadığın rakip) |
+|---|---|---|---|---|
+| Bronz | `sohbet_bronz` | ₺29,99 / ay | yazı + ses | yok |
+| Gümüş | `sohbet_gumus` | ₺59,99 / ay | yazı + ses | yazı |
+| Altın | `sohbet_altin` | ₺99,99 / ay | yazı + ses | yazı + ses |
+
+- Yazmak için gönderenin kademesi yeter; sesli görüşmede iki tarafın kademesi de o maça izin vermelidir (değilse arayana "rakibin kademesi izin vermiyor" döner).
+- Kademe mağaza makbuzundan bu sunucuda yazılır (`dogrulama.js`, `V.katman`); Kulüp üyeliğinden ayrı tutulur. Ürün kimliği önekli gelebilir (`com.alpaybora.gulbaha.sohbet_altin`): sondaki ad kademeyi verir.
+- **App Store Connect:** Kulüp grubundan ayrı yeni bir abonelik grubu ("Maç sohbeti"), içinde üç ürün; grup içi sıra Altın > Gümüş > Bronz (yükseltme ve düşürme Apple'ca yönetilir).
+- **Google Play:** üç abonelik ürünü (her biri aylık bir temel plan) ya da tek abonelik ve üç temel plan. Oyun ürün kimliğini istediği için üç ayrı ürün daha basittir.
+- Kurallar arkadaş sohbetiyle aynıdır: 13 yaş altına kapalı (cihazda doğum yılı sorusu), süzgeç, hız sınırı, engel, şikayet (maç içinden "Şikayet et"), yaptırım. Rahatsız eden rakibin mesajları tek dokunuşla gizlenir.
+- **Ses (TURN):** ses iki cihaz arasında doğrudan akar. Hazır barındırmalar UDP vermediği için TURN bu sunucuda çalışmaz; yönetilen bir TURN hizmeti kullanılır (ör. Cloudflare TURN, Twilio Network Traversal, Metered). Adresler oyunun `config.js` dosyasına: `RTC: { ice: [{ urls: 'stun:…' }, { urls: 'turn:…', username: '…', credential: '…' }] }`. TURN olmadan farklı ağlardaki (ör. mobil veri ile ev Wi-Fi) oyuncular çoğu zaman bağlanamaz. Uygulamaya gömülen kalıcı TURN parolası okunabilir; hizmetin kısa ömürlü kimlik özelliği varsa o tercih edilir (sunucuya küçük bir ek gerekir).
+- Mağaza beyanları: kullanıcılar arası iletişim (yaş derecelendirmesi formunda "Kullanıcı etkileşimi"), mikrofon izni (iOS `NSMicrophoneUsageDescription`, Android `RECORD_AUDIO`, ikisi de projelerde var), gizlilik etiketlerinde "Diğer kullanıcı içeriği" (mesajlar saklanmaz; şikayette kanıt olarak tutulur).
+

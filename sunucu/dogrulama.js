@@ -10,16 +10,23 @@ const kimlikMi = x => typeof x === 'string' && /^[\w-]{8,64}$/.test(x);
 const hata = (status, code, message) => ({ status, govde: { ok: false, code, status, message } });
 
 function uyeMi(depo, pid, simdi = Date.now()) { const h = depo.v.haklar[pid]; return !!h && h.bitis > simdi; }
+// Maç içi sohbet kademesi (kullanıcı, 15 Aralık 2026): 1 Bronz (düşük ücret), 2 Gümüş (orta), 3 Altın (yüksek); 0 = yok.
+const KATMAN = { sohbet_bronz: 1, sohbet_gumus: 2, sohbet_altin: 3 };
+// Mağaza ürün kimliği oyuna göre önekli gelir (com.alpaybora.<oyun>.sohbet_altin): sondaki ad kademeyi verir.
+const katmanNo = urun => { const m = /(sohbet_(?:bronz|gumus|altin))$/.exec(String(urun || '')); return m ? KATMAN[m[1]] : 0; };
+function katmanBul(depo, pid, simdi = Date.now()) { const h = (depo.v.katman || {})[pid]; return h && h.bitis > simdi ? katmanNo(h.urun) : 0; }
 
 function yeniDogrulama({ ayar, depo, apple, google, simdi = () => Date.now(), gunluk = console }) {
-  function hakYaz(pid, anahtar, bitis) {
-    const V = depo.v;
+  // Abonelikler iki kümede tutulur: Kulüp (arkadaş sohbeti, V.haklar) ve maç içi sohbet kademeleri (sohbet_bronz / _gumus / _altin, V.katman).
+  function hakYaz(pid, anahtar, bitis, urun) {
+    const V = depo.v, H = katmanNo(urun) ? V.katman : V.haklar;
     const eski = V.aboneSahibi[anahtar];
-    if (eski && eski !== pid && V.haklar[eski] && V.haklar[eski].anahtar === anahtar) delete V.haklar[eski];   // abonelik başka kimliğe geçti
-    if (!pid) { if (eski && V.haklar[eski] && V.haklar[eski].anahtar === anahtar) V.haklar[eski].bitis = bitis; depo.kaydet(); return; }
+    if (eski && eski !== pid && H[eski] && H[eski].anahtar === anahtar) delete H[eski];   // abonelik başka kimliğe geçti
+    if (!pid) { if (eski && H[eski] && H[eski].anahtar === anahtar) H[eski].bitis = bitis; depo.kaydet(); return; }
     V.aboneSahibi[anahtar] = pid;
-    const h = V.haklar[pid];
-    if (!h || h.anahtar === anahtar || h.bitis < bitis) V.haklar[pid] = { anahtar, bitis, t: simdi() };
+    const h = H[pid], k = katmanNo(urun);
+    if (H === V.katman) { if (!h || h.anahtar === anahtar || h.bitis < simdi() || katmanNo(h.urun) < k) V.katman[pid] = { anahtar, urun, bitis, t: simdi() }; }
+    else if (!h || h.anahtar === anahtar || h.bitis < bitis) V.haklar[pid] = { anahtar, bitis, t: simdi() };
     depo.kaydet();
   }
   function islemYaz(anahtar, kayit) {
@@ -53,7 +60,7 @@ function yeniDogrulama({ ayar, depo, apple, google, simdi = () => Date.now(), gu
         const t = s.islem, surer = s.durum === 1 || s.durum === 4;
         const bitis = s.durum === 4 ? Math.max(t.expiresDate || 0, now + 864e5) : (t.expiresDate || 0);   // ek süredeyken bir gün daha açık
         col.push({ id: t.productId, transactionId: String(t.transactionId), purchaseDate: t.purchaseDate, expiryDate: bitis, isExpired: !surer || bitis <= now, isBillingRetryPeriod: s.durum === 3 });
-        hakYaz(pid, 'a:' + t.originalTransactionId, surer ? bitis : 0);
+        hakYaz(pid, 'a:' + t.originalTransactionId, surer ? bitis : 0, t.productId);
       }
     }
     return tamam(id, tr, col);
@@ -71,8 +78,8 @@ function yeniDogrulama({ ayar, depo, apple, google, simdi = () => Date.now(), gu
       if (!r) return hata(400, KOD_GECERSIZ, 'abonelik bulunamadı');
       const durum = r.subscriptionState || '', acik = ['SUBSCRIPTION_STATE_ACTIVE', 'SUBSCRIPTION_STATE_IN_GRACE_PERIOD', 'SUBSCRIPTION_STATE_CANCELED'].indexOf(durum) >= 0;
       const col = (r.lineItems || []).map(li => { const b = Date.parse(li.expiryTime) || 0; return { id: li.productId, transactionId: r.latestOrderId || fis.orderId, purchaseDate: Date.parse(r.startTime) || undefined, expiryDate: b, isExpired: !acik || b <= now, isBillingRetryPeriod: durum === 'SUBSCRIPTION_STATE_ON_HOLD' }; });
-      const enGec = col.reduce((m, c) => Math.max(m, c.isExpired ? 0 : c.expiryDate), 0);
-      hakYaz(pid, 'g:' + token, enGec);
+      const enGec = col.reduce((m, c) => Math.max(m, c.isExpired ? 0 : c.expiryDate), 0), son = col.find(c => !c.isExpired && c.expiryDate === enGec) || col[0] || {};
+      hakYaz(pid, 'g:' + token, enGec, son.id);
       return tamam(id, tr, col);
     }
     const col = [];
@@ -107,4 +114,4 @@ function yeniDogrulama({ ayar, depo, apple, google, simdi = () => Date.now(), gu
     }
   };
 }
-module.exports = { yeniDogrulama, uyeMi, kimlikMi };
+module.exports = { yeniDogrulama, uyeMi, katmanBul, katmanNo, KATMAN, kimlikMi };

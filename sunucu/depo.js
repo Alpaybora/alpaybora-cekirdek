@@ -3,7 +3,7 @@
 // Küçük ve orta ölçek için yeter (on binlerce oyuncu). Büyürse bir veritabanına taşınır; arayüz (al, kaydet) aynı kalır.
 const fs = require('fs'), path = require('path');
 
-const BOS = () => ({ oyuncular: {}, kodlar: {}, haklar: {}, aboneSahibi: {}, islemler: {}, bekleyen: {}, sikayetler: [], yaptirim: {} });
+const BOS = () => ({ oyuncular: {}, kodlar: {}, haklar: {}, katman: {}, aboneSahibi: {}, islemler: {}, bekleyen: {}, sikayetler: [], yaptirim: {} });
 
 class Depo {
   constructor(dizin) {

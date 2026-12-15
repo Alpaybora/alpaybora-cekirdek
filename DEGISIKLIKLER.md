@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 38 (15 Aralık 2026) · Çevrimiçi maç ve ücretli maç sohbeti
+Kullanıcı: "multiplayer da konuşma ve mesajlaşma olsun. bu hizmet mağazada ücretli olsun"; kademeler "a düşük ücret c orta seviye ücret b yüksek ücretle"; barındırma "Render, Railway, Fly"; "ok .yap". İlk oyun Gulbaha.
+- **Sunucu · `sunucu/mac.js`**: çevrimiçi maç artık sunucuda. Sunucu hakemdir: kuralı oyunun kendi `logic.js` dosyası işletir (`sunucu/kurallar/gulbaha.js`, uyarlayıcı `sunucu/oyunlar.js`). Zarı sunucu atar; istemciye giden durumda tohum `0`, zar sayıları `state.m.z` ile gelir. Hızlı eşleşme (puanlı, Elo), oda kodu (puansız), hamle süresi (dolunca tur rastgele yasal hamlelerle oynanır, üçüncüde kayıp), kopan oyuncuya 60 sn, çekilme, rövanş (koltuk değişir), tepki iletisi.
+- **Maç sohbeti** (`mchat`, `mrtc`, `mreport`): Bronz (oda maçında yazı + ses), Gümüş (her maçta yazı, oda maçında ses), Altın (her maçta yazı + ses). Kademe mağaza makbuzundan yazılır (`dogrulama.js`, `V.katman`; Kulüp'ten ayrı). Süzgeç, hız sınırı, engel, şikayet (sunucunun gördüğü yazılar kanıt), yaptırım arkadaş sohbetiyle ortak (`ag.sikayetYaz`).
+- **`kit/ek.js`**: maçta yüzer sohbet düğmesi ve penceresi (yazı, sesli görüşme, rakibin yazılarını gizle, şikayet et), kurallar ve 13 yaş sorusu, kademe satış penceresi. Üç abonelik ürünü (`sohbet_bronz` ₺29,99, `sohbet_gumus` ₺59,99, `sohbet_altin` ₺99,99, aylık) yalnız çevrimiçi maç açıkken satışa çıkar. `kit/ek.css` biçimleri.
+- **Abonelik grupları**: `grup: 'sohbet'` ürünleri Kulüp'ten ayrı verilir ve düşürülür (`ek.js` grant/revoke, `native.js` syncSubs ve masaüstü eşlemesi).
+- **`kit/net.js`**: `Kit.net.dinle(tür, fn)` ek dinleyici (oyunun `on` dinleyicisi değişmez); `katman` ve `kapali` hata metinleri.
+- **`oyunlar.json` · `kayit`**: Gulbaha cihazda `gulbahar` kimliğiyle bağlanıyordu, sunucu tanımıyordu (doğrulama ve sohbet de etkileniyordu). Sunucu artık ikisini de tanır.
+- Sınamalar: `sunucu/test/mac.test.js` (bütün bir maç, istemci kopyasının sunucuyla aynı kalması, süre, kopma, oda, rövanş, kademeler, engel, şikayet, ses buluşturması), kademe doğrulama sınaması. İki tarayıcıyla uçtan uca denendi: oda kodu, yazışma, sesli görüşme (sahte mikrofonla), 5 puanlık maç sonu.
+- Belge: `sunucu/KURULUM.md` 9 (kademeler, mağaza grupları, TURN, tek kopya kuralı, beyanlar).
+
 ## 37 (15 Aralık 2026) · On üç imza tahtası
 Kullanıcının ChatGPT'ye ürettirdiği 13 lüks tahta (`varliklar/tavla/tahta-tasarim/13/`: tepeden tasarım, vitrin, GLB). Kullanıcı: "her tavsiyeni uygula".
 - **Tahta görselleri** (`ayna`, `arkakabin`, `saga`, `salon`, `kafile`, `porfir`, `firtina`, `mevzi`, `masal`, `guverte`, `delft`, `ayaz`, `fener`, + `_k`): her biri yalnız kendi oyununa, oyunun dosyası olarak girer (`game/img/tahta/`); bütün oyunlara dağıtılınca yayın 512 dosya sınırını aşıyordu (532). Oyuna hazır WebP'ler `varliklar/tavla/tahta-tasarim/13/oyun/`. Tepeden tasarımların hepsinde 24 hane, orta çubuk ve oluklar CGEO ile birebir. `katalog.json`: `<ad>3` takımları ve `tahta_<ad>` ürünleri; renk değişkenleri görselden örneklendi.

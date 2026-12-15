@@ -1,0 +1,215 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert');
+const fs = require('fs'), path = require('path');
+const { Ag } = require('../ag');
+const { Depo } = require('../depo');
+const { izin } = require('../mac');
+
+const GUN = 864e5;
+const AYAR = { oyunlar: { gulbaha: { paket: 'com.alpaybora.gulbaha' }, hapis: { paket: 'com.alpaybora.hapis' } }, ayrilmisAdlar: [], adIzinleri: {} };
+const R = require('../kurallar/gulbaha.js');
+
+// Sahte saat: zamanlayıcılar elle ilerletilir.
+function ortam(rndDeger = 0.9) {
+  let saat = 1_800_000_000_000, sira = 1;
+  const Z = new Map();
+  const zamanla = (f, ms) => { const id = sira++; Z.set(id, { f, at: saat + ms }); return id; };
+  const iptal = id => Z.delete(id);
+  const ilerle = ms => {
+    const hedef = saat + ms;
+    for (;;) {
+      let en = null; for (const [id, z] of Z) if (z.at <= hedef && (!en || z.at < en[1].at)) en = [id, z];
+      if (!en) break;
+      Z.delete(en[0]); saat = en[1].at; en[1].f();
+    }
+    saat = hedef;
+  };
+  const depo = new Depo(''), ag = new Ag({ ayar: AYAR, depo, simdi: () => saat, zamanla, iptal, rnd: () => rndDeger });
+  const oyuncu = (n, kod, oyun = 'gulbaha') => {
+    const b = { gelen: [], gonder: m => b.gelen.push(m), kapat() {}, pid: '', oyun: '' };
+    const pid = n + '0000000-0000-4000-8000-000000000000';
+    ag.ileti(b, { t: 'hello', v: 1, game: oyun, pid, name: n.toUpperCase() + 'li' });
+    b.token = b.gelen.find(m => m.t === 'welcome').token; b.kod = kod; b.pidim = pid;
+    if (kod) ag.ileti(b, { t: 'social', code: kod, friends: [], blocked: [] });
+    return b;
+  };
+  const kademe = (b, urun) => { depo.v.katman[b.pidim] = { anahtar: 'a:' + b.kod, urun, bitis: saat + 30 * GUN }; };
+  const son = (b, t) => { for (let i = b.gelen.length - 1; i >= 0; i--) if (!t || b.gelen[i].t === t) return b.gelen[i]; return null; };
+  const hepsi = (b, t) => b.gelen.filter(m => m.t === t);
+  return { depo, ag, oyuncu, kademe, son, hepsi, ilerle, simdi: () => saat };
+}
+function eslestir(E, a, b) {
+  E.ag.ileti(a, { t: 'queue' }); assert.strictEqual(E.son(a).t, 'queued');
+  E.ag.ileti(b, { t: 'queue' });
+  const sa = E.son(a, 'start').game, sb = E.son(b, 'start').game;
+  return { M: E.ag.mac.maclar.get(a.pidim), sa, sb, kim: s => (sa.seat === s ? a : b) };
+}
+// İstemcinin yapacağının aynısı (oyun/game/game.js, GAME.netMove): zar ve açılış zarı sunucudan gelir.
+function istemciUygula(G, m) {
+  if (m.f === -1 && m.z) R.cheat = m.z.slice();
+  const info = R.play(G, { f: m.f, t: m.t }); R.cheat = null;
+  if (m.f === -3 && m.z) { G.open = m.z.slice(); G.roller = m.z[0] > m.z[1] ? 0 : 1; G.turn = G.roller; }
+  return info;
+}
+const ayni = (a, b) => assert.deepStrictEqual({ pts: a.pts, off: a.off, turn: a.turn, roller: a.roller, dice: a.dice, open: a.open, sc: a.players.map(p => p.score) },
+  { pts: b.pts, off: b.off, turn: b.turn, roller: b.roller, dice: b.dice, open: b.open, sc: b.players.map(p => p.score) });
+
+test('kural dosyası Gulbaha deposundakiyle aynı', t => {
+  const oyunda = path.join(__dirname, '..', '..', '..', 'gulbaha', 'oyun', 'game', 'logic.js');
+  if (!fs.existsSync(oyunda)) return t.skip('gulbaha deposu yanda değil');
+  assert.strictEqual(fs.readFileSync(path.join(__dirname, '..', 'kurallar', 'gulbaha.js'), 'utf8'), fs.readFileSync(oyunda, 'utf8'));
+});
+
+test('hızlı eşleşme: iki oyuncu, tohum gizli, puanlı', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b');
+  const { M, sa, sb } = eslestir(E, a, b);
+  assert.ok(M && !M.oda && M.rated);
+  assert.notStrictEqual(sa.seat, sb.seat);
+  assert.strictEqual(sa.G.seed, 0); assert.ok(M.G.seed !== 0);
+  assert.deepStrictEqual(sa.names, sb.names);
+  assert.strictEqual(sa.sohbet.yazi, false);
+});
+
+test('bütün bir maç: sunucu hakem, istemci kopyası aynı kalır, puan işlenir', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b');
+  const { M, sa, kim } = eslestir(E, a, b);
+  const GC = JSON.parse(JSON.stringify(sa.G));   // a'nın gördüğü tahta
+  let n = 0, okunan = E.hepsi(a, 'state').length;
+  while (!M.bitti && n++ < 5000) {
+    const s = R.seat(M.G), L = R.moves(M.G), x = L.find(y => y.f >= 0) || L[0];
+    E.ag.ileti(kim(s), { t: 'move', m: { f: x.f, t: x.t } });
+    const st = E.hepsi(a, 'state').slice(okunan); okunan += st.length;
+    for (const m of st) { assert.strictEqual(m.ply, GC.ply + 1); istemciUygula(GC, m.m); assert.strictEqual(m.G.seed, 0); }
+    ayni(GC, M.G);
+  }
+  assert.ok(M.bitti);
+  const oa = E.son(a, 'over'), ob = E.son(b, 'over');
+  assert.strictEqual(oa.why, 'hedef'); assert.ok(oa.score[M.G.winner] >= 5);
+  assert.strictEqual(oa.rating.d, -ob.rating.d); assert.ok(oa.rating.d !== 0);
+  const kazanan = kim(M.G.winner);
+  assert.ok(E.ag.oyuncu(kazanan.pidim).puan.gulbaha > 1200);
+});
+
+test('sırası olmayanın ve kurala aykırı hamle geçmez; oyuncu sunucudaki duruma döner', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b');
+  const { M, kim } = eslestir(E, a, b);
+  const s = R.seat(M.G), ply = M.G.ply;
+  E.ag.ileti(kim(1 - s), { t: 'move', m: { f: -1, t: 0 } });
+  assert.strictEqual(M.G.ply, ply);
+  const geri = E.son(kim(1 - s), 'state'); assert.strictEqual(geri.ply, ply); assert.strictEqual(geri.m, null);
+  E.ag.ileti(kim(s), { t: 'move', m: { f: 5, t: 9 } });   // zar atılmadan pul
+  assert.strictEqual(M.G.ply, ply);
+  E.ag.ileti(kim(s), { t: 'move', m: { f: -1, t: 0 } });
+  assert.strictEqual(M.G.ply, ply + 1); assert.ok(M.G.dice);
+  assert.deepStrictEqual(E.son(a, 'state').m.z.length, 2);
+});
+
+test('süre dolunca tur kendiliğinden oynanır; üçüncüde maç kaybedilir', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b');
+  const { M } = eslestir(E, a, b);
+  const s = R.seat(M.G);
+  E.ilerle(M.sure * 1000 + 10);
+  assert.strictEqual(M.asim[s], 1); assert.notStrictEqual(R.seat(M.G), s);
+  assert.ok(E.son(a, 'state').timeout);
+  // öteki oyuncu da oynamıyor: sırayla süreleri dolar, ilk üçe varan kaybeder
+  E.ilerle(10 * M.sure * 1000);
+  assert.ok(M.bitti); assert.strictEqual(E.son(a, 'over').why, 'sure');
+  const kaybeden = M.asim.indexOf(3); assert.ok(kaybeden >= 0);
+  assert.strictEqual(E.son(a, 'over').winner, 1 - kaybeden);
+});
+
+test('oda kodu: arkadaş katılır, puansız; yanlış kod reddedilir; rövanşta koltuk değişir', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b'), c = E.oyuncu('c');
+  E.ag.ileti(a, { t: 'create' }); const kod = E.son(a, 'room').code; assert.match(kod, /^[A-Z2-9]{5}$/);
+  E.ag.ileti(c, { t: 'join', code: 'ZZZZZ' }); assert.strictEqual(E.son(c, 'error').code, 'room');
+  E.ag.ileti(b, { t: 'join', code: kod.toLowerCase() });
+  const M = E.ag.mac.maclar.get(a.pidim); assert.ok(M.oda && !M.rated);
+  const koltukA = M.pid.indexOf(a.pidim);
+  E.ag.ileti(b, { t: 'leave' });
+  assert.strictEqual(E.son(a, 'over').why, 'cekildi'); assert.strictEqual(E.son(a, 'over').rating, undefined);
+  E.ag.ileti(a, { t: 'rematch' }); assert.strictEqual(E.son(a, 'rematch').gone, 1);   // b ayrıldı
+  // yeniden: bu kez ikisi de kalır
+  E.ag.ileti(a, { t: 'create' }); E.ag.ileti(b, { t: 'join', code: E.son(a, 'room').code });
+  const M2 = E.ag.mac.maclar.get(a.pidim), k2 = M2.pid.indexOf(a.pidim);
+  E.ag.ileti(a, { t: 'leave' }); E.ag.mac.maclar.set(a.pidim, M2);   // maç bitti ama ikisi de sonuç ekranında
+  E.ag.ileti(b, { t: 'rematch' }); assert.ok(E.son(a, 'rematch'));
+  E.ag.ileti(a, { t: 'rematch' });
+  const M3 = E.ag.mac.maclar.get(a.pidim); assert.ok(M3 !== M2 && !M3.bitti);
+  assert.strictEqual(M3.pid.indexOf(a.pidim), 1 - k2);
+  assert.ok(koltukA === 0 || koltukA === 1);
+});
+
+test('bağlantı kopar: rakibe haber, dönerse kaldığı yerden, dönmezse kaybeder', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b');
+  const { M } = eslestir(E, a, b);
+  E.ag.koptu(b); assert.deepStrictEqual(E.son(a, 'opp'), { t: 'opp', on: false, wait: 60 });
+  const b2 = { gelen: [], gonder: m => b2.gelen.push(m), kapat() {} };
+  E.ag.ileti(b2, { t: 'hello', v: 1, game: 'gulbaha', pid: b.pidim, token: b.token });
+  assert.ok(b2.gelen.find(m => m.t === 'start')); assert.strictEqual(E.son(a, 'opp').on, true);
+  E.ag.koptu(b2); E.ilerle(61000);
+  assert.ok(M.bitti); assert.strictEqual(E.son(a, 'over').why, 'ayrildi');
+});
+
+test('kademeler: Bronz oda, Gümüş her maçta yazı, Altın her yerde ses', () => {
+  assert.deepStrictEqual(izin(0, true), { yazi: false, ses: false });
+  assert.deepStrictEqual(izin(1, true), { yazi: true, ses: true });
+  assert.deepStrictEqual(izin(1, false), { yazi: false, ses: false });
+  assert.deepStrictEqual(izin(2, false), { yazi: true, ses: false });
+  assert.deepStrictEqual(izin(2, true), { yazi: true, ses: true });
+  assert.deepStrictEqual(izin(3, false), { yazi: true, ses: true });
+});
+
+test('maç içi yazışma: kademe, süzgeç, engel, şikayet', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB');
+  eslestir(E, a, b);   // hızlı eşleşme
+  E.ag.ileti(a, { t: 'mchat', x: 'merhaba' }); assert.strictEqual(E.son(a, 'error').code, 'katman');
+  E.kademe(a, 'sohbet_bronz');
+  E.ag.ileti(a, { t: 'mchat', x: 'merhaba' }); assert.strictEqual(E.son(a, 'error').code, 'katman');   // Bronz yalnız oda maçında
+  E.kademe(a, 'sohbet_gumus');
+  E.ag.ileti(a, { t: 'mchat', x: 'iyi oyunlar www.ornek.com' });
+  assert.strictEqual(E.son(b, 'mchat'), null);
+  E.ag.ileti(a, { t: 'mchat', x: 'iyi oyunlar' });
+  assert.deepStrictEqual(E.son(b, 'mchat'), { t: 'mchat', x: 'iyi oyunlar' }); assert.strictEqual(E.son(a, 'mchat').ben, 1);
+  // Gümüş: yabancıyla ses yok
+  E.ag.ileti(a, { t: 'mrtc', k: 'ring' }); assert.strictEqual(E.son(a, 'error').code, 'katman');
+  // b, a'yı engeller
+  E.ag.ileti(b, { t: 'social', code: 'BBBBBBBB', friends: [], blocked: ['AAAAAAAA'] });
+  E.ag.ileti(a, { t: 'mchat', x: 'selam' }); assert.strictEqual(E.son(a, 'error').code, 'engel');
+  // şikayet: kanıt sunucunun gördüğü yazılardır
+  E.ag.ileti(b, { t: 'mreport', last: ['iyi oyunlar'] });
+  const S = E.depo.v.sikayetler[0];
+  assert.strictEqual(S.hedef, a.pidim); assert.strictEqual(S.kanit[0].x, 'iyi oyunlar'); assert.ok(S.mac);
+});
+
+test('maç içi ses: Altın yabancıyla arar; rakibin kademesi yoksa "noses"', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB');
+  E.kademe(a, 'sohbet_altin');
+  eslestir(E, a, b);
+  E.ag.ileti(a, { t: 'mrtc', k: 'ring' }); assert.deepStrictEqual(E.son(a, 'mrtc'), { t: 'mrtc', k: 'noses' });
+  E.kademe(b, 'sohbet_altin');
+  E.ag.ileti(a, { t: 'mrtc', k: 'ring' }); assert.deepStrictEqual(E.son(b, 'mrtc'), { t: 'mrtc', k: 'ring', d: undefined });
+  E.ag.ileti(b, { t: 'mrtc', k: 'accept' }); assert.strictEqual(E.son(a, 'mrtc').k, 'accept');
+  E.ag.ileti(a, { t: 'mrtc', k: 'offer', d: { sdp: 'x' } }); assert.deepStrictEqual(E.son(b, 'mrtc').d, { sdp: 'x' });
+});
+
+test('oda maçında Bronz iki taraf sesli görüşür', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB');
+  E.kademe(a, 'sohbet_bronz'); E.kademe(b, 'sohbet_bronz');
+  E.ag.ileti(a, { t: 'create' }); E.ag.ileti(b, { t: 'join', code: E.son(a, 'room').code });
+  assert.deepStrictEqual(E.son(a, 'start').game.sohbet, { katman: 1, yazi: true, ses: true });
+  E.ag.ileti(a, { t: 'mrtc', k: 'ring' }); assert.strictEqual(E.son(b, 'mrtc').k, 'ring');
+  E.ag.ileti(b, { t: 'mchat', x: 'duyuyor musun' }); assert.strictEqual(E.son(a, 'mchat').x, 'duyuyor musun');
+});
+
+test('maç kaydı olmayan oyunda çevrimiçi maç kapalı', () => {
+  const E = ortam(), h = E.oyuncu('h', '', 'hapis');
+  E.ag.ileti(h, { t: 'queue' }); assert.strictEqual(E.son(h, 'error').code, 'kapali');
+});
+
+test('Gulbaha cihazda "gulbahar" kimliğiyle gelir; sunucu ikisini de tanır', () => {
+  const { oyun } = require('../oyunlar');
+  assert.strictEqual(oyun('gulbahar').id, 'gulbaha');
+  const { ayarYukle } = require('../ayar');
+  const a = ayarYukle({});
+  assert.strictEqual(a.oyunlar.gulbahar.paket, 'com.alpaybora.gulbaha');
+});

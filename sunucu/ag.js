@@ -1,6 +1,7 @@
 'use strict';
 // Oyuncular arası bağlantı: kimlik (hello/welcome), oyuncu adı, arkadaş kodu, yazılı sohbet, sesli görüşme buluşturması, hediye kodu,
-// şikayet, engelleme ve kayıt silme. Protokol kit/net.js ve kit/ek.js ile aynıdır. Çevrimiçi maç bu sunucuda yoktur ('kapali' döner).
+// şikayet, engelleme ve kayıt silme. Protokol kit/net.js ve kit/ek.js ile aynıdır. Çevrimiçi maç ve maç içi yazışma/ses mac.js'tedir
+// (sunucu hakem; kural oyunun logic.js'i; yalnız oyunlar.js'te kaydı olan oyunlarda açık, ötekilerde 'kapali' döner).
 // Kurallar (App Store 1.2, Google Play kullanıcı içeriği politikası):
 // - Mesaj ve arama yalnız iki taraf birbirini arkadaş listesine eklemişse ve alıcı göndereni engellememişse geçer.
 // - Gönderen Kulüp üyesi olmalıdır (üyelik bu sunucuda mağaza makbuzundan doğrulanır: dogrulama.js).
@@ -10,26 +11,27 @@
 // - Mesaj içerikleri saklanmaz; yalnız alıcı çevrimdışıyken en çok 7 gün bekler ve şikayete eklenen son mesajlar tutulur.
 const crypto = require('crypto');
 const { suz } = require('./suzgec');
-const { uyeMi, kimlikMi } = require('./dogrulama');
+const { uyeMi, kimlikMi, katmanBul } = require('./dogrulama');
+const { Mac } = require('./mac');
 
 const KOD = /^[A-HJ-NP-Z2-9]{8}$/, LISTE_EN_COK = 100, METIN_EN_COK = 200;
 const BEKLEME_GUN = 7, BEKLEYEN_EN_COK = 50, KANIT_EN_COK = 20;
 const HIZ = { adet: 8, sure: 30000 };   // 30 saniyede en çok 8 mesaj
 const OTOMATIK_SUSTUR = 3;   // 7 günde bu kadar ayrı kişiden şikayet
-const MAC = ['queue', 'create', 'join', 'cancel', 'move', 'leave', 'rematch'];
 const RTC_K = ['ring', 'accept', 'offer', 'answer', 'ice', 'bye', 'busy'];
 const ozet = x => crypto.createHash('sha256').update(String(x)).digest('hex');
 
 class Ag {
-  constructor({ ayar, depo, simdi = () => Date.now() }) {
+  constructor({ ayar, depo, simdi = () => Date.now(), zamanla, iptal, rnd }) {
     this.ayar = ayar; this.depo = depo; this.simdi = simdi;
+    this.mac = new Mac({ ag: this, simdi, zamanla, iptal, rnd });
     this.acik = new Map();     // pid -> Set(bağlantı)
     this.kanit = new Map();    // 'KODA>KODB' -> [{ x, t }] (yalnız bellekte; şikayette kopyalanır)
     this.hiz = new Map();      // pid -> [zaman]
   }
   get V() { return this.depo.v; }
   // bağlantı: { gonder(nesne), kapat(), pid, oyun }
-  koptu(b) { if (b.pid && this.acik.has(b.pid)) { const s = this.acik.get(b.pid); s.delete(b); if (!s.size) this.acik.delete(b.pid); } }
+  koptu(b) { if (b.pid && this.acik.has(b.pid)) { const s = this.acik.get(b.pid); s.delete(b); if (!s.size) { this.acik.delete(b.pid); this.mac.koptu(b.pid); } } }
   hata(b, code) { b.gonder({ t: 'error', code }); }
   yolla(pid, m) { const s = this.acik.get(pid); if (!s) return false; for (const b of s) b.gonder(m); return true; }
   kodla(kod) { return this.V.kodlar[kod] || ''; }
@@ -40,7 +42,7 @@ class Ag {
     if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
     if (m.t === 'hello') return this.merhaba(b, m);
     if (!b.pid) return this.hata(b, 'auth');
-    if (MAC.indexOf(m.t) >= 0) return this.hata(b, 'kapali');
+    if (this.mac.ileti(b, m)) return;
     switch (m.t) {
       case 'name': return this.adKoy(b, m.name, true);
       case 'social': return this.sosyal(b, m);
@@ -64,7 +66,8 @@ class Ag {
     this.acik.get(b.pid).add(b);
     if (m.name && m.name !== o.ad) this.adKoy(b, m.name, false);
     this.depo.kaydet();
-    b.gonder({ t: 'welcome', token, rating: 0, name: o.ad });
+    b.gonder({ t: 'welcome', token, rating: (o.puan && o.puan[b.oyun]) || 0, name: o.ad, katman: katmanBul(this.depo, b.pid, this.simdi()) });
+    this.mac.dondu(b);
   }
 
   adKoy(b, ad, bildir) {
@@ -149,12 +152,19 @@ class Ag {
 
   sikayet(b, m) {
     if (typeof m.who !== 'string' || !KOD.test(m.who)) return;
-    const o = this.oyuncu(b.pid), hp = this.kodla(m.who), now = this.simdi(), S = this.V.sikayetler;
-    if (!hp || hp === b.pid) return;
-    if (S.some(s => s.sikayetci === b.pid && s.hedef === hp && now - s.t < 864e5)) return b.gonder({ t: 'sikayet-alindi' });   // günde bir kez
+    const o = this.oyuncu(b.pid), hp = this.kodla(m.who);
     const kanit = (this.kanit.get(m.who + '>' + (o.kod || '')) || []).slice();
-    const istemci = Array.isArray(m.last) ? m.last.filter(x => typeof x === 'string').slice(-5).map(x => x.slice(0, METIN_EN_COK)) : [];
-    S.push({ id: crypto.randomBytes(6).toString('hex'), t: now, oyun: b.oyun, sikayetci: b.pid, hedef: hp, hedefKod: m.who, kanit, istemci, durum: 'acik' });
+    this.sikayetYaz(b, hp, m.who, kanit, m.last);
+  }
+  // Ortak şikayet kaydı (arkadaş sohbeti ve maç içi yazışma). mac: maç içinden geldiyse maçın kimliği.
+  sikayetYaz(b, hp, hedefKod, kanit, last, mac) {
+    const now = this.simdi(), S = this.V.sikayetler;
+    if (!hp || hp === b.pid || !this.oyuncu(hp)) return;
+    if (S.some(s => s.sikayetci === b.pid && s.hedef === hp && now - s.t < 864e5)) return b.gonder({ t: 'sikayet-alindi' });   // günde bir kez
+    const istemci = Array.isArray(last) ? last.filter(x => typeof x === 'string').slice(-5).map(x => x.slice(0, METIN_EN_COK)) : [];
+    const kayit = { id: crypto.randomBytes(6).toString('hex'), t: now, oyun: b.oyun, sikayetci: b.pid, hedef: hp, hedefKod, kanit, istemci, durum: 'acik' };
+    if (mac) kayit.mac = mac;
+    S.push(kayit);
     const kisiler = new Set(S.filter(s => s.hedef === hp && now - s.t < 7 * 864e5).map(s => s.sikayetci));
     if (kisiler.size >= OTOMATIK_SUSTUR && !this.yaptirim(hp)) this.V.yaptirim[hp] = { durum: 'sustur', t: now, neden: 'otomatik: ' + kisiler.size + ' şikayet' };
     this.depo.kaydet();
@@ -178,8 +188,9 @@ class Ag {
   // Kayıt silme (App Store 5.1.1(v)): oyuncunun bütün kaydı gider; yaptığı şikayetlerden kimliği çıkar, şikayet içeriği incelemeye kalır.
   unut(b) {
     const V = this.V, pid = b.pid, o = V.oyuncular[pid];
+    this.mac.ayril(pid);
     if (o && o.kod && V.kodlar[o.kod] === pid) delete V.kodlar[o.kod];
-    delete V.oyuncular[pid]; delete V.haklar[pid]; delete V.bekleyen[pid]; delete V.yaptirim[pid];
+    delete V.oyuncular[pid]; delete V.haklar[pid]; delete V.katman[pid]; delete V.bekleyen[pid]; delete V.yaptirim[pid];
     for (const k of Object.keys(V.aboneSahibi)) if (V.aboneSahibi[k] === pid) delete V.aboneSahibi[k];
     for (const k of Object.keys(V.islemler)) if (V.islemler[k].pid === pid) V.islemler[k].pid = '';
     for (const s of V.sikayetler) if (s.sikayetci === pid) s.sikayetci = 'silindi';

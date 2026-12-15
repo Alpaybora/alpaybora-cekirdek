@@ -1,7 +1,7 @@
 {
   "name": "alpaybora-sunucu",
   "private": true,
-  "description": "Alpaybora oyunlarının ortak sunucusu: mağaza makbuzu doğrulaması (App Store, Google Play) ve arkadaşlar arası sohbet, sesli görüşme buluşturması",
+  "description": "Alpaybora oyunlarının ortak sunucusu: mağaza makbuzu doğrulaması (App Store, Google Play), arkadaşlar arası sohbet, sesli görüşme buluşturması, çevrimiçi maç (sunucu hakem) ve maç içi sohbet",
   "main": "sunucu.js",
   "engines": { "node": ">=22" },
   "scripts": {
