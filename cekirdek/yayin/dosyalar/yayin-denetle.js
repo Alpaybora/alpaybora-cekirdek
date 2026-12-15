@@ -18,7 +18,7 @@ const KIMLIK = cap.appId;
 // { "iosKimlik": "<App Store'daki paket kimliği>", "giris": "<giris-*.js dosyasının adı>" }. Örnek: Gulbaha (iOS com.gulbaha.gulbaha, kayıt anahtarı gulbahar).
 const AYAR = ['oyun.json', 'tavla-ortak.json', 'masalar.json'].filter(varMi).map(f => { try { return JSON.parse(oku(f)); } catch (e) { return {}; } })[0] || {};
 const Y = AYAR.yayin || {};
-// Web klasörü (çekirdek 39): tavla oyunlarında oyun/. Masa oyunlarında yollar.web (ör. "." kökte); mağaza sürümü ayrı bir
+// Web klasörü (çekirdek 40): tavla oyunlarında oyun/. Masa oyunlarında yollar.web (ör. "." kökte); mağaza sürümü ayrı bir
 // derleme klasöründe hazırlanıyorsa (İzkapan: tools/www.py --yayin → www/) yayin.derleme o klasördür ve denetim onu okur.
 const WEB = (Y.derleme || (AYAR.yollar || {}).web || 'oyun').replace(/\/+$/, '') || '.';
 const W = p => (WEB === '.' ? '' : WEB + '/') + p;

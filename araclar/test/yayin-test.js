@@ -105,7 +105,7 @@ ok(r.status === 1 && /HATA\s+Android mikrofon izni/.test(r.stdout), 'denetim: mi
 
 fs.rmSync(d, { recursive: true, force: true });
 
-// Masa oyunu düzeni (çekirdek 39): web kökte (yollar.web "."), mağaza sürümü ayrı derleme klasöründe (yayin.derleme)
+// Masa oyunu düzeni (çekirdek 40): web kökte (yollar.web "."), mağaza sürümü ayrı derleme klasöründe (yayin.derleme)
 const m = ornek();
 fs.renameSync(path.join(m, 'oyun'), path.join(m, 'www'));
 fs.writeFileSync(path.join(m, 'masalar.json'), JSON.stringify({ oyun: 'ornek', yollar: { kit: 'kit', oyun: 'game', web: '.', araclar: 'tools' }, yayin: { derleme: 'www', derlemeKomutu: 'npm run www -- --yayin' } }));

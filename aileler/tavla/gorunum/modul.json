@@ -1,7 +1,7 @@
 {
  "ad": "tavla",
  "aile": "tavla",
- "aciklama": "Tavla ailesinin ortak görünüm katmanı ve dönem vitrini motoru: gorunum.css (game.css'ten sonra), gorunum.js (game.js'ten sonra), donem.js, agiz.js (ağız söz havuzu; game.js'ten önce yüklenir). Kaynak: tavlalar. Yayın araçları (18; kaynağı 39'dan beri cekirdek/yayin, masa oyunları aynı dosyaları yayin modülüyle alır): tools/yayin-denetle.js (ortak mağaza denetimi; oyuna özel ekler tools/yayin-ek.js), tools/reklam-kur.js (AdMob kimliklerini oyuna yazar).",
+ "aciklama": "Tavla ailesinin ortak görünüm katmanı ve dönem vitrini motoru: gorunum.css (game.css'ten sonra), gorunum.js (game.js'ten sonra), donem.js, agiz.js (ağız söz havuzu; game.js'ten önce yüklenir). Kaynak: tavlalar. Yayın araçları (18; kaynağı 40'tan beri cekirdek/yayin, masa oyunları aynı dosyaları yayin modülüyle alır): tools/yayin-denetle.js (ortak mağaza denetimi; oyuna özel ekler tools/yayin-ek.js), tools/reklam-kur.js (AdMob kimliklerini oyuna yazar).",
  "dosyalar": [
   {
    "kaynak": "gorunum.css",

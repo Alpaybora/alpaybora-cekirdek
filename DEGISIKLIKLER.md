@@ -1,12 +1,19 @@
 # Değişiklikler
 
-## 39 (15 Aralık 2026) · Yayın araçları masa oyunlarında
+## 40 (15 Aralık 2026) · Yayın araçları masa oyunlarında
 Kullanıcı: "izkapanı yayına hazır hale getir. çekirdeği kullan". Yayın denetimi ve reklam kurulumu yalnız tavla ailesinde vardı (`aileler/tavla/gorunum`); İzkapan ikinci aile olduğu için iki oyun kuralıyla çekirdeğe taşındı.
 - **Yeni modül `yayin`** (`cekirdek/yayin/`): `tools/yayin-denetle.js` ve `tools/reklam-kur.js` artık burada durur (tek kaynak). Tavla ailesi aynı dosyaları kendi `gorunum` modülüyle almaya devam eder (modül aynı kaynağa bakar; tavla oyunlarında değişen bir şey yok). Masa oyunları `masalar.json` içinde `"yayin": true` ile ister.
 - **`yayin-denetle.js`**: web klasörü artık sabit `oyun/` değil: oyunun ayarındaki `yollar.web` (masa oyununda ör. `"."`), mağaza sürümü ayrı bir derleme klasöründe hazırlanıyorsa `yayin.derleme` (İzkapan: `tools/www.py --yayin` → `www/`). Derleme klasörü yoksa ne yapılacağını söyler (`yayin.derlemeKomutu`). Oyuna özel ek (`tools/yayin-ek.js`) `WEB` ve `W()` da alır. `STORE` boşken çökmez.
 - **`reklam-kur.js`**: `config.js` yolunu `yollar.web`'den alır; mağaza kimlikleri `STORE` boşsa `STORE_YAYIN`'dan okunur (masa oyunlarında geliştirme sürümü `STORE: null` taşır).
 - Sınama: `yayin-test.js` üç yeni adım (masa düzeni: derleme klasörünü okuma, klasör yokken yönlendirme, kökteki config.js'e reklam yazma); `npm test` temiz.
 - Kurulduğu yer: İzkapan.
+
+## 39 (15 Aralık 2026) · Dört masa oyunu çekirdekte
+Kullanıcı: "prototipi bekleyen 4 oyun eski çekirdekle kurulmuş. onları yenile ve izkapanı yayına hazır hale getir. çekirdeği kullan". Ming Mang, Pretwa, Yoté ve Surakarta claude.ai prototiplerinden (eski `kit/`, `masalar` deposu dışında) kendi depolarına, bu çekirdeğe taşındı.
+- **Yeni modül · `aileler/masa/ek` (`masa-ek.js`, `window.MasaEk`)**: Komikan'da oyunun içinde duran ortak masa özelliklerinin aile katmanına çıkmış hâli (iki oyun kuralı). `MasaEk.bagla(GAME, { dersler, gorevler, tasStd })` oyunu sarar: `api: 2`, eğitim motoru (her oyun eğitimle başlar; ders, alıştırma, `olc` ölçümleri `ders_basla`, `ders_bitti`, `egitim_tamam`, `egitim_gecildi`), `MasaEk.hamle(G)` (eğitimde hamleyi denetler), altı takım el sırlı seramik taş (`seramik` görselleri, tek tek 60 inci ya da `tas_seramik` ₺49,99), mağaza sekmeleri (öne çıkan, tahtalar, taşlar, inci ve üyelik), Kulüp ve ek ürünler (`Kit.ek.urunler()`), günlük görevler (`Kit.ek`), seviye satırı (`MasaDuzen.seviye`), hediye ve profil satırları. Oyun yalnız `MasaEk.tas(p, r, sınıf) || eski çizim` ve insan hamlesinden sonra `if (MasaEk.hamle(G)) return;` yazar.
+- **Oyun Ağı (`ag`)**: `mingmang`, `pretwa`, `yote`, `surakarta` katalogda, `gizli: true` (paket kimlikleri `com.alpaybora.<kimlik>`, kesinleşince açılır); TR + EN tanıtım satırları; `ag_yerel.py` listeleri.
+- `oyunlar.json` ve `disiplin/OYUNLAR.md`: dört oyun eklendi (aile masa, ayar `oyun.json`, kit kökte).
+- Sınamalar: her oyunda `npm test` (kural sınaması: 13 seviyede yasallık, geri alma, oyun sonu; ortak dosya denetimi), tarayıcıda eğitimin bütün dersleri (doğru ve yanlış hamle), mağazadan seramik taş alımı, dikey ve yatay ekran, `uyum-denetle`, `yerli-denetle`.
 
 ## 38 (15 Aralık 2026) · Çevrimiçi maç ve ücretli maç sohbeti
 Kullanıcı: "multiplayer da konuşma ve mesajlaşma olsun. bu hizmet mağazada ücretli olsun"; kademeler "a düşük ücret c orta seviye ücret b yüksek ücretle"; barındırma "Render, Railway, Fly"; "ok .yap". İlk oyun Gulbaha.

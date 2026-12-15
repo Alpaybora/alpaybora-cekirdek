@@ -23,6 +23,10 @@ Tek yer. Yeni oyun açılınca satır eklenir; durum değişince güncellenir. M
 | izkapan | İzkapan (Trike'tan) | masa | mağaza hazırlığı | Alpaybora/izkapan | `com.izkapan.izkapan` | `kit` (kökte) ← çekirdek (kur.js) |
 | bizingo | Bizingo | masa | geliştirmede | Alpaybora/bizingo | `com.bizingo.bizingo` (kesinleşmedi) | `www/kit` ← çekirdek (kur.js) |
 | komikan | Komikan ve Adugo | masa | geliştirmede | Alpaybora/komikanadugo | `com.alpaybora.komikan` | `kit` (kökte) ← çekirdek (kur.js) |
+| mingmang | Ming Mang | masa | geliştirmede (15 Ara 2026; claude.ai prototipinden yeni çekirdeğe taşındı, eğitimle başlar; Oyun Ağı'nda gizli) | Alpaybora/MingMang | `com.alpaybora.mingmang` (kesinleşmedi) | `kit` (kökte) ← çekirdek (kur.js) |
+| pretwa | Pretwa | masa | geliştirmede (15 Ara 2026; claude.ai prototipinden yeni çekirdeğe taşındı, eğitimle başlar; Oyun Ağı'nda gizli) | Alpaybora/Pretwa | `com.alpaybora.pretwa` (kesinleşmedi) | `kit` (kökte) ← çekirdek (kur.js) |
+| yote | Yoté | masa | geliştirmede (15 Ara 2026; claude.ai prototipinden yeni çekirdeğe taşındı, eğitimle başlar; Oyun Ağı'nda gizli) | Alpaybora/Yotee | `com.alpaybora.yote` (kesinleşmedi) | `kit` (kökte) ← çekirdek (kur.js) |
+| surakarta | Surakarta | masa | geliştirmede (15 Ara 2026; claude.ai prototipinden yeni çekirdeğe taşındı, eğitimle başlar; Oyun Ağı'nda gizli) | Alpaybora/surakarta | `com.alpaybora.surakarta` (kesinleşmedi) | `kit` (kökte) ← çekirdek (kur.js) |
 
 ## Sıralar
 - Masa oyunları: numaralı liste (Bizingo'dan Gipf'e); izin gerektirmeyenler önce. Sıradaki oyun listede yapılmamış ilk sıradır.

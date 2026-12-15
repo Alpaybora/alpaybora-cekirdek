@@ -13,7 +13,7 @@
 // Kimlikler gizli değildir (uygulama paketinde açıkça durur), sohbette paylaşılabilir. Google'ın deneme kimlikleri reddedilir.
 'use strict';
 const fs = require('fs'), path = require('path'), KOK = path.join(__dirname, '..');
-// Web klasörü (çekirdek 39): oyunun ayarındaki yollar.web (masa oyunlarında ör. "."), yoksa oyun/ (tavla).
+// Web klasörü (çekirdek 40): oyunun ayarındaki yollar.web (masa oyunlarında ör. "."), yoksa oyun/ (tavla).
 const AYAR = ['oyun.json', 'tavla-ortak.json', 'masalar.json'].map(f => path.join(KOK, f)).filter(f => fs.existsSync(f)).map(f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return {}; } })[0] || {};
 const WEB = ((AYAR.yollar || {}).web || 'oyun').replace(/\/+$/, '') || '.';
 const DOSYA = { config: (WEB === '.' ? '' : WEB + '/') + 'config.js', plist: 'ios/App/App/Info.plist', manifest: 'android/app/src/main/AndroidManifest.xml' };

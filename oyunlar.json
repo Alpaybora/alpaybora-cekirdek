@@ -234,6 +234,78 @@
    "ayar": "masalar.json",
    "kurulum": "cekirdek",
    "durum": "geliştirmede"
+  },
+  {
+   "id": "mingmang",
+   "ad": "Ming Mang",
+   "depo": "github.com/Alpaybora/MingMang",
+   "klasor": "mingmang",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "pretwa",
+   "ad": "Pretwa",
+   "depo": "github.com/Alpaybora/Pretwa",
+   "klasor": "pretwa",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "yote",
+   "ad": "Yoté",
+   "depo": "github.com/Alpaybora/Yotee",
+   "klasor": "yotee",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "surakarta",
+   "ad": "Surakarta",
+   "depo": "github.com/Alpaybora/surakarta",
+   "klasor": "surakarta",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
   }
  ]
 }
