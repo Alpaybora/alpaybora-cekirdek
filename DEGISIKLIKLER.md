@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 42 (16 Aralık 2026) · Ticari hazırlık: ince ürün listesi, gizlilik sayfası
+Kullanıcı: "tavla oyunları yayına hazır mı? eksik kalan bir şey var mı? ticari tarafta hazır mı?" → "yap".
+- **`araclar/urunler-ilk.js`**: her oyunun `docs/urunler.csv` listesinden ilk yayında açılacak 13 ürünü `docs/urunler-ilk.csv`'ye yazar (tam sürüm, reklamsız, başlangıç paketi, Kulüp 1/6/12 ay, sezon bileti, kumbara, iki inci paketi, koleksiyon ve iki karışık paket). Oyun başına ~115 ürün yerine 13; öteki görünümler sonraki güncellemelerde. Kod değişmez: mağazada açılmamış ürün satıştan kalkar (`kit/native.js`). Maç sohbeti kademeleri sunucu kurulunca eklenir. `--hepsi ..` ile 15 oyuna yazıldı.
+- **Gizlilik sayfası** güncellendi (claude.ai sayfası ve kopyası `yayin-sayfalari/gizlilik/index.html`, kendi alan adında barındırmak için): bütün oyunların adı, çevrimiçi maç, maç sohbeti abonelikleri ve karşılıklı kabul, anlık notlarda takma ad (ve kapatma), ayrılma cezası, ses aktarma sunucusu. Sayfa yalnız sahibine açık ve destek e-postası boş: ikisi de yayından önce sahipte.
 ## 41 (16 Aralık 2026) · Adugo Oyun Ağı'nda
 Kullanıcı: "Oyun Ağı: Adugo listede yok. … bunları yapalım", ardından "durma onay isteme". Adugo, Komikan'dan ayrı uygulama olarak kendi deposunda (Alpaybora/adugo).
 - **Oyun Ağı (`ag`)**: `adugo` katalogda (`com.alpaybora.adugo`, ikon ✶, renk #0f5a52), `gizli: true` (yayına yaklaşınca kalkar); TR + EN tanıtım satırları (`d_adugo`, `b_adugo`); `ag_yerel.py` listeleri.
