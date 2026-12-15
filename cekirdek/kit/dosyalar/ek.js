@@ -521,6 +521,62 @@
     }, 1000);
   }
 
+  // ---------- Anlık notlar (çekirdek 38, 15 Aralık 2026): oyunu bölmeyen kısa bilgilendirme ----------
+  // Kullanıcı: "oyunda random bilgi ... bir anlık bir bilgilendirme. oyuna engel olmayan". Uydurma kişi ya da olay gösterilmez:
+  //   1) bilgi notları: oyunun kendi notları (GAME.notlar: dizi ya da dizi döndüren işlev) ve bu katmanın genel notları;
+  //   2) gerçek olaylar: sunucu varsa oyuncuların takma adlarıyla ({ t: 'olay', k: 'yeni' | 'mac' | 'rovans', a: [ad] }).
+  //      "Adım duyurularda görünmesin" diyen oyuncunun adı hiç gönderilmez (sunucu/ag.js, gorun).
+  // Yalnız uygun anda çıkar: sıra oyuncuda değilken (rakip düşünürken), pencere ve açılış sahnesi yokken; 4 sn görünür, dokununca kapanır.
+  // İlki 45 sn sonra, sonra 70-130 sn arayla. Yeni oyun > Diğer ayarlar'dan kapatılır (Kit.settings.notKapali).
+  const NOT = { kuyruk: [], next: Date.now() + 45000, son: '', zaman: 0, gorun: null };
+  if (Kit.cfg.DEV_TOOLS) window.__gbNot = NOT;   // yalnız sınama için
+  const GENEL = () => [
+    tx('Kumbara seviyeli maç oynadıkça dolar; en az {0} inci birikince açılır.', KUMB.min),
+    tx('Sezon bir takvim ayı sürer; maçlar ve görevler sezon puanı kazandırır.'),
+    tx("Zarların ne kadar dengeli geldiğini Profil'deki zar istatistiğinden görebilirsin.")];
+  const notMetin = m => {
+    const a = (m.a || []).map(x => esc(String(x).slice(0, 16)));
+    return m.k === 'yeni' ? tx('{0} aramıza katıldı. Hoş geldin!', a[0]) : m.k === 'mac' ? tx('{0} ile {1} çevrimiçi maça başladı.', a[0], a[1]) : m.k === 'rovans' ? tx('{0} ile {1} rövanşta.', a[0], a[1]) : '';
+  };
+  function notUygun() {
+    const S = Kit.shell, G = S && S.G;
+    if (Kit.settings.notKapali || !G || G.ders != null || (Kit.paused && Kit.paused()) || (Kit.dlg && Kit.dlg.kind)) return false;
+    return !(S.myTurn && S.myTurn());   // sıra oyuncudayken çıkmaz
+  }
+  function notGoster(x, ikon) {
+    let e = el('gbNot');
+    if (!e) { e = document.createElement('div'); e.id = 'gbNot'; e.className = 'anliknot'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite'); e.addEventListener('click', () => e.classList.remove('on')); document.body.appendChild(e); }
+    e.innerHTML = '<span aria-hidden="true">' + ikon + '</span><span>' + x + '</span>';
+    e.classList.add('on'); clearTimeout(NOT.zaman); NOT.zaman = setTimeout(() => e.classList.remove('on'), 4000);
+  }
+  setInterval(() => {
+    const N = Kit.net;
+    if (N && N.ready && NOT.gorun !== !Kit.settings.adGizli) { NOT.gorun = !Kit.settings.adGizli; N.send({ t: 'gorun', v: NOT.gorun }); }   // ad görünürlüğü sunucuya
+    if (Date.now() < NOT.next || !notUygun()) return;
+    let x = '', ikon = '✦';
+    while (!x && NOT.kuyruk.length) { const m = NOT.kuyruk.shift(); if (Date.now() - m.at < 90000) { x = notMetin(m); ikon = m.k === 'yeni' ? '🌹' : '🎲'; } }
+    if (!x) {
+      const g = window.GAME && GAME.notlar, L = (typeof g === 'function' ? g() : g || []).concat(GENEL()).filter(y => y && y !== NOT.son);
+      if (!L.length) return; x = esc(L[Math.floor(Math.random() * L.length)]); NOT.son = x; ikon = '💡';
+    }
+    notGoster(x, ikon);
+    NOT.next = Date.now() + 70000 + Math.random() * 60000;
+  }, 5000);
+  if (Kit.net && Kit.net.dinle) Kit.net.dinle('olay', m => {
+    if (!m || Kit.settings.notKapali || !notMetin(m)) return;
+    NOT.kuyruk.push(Object.assign({ at: Date.now() }, m)); if (NOT.kuyruk.length > 3) NOT.kuyruk.shift();
+    NOT.next = Math.min(NOT.next, Date.now() + 8000);   // gerçek olay beklemeden (uygun anda) gösterilir
+  });
+  // Yeni oyun > Diğer ayarlar
+  Kit.anlikNot = {
+    html() {
+      const s = Kit.settings, sunucu = Kit.net && Kit.net.enabled;
+      return '<div class="fld"><span id="notL">' + tx('Anlık notlar') + '</span><div class="seg" role="group" aria-labelledby="notL"><button type="button" id="pref-not" data-act="tercih" data-val="notKapali" aria-pressed="' + !s.notKapali + '">' + (s.notKapali ? tx('Notlar kapalı') : tx('Notlar açık')) + '</button>'
+        + (sunucu ? '<button type="button" id="pref-adgizli" data-act="tercih" data-val="adGizli" aria-pressed="' + !s.adGizli + '">' + (s.adGizli ? tx('Adım duyurularda görünmez') : tx('Adım duyurularda görünür')) + '</button>' : '') + '</div></div>';
+    },
+    goster: notGoster
+  };
+
   // ---------- Arkadaşa hediye: gönderen inciyle öder, alıcıya özel bir kod üretilir (kullanıcı, 19 Kasım 2026) ----------
   // Kod alıcının arkadaş koduna bağlıdır: başkası kullanamaz, aynı kod bir cihazda bir kez kullanılır. Sunucu varsa kod doğrudan iletilir ({ t: 'gift', to, code }).
   // UYARI: sunucusuz kod cihazda doğrulanır; kararlı biri kod üretebilir. Yayında kodu sunucu imzalamalı ve tek kullanımlık tutmalıdır.

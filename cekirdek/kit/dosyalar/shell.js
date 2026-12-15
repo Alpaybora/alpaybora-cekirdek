@@ -34,14 +34,25 @@
   // ---------- Oyuncu adı ----------
   // Yeni oyun penceresinde görünür alan: yapay zekaya karşı "Adın", aynı telefonda iki kişide iki ad. Ad yalnız cihazda kalır (sunucuya gitmez).
   // Girişte temizlenir: denetim karakterleri, < > & tırnaklar, ters tırnak ve ters bölü atılır, boşluklar teke iner, en çok 16 harf. Boşsa varsayılan ad döner.
-  Kit.adTemiz = v => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  // Ayrılmış adlar (kullanıcı, 15 Aralık 2026: "tüm oyunlarda ve daima ... kapat. bunlar bize ait"): ad içinde geçmesi yeter; Türkçe harf,
+  // boşluk, nokta, rakamla yazma ve harf yineleme aynı sayılır. Sunucuda aynı kural: sunucu/adlar.js. Sunucunun izin verdiği sahip cihazı
+  // (welcome iletisinde bu adı geri alan) kendi adını kullanabilir: Kit.store 'ad-izni'.
+  const AYRIK = ['alpaybora', 'neslihan', 'boransemi', 'suleyman', 'kagan', 'gokhan', 'leyle'];
+  const AHARF = { ı: 'i', i: 'i', ş: 's', ğ: 'g', ü: 'u', ö: 'o', ç: 'c', â: 'a', î: 'i', û: 'u', '0': 'o', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '€': 'e' };
+  const aYalin = (ad, bir) => String(ad || '').toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').split('')
+    .map(c => (c === '1' || c === '!' || c === '|') ? bir : (AHARF[c] || c)).join('').replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1');
+  Kit.adAyrik = ad => ['i', 'l'].some(bir => { const s = aYalin(ad, bir); return AYRIK.some(x => s.indexOf(x.replace(/(.)\1+/g, '$1')) >= 0); });
+  const adIzinli = v => !!v && Kit.store.get('ad-izni', '') === v;
+  Kit.adTemiz = v => { v = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16); return v && Kit.adAyrik(v) && !adIzinli(v) ? '' : v; };
+  // Yazılan ad ayrılmışsa silinir ve oyuncuya söylenir
+  Kit.adGir = v => { const t = Kit.adTemiz(v); if (!t && String(v || '').trim()) Kit.toast(tx('Bu ad kullanılamıyor. Başka bir ad seç.'), 3500); return t; };
   const adMy = () => Kit.adTemiz((E.p.rec || {}).myName);
   function adAlani(o) {
     const f = (id, lab, val, ph) => '<div class="fld"><label for="' + id + '">' + lab + '</label><input class="adin" id="' + id + '" type="text" maxlength="16" autocomplete="off" spellcheck="false" data-change="ad" data-val="' + id + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(lab) + '"></div>';
     return o.mode === 'ai' ? f('dAd1', tx('Adın'), adMy(), tx('Sen')) : f('dAd1', tx('1. oyuncunun adı'), adMy(), tx('1. Oyuncu')) + f('dAd2', tx('2. oyuncunun adı'), Kit.adTemiz(o.ad2), tx('2. Oyuncu'));
   }
   Kit.on('ad', inp => {
-    const v = Kit.adTemiz(inp.value); inp.value = v;
+    const v = Kit.adGir(inp.value); inp.value = v;
     if (inp.dataset.val === 'dAd2') { S.opts.ad2 = v; saveOpts(); } else { E.p.rec = E.p.rec || {}; if (v) E.p.rec.myName = v; else delete E.p.rec.myName; E.save(); }
     const G = S.G; if (G && !GAME.over(G) && G.players && G.mode !== 'online') { const def = G.mode === 'ai' ? tx('Sen') : tx('1. Oyuncu'), def2 = tx('2. Oyuncu'); if (inp.dataset.val === 'dAd2') { if (G.mode === 'local') G.players[1].name = v || def2; } else G.players[0].name = v || def; S.render(); }
   });
@@ -258,6 +269,7 @@
       + '</button><button type="button" id="pref-haptic" data-act="tercih" data-val="haptic" aria-pressed="' + !!s.haptic + '">' + (s.haptic ? tx('Titreşim açık') : tx('Titreşim kapalı')) + '</button></div></div>'
       + (Kit.full && Kit.full.can && Kit.full.can() ? '<div class="fld"><span id="tamL">' + tx('Görünüm') + '</span><div class="seg" role="group" aria-labelledby="tamL"><button type="button" data-act="tamekran" aria-pressed="' + Kit.full.on() + '">' + (Kit.full.on() ? tx('Tam ekran açık') : tx('Tam ekran kapalı')) + '</button></div></div>' : '')
       + (Kit.zarTercihi ? Kit.zarTercihi.html() : '')
+      + (Kit.anlikNot ? Kit.anlikNot.html() : '')   // anlık notlar (ek.js)
       + (Kit.yon ? Kit.yon.html() : '')   // ekran yönü (Profil'de de var)
       + '</details>'
       + '<div class="fld"><label for="dLang">' + tx('Dil') + (I18N.lang === 'en' ? '' : ' · Language') + '</label><select id="dLang" class="sel" data-change="dil">' + LANG_LIST.filter(r => r[0] === 'tr' || LANGS[r[0]]).map(r => '<option value="' + r[0] + '"' + (r[0] === I18N.lang ? ' selected' : '') + '>' + r[1] + '</option>').join('') + '</select></div>'
@@ -472,7 +484,7 @@
   const myName = () => String((E.p.rec && E.p.rec.myName) || '').trim();
   document.addEventListener('change', e => {
     if (!e.target || e.target.id !== 'pName') return;
-    const v = Kit.adTemiz(e.target.value), r = (E.p.rec = E.p.rec || {}), old = myName() || tx('Sen'); e.target.value = v;
+    const v = Kit.adGir(e.target.value), r = (E.p.rec = E.p.rec || {}), old = myName() || tx('Sen'); e.target.value = v;
     r.myName = v; E.save(); Kit.sfx('place');
     if (S.G) { S.G.players.forEach(p => { if (p.type === 'human' && (p.name === old || p.name === tx('Sen'))) p.name = v || tx('Sen'); }); S.render(); }
     const n = $('#pNameOk'); if (n) n.textContent = v ? tx('Kaydedildi') : '';

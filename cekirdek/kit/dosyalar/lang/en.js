@@ -620,5 +620,16 @@ addLang("en", {
  "Bu cihazda sesli görüşme desteklenmiyor.": "Voice chat isn't supported on this device.",
  "Rakibin yanıt vermedi.": "Your opponent didn't answer.",
  "Maç sohbeti aboneliğin bu maçta yazışmaya ya da sesli görüşmeye yetmiyor.": "Your match chat subscription doesn't cover text or voice in this match.",
- "Bu oyunda çevrimiçi maç henüz açık değil.": "Online matches aren't open in this game yet."
+ "Bu oyunda çevrimiçi maç henüz açık değil.": "Online matches aren't open in this game yet.",
+ "Kumbara seviyeli maç oynadıkça dolar; en az {0} inci birikince açılır.": "The piggy bank fills as you play level matches; it opens once it holds at least {0} pearls.",
+ "Sezon bir takvim ayı sürer; maçlar ve görevler sezon puanı kazandırır.": "A season lasts one calendar month; matches and tasks earn points on the season road.",
+ "Zarların ne kadar dengeli geldiğini Profil'deki zar istatistiğinden görebilirsin.": "See how evenly your dice roll in the dice statistics on your Profile.",
+ "{0} aramıza katıldı. Hoş geldin!": "{0} just joined. Welcome!",
+ "{0} ile {1} çevrimiçi maça başladı.": "{0} and {1} started an online match.",
+ "{0} ile {1} rövanşta.": "{0} and {1} are in a rematch.",
+ "Anlık notlar": "Quick notes",
+ "Notlar kapalı": "Notes off",
+ "Notlar açık": "Notes on",
+ "Adım duyurularda görünmez": "My name stays out of notes",
+ "Adım duyurularda görünür": "My name can appear in notes"
 });

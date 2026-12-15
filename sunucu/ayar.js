@@ -27,8 +27,8 @@ function ayarYukle(env = process.env) {
     veri: path.resolve(env.VERI_DIZINI || path.join(__dirname, 'veri')),
     oyunlar, apple, google,
     yonetici: env.YONETICI_ANAHTARI || '',
-    // Ayrılmış oyuncu adları (KARARLAR.md, 6 Aralık 2026): yalnız izin verilen oyuncu kimliklerine açılır.
-    ayrilmisAdlar: liste(env.AYRILMIS_ADLAR || 'Alpaybora,Neslihan,Boransemi,Kağan,Gökhan,Leyle'),
+    // Ayrılmış oyuncu adları (KARARLAR.md, 6 ve 15 Aralık 2026; ad içinde geçmesi yeter, adlar.js): yalnız izin verilen oyuncu kimliklerine açılır.
+    ayrilmisAdlar: liste(env.AYRILMIS_ADLAR || 'Alpaybora,Neslihan,Boransemi,Süleyman,Kağan,Gökhan,Leyle'),
     adIzinleri: esle(env.AD_IZINLERI),   // ad:oyuncu-kimligi,...
     // Anahtarı girilmemiş mağazanın makbuzu doğrulanmadan kabul edilsin mi (yalnız deneme kurulumu için). Yayında 0 kalır.
     dogrulamasizKabul: env.DOGRULAMASIZ_KABUL === '1',

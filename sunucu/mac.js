@@ -108,6 +108,7 @@ class Mac {
     pids.forEach((p, i) => { G.players[i].name = this.ad(p); this.maclar.set(p, M); });
     for (let i = 0; i < 2; i++) this.baslangicYolla(M, i);
     this.saat(M);
+    if (!oda) this.ag.olay(oyun, oncekiKoltuk ? 'rovans' : 'mac', M.pid);   // yalnız hızlı eşleşme duyurulur; arkadaş (oda) maçı özeldir
     return M;
   }
   kalan(M) { return Math.max(1000, M.sure * 1000 - (this.simdi() - M.son)); }

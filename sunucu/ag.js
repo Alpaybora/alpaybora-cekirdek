@@ -11,6 +11,7 @@
 // - Mesaj içerikleri saklanmaz; yalnız alıcı çevrimdışıyken en çok 7 gün bekler ve şikayete eklenen son mesajlar tutulur.
 const crypto = require('crypto');
 const { suz } = require('./suzgec');
+const { ayrilmis } = require('./adlar');
 const { uyeMi, kimlikMi, katmanBul } = require('./dogrulama');
 const { Mac } = require('./mac');
 
@@ -51,6 +52,7 @@ class Ag {
       case 'gift': return this.hediye(b, m);
       case 'report': return this.sikayet(b, m);
       case 'forget': return this.unut(b);
+      case 'gorun': { const o = this.oyuncu(b.pid); if (o) { o.gizli = m.v === false; this.depo.kaydet(); } return; }
       default: return;   // takım ve oyunun kendi iletileri bu sunucuda aktarılmaz
     }
   }
@@ -64,6 +66,7 @@ class Ag {
     b.pid = m.pid; b.oyun = m.game; o.son = this.simdi();
     if (!this.acik.has(b.pid)) this.acik.set(b.pid, new Set());
     this.acik.get(b.pid).add(b);
+    if (typeof m.gizli === 'boolean') o.gizli = m.gizli;
     if (m.name && m.name !== o.ad) this.adKoy(b, m.name, false);
     this.depo.kaydet();
     b.gonder({ t: 'welcome', token, rating: (o.puan && o.puan[b.oyun]) || 0, name: o.ad, katman: katmanBul(this.depo, b.pid, this.simdi()) });
@@ -73,9 +76,26 @@ class Ag {
   adKoy(b, ad, bildir) {
     const o = this.oyuncu(b.pid); ad = String(ad || '').replace(/\s+/g, ' ').trim().slice(0, 16);
     if (!ad) return;
-    const s = suz(ad), ayrilmis = this.ayar.ayrilmisAdlar.find(x => x.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr'));
-    if (!s.ok || s.maskeli || (ayrilmis && this.ayar.adIzinleri[ayrilmis] !== b.pid)) { if (bildir) this.hata(b, 'ad'); return; }
+    const s = suz(ad), ayrik = this.ayar.ayrilmisAdlar.find(x => ayrilmis(ad, [x]));   // içinde geçmesi yeter (adlar.js)
+    if (!s.ok || s.maskeli || (ayrik && this.ayar.adIzinleri[ayrik] !== b.pid)) { if (bildir) this.hata(b, 'ad'); return; }
+    const ilk = !o.ad && this.simdi() - (o.t || 0) < 864e5;
     o.ad = ad; this.depo.kaydet();
+    if (ilk) this.olay(b.oyun, 'yeni', [b.pid]);
+  }
+
+  // Anlık not için gerçek olay (kit/ek.js "Anlık notlar"): aynı oyundaki çevrimiçi oyunculara, olayın kendi oyuncuları dışında.
+  // Adı gizli, ayrılmış, süzgece takılan ya da boş olan oyuncu varsa olay hiç gönderilmez. Oyun başına 20 sn'de en çok bir olay.
+  olay(oyun, k, pids) {
+    const now = this.simdi(); this.olaySon = this.olaySon || {};
+    if (now - (this.olaySon[oyun] || 0) < 20000) return;
+    const adlar = [];
+    for (const p of pids) {
+      const o = this.oyuncu(p), ad = o && String(o.ad || '').split(' ')[0];
+      if (!ad || o.gizli || ayrilmis(ad) || suz(ad).maskeli || this.yaptirim(p)) return;
+      adlar.push(ad);
+    }
+    this.olaySon[oyun] = now;
+    for (const [pid, S] of this.acik) { if (pids.indexOf(pid) >= 0) continue; for (const b of S) if (b.oyun === oyun) b.gonder({ t: 'olay', k, a: adlar }); }
   }
 
   sosyal(b, m) {

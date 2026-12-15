@@ -36,7 +36,7 @@
     let ws;
     try { ws = new WebSocket(URL); } catch (err) { down(); return; }
     N.ws = ws; N.ready = false;
-    ws.onopen = () => N.send({ t: 'hello', v: 1, game: GAMECFG.id, pid: N.pid, token: N.token || undefined, name: N.name });
+    ws.onopen = () => N.send({ t: 'hello', v: 1, game: GAMECFG.id, pid: N.pid, token: N.token || undefined, name: N.name, gizli: !!Kit.settings.adGizli });
     ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (err) { return; } msg(m); };
     ws.onclose = () => { if (N.ws === ws) { N.ws = null; N.ready = false; down(); } };
     ws.onerror = () => {};
@@ -56,7 +56,8 @@
   Kit.on('net-vazgec', () => { N.waiting = false; N.send({ t: 'cancel' }); Kit.closeDlg(); });
   function msg(m) {
     switch (m.t) {
-      case 'welcome': N.ready = true; N.tries = 0; N.token = m.token; N.rating = m.rating; N.name = m.name; save(); if (N.after) { const f = N.after; N.after = null; f(); } return;
+      case 'welcome': if (m.name && Kit.adAyrik && Kit.adAyrik(m.name)) Kit.store.set('ad-izni', m.name);   // ayrılmış adı sunucu yalnız sahibine verir
+        N.ready = true; N.tries = 0; N.token = m.token; N.rating = m.rating; N.name = m.name; save(); if (N.after) { const f = N.after; N.after = null; f(); } return;
       case 'queued': return wait(tx('Rakip aranıyor…'), '');
       case 'room': return wait(tx('Arkadaşın bu kodla katılınca maç başlar.'), m.code);
       case 'start': N.waiting = false; Kit.closeDlg(); Kit.store.set('cevrimici', 1); return emit('start', m.game);
@@ -79,7 +80,7 @@
     N.waiting = true; N.tries = 0; wait(tx('Sunucuya bağlanılıyor…'), '');
     N.open(() => { if (kind === 'oda') N.send(Object.assign({ t: 'create' }, opts || {})); else if (kind === 'katil') N.send({ t: 'join', code: opts.code }); else N.send({ t: 'queue' }); });
   };
-  N.setName = function (n) { n = String(n || '').trim().slice(0, 16); if (!n || n === N.name) return; N.name = n; save(); N.send({ t: 'name', name: n }); };
+  N.setName = function (n) { n = Kit.adGir ? Kit.adGir(n) : String(n || '').trim().slice(0, 16); if (!n || n === N.name) return; N.name = n; save(); N.send({ t: 'name', name: n }); };
   N.leave = function () { N.send({ t: 'leave' }); Kit.store.del('cevrimici'); };
   N.forget = function () { if (!URL) { Kit.toast(tx('Çevrimiçi kayıt yok: sunucu tanımlı değil.'), 4500); return; } N.open(() => N.send({ t: 'forget' })); };
   // Açılışta: çevrimiçi maç sürerken uygulama kapandıysa sunucuya dönülür; maç duruyorsa 'start' iletisiyle kaldığı yerden gelir.

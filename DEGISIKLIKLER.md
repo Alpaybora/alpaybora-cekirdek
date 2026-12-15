@@ -10,6 +10,8 @@ Kullanıcı: "multiplayer da konuşma ve mesajlaşma olsun. bu hizmet mağazada 
 - **`oyunlar.json` · `kayit`**: Gulbaha cihazda `gulbahar` kimliğiyle bağlanıyordu, sunucu tanımıyordu (doğrulama ve sohbet de etkileniyordu). Sunucu artık ikisini de tanır.
 - Sınamalar: `sunucu/test/mac.test.js` (bütün bir maç, istemci kopyasının sunucuyla aynı kalması, süre, kopma, oda, rövanş, kademeler, engel, şikayet, ses buluşturması), kademe doğrulama sınaması. İki tarayıcıyla uçtan uca denendi: oda kodu, yazışma, sesli görüşme (sahte mikrofonla), 5 puanlık maç sonu.
 - Belge: `sunucu/KURULUM.md` 9 (kademeler, mağaza grupları, TURN, tek kopya kuralı, beyanlar).
+- **Ayrılmış adlar** (kullanıcı: "tüm oyunlarda ve daima alpaybora adını, neslihan, boran semi, süleyman isimlerini kapat"): `Kit.adAyrik`, `Kit.adGir` (shell.js) bütün ad alanlarında; `sunucu/adlar.js` aynı kural (içinde geçmesi, Türkçe harf, boşluk, rakamla yazma, harf yineleme). Süleyman eklendi. Sahip cihazı sunucu izniyle (`AD_IZINLERI`) kendi adını kullanır (`Kit.store 'ad-izni'`).
+- **Anlık notlar** (`ek.js`, `ek.css`): rakip düşünürken 4 sn'lik, dokununca kapanan not. Kaynaklar: oyunun `GAME.notlar` listesi, genel notlar ve sunucudaki gerçek olaylar (`olay`: yeni oyuncu, hızlı eşleşme, rövanş; oda maçı duyurulmaz). Uydurma kişi gösterilmez. Yeni oyun > Diğer ayarlar: "Anlık notlar" ve "Adım duyurularda görünür/görünmez" (sunucuya `gorun`).
 
 ## 37 (15 Aralık 2026) · On üç imza tahtası
 Kullanıcının ChatGPT'ye ürettirdiği 13 lüks tahta (`varliklar/tavla/tahta-tasarim/13/`: tepeden tasarım, vitrin, GLB). Kullanıcı: "her tavsiyeni uygula".

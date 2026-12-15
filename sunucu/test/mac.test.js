@@ -6,7 +6,7 @@ const { Depo } = require('../depo');
 const { izin } = require('../mac');
 
 const GUN = 864e5;
-const AYAR = { oyunlar: { gulbaha: { paket: 'com.alpaybora.gulbaha' }, hapis: { paket: 'com.alpaybora.hapis' } }, ayrilmisAdlar: [], adIzinleri: {} };
+const AYAR = { oyunlar: { gulbaha: { paket: 'com.alpaybora.gulbaha' }, hapis: { paket: 'com.alpaybora.hapis' } }, ayrilmisAdlar: ['Alpaybora', 'Neslihan', 'Boransemi', 'Süleyman'], adIzinleri: {} };
 const R = require('../kurallar/gulbaha.js');
 
 // Sahte saat: zamanlayıcılar elle ilerletilir.
@@ -212,4 +212,29 @@ test('Gulbaha cihazda "gulbahar" kimliğiyle gelir; sunucu ikisini de tanır', (
   const { ayarYukle } = require('../ayar');
   const a = ayarYukle({});
   assert.strictEqual(a.oyunlar.gulbahar.paket, 'com.alpaybora.gulbaha');
+});
+
+test('anlık not olayları: gerçek adlar, gizli ve ayrılmış adlar duyurulmaz, hız sınırı', () => {
+  const E = ortam(), izleyen = E.oyuncu('c'), a = E.oyuncu('a'), b = E.oyuncu('b');
+  assert.deepStrictEqual(E.son(izleyen, 'olay'), null);   // a ve b, c'den hemen sonra katıldı: oyun başına 20 sn sınırı yüzünden duyurulmadı
+  E.ilerle(21000);
+  const { M } = eslestir(E, a, b);
+  assert.deepStrictEqual(E.son(izleyen, 'olay'), { t: 'olay', k: 'mac', a: M.pid.map(p => (p === a.pidim ? 'Ali' : 'Bli')) });
+  assert.strictEqual(E.son(a, 'olay'), null);   // kendi olayı kendine gitmez
+  // yeni oyuncu: ilk adını koyunca
+  E.ilerle(21000);
+  const d = { gelen: [], gonder: m => d.gelen.push(m), kapat() {} };
+  E.ag.ileti(d, { t: 'hello', v: 1, game: 'gulbaha', pid: 'd0000000-0000-4000-8000-000000000000' });
+  E.ag.ileti(d, { t: 'name', name: 'Selin' });
+  assert.deepStrictEqual(E.son(izleyen, 'olay'), { t: 'olay', k: 'yeni', a: ['Selin'] });
+  // gizli ad duyurulmaz
+  E.ilerle(21000); const n = E.hepsi(izleyen, 'olay').length;
+  const g = { gelen: [], gonder: m => g.gelen.push(m), kapat() {} };
+  E.ag.ileti(g, { t: 'hello', v: 1, game: 'gulbaha', pid: 'e0000000-0000-4000-8000-000000000000', gizli: true });
+  E.ag.ileti(g, { t: 'name', name: 'Deniz' });
+  assert.strictEqual(E.hepsi(izleyen, 'olay').length, n);
+  // ayrılmış adlar alınamaz
+  const h = { gelen: [], gonder: m => h.gelen.push(m), kapat() {} };
+  E.ag.ileti(h, { t: 'hello', v: 1, game: 'gulbaha', pid: 'f0000000-0000-4000-8000-000000000000' });
+  for (const ad of ['Alpay Bora', 'N3slihan', 'Boran Semi', 'Süleyman']) { h.gelen = []; E.ag.ileti(h, { t: 'name', name: ad }); assert.strictEqual(E.son(h, 'error').code, 'ad', ad); }
 });
