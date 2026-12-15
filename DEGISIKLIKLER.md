@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 37 (15 Aralık 2026) · On üç imza tahtası
+Kullanıcının ChatGPT'ye ürettirdiği 13 lüks tahta (`varliklar/tavla/tahta-tasarim/13/`: tepeden tasarım, vitrin, GLB). Kullanıcı: "her tavsiyeni uygula".
+- **Tahta görselleri** (`ayna`, `arkakabin`, `saga`, `salon`, `kafile`, `porfir`, `firtina`, `mevzi`, `masal`, `guverte`, `delft`, `ayaz`, `fener`, + `_k`): her biri yalnız kendi oyununa, oyunun dosyası olarak girer (`game/img/tahta/`); bütün oyunlara dağıtılınca yayın 512 dosya sınırını aşıyordu (532). Oyuna hazır WebP'ler `varliklar/tavla/tahta-tasarim/13/oyun/`. Tepeden tasarımların hepsinde 24 hane, orta çubuk ve oluklar CGEO ile birebir. `katalog.json`: `<ad>3` takımları ve `tahta_<ad>` ürünleri; renk değişkenleri görselden örneklendi.
+- **`tavla3b.js` · `tahtaGlb(url, genislik)`**: açılışlar için GLB tahtayı genişliğe ölçekler, keçeyi grubun y = 0'ına koyar; `yer(g, s)` CGEO'dan pul yeri verir.
+- GLB'ler oyunlara oyunun kendi dosyası olarak (`game/glb/tahta_<oyun>.glb`) girer; çekirdekte yalnız kaynak olarak durur. Açılışı kendi tahtasının yapısına dayanan dört oyun (Limuzin: kitap gibi açılan tahta; Viking: tahta olan gemi; Ters Tavla: ayna yansıması; Marki: çerçeve delikleri) GLB'yi kullanmaz.
+- **Zar, pul, masa** (`varliklar/tavla/tahta-tasarim/13/takim/`, 39 görsel): her takım kendi oyununa oyunun dosyası olarak girer (`game/img/zar/<ad>_1-6.webp`, `game/img/pul/<ad>_light|dark.webp`, `game/img/zemin/<ad>.webp`).
+- **Kaldırıldı:** `game/img/zar/*_tumble.webp` (5 dosya): kodda hiçbir yerde kullanılmıyordu; yayın dosya sınırına yer açar.
+
 ## 36 (14 Aralık 2026) · Tavlada isteğe bağlı 3B el
 - Diğer ayarlar altında Klasik (varsayılan) ve 3B el seçenekleri eklenir. Seçim cihazda saklanır.
 - Parmaklar zarları kavrar, başparmak önce açılır ve her zar avuçtan kendi konumuyla ayrılır. Oyun sonucu ve tur süresi korunur. Three.js sahnesinde zarlar ikinci kez çizilmez.

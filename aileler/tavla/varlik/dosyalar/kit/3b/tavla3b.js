@@ -204,3 +204,17 @@ export async function modelTahta(o = {}) {
   serit(SP.solB + cubukEn / 2 - .3, alanZ0 + 1.2, SP.solB + cubukEn / 2 + .3, alanZ1 - 1.2, CER + .71);
   return { grup, K, SP, CER };
 }
+
+// ── Açılışlar için imza tahtası (15 Aralık 2026): ChatGPT'nin GLB tahtası (48 x 35,55 cm, keçe y = 0, haneler CGEO'da) ──
+// tahtaGlb(url, genislik) → { grup, W, D, TH, R, yer(g, s) }. Grubun y = 0'ı keçenin üstüdür; gövde TH kadar aşağı iner.
+// yer(g, s): hane g'deki s. pulun keçe üstündeki yeri (g < 12 üst sıra, k = 11 - g; g >= 12 alt sıra, k = g - 12), açılışların sayımıyla aynı.
+export async function tahtaGlb(url, genislik = 2.4) {
+  const gl = await loader.loadAsync(new URL(url, kok()).href), m = gl.scene, b = new THREE.Box3().setFromObject(m), s = new THREE.Vector3(); b.getSize(s);
+  const k = genislik / s.x, grup = new THREE.Group(); grup.name = 'imzaTahta';
+  m.scale.setScalar(k); m.position.set(-(b.min.x + b.max.x) / 2 * k, 0, -(b.min.z + b.max.z) / 2 * k);
+  m.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } }); grup.add(m);
+  const W = genislik, D = s.z * k, g0 = CGEO, px = x => (x / g0.w - .5) * W, pz = y => (y / g0.h - .5) * D, R = g0.pw / 2 * W / g0.w * .95;
+  const yer = (g, st = 0) => { const top = g < 12, kk = top ? 11 - g : g - 12;
+    return new THREE.Vector3(px(g0.cx[kk]), 0, top ? pz(g0.top) + R + st * R * 2.02 : pz(g0.bot) - R - st * R * 2.02); };
+  return { grup, W, D, TH: -b.min.y * k, R, yer };
+}

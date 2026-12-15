@@ -6309,6 +6309,838 @@
     "os": 14,
     "mid": 697
    }
+  },
+  "ayna3": {
+   "name": "✦ Ayna",
+   "desc": "Siyah lake gövde, ayna şeritler ve buzlu cam bantlar, krom çizgiler; kristal beyazı ve füme haneler, grafit keçe. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/ayna.webp",
+   "thumb": "game/img/tahta/ayna_k.webp",
+   "vars": {
+    "--frame": "#67686a",
+    "--frame-hi": "#9a9c9f",
+    "--frame-lo": "#242425",
+    "--field": "#2e2f33",
+    "--recess": "#202023",
+    "--pt-a": "#dcdbdb",
+    "--pt-a-lo": "#848383",
+    "--pt-a-hi": "#ffffff",
+    "--pt-b": "#2a2b2f",
+    "--pt-b-lo": "#19191c",
+    "--pt-b-hi": "#34353a",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "arkakabin3": {
+   "name": "✦ Arka Kabin",
+   "desc": "Siyah dikişli deri çerçeve, baklava kapitone, fırçalanmış altın şeritler; kehribar altın ve kömür haneler, antrasit süet. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/arkakabin.webp",
+   "thumb": "game/img/tahta/arkakabin_k.webp",
+   "vars": {
+    "--frame": "#584534",
+    "--frame-hi": "#84674e",
+    "--frame-lo": "#1e1812",
+    "--field": "#2d2727",
+    "--recess": "#1f1b1b",
+    "--pt-a": "#c7772d",
+    "--pt-a-lo": "#77471b",
+    "--pt-a-hi": "#ff9a3a",
+    "--pt-b": "#282626",
+    "--pt-b-lo": "#181616",
+    "--pt-b-hi": "#322f2f",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "saga3": {
+   "name": "✦ Saga",
+   "desc": "Eskimiş meşe kalaslar, düğüm oymaları, dövme demir köşeler; buz mavisi ve kan kırmızısı haneler, gri yün. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/saga.webp",
+   "thumb": "game/img/tahta/saga_k.webp",
+   "vars": {
+    "--frame": "#7a5439",
+    "--frame-hi": "#b77e55",
+    "--frame-lo": "#2a1d13",
+    "--field": "#3b3838",
+    "--recess": "#292727",
+    "--pt-a": "#68879b",
+    "--pt-a-lo": "#3e515d",
+    "--pt-a-hi": "#87afc9",
+    "--pt-b": "#5f0407",
+    "--pt-b-lo": "#390204",
+    "--pt-b-hi": "#760508",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "salon3": {
+   "name": "✦ Salon",
+   "desc": "Altın varaklı rokoko çerçeve, gül ağacı kaplama, akantus yaprakları; şampanya ve bordo haneler, fildişi deri. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/salon.webp",
+   "thumb": "game/img/tahta/salon_k.webp",
+   "vars": {
+    "--frame": "#91572e",
+    "--frame-hi": "#d98245",
+    "--frame-lo": "#321e10",
+    "--field": "#edd5b5",
+    "--recess": "#a5957e",
+    "--pt-a": "#d99f43",
+    "--pt-a-lo": "#825f28",
+    "--pt-a-hi": "#ffce57",
+    "--pt-b": "#6a110f",
+    "--pt-b-lo": "#3f0a09",
+    "--pt-b-hi": "#841512",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "kafile3": {
+   "name": "✦ Kafile",
+   "desc": "Taba el işi deri, pirinç çiviler, zellij şerit, sekiz köşeli yıldız; kobalt ve safran haneler, kızıl deri. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/kafile.webp",
+   "thumb": "game/img/tahta/kafile_k.webp",
+   "vars": {
+    "--frame": "#8c492a",
+    "--frame-hi": "#d26d3f",
+    "--frame-lo": "#31190e",
+    "--field": "#971e0c",
+    "--recess": "#691508",
+    "--pt-a": "#554138",
+    "--pt-a-lo": "#332721",
+    "--pt-a-hi": "#6e5448",
+    "--pt-b": "#d37c1e",
+    "--pt-b-lo": "#7e4a12",
+    "--pt-b-hi": "#ff9b25",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "porfir3": {
+   "name": "✦ Porfir",
+   "desc": "Porfir ve beyaz mermer çerçeve, altın mozaik şeritler, altın rozet; altın ve derin mor haneler, mor kadife. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/porfir.webp",
+   "thumb": "game/img/tahta/porfir_k.webp",
+   "vars": {
+    "--frame": "#a26d49",
+    "--frame-hi": "#f3a36d",
+    "--frame-lo": "#382619",
+    "--field": "#400626",
+    "--recess": "#2c041a",
+    "--pt-a": "#cc8f24",
+    "--pt-a-lo": "#7a5515",
+    "--pt-a-hi": "#ffb92e",
+    "--pt-b": "#4f1f2a",
+    "--pt-b-lo": "#2f1219",
+    "--pt-b-hi": "#622634",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "firtina3": {
+   "name": "✦ Fırtına",
+   "desc": "Fırçalanmış çelik ve siyah deri, perçinler, sarı şimşek kakma; elektrik sarısı ve kurşun grisi haneler, antrasit keçe. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/firtina.webp",
+   "thumb": "game/img/tahta/firtina_k.webp",
+   "vars": {
+    "--frame": "#504943",
+    "--frame-hi": "#786d64",
+    "--frame-lo": "#1c1917",
+    "--field": "#272628",
+    "--recess": "#1b1a1c",
+    "--pt-a": "#e19e03",
+    "--pt-a-lo": "#875e01",
+    "--pt-a-hi": "#ffcd03",
+    "--pt-b": "#515055",
+    "--pt-b-lo": "#303033",
+    "--pt-b-hi": "#65646a",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "mevzi3": {
+   "name": "✦ Mevzi",
+   "desc": "Ceviz ve haki kanvas, deri kayışlar, pirinç tokalar ve pusula; haki ve kum haneler, zeytin yeşili kanvas. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/mevzi.webp",
+   "thumb": "game/img/tahta/mevzi_k.webp",
+   "vars": {
+    "--frame": "#76542f",
+    "--frame-hi": "#b17e46",
+    "--frame-lo": "#291d10",
+    "--field": "#3e3d1a",
+    "--recess": "#2b2a12",
+    "--pt-a": "#a07127",
+    "--pt-a-lo": "#604317",
+    "--pt-a-hi": "#d09232",
+    "--pt-b": "#dfb67c",
+    "--pt-b-lo": "#856d4a",
+    "--pt-b-hi": "#ffe39b",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "masal3": {
+   "name": "✦ Masal",
+   "desc": "Abanoz üzerinde ejder pulu kabartma, zümrüt ve altın kenarlar, kıvrık ejder çubuk; zümrüt ve sedef haneler, gece moru kadife. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/masal.webp",
+   "thumb": "game/img/tahta/masal_k.webp",
+   "vars": {
+    "--frame": "#423a31",
+    "--frame-hi": "#635749",
+    "--frame-lo": "#171411",
+    "--field": "#1e071f",
+    "--recess": "#150415",
+    "--pt-a": "#0d5829",
+    "--pt-a-lo": "#073418",
+    "--pt-a-hi": "#107235",
+    "--pt-b": "#cdc2b7",
+    "--pt-b-lo": "#7b746d",
+    "--pt-b-hi": "#fff2e4",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "guverte3": {
+   "name": "✦ Güverte",
+   "desc": "Tik ağacı güverte tahtaları, halat kenarlar, pirinç pusula gülü; deniz mavisi ve kum haneler, lacivert yelken bezi. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/guverte.webp",
+   "thumb": "game/img/tahta/guverte_k.webp",
+   "vars": {
+    "--frame": "#956136",
+    "--frame-hi": "#df9151",
+    "--frame-lo": "#342112",
+    "--field": "#171f2c",
+    "--recess": "#10151e",
+    "--pt-a": "#1c4969",
+    "--pt-a-lo": "#102b3f",
+    "--pt-a-hi": "#245e88",
+    "--pt-b": "#dcb674",
+    "--pt-b-lo": "#846d45",
+    "--pt-b-hi": "#ffe391",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "delft3": {
+   "name": "✦ Delft",
+   "desc": "Beyaz sırlı çini çerçeve, kobalt laleler ve yel değirmenleri; kobalt ve fildişi haneler, turuncu dokuma. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/delft.webp",
+   "thumb": "game/img/tahta/delft_k.webp",
+   "vars": {
+    "--frame": "#a0a6b9",
+    "--frame-hi": "#f0f9ff",
+    "--frame-lo": "#383a40",
+    "--field": "#c74b07",
+    "--recess": "#8b3404",
+    "--pt-a": "#031a66",
+    "--pt-a-lo": "#010f3d",
+    "--pt-a-hi": "#032184",
+    "--pt-b": "#e8d8be",
+    "--pt-b-lo": "#8b8172",
+    "--pt-b-hi": "#ffffed",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "ayaz3": {
+   "name": "✦ Ayaz",
+   "desc": "Beyaz huş çerçeve, kırağı işli gümüş kakmalar, kar kristali; buz mavisi ve koyu kızıl haneler, gece mavisi kadife. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/ayaz.webp",
+   "thumb": "game/img/tahta/ayaz_k.webp",
+   "vars": {
+    "--frame": "#bbb5b1",
+    "--frame-hi": "#ffffff",
+    "--frame-lo": "#413f3d",
+    "--field": "#040b1f",
+    "--recess": "#020715",
+    "--pt-a": "#8cafc8",
+    "--pt-a-lo": "#546978",
+    "--pt-a-hi": "#b6e3ff",
+    "--pt-b": "#520109",
+    "--pt-b-lo": "#310005",
+    "--pt-b-hi": "#66010b",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
+  },
+  "fener3": {
+   "name": "✦ Fener Şenliği",
+   "desc": "Kiraz ağacı çerçeve, kiraz çiçeği oymaları, kırmızı fener; pembe ve fildişi haneler, lacivert keçe. Gerçek görselli 3B tahta.",
+   "price": 250,
+   "tier": "foto",
+   "img": "game/img/tahta/fener.webp",
+   "thumb": "game/img/tahta/fener_k.webp",
+   "vars": {
+    "--frame": "#a25033",
+    "--frame-hi": "#f3784c",
+    "--frame-lo": "#381c11",
+    "--field": "#0c1126",
+    "--recess": "#080b1a",
+    "--pt-a": "#d06177",
+    "--pt-a-lo": "#7c3a47",
+    "--pt-a-hi": "#ff7e9a",
+    "--pt-b": "#e9cfad",
+    "--pt-b-lo": "#8b7c67",
+    "--pt-b-hi": "#ffffd8",
+    "--tx-wood": ".25",
+    "--tx-felt": ".22",
+    "--tx-velvet": ".62",
+    "--tx-pearl": "0",
+    "--tbl-a": "#3a0c10",
+    "--tbl-b": "#0e0304",
+    "--ui-acc": "#e8c060"
+   },
+   "geo": {
+    "w": 1457,
+    "h": 1079,
+    "cx": [
+     112,
+     211,
+     311,
+     410,
+     510,
+     610,
+     786,
+     885,
+     984,
+     1083,
+     1183,
+     1282
+    ],
+    "pw": 99,
+    "top": 70,
+    "bot": 1022,
+    "ph": 392,
+    "tray": [
+     1338,
+     1402
+    ],
+    "tt": [
+     96,
+     492
+    ],
+    "tb": [
+     562,
+     968
+    ],
+    "os": 14,
+    "mid": 697
+   }
   }
  },
  "aks": {
@@ -13373,6 +14205,162 @@
    "give": {
     "set": [
      "kusatma3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_ayna",
+   "name": "✦ Ayna",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "ayna3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_arkakabin",
+   "name": "✦ Arka Kabin",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "arkakabin3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_saga",
+   "name": "✦ Saga",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "saga3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_salon",
+   "name": "✦ Salon",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "salon3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_kafile",
+   "name": "✦ Kafile",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "kafile3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_porfir",
+   "name": "✦ Porfir",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "porfir3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_firtina",
+   "name": "✦ Fırtına",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "firtina3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_mevzi",
+   "name": "✦ Mevzi",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "mevzi3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_masal",
+   "name": "✦ Masal",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "masal3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_guverte",
+   "name": "✦ Güverte",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "guverte3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_delft",
+   "name": "✦ Delft",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "delft3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_ayaz",
+   "name": "✦ Ayaz",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "ayaz3"
+    ]
+   },
+   "shelf": "tas"
+  },
+  {
+   "id": "tahta_fener",
+   "name": "✦ Fener Şenliği",
+   "desc": "Gerçek görselli 3B tahta.",
+   "price": "₺49,99",
+   "give": {
+    "set": [
+     "fener3"
     ]
    },
    "shelf": "tas"

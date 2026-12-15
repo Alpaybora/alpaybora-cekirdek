@@ -1,0 +1,634 @@
+{
+  "collection": "Alpaybora Premium Tavla — 13 Tahta",
+  "version": "1.0",
+  "up_axis": "Y",
+  "units": "m",
+  "play_surface_y": 0,
+  "board_count": 13,
+  "boards": [
+    {
+      "index": 1,
+      "id": "terstavla",
+      "theme": "Ayna",
+      "glb": "01_terstavla/tahta_terstavla.glb",
+      "top": "01_terstavla/terstavla_ust.png",
+      "showroom": "01_terstavla/terstavla_vitrin.png",
+      "glb_bytes": 491460,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "9bfd53a7d9c9264c5e92a541ac701b43ada537123a331d94e3d686cedc2602af",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 2,
+      "id": "limuzin",
+      "theme": "Arka Kabin",
+      "glb": "02_limuzin/tahta_limuzin.glb",
+      "top": "02_limuzin/limuzin_ust.png",
+      "showroom": "02_limuzin/limuzin_vitrin.png",
+      "glb_bytes": 612868,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "afce86f3625906947b514d658451bcec179729d1e18a4c3bc31c01341c1dd679",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 3,
+      "id": "brade",
+      "theme": "Saga",
+      "glb": "03_brade/tahta_brade.glb",
+      "top": "03_brade/brade_ust.png",
+      "showroom": "03_brade/brade_vitrin.png",
+      "glb_bytes": 621592,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "8fcfe09c38fa74c45ee1d06799719ae0ae7784533715b26caadbc83666e9bd6f",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 4,
+      "id": "trictrac",
+      "theme": "Salon",
+      "glb": "04_trictrac/tahta_trictrac.glb",
+      "top": "04_trictrac/trictrac_ust.png",
+      "showroom": "04_trictrac/trictrac_vitrin.png",
+      "glb_bytes": 599756,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "62b66be4c544d108de18d8a5896b4ed675f1a2064234fe634672ce339aae3cc7",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 5,
+      "id": "jacquet",
+      "theme": "Kafile",
+      "glb": "05_jacquet/tahta_jacquet.glb",
+      "top": "05_jacquet/jacquet_ust.png",
+      "showroom": "05_jacquet/jacquet_vitrin.png",
+      "glb_bytes": 653996,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "2e59b73371f681a26524d29e8172a710a52ff4a08cb96d35aded5c36e698b7b8",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 6,
+      "id": "tabula",
+      "theme": "Bizans",
+      "glb": "06_tabula/tahta_tabula.glb",
+      "top": "06_tabula/tabula_ust.png",
+      "showroom": "06_tabula/tabula_vitrin.png",
+      "glb_bytes": 708488,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "9b89468b0d66b2359228de44e22597a24e345cb44ec3c74a09b3ab99f59ae7e4",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 7,
+      "id": "hypergammon",
+      "theme": "Fırtına",
+      "glb": "07_hypergammon/tahta_hypergammon.glb",
+      "top": "07_hypergammon/hypergammon_ust.png",
+      "showroom": "07_hypergammon/hypergammon_vitrin.png",
+      "glb_bytes": 592128,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "f26133f8eae0b84da8a9559131a7125b0f0024171beaf9cee5a13badffee9753",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 8,
+      "id": "nackgammon",
+      "theme": "Mevzi",
+      "glb": "08_nackgammon/tahta_nackgammon.glb",
+      "top": "08_nackgammon/nackgammon_ust.png",
+      "showroom": "08_nackgammon/nackgammon_vitrin.png",
+      "glb_bytes": 648016,
+      "triangles": 1004,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        }
+      ],
+      "sha256": "ab5ccd857d3a407263d8f71cc0b80936c1133dd55e5863b4c94f840e1664813a",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 9,
+      "id": "uzunnardi",
+      "theme": "Masal",
+      "glb": "09_uzunnardi/tahta_uzunnardi.glb",
+      "top": "09_uzunnardi/uzunnardi_ust.png",
+      "showroom": "09_uzunnardi/uzunnardi_vitrin.png",
+      "glb_bytes": 1872732,
+      "triangles": 340,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            256
+          ]
+        }
+      ],
+      "sha256": "f8aa372e03849885f4ca5a4283ccbf615300022ca79ac8a05d72819253f00be8",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 10,
+      "id": "ikibir",
+      "theme": "Güverte",
+      "glb": "10_ikibir/tahta_ikibir.glb",
+      "top": "10_ikibir/ikibir_ust.png",
+      "showroom": "10_ikibir/ikibir_vitrin.png",
+      "glb_bytes": 1977176,
+      "triangles": 340,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            256
+          ]
+        }
+      ],
+      "sha256": "44bd69f4373fbaf9ee5c174c5b59e8644e456a8fe63ea31b5c2eb6a56bf08af8",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 11,
+      "id": "hollanda",
+      "theme": "Delft",
+      "glb": "11_hollanda/tahta_hollanda.glb",
+      "top": "11_hollanda/hollanda_ust.png",
+      "showroom": "11_hollanda/hollanda_vitrin.png",
+      "glb_bytes": 1823620,
+      "triangles": 340,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            256
+          ]
+        }
+      ],
+      "sha256": "0892c4920c4408abbc6dd105eac8acda01634a1d85c32449cb100c4d5c9710e9",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 12,
+      "id": "rustavlasi",
+      "theme": "Ayaz",
+      "glb": "12_rustavlasi/tahta_rustavlasi.glb",
+      "top": "12_rustavlasi/rustavlasi_ust.png",
+      "showroom": "12_rustavlasi/rustavlasi_vitrin.png",
+      "glb_bytes": 1409816,
+      "triangles": 340,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            256
+          ]
+        }
+      ],
+      "sha256": "5de84c93302426829e613bd5b439684bb6702f9d5b4ed3947aec39dde362e8e5",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    },
+    {
+      "index": 13,
+      "id": "kovalama",
+      "theme": "Fener Şenliği",
+      "glb": "13_kovalama/tahta_kovalama.glb",
+      "top": "13_kovalama/kovalama_ust.png",
+      "showroom": "13_kovalama/kovalama_vitrin.png",
+      "glb_bytes": 1256316,
+      "triangles": 340,
+      "embedded_textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            1457,
+            1079
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            512,
+            256
+          ]
+        }
+      ],
+      "sha256": "0c5f0bfa826dbbcc927068f419665af88ed5d2ab42d14088922ae5ce11e05ae2",
+      "blender_import": "PASS",
+      "bounds_m": [
+        0.48,
+        0.04,
+        0.3555
+      ],
+      "point_count_visual": 24
+    }
+  ]
+}
