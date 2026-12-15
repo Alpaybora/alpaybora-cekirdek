@@ -100,6 +100,7 @@ Kullanıcı kararı (15 Aralık 2026): maç içi konuşma ve yazışma mağazada
 
 - **Kulüp şartı** (kullanıcı, 15 Aralık 2026): kademe yalnız Kulüp üyeliği sürerken geçerlidir; uygulama da kademeyi yalnız Kulüp üyesine satar.
 - **Tanımadığın rakip yalnız rastgele** (hızlı eşleşme) gelir. Arkadaş listesinden biri doğrudan davet edilebilir (`davet`, `davet-yanit`; yalnız karşılıklı arkadaşa, oyunu açıkken, 1 dakika). Arkadaş maçı oda maçı sayılır.
+- **Ayrılma cezası** (kullanıcı, 15 Aralık 2026): maçtan çekilen, kopup 60 sn'de dönmeyen ya da rakibinin isteğini (rövanş, yazışma, sesli görüşme, maç daveti) yanıtlamadan ayrılan oyuncuya sunucu `ceza` gönderir; tutarı istemci oyuncunun ligine göre keser (Basit 25, Orta 100, Zor 300, Usta 1000 akçe; sıfırın altına inmez) ve `ceza-ok` ile onaylar. Çevrimdışıyken kayıtta bekler, aynı oyuna dönünce verilir. Akçe cihazda tutulduğu için cihaz kaydını değiştiren biri cezadan kaçabilir; ceza caydırıcıdır, güvenlik önlemi değildir.
 - **Rastgele maçta karşılıklı kabul:** yazışma ancak iki taraf da kabul edince açılır (`mistek`); reddedilen istek aynı maçta yinelenmez. Sesli görüşme çaldır / kabul et ile açılır.
 - Yazmak için gönderenin kademesi yeter (kabul eden okur); sesli görüşmede iki tarafın kademesi de o maça izin vermelidir (değilse arayana "rakibin kademesi izin vermiyor" döner).
 - Kademe mağaza makbuzundan bu sunucuda yazılır (`dogrulama.js`, `V.katman`); Kulüp üyeliğinden ayrı tutulur. Ürün kimliği önekli gelebilir (`com.alpaybora.gulbaha.sohbet_altin`): sondaki ad kademeyi verir.

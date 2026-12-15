@@ -282,3 +282,56 @@ test('arkadaş daveti: yalnız karşılıklı arkadaşa; kabul edilince puansız
   E.ag.ileti(c, { t: 'davet', to: 'DDDDDDDD' }); E.ag.ileti(d, { t: 'davet-yanit', from: 'CCCCCCCC', ok: false });
   assert.strictEqual(E.son(c, 'davet-ret').t, 'davet-ret'); assert.strictEqual(E.ag.mac.maclar.get(c.pidim), undefined);
 });
+
+test('ayrılma cezası: çekilen, kopup dönmeyen ve isteği yanıtlamadan ayrılan ceza alır; onaylanınca silinir', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB');
+  const cezalar = x => E.hepsi(x, 'ceza').map(m => m.L.map(c => c.sebep).join(','));
+  // 1) maçtan çekilen
+  eslestir(E, a, b); E.ag.ileti(a, { t: 'leave' });
+  assert.deepStrictEqual(cezalar(a), ['cekildi']); assert.deepStrictEqual(cezalar(b), []);
+  E.ag.ileti(a, { t: 'ceza-ok', n: 1 }); assert.strictEqual(E.ag.oyuncu(a.pidim).ceza, undefined);
+  // 2) rakibin rövanş isteğini yanıtlamadan ayrılan (b hâlâ sonuç ekranında, a rövanş istedi)
+  a.gelen = []; b.gelen = [];
+  E.ag.mac.maclar.set(a.pidim, E.ag.mac.maclar.get(b.pidim));
+  E.ag.ileti(a, { t: 'rematch' }); assert.ok(E.son(b, 'rematch'));
+  E.ag.ileti(b, { t: 'queue' });   // yanıt vermeden yeni eşleşmeye geçti
+  assert.deepStrictEqual(cezalar(b), ['rovans']); assert.deepStrictEqual(cezalar(a), []);
+  E.ag.ileti(b, { t: 'cancel' }); E.ag.ileti(b, { t: 'ceza-ok', n: 1 });
+  // 3) yazışma isteğini yanıtlamadan çekilen: tek ceza (çekilme)
+  E.kademe(a, 'sohbet_gumus'); a.gelen = []; b.gelen = [];
+  eslestir(E, a, b); E.ag.ileti(a, { t: 'mistek', k: 'yazi' }); E.ag.ileti(b, { t: 'leave' });
+  assert.deepStrictEqual(cezalar(b), ['cekildi']); E.ag.ileti(b, { t: 'ceza-ok', n: 1 });
+  // 4) yazışma isteği açıkken maç biter, istenen yanıtlamadan ayrılır
+  a.gelen = []; b.gelen = [];
+  const { M } = eslestir(E, a, b); E.ag.ileti(a, { t: 'mistek', k: 'yazi' });
+  E.ag.mac.bitir(M, 0, 'hedef'); E.ag.ileti(b, { t: 'leave' });
+  assert.deepStrictEqual(cezalar(b), ['yazi']); E.ag.ileti(b, { t: 'ceza-ok', n: 1 }); E.ag.ileti(a, { t: 'leave' });
+  // 5) yanıtlanan istek ceza getirmez
+  a.gelen = []; b.gelen = [];
+  const r5 = eslestir(E, a, b); E.ag.ileti(a, { t: 'mistek', k: 'yazi' }); E.ag.ileti(b, { t: 'mistek', k: 'yazi', red: true });
+  E.ag.mac.bitir(r5.M, 0, 'hedef'); E.ag.ileti(b, { t: 'leave' }); E.ag.ileti(a, { t: 'leave' });
+  assert.deepStrictEqual(cezalar(b), []);
+});
+
+test('kopup dönmeyen ceza alır; ceza çevrimdışıyken bekler, dönünce verilir', () => {
+  const E = ortam(), a = E.oyuncu('a'), b = E.oyuncu('b');
+  eslestir(E, a, b); E.ag.koptu(b); E.ilerle(61000);
+  assert.strictEqual(E.son(a, 'over').why, 'ayrildi');
+  assert.deepStrictEqual(E.ag.oyuncu(b.pidim).ceza.map(c => c.sebep), ['ayrildi']);
+  const b2 = { gelen: [], gonder: m => b2.gelen.push(m), kapat() {} };
+  E.ag.ileti(b2, { t: 'hello', v: 1, game: 'gulbaha', pid: b.pidim, token: b.token });
+  assert.deepStrictEqual(b2.gelen.find(m => m.t === 'ceza').L.map(c => c.sebep), ['ayrildi']);
+  // başka oyunda verilmez
+  const b3 = { gelen: [], gonder: m => b3.gelen.push(m), kapat() {} };
+  E.ag.ileti(b3, { t: 'hello', v: 1, game: 'hapis', pid: b.pidim, token: b.token });
+  assert.strictEqual(b3.gelen.find(m => m.t === 'ceza'), undefined);
+});
+
+test('maç davetini yanıtlamadan başka maça geçen ceza alır', () => {
+  const E = ortam(), a = E.oyuncu('a', 'AAAAAAAA'), b = E.oyuncu('b', 'BBBBBBBB'), c = E.oyuncu('c');
+  E.ag.ileti(a, { t: 'social', code: 'AAAAAAAA', friends: ['BBBBBBBB'], blocked: [] });
+  E.ag.ileti(b, { t: 'social', code: 'BBBBBBBB', friends: ['AAAAAAAA'], blocked: [] });
+  E.ag.ileti(a, { t: 'davet', to: 'BBBBBBBB' }); E.ag.ileti(b, { t: 'queue' });
+  assert.deepStrictEqual(E.son(b, 'ceza').L.map(x => x.sebep), ['davet']); assert.ok(E.son(a, 'davet-ret'));
+  assert.ok(c);
+});

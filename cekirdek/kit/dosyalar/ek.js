@@ -397,7 +397,7 @@
     if (p.hidden) return;
     const iz = sohIzin(sohK(), MS.oda), S = MS.ses, rakip = esc((Kit.shell.G && Kit.shell.G.oppName) || tx('Rakip'));
     const sesSat = S.state === 'ring' ? '<span>' + tx('{0} aranıyor…', rakip) + '</span><button class="btn sm" data-ms="kapat-ses" type="button">' + tx('Vazgeç') + '</button>'
-      : S.state === 'in' ? '<span>' + tx('{0} sesli görüşmek istiyor', rakip) + '</span><button class="btn sm pri" data-ms="kabul" type="button">' + tx('Kabul et') + '</button><button class="btn sm" data-ms="kapat-ses" type="button">' + tx('Reddet') + '</button>'
+      : S.state === 'in' ? '<span>' + tx('{0} sesli görüşmek istiyor', rakip) + ' · ' + X.cezaUyari() + '</span><button class="btn sm pri" data-ms="kabul" type="button">' + tx('Kabul et') + '</button><button class="btn sm" data-ms="kapat-ses" type="button">' + tx('Reddet') + '</button>'
       : S.state === 'talk' ? '<span>' + tx('Sesli görüşme') + '</span><button class="btn sm" data-ms="sustur" type="button">' + (S.muted ? tx('Mikrofonu aç') : tx('Mikrofonu kapat')) + '</button><button class="btn sm" data-ms="kapat-ses" type="button">' + tx('Kapat') + '</button>'
       : '<button class="btn sm" data-ms="ara" type="button">🎤 ' + tx('Sesli görüş') + '</button>';
     const liste = MS.L.filter(m => m.m || !MS.sus).map(m => '<div class="bub ' + (m.m ? 'me' : 'them') + '">' + esc(m.x) + '</div>').join('');
@@ -416,7 +416,7 @@
     const kutu = '<div class="chrow"><input id="msMsg" class="sel" maxlength="' + CHAT_LEN + '" autocomplete="off" aria-label="' + tx('Mesajın') + '"><button class="btn pri" data-ms="gonder" type="button">' + tx('Gönder') + '</button></div>';
     if (MS.oda) return iz.yazi ? kutu : '<p class="note">' + (isSub() ? tx('Yazmak için maç sohbeti aboneliği gerekir.') : tx('Maç sohbeti Kulüp üyelerine açıktır.')) + sat + '</p>';
     if (MS.yazi === 'acik') return iz.yazi ? kutu : '<p class="note">' + tx('Rakibinin yazdıklarını okuyabilirsin; yazmak için Gümüş ya da Altın kademe gerekir.') + sat + '</p>';
-    if (MS.yazi === 'istek') return '<div class="msses"><span>' + tx('Rakibin seninle yazışmak istiyor.') + '</span><button class="btn sm pri" data-ms="yazi-kabul" type="button">' + tx('Kabul et') + '</button><button class="btn sm" data-ms="yazi-red" type="button">' + tx('Reddet') + '</button></div>';
+    if (MS.yazi === 'istek') return '<p class="note">' + X.cezaUyari() + '</p><div class="msses"><span>' + tx('Rakibin seninle yazışmak istiyor.') + '</span><button class="btn sm pri" data-ms="yazi-kabul" type="button">' + tx('Kabul et') + '</button><button class="btn sm" data-ms="yazi-red" type="button">' + tx('Reddet') + '</button></div>';
     if (MS.yazi === 'bekliyor') return '<p class="note">' + tx('İsteğin gönderildi; rakibinin kabul etmesi bekleniyor.') + '</p>';
     if (MS.yazi === 'red') return '<p class="note">' + tx('Rakibin bu maçta yazışmak istemedi.') + '</p>';
     return iz.yazi ? '<p class="note">' + tx('Rastgele eşleşmede yazışma iki taraf kabul edince açılır.') + '</p><button class="btn sm pri" data-ms="iste" type="button">' + tx('Yazışma iste') + '</button>'
@@ -627,11 +627,31 @@
     N.dinle('davet', m => {
       if (!m || typeof m.from !== 'string' || blocked(m.from) || !arkadasAd(m.from)) { if (m && m.from) N.send({ t: 'davet-yanit', from: m.from, ok: false }); return; }
       Kit.sfx('good');
-      Kit.confirm(tx('Maç daveti'), tx('{0} seni bir maça çağırıyor.', esc(arkadasAd(m.from))), tx('Kabul et'), ok => N.send({ t: 'davet-yanit', from: m.from, ok: !!ok }));
+      Kit.confirm(tx('Maç daveti'), tx('{0} seni bir maça çağırıyor.', esc(arkadasAd(m.from))) + ' ' + tx('Kabul etmez ya da geri çevirmeden başka maça geçersen {0} akçe kesilir.', X.cezaTutar()), tx('Kabul et'), ok => N.send({ t: 'davet-yanit', from: m.from, ok: !!ok }));
     });
     N.dinle('davet-ret', () => { N.waiting = false; if (Kit.dlg.kind === 'davetbek') Kit.closeDlg(); Kit.toast(tx('Arkadaşın daveti kabul etmedi.'), 3500); });
     N.dinle('davet-iptal', () => Kit.toast(tx('Davet geri alındı.'), 3000));
   }
+
+  // ---------- Ayrılma cezası (15 Aralık 2026; kullanıcı: "oyundan çıkış, isteği yanıtlamadan ayrılış da akçe kaybedilsin", "oyuncunun ligine göre artsın") ----------
+  // Çevrimiçi maçtan çekilen, kopup dönmeyen ya da rakibinin isteğini (rövanş, yazışma, sesli görüşme, maç daveti) yanıtlamadan ayrılan
+  // oyuncunun akçesi kesilir. Kararı sunucu verir (sunucu/mac.js ceza); tutar oyuncunun ulaştığı ligdir: Basit 25, Orta 100, Zor 300, Usta 1000.
+  // Akçe sıfırın altına inmez. Oyuncu ayrılmadan önce uyarılır (çekil onayı, istek satırları, Çevrimiçi penceresi).
+  const LIG_CEZA = [0, 25, 100, 300, 1000];
+  X.ligim = () => { const S = (window.GAME && GAME.stages) || []; const k = Math.min(Math.max(1, E.p.kmax || 1), Math.max(1, S.length - 1)); const st = S[k]; return Math.min(4, Math.max(1, (st && st.lig) || 1)); };
+  X.cezaTutar = () => LIG_CEZA[X.ligim()];
+  X.cezaUyari = () => tx('Yanıtlamadan ayrılırsan {0} akçe kesilir.', X.cezaTutar());
+  const CEZA_NEDEN = () => ({ cekildi: tx('maçtan çekildin'), ayrildi: tx('maçtan ayrılıp dönmedin'), rovans: tx('rövanş isteğini yanıtlamadan ayrıldın'),
+    yazi: tx('yazışma isteğini yanıtlamadan ayrıldın'), ses: tx('sesli görüşme isteğini yanıtlamadan ayrıldın'), davet: tx('maç davetini yanıtlamadan ayrıldın') });
+  if (Kit.net && Kit.net.dinle) Kit.net.dinle('ceza', m => {
+    const L = (m && Array.isArray(m.L)) ? m.L : []; if (!L.length) return;
+    const t = X.cezaTutar(), N = CEZA_NEDEN(); let top = 0;
+    for (let i = 0; i < L.length; i++) { const x = Math.min(Math.max(0, E.p.akce | 0), t); E.p.akce -= x; top += x; }
+    E.save(); Kit.net.send({ t: 'ceza-ok', n: L.length });
+    const neden = [...new Set(L.map(c => N[c.sebep]).filter(Boolean))].join(', ');
+    Kit.sfx('bad'); Kit.toast(tx('{0} akçe kesildi: {1}.', top, neden), 5500);
+    if (Kit.shell && Kit.shell.render && Kit.shell.G) Kit.shell.render();
+  });
 
   // ---------- Arkadaşa hediye: gönderen inciyle öder, alıcıya özel bir kod üretilir (kullanıcı, 19 Kasım 2026) ----------
   // Kod alıcının arkadaş koduna bağlıdır: başkası kullanamaz, aynı kod bir cihazda bir kez kullanılır. Sunucu varsa kod doğrudan iletilir ({ t: 'gift', to, code }).

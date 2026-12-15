@@ -17,6 +17,10 @@
 //   - Kademe ancak Kulüp üyeliği sürerken geçerlidir (uyeMi).
 //   - Arkadaş daveti: { t: 'davet', to: KOD } -> karşılıklı arkadaşa { t: 'davet', from, ad }; { t: 'davet-yanit', from, ok } ile maç başlar
 //     (arkadaş maçı: oda maçı gibi puansız, kademe kuralı oda maçınınki).
+//   - Ayrılma cezası (kullanıcı, 15 Aralık 2026: "oyundan çıkış, isteği yanıtlamadan ayrılış da akçe kaybedilsin"; tutar oyuncunun ligine göre):
+//     maçtan çekilen ya da kopup dönmeyen ve rakibinin isteğini (rövanş, yazışma, sesli görüşme, maç daveti) yanıtlamadan ayrılan oyuncuya
+//     { t: 'ceza', L: [{ sebep, t }] } gider. Akçe cihazdadır: tutarı istemci ligine göre keser (kit/ek.js) ve { t: 'ceza-ok', n } ile onaylar.
+//     Oyuncu çevrimdışıysa ceza kaydında bekler, aynı oyuna dönünce verilir.
 //   - Rastgele maçta yazışma iki tarafın kabulüyle açılır: { t: 'mistek', k: 'yazi' } (istek ya da kabul), { t: 'mistek', k: 'yazi', red: true }.
 //     Sesli görüşme zaten çaldır / kabul et ile açılır (mrtc ring / accept).
 // Engel, süzgeç, hız sınırı, şikayet ve yaptırım arkadaş sohbetindekiyle aynıdır (ag.js). Ses cihazlar arasında akar (WebRTC);
@@ -33,7 +37,7 @@ const SURE_HAKKI = 3;        // süresi bu kadar dolan oyuncu maçı kaybeder
 const ODA_OMRU = 30 * 60e3;  // kullanılmayan oda kodu (ms)
 const METIN = 200, KANIT = 20, ELO_K = 24, ELO_ILK = 1200;
 const RTC_K = ['ring', 'accept', 'offer', 'answer', 'ice', 'bye', 'busy'];
-const ISLER = ['queue', 'create', 'join', 'cancel', 'move', 'leave', 'rematch', 'emote', 'mchat', 'mrtc', 'mreport', 'mistek', 'davet', 'davet-yanit', 'davet-iptal'];
+const ISLER = ['ceza-ok', 'queue', 'create', 'join', 'cancel', 'move', 'leave', 'rematch', 'emote', 'mchat', 'mrtc', 'mreport', 'mistek', 'davet', 'davet-yanit', 'davet-iptal'];
 const DAVET_SURE = 60e3;
 
 // Kademe ve maç türüne göre izin
@@ -54,6 +58,7 @@ class Mac {
   ileti(b, m) {
     if (ISLER.indexOf(m.t) < 0) return false;
     switch (m.t) {
+      case 'ceza-ok': this.cezaOk(b, m); break;
       case 'queue': this.sira(b); break;
       case 'create': this.odaKur(b); break;
       case 'join': this.katil(b, m); break;
@@ -81,6 +86,7 @@ class Mac {
     if (M && !M.bitti) { this.hata(b, 'busy'); return false; }
     if (M) this.birak(b.pid);
     this.vazgec(b.pid);
+    this.davetKacti(b.pid);
     return true;
   }
   sira(b) {
@@ -117,7 +123,7 @@ class Mac {
     if (!oncekiKoltuk && this.rnd() < 0.5) pids = [pids[1], pids[0]];
     const G = A.yeni(A.R);
     const M = { id: crypto.randomBytes(6).toString('hex'), oyun, A, G, pid: pids, oda, rated: !oda, sure: A.sure, asim: [0, 0], kopuk: [null, null],
-      zaman: null, bitti: false, sonuc: null, rovans: new Set(), kanit: [[], []], son: this.simdi(), onay: new Set(), ret: new Set() };
+      zaman: null, bitti: false, sonuc: null, rovans: new Set(), kanit: [[], []], son: this.simdi(), onay: new Set(), ret: new Set(), istek: {} };   // istek: pid -> yanıt bekleyen istek (rovans, yazi, ses)
     pids.forEach((p, i) => { G.players[i].name = this.ad(p); this.maclar.set(p, M); });
     for (let i = 0; i < 2; i++) this.baslangicYolla(M, i);
     this.saat(M);
@@ -199,11 +205,12 @@ class Mac {
     this.vazgec(pid);
     const M = this.maclar.get(pid); if (!M) return;
     const i = this.koltuk(M, pid);
-    if (!M.bitti) this.bitir(M, 1 - i, 'cekildi');
+    if (!M.bitti) { this.bitir(M, 1 - i, 'cekildi'); this.ceza(pid, M.oyun, 'cekildi'); M.istek[pid] = null; }
     this.birak(pid);
   }
   birak(pid) {
     const M = this.maclar.get(pid); if (!M) return;
+    if (M.istek[pid]) { this.ceza(pid, M.oyun, M.istek[pid]); M.istek[pid] = null; }   // rakibin isteği yanıtsız kaldı
     this.maclar.delete(pid);
     const o = M.pid[1 - this.koltuk(M, pid)];
     if (M.bitti && this.maclar.get(o) === M && M.rovans.size) this.yolla(o, { t: 'rematch', gone: 1 });
@@ -212,25 +219,51 @@ class Mac {
     const M = this.maclar.get(pid); if (!M || !M.bitti) return;
     const o = M.pid[1 - this.koltuk(M, pid)];
     if (this.maclar.get(o) !== M || !this.ag.acik.has(o)) return this.yolla(pid, { t: 'rematch', gone: 1 });
-    M.rovans.add(pid);
-    if (M.rovans.size < 2) return this.yolla(o, { t: 'rematch' });
+    M.rovans.add(pid); M.istek[pid] = null;
+    if (M.rovans.size < 2) { M.istek[o] = 'rovans'; return this.yolla(o, { t: 'rematch' }); }
     this.baslat(M.oyun, [M.pid[1], M.pid[0]], M.oda, true);   // rövanşta koltuklar değişir (ilk atış öbürüne)
   }
 
   // ---------- Bağlantı ----------
-  dondu(b) {   // hello sonrası: süren maç varsa kaldığı yerden
+  dondu(b) {   // hello sonrası: süren maç varsa kaldığı yerden; bekleyen ceza verilir
+    this.cezaYolla(b.pid);
     const M = this.maclar.get(b.pid); if (!M || M.bitti) return;
     const i = this.koltuk(M, b.pid);
     if (M.kopuk[i]) { this.iptal(M.kopuk[i]); M.kopuk[i] = null; this.yolla(M.pid[1 - i], { t: 'opp', on: true }); }
     this.baslangicYolla(M, i);
   }
+  // ---------- Ayrılma cezası ----------
+  ceza(pid, oyun, sebep) {
+    const o = this.ag.oyuncu(pid); if (!o) return;
+    const L = o.ceza = o.ceza || []; L.push({ sebep, t: this.simdi(), oyun }); if (L.length > 20) L.shift();
+    this.ag.depo.kaydet();
+    this.cezaYolla(pid);
+  }
+  cezaYolla(pid) {
+    const o = this.ag.oyuncu(pid), S = this.ag.acik.get(pid); if (!o || !o.ceza || !o.ceza.length || !S) return;
+    for (const b of S) { const L = o.ceza.filter(c => c.oyun === b.oyun); if (L.length) b.gonder({ t: 'ceza', L: L.map(c => ({ sebep: c.sebep, t: c.t })) }); }
+  }
+  cezaOk(b, m) {   // istemci kesti: o oyunun ilk n cezası silinir
+    const o = this.ag.oyuncu(b.pid); if (!o || !o.ceza) return;
+    let n = Math.max(0, Math.min(20, m.n | 0));
+    o.ceza = o.ceza.filter(c => !(c.oyun === b.oyun && n-- > 0)); if (!o.ceza.length) delete o.ceza;
+    this.ag.depo.kaydet();
+  }
+  davetKacti(pid) {   // davet edilen, yanıtlamadan başka maça geçti ya da ayrıldı
+    const d = this.davetler.get(pid); if (!d) return;
+    this.davetler.delete(pid);
+    if (this.simdi() - d.t <= DAVET_SURE) { this.yolla(d.from, { t: 'davet-ret' }); this.ceza(pid, d.oyun, 'davet'); }
+  }
   koptu(pid) {   // oyuncunun son bağlantısı kapandı
     for (const [k, v] of this.kuyruk) if (v === pid) this.kuyruk.delete(k);
+    if (this.davetler.has(pid)) this.zamanla(() => { if (!this.ag.acik.has(pid)) this.davetKacti(pid); }, BEKLEME * 1000);
+    const M0 = this.maclar.get(pid);
+    if (M0 && M0.bitti && M0.istek[pid]) this.zamanla(() => { if (!this.ag.acik.has(pid) && this.maclar.get(pid) === M0) this.birak(pid); }, BEKLEME * 1000);   // rövanş isteği açıkken gitti
     const M = this.maclar.get(pid); if (!M || M.bitti) return;
     const i = this.koltuk(M, pid);
     if (M.kopuk[i]) return;
     this.yolla(M.pid[1 - i], { t: 'opp', on: false, wait: BEKLEME });
-    M.kopuk[i] = this.zamanla(() => { M.kopuk[i] = null; if (!this.ag.acik.has(pid)) this.bitir(M, 1 - i, 'ayrildi'); }, BEKLEME * 1000);
+    M.kopuk[i] = this.zamanla(() => { M.kopuk[i] = null; if (!this.ag.acik.has(pid)) { this.bitir(M, 1 - i, 'ayrildi'); this.ceza(pid, M.oyun, 'ayrildi'); M.istek[pid] = null; } }, BEKLEME * 1000);
   }
 
   // ---------- Maç içi tepki, yazışma, ses ----------
@@ -268,12 +301,15 @@ class Mac {
       if (this.engelli(b.pid, r.o)) return this.hata(b, 'engel');
       if (m.k === 'ring' && !this.izni(r.o, r.M).ses) return b.gonder({ t: 'mrtc', k: 'noses' });   // rakibin kademesi sese izin vermiyor
     }
-    if (!this.yolla(r.o, { t: 'mrtc', k: m.k, d: m.d }) && m.k === 'ring') b.gonder({ t: 'mrtc', k: 'off' });
+    if (m.k === 'ring') r.M.istek[r.o] = 'ses';
+    if (m.k === 'accept' || m.k === 'busy' || m.k === 'bye') { r.M.istek[b.pid] = null; if (m.k === 'bye' && r.M.istek[r.o] === 'ses') r.M.istek[r.o] = null; }   // yanıt ya da arayan vazgeçti
+    if (!this.yolla(r.o, { t: 'mrtc', k: m.k, d: m.d }) && m.k === 'ring') { r.M.istek[r.o] = null; b.gonder({ t: 'mrtc', k: 'off' }); }
   }
   // Rastgele maçta yazışma isteği: ilk istek rakibe sorulur; rakip de isterse (kabul) yazışma iki taraf için açılır.
   istek(b, m) {
     const r = this.rakip(b); if (!r || r.M.bitti || m.k !== 'yazi' || r.M.oda) return;
     const M = r.M;
+    M.istek[b.pid] = null;   // yanıt verdi (kabul ya da ret)
     if (m.red) { if (M.onay.has(r.o)) { M.onay.delete(r.o); M.ret.add(r.o); this.yolla(r.o, { t: 'mistek', k: 'yazi', durum: 'red' }); } return; }
     if (this.engelli(b.pid, r.o)) return this.hata(b, 'engel');
     const y = this.ag.yaptirim(b.pid); if (y) return this.hata(b, y.durum === 'yasak' ? 'yasak' : 'susturuldu');
@@ -283,7 +319,7 @@ class Mac {
     M.onay.add(b.pid);
     if (M.onay.size === 2) { for (const p of M.pid) this.yolla(p, { t: 'mistek', k: 'yazi', durum: 'acik' }); return; }
     b.gonder({ t: 'mistek', k: 'yazi', durum: 'bekliyor' });
-    this.yolla(r.o, { t: 'mistek', k: 'yazi', durum: 'istek' });
+    M.istek[r.o] = 'yazi'; this.yolla(r.o, { t: 'mistek', k: 'yazi', durum: 'istek' });
   }
   // Arkadaş daveti: yalnız karşılıklı arkadaşa, aynı oyunda ve çevrimiçiyken; 60 sn geçerli.
   davet(b, m) {

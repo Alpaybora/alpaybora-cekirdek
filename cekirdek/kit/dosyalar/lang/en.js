@@ -655,5 +655,16 @@ addLang("en", {
  "Davet geri alındı.": "The invite was withdrawn.",
  "Rastgele eşleşmede yazışma, iki taraf da kabul edince açılır.": "In random matches, chat opens once both players accept.",
  "Arkadaşın şu an bu oyunda çevrimiçi değil.": "Your friend isn't online in this game right now.",
- "Arkadaşın şu an başka bir maçta.": "Your friend is in another match right now."
+ "Arkadaşın şu an başka bir maçta.": "Your friend is in another match right now.",
+ "Yanıtlamadan ayrılırsan {0} akçe kesilir.": "If you leave without answering, {0} coins are deducted.",
+ "maçtan çekildin": "you resigned from the match",
+ "maçtan ayrılıp dönmedin": "you left the match and didn't come back",
+ "rövanş isteğini yanıtlamadan ayrıldın": "you left without answering a rematch request",
+ "yazışma isteğini yanıtlamadan ayrıldın": "you left without answering a chat request",
+ "sesli görüşme isteğini yanıtlamadan ayrıldın": "you left without answering a voice chat request",
+ "maç davetini yanıtlamadan ayrıldın": "you left without answering a match invite",
+ "{0} akçe kesildi: {1}.": "{0} coins deducted: {1}.",
+ "Kabul etmez ya da geri çevirmeden başka maça geçersen {0} akçe kesilir.": "If you move on to another match without accepting or declining, {0} coins are deducted.",
+ "Ligine göre {0} akçe kesilir.": "{0} coins are deducted, based on your league.",
+ "Maçtan çekilen, kopup dönmeyen ya da rakibinin isteğini yanıtlamadan ayrılan ligine göre akçe kaybeder (sen: {0} akçe).": "Players who resign, drop out without returning, or leave without answering their opponent's request lose coins by league (you: {0} coins)."
 });

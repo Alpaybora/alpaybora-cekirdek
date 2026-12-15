@@ -558,7 +558,7 @@
       + '<div class="fld"><button class="btn" data-act="net-oda" type="button">' + tx('Arkadaşınla oyna: oda kur') + '</button></div>'
       + (Kit.ek && Kit.ek.davetHtml ? Kit.ek.davetHtml() : '')   // arkadaş listesinden davet (ek.js)
       + '<div class="fld"><label for="nCode">' + tx('Arkadaşının oda kodu') + '</label><div class="netrow"><input id="nCode" class="sel" maxlength="5" autocapitalize="characters" autocomplete="off"><button class="btn" data-act="net-katil" type="button">' + tx('Katıl') + '</button></div></div>'
-      + '<p class="note">' + tx('Hızlı eşleşme puanlıdır; odalı oyun puanı etkilemez. Çevrimiçi oyun akçe kazandırmaz ve seviyelerini etkilemez.') + (N.rating ? ' ' + tx('Çevrimiçi puanın: {0}.', N.rating) : '') + '</p>'
+      + '<p class="note">' + tx('Hızlı eşleşme puanlıdır; odalı oyun puanı etkilemez. Çevrimiçi oyun akçe kazandırmaz ve seviyelerini etkilemez.') + (Kit.ek && Kit.ek.cezaTutar ? ' ' + tx('Maçtan çekilen, kopup dönmeyen ya da rakibinin isteğini yanıtlamadan ayrılan ligine göre akçe kaybeder (sen: {0} akçe).', Kit.ek.cezaTutar()) : '') + (N.rating ? ' ' + tx('Çevrimiçi puanın: {0}.', N.rating) : '') + '</p>'
       + '<div class="foot"><button class="btn" data-act="kapat" type="button">' + tx('Vazgeç') + '</button></div>', 'cevrimici', { back: backToResult() });
   }
   const netName = () => { const i = $('#nName'); if (i) N.setName(i.value); };
@@ -575,7 +575,7 @@
   Kit.on('net-hizli', () => { netName(); N.go('hizli'); });
   Kit.on('net-oda', () => { netName(); N.go('oda'); });
   Kit.on('net-katil', () => { const c = ($('#nCode').value || '').trim().toUpperCase(); if (c.length !== 5) { showNet(tx('Oda kodu beş karakterdir.')); return; } netName(); N.go('katil', { code: c }); });
-  function netResign() { Kit.confirm(tx('Maçtan çekil'), tx('Çekilirsen maçı kaybedersin.'), tx('Çekil'), ok => { if (ok && netBusy()) N.send({ t: 'leave' }); }); }   // düğme pencerede değil, oyun ekranındadır
+  function netResign() { Kit.confirm(tx('Maçtan çekil'), tx('Çekilirsen maçı kaybedersin.') + (Kit.ek && Kit.ek.cezaTutar ? ' ' + tx('Ligine göre {0} akçe kesilir.', Kit.ek.cezaTutar()) : ''), tx('Çekil'), ok => { if (ok && netBusy()) N.send({ t: 'leave' }); }); }   // düğme pencerede değil, oyun ekranındadır
   Kit.on('net-rovans', () => { N.send({ t: 'rematch' }); Kit.toast(tx('Rövanş isteği gönderildi; rakip kabul ederse maç başlar.'), 4000); });
   if (N) {
     N.live = netBusy;
@@ -595,7 +595,7 @@
       Kit.later(() => { if (m.winner == null) Kit.sfx('round'); else Kit.finale(m.winner === G.me ? 'win' : 'lose', ''); Kit.later(netResult, CFG.NO_CINE ? 0 : m.winner == null ? 600 : 2400); }, 600);
     });
     N.on('opp', m => { if (!netBusy()) return; if (m.on) S.say(tx('Rakip geri döndü.')); else S.say('', tx('Rakibin bağlantısı koptu; {0} sn beklenecek.', m.wait)); S.render(); });
-    N.on('rematch', m => Kit.toast(m.gone ? tx('Rakip ayrıldı.') : tx('Rakip rövanş istiyor.'), 4500));
+    N.on('rematch', m => Kit.toast(m.gone ? tx('Rakip ayrıldı.') : tx('Rakip rövanş istiyor.') + (Kit.ek && Kit.ek.cezaUyari ? ' ' + Kit.ek.cezaUyari() : ''), 5500));
     N.on('down', () => { if (netBusy()) { S.say('', tx('Bağlantı koptu, yeniden bağlanılıyor…')); S.render(); } });
   }
 
