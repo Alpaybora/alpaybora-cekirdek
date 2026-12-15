@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Ortak yayın denetimi (çekirdek 18, 20, 39: alpaybora-cekirdek/cekirdek/yayin; tavla ve masa aileleri). Oyunda elle düzenlenmez; kur.js ile gelir.
+// Ortak yayın denetimi (çekirdek 18, 20, 40: alpaybora-cekirdek/cekirdek/yayin; tavla ve masa aileleri). Oyunda elle düzenlenmez; kur.js ile gelir.
 // Mağaza sürümünde olması gereken ayarları, kimlikleri, sürümleri, belgeleri ve mağaza metinlerini sınar. Kullanım: npm run yayin
 // Oyuna özel ek sınamalar tools/yayin-ek.js içinde durur: module.exports = ({ bak, uyar, oku, var: varMi, C, KOK, KIMLIK }) => { ... }
 // Çıkış: kod tarafında HATA varsa 1. "BEKLİYOR" satırları sahibin işidir (hesap, kimlik, imza); çıkışı bozmaz.
