@@ -1,0 +1,9 @@
+{
+ "aciklama": "Masa oyunlarının ortak eklentisi (çekirdek 39, 15 Aralık 2026): eski kit üstünde kurulmuş prototiplerin (Ming Mang, Pretwa, Yoté, Surakarta) Tintema/Komikan düzeyindeki ortak özellikleri tek satırla alması için. MasaEk.bagla(GAME, ayar): eğitim motoru (oyunun ilk ekranı; ders listesini oyun verir), seramik taş rafı (seramik modülünün 6 takımı), Kulüp/görev/sezon/kumbara (Kit.ek), mağaza sekmeleri, Koleksiyonum, hediye denemesi listesi, yeni oyun penceresinde görevler ve eğitim, puan kutusunda seviye (duzen), sözleşme v2 alanları (api, aile, yetenek).",
+ "dosyalar": [
+  { "kaynak": "masa-ek.js", "hedef": "{oyun}/masa-ek.js" }
+ ],
+ "oyunda": "index.html: game.js'ten önce <script src=\"game/masa-ek.js\">. game.js: window.GAME = MasaEk.bagla({...}, { dersler, gorevler, tasStd }); insan hamlesi bitince S.moved() yerine önce `if (MasaEk.hamle(G)) return;`; taş çiziminde MasaEk.tasGorsel(taraf) görsel verirse onu çiz. Gerekenler: seramik ve duzen modülleri.",
+ "ad": "masa-ek",
+ "aile": "masa"
+}

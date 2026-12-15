@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 39 (15 Aralık 2026) · Dört masa oyunu çekirdekte
+Kullanıcı: "prototipi bekleyen 4 oyun eski çekirdekle kurulmuş. onları yenile ve izkapanı yayına hazır hale getir. çekirdeği kullan". Ming Mang, Pretwa, Yoté ve Surakarta claude.ai prototiplerinden (eski `kit/`, `masalar` deposu dışında) kendi depolarına, bu çekirdeğe taşındı.
+- **Yeni modül · `aileler/masa/ek` (`masa-ek.js`, `window.MasaEk`)**: Komikan'da oyunun içinde duran ortak masa özelliklerinin aile katmanına çıkmış hâli (iki oyun kuralı). `MasaEk.bagla(GAME, { dersler, gorevler, tasStd })` oyunu sarar: `api: 2`, eğitim motoru (her oyun eğitimle başlar; ders, alıştırma, `olc` ölçümleri `ders_basla`, `ders_bitti`, `egitim_tamam`, `egitim_gecildi`), `MasaEk.hamle(G)` (eğitimde hamleyi denetler), altı takım el sırlı seramik taş (`seramik` görselleri, tek tek 60 inci ya da `tas_seramik` ₺49,99), mağaza sekmeleri (öne çıkan, tahtalar, taşlar, inci ve üyelik), Kulüp ve ek ürünler (`Kit.ek.urunler()`), günlük görevler (`Kit.ek`), seviye satırı (`MasaDuzen.seviye`), hediye ve profil satırları. Oyun yalnız `MasaEk.tas(p, r, sınıf) || eski çizim` ve insan hamlesinden sonra `if (MasaEk.hamle(G)) return;` yazar.
+- **Oyun Ağı (`ag`)**: `mingmang`, `pretwa`, `yote`, `surakarta` katalogda, `gizli: true` (paket kimlikleri `com.alpaybora.<kimlik>`, kesinleşince açılır); TR + EN tanıtım satırları; `ag_yerel.py` listeleri.
+- `oyunlar.json` ve `disiplin/OYUNLAR.md`: dört oyun eklendi (aile masa, ayar `oyun.json`, kit kökte).
+- Sınamalar: her oyunda `npm test` (kural sınaması: 13 seviyede yasallık, geri alma, oyun sonu; ortak dosya denetimi), tarayıcıda eğitimin bütün dersleri (doğru ve yanlış hamle), mağazadan seramik taş alımı, dikey ve yatay ekran, `uyum-denetle`, `yerli-denetle`.
+
 ## 38 (15 Aralık 2026) · Çevrimiçi maç ve ücretli maç sohbeti
 Kullanıcı: "multiplayer da konuşma ve mesajlaşma olsun. bu hizmet mağazada ücretli olsun"; kademeler "a düşük ücret c orta seviye ücret b yüksek ücretle"; barındırma "Render, Railway, Fly"; "ok .yap". İlk oyun Gulbaha.
 - **Sunucu · `sunucu/mac.js`**: çevrimiçi maç artık sunucuda. Sunucu hakemdir: kuralı oyunun kendi `logic.js` dosyası işletir (`sunucu/kurallar/gulbaha.js`, uyarlayıcı `sunucu/oyunlar.js`). Zarı sunucu atar; istemciye giden durumda tohum `0`, zar sayıları `state.m.z` ile gelir. Hızlı eşleşme (puanlı, Elo), oda kodu (puansız), hamle süresi (dolunca tur rastgele yasal hamlelerle oynanır, üçüncüde kayıp), kopan oyuncuya 60 sn, çekilme, rövanş (koltuk değişir), tepki iletisi.
