@@ -2,7 +2,7 @@
 // Alpaybora ortak sunucusu. Çalıştırma: npm install && npm start (ayarlar ortam değişkenlerinden; KURULUM.md).
 //   POST /dogrula?oyun=<id>   satın alma doğrulayıcısı (cordova-plugin-purchase biçimi)
 //   GET  /saglik              ayakta mı
-//   WS   /ag                  arkadaş, sohbet, sesli görüşme buluşturması (kit/net.js)
+//   WS   /ag                  arkadaş, sohbet, sesli görüşme buluşturması ve kısa ömürlü TURN kimliği (kit/net.js)
 //   GET  /yonetim/sikayetler  şikayetler (Authorization: Bearer <YONETICI_ANAHTARI>)
 //   POST /yonetim/karar       { id, karar: kapat|sustur|yasak|ac, gun }
 // TLS (https/wss) önündeki ters vekilde (Caddy, nginx) ya da barındırma hizmetinde açılır; uygulama yalnız https/wss adresine bağlanır.
@@ -13,6 +13,7 @@ const { Depo } = require('./depo');
 const { yeniDogrulama } = require('./dogrulama');
 const { appleKaynak, googleKaynak } = require('./magaza');
 const { Ag } = require('./ag');
+const { turnKaynak } = require('./turn');
 
 const GOVDE_EN_COK = 256 * 1024, IP_BAGLANTI = 20;
 
@@ -27,14 +28,16 @@ function govdeOku(req) {
 const yaz = (res, status, nesne) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(nesne)); };
 const esit = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
-function kur({ ayar = ayarYukle(), depo, apple, google, gunluk = console } = {}) {
+function kur({ ayar = ayarYukle(), depo, apple, google, turn, gunluk = console } = {}) {
   depo = depo || new Depo(ayar.veri);
   if (apple === undefined) apple = ayar.apple ? appleKaynak(ayar) : null;
   if (google === undefined) google = ayar.google ? googleKaynak(ayar) : null;
   if (!apple) gunluk.warn('[sunucu] Apple anahtarları yok: App Store alımları ' + (ayar.dogrulamasizKabul ? 'doğrulanmadan kabul edilir' : 'doğrulanamaz'));
   if (!google) gunluk.warn('[sunucu] Google hizmet hesabı yok: Google Play alımları ' + (ayar.dogrulamasizKabul ? 'doğrulanmadan kabul edilir' : 'doğrulanamaz'));
   const dogrula = yeniDogrulama({ ayar, depo, apple, google, gunluk });
-  const ag = new Ag({ ayar, depo });
+  if (turn === undefined) turn = turnKaynak(ayar);
+  if (!turn) gunluk.warn('[sunucu] TURN ayarı yok: sesli görüşme farklı ağlardaki oyuncular arasında çoğu zaman bağlanamaz (KURULUM.md 9)');
+  const ag = new Ag({ ayar, depo, turn });
 
   const sunucu = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x');

@@ -1,0 +1,33 @@
+# Alpaybora sunucusu, Fly.io (sunucu/KURULUM.md, "Fly"). Deponun kökünden:
+#   fly launch --no-deploy --copy-config --config sunucu/fly.toml --dockerfile sunucu/Dockerfile
+#   fly volumes create veri --region fra --size 1 --config sunucu/fly.toml
+#   fly secrets set APPLE_ISSUER_ID=... --config sunucu/fly.toml        (gizliler; anahtar içerikleri tırnak içinde)
+#   fly deploy --config sunucu/fly.toml --dockerfile sunucu/Dockerfile --ha=false .
+# Tek makine çalışır (süren maçlar bellekte; disk tek makineye bağlıdır). Uyumaz.
+app = "alpaybora-sunucu"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  VERI_DIZINI = "/veri"
+
+[mounts]
+  source = "veri"
+  destination = "/veri"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/saglik"

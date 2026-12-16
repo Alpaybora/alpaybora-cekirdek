@@ -1,0 +1,67 @@
+{
+  "oyun": "gulbaha",
+  "ms": 26500,
+  "seed": 627,
+  "k": 1,
+  "akis": [
+    {
+      "ms": 350,
+      "ply": 0,
+      "adet": 1,
+      "zar": [
+        1,
+        1
+      ]
+    },
+    {
+      "ms": 1230,
+      "adet": 24,
+      "adim": 385
+    },
+    {
+      "ms": 10750,
+      "ply": 173,
+      "adet": 1,
+      "zar": [
+        4,
+        4
+      ]
+    },
+    {
+      "ms": 11600,
+      "adet": 6,
+      "adim": 470,
+      "devir": true
+    },
+    {
+      "ms": 15100,
+      "adet": 3,
+      "adim": 600
+    },
+    {
+      "ms": 16900,
+      "ply": 256,
+      "adet": 1,
+      "zar": [
+        3,
+        3
+      ]
+    },
+    {
+      "ms": 17700,
+      "adet": 6,
+      "adim": 490,
+      "puan": 3
+    },
+    {
+      "ms": 21000,
+      "pencere": "sonuc"
+    },
+    {
+      "ms": 23850,
+      "pencere": "carsi",
+      "kat": "tahta",
+      "kart": ".vscroll .vitrin[style*=\"gulbahce.webp\"]"
+    }
+  ]
+}

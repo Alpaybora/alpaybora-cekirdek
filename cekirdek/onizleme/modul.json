@@ -1,0 +1,82 @@
+{
+ "ad": "onizleme",
+ "aciklama": "App Store uygulama önizlemesi (çekirdek 43, 16 Aralık 2026; Codex'in Gulbaha ve Ters Tavla'da kurduğu yerel sürümden çekirdeğe alındı): gerçek bir maçtan iPhone ve iPad önizleme kaydı (macOS, Xcode, iOS simülatörü, ffmpeg). Kayıt yalnız geçici www kopyasında açılır (araclar/onizleme/vitrin.js, kit/shell.js KitVitrin kancası); dağıtım paketinde vitrin çağrısı yoktur. Oyun senaryosu senaryolar/<id>.json, mağaza satırları yazi/<id>.<dil>.json. Oyun ayarında ek listesine \"onizleme\" yazılınca kurulur. Ayrıntı: araclar/onizleme/README.md.",
+ "dosyalar": [
+  {
+   "kaynak": "onizleme.yml",
+   "hedef": ".github/workflows/onizleme.yml"
+  },
+  {
+   "kaynak": "README.md",
+   "hedef": "araclar/onizleme/README.md"
+  },
+  {
+   "kaynak": "denetle.py",
+   "hedef": "araclar/onizleme/denetle.py"
+  },
+  {
+   "kaynak": "gonder.py",
+   "hedef": "araclar/onizleme/gonder.py"
+  },
+  {
+   "kaynak": "hazirla.cjs",
+   "hedef": "araclar/onizleme/hazirla.cjs"
+  },
+  {
+   "kaynak": "kayit.py",
+   "hedef": "araclar/onizleme/kayit.py"
+  },
+  {
+   "kaynak": "kodla.py",
+   "hedef": "araclar/onizleme/kodla.py"
+  },
+  {
+   "kaynak": "sec.cjs",
+   "hedef": "araclar/onizleme/sec.cjs"
+  },
+  {
+   "kaynak": "senaryolar/gulbaha.json",
+   "hedef": "araclar/onizleme/senaryolar/gulbaha.json"
+  },
+  {
+   "kaynak": "senaryolar/limuzin.json",
+   "hedef": "araclar/onizleme/senaryolar/limuzin.json"
+  },
+  {
+   "kaynak": "senaryolar/terstavla.json",
+   "hedef": "araclar/onizleme/senaryolar/terstavla.json"
+  },
+  {
+   "kaynak": "sina.cjs",
+   "hedef": "araclar/onizleme/sina.cjs"
+  },
+  {
+   "kaynak": "vitrin.js",
+   "hedef": "araclar/onizleme/vitrin.js"
+  },
+  {
+   "kaynak": "yazi/gulbaha.en.json",
+   "hedef": "araclar/onizleme/yazi/gulbaha.en.json"
+  },
+  {
+   "kaynak": "yazi/gulbaha.tr.json",
+   "hedef": "araclar/onizleme/yazi/gulbaha.tr.json"
+  },
+  {
+   "kaynak": "yazi/limuzin.en.json",
+   "hedef": "araclar/onizleme/yazi/limuzin.en.json"
+  },
+  {
+   "kaynak": "yazi/limuzin.tr.json",
+   "hedef": "araclar/onizleme/yazi/limuzin.tr.json"
+  },
+  {
+   "kaynak": "yazi/terstavla.en.json",
+   "hedef": "araclar/onizleme/yazi/terstavla.en.json"
+  },
+  {
+   "kaynak": "yazi/terstavla.tr.json",
+   "hedef": "araclar/onizleme/yazi/terstavla.tr.json"
+  }
+ ]
+}

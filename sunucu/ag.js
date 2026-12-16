@@ -23,8 +23,8 @@ const RTC_K = ['ring', 'accept', 'offer', 'answer', 'ice', 'bye', 'busy'];
 const ozet = x => crypto.createHash('sha256').update(String(x)).digest('hex');
 
 class Ag {
-  constructor({ ayar, depo, simdi = () => Date.now(), zamanla, iptal, rnd }) {
-    this.ayar = ayar; this.depo = depo; this.simdi = simdi;
+  constructor({ ayar, depo, turn = null, simdi = () => Date.now(), zamanla, iptal, rnd }) {
+    this.ayar = ayar; this.depo = depo; this.simdi = simdi; this.turn = turn;
     this.mac = new Mac({ ag: this, simdi, zamanla, iptal, rnd });
     this.acik = new Map();     // pid -> Set(bağlantı)
     this.kanit = new Map();    // 'KODA>KODB' -> [{ x, t }] (yalnız bellekte; şikayette kopyalanır)
@@ -49,6 +49,7 @@ class Ag {
       case 'social': return this.sosyal(b, m);
       case 'chat': return this.sohbet(b, m);
       case 'rtc': return this.rtc(b, m);
+      case 'ice': return this.ice(b);
       case 'gift': return this.hediye(b, m);
       case 'report': return this.sikayet(b, m);
       case 'forget': return this.unut(b);
@@ -71,6 +72,15 @@ class Ag {
     this.depo.kaydet();
     b.gonder({ t: 'welcome', token, rating: (o.puan && o.puan[b.oyun]) || 0, name: o.ad, katman: katmanBul(this.depo, b.pid, this.simdi()) });
     this.mac.dondu(b);
+  }
+
+  // Sesli görüşme için ICE sunucuları (turn.js). Yalnız görüşme hakkı olana (Kulüp üyesi ya da maç sohbeti kademesi) kısa ömürlü
+  // TURN kimliği verilir; TURN ayarı yoksa, hak yoksa ya da Cloudflare yanıt vermezse ice: null döner ve uygulama config.js'tekini kullanır.
+  async ice(b) {
+    const now = this.simdi(), hak = uyeMi(this.depo, b.pid, now) || katmanBul(this.depo, b.pid, now) > 0;
+    let v = null;
+    if (this.turn && hak) { try { v = await this.turn(b.pid); } catch (e) { v = null; } }
+    b.gonder(v ? { t: 'ice', ice: v.ice, ttl: v.ttl } : { t: 'ice', ice: null });
   }
 
   adKoy(b, ad, bildir) {

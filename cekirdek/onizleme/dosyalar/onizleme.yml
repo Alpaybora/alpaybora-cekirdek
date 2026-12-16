@@ -1,0 +1,57 @@
+name: Önizleme
+on:
+  workflow_dispatch:
+    inputs:
+      oyun:
+        description: Bu deponun oyun adı
+        type: choice
+        required: true
+        options: [gulbaha, hapis, terstavla, limuzin, brade, trictrac, jacquet, tabula, hypergammon, nackgammon, uzun-nardi, ikibir, hollanda-tavlasi, rus-tavlasi, hornaskella]
+      cihaz:
+        type: choice
+        options: [iphone, ipad, hepsi]
+      dil:
+        type: choice
+        options: [tr, en, hepsi]
+      yazi:
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: onizleme
+  cancel-in-progress: false
+jobs:
+  kayit:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      OYUN: ${{ inputs.oyun }}
+      DIL: ${{ inputs.dil }}
+      CIHAZ: ${{ inputs.cihaz }}
+      YAZI: ${{ inputs.yazi }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Oyun ve sınamalar
+        run: |
+          node araclar/onizleme/hazirla.cjs --kontrol "$OYUN"
+          node araclar/onizleme/sina.cjs "$OYUN"
+          npm ci
+          npm test
+          npm run yayin
+      - name: Ortam
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          if ! command -v ffmpeg || ! command -v ffprobe; then brew install ffmpeg; fi
+          if [[ "$YAZI" == true ]] && ! ffmpeg -hide_banner -filters 2>/dev/null | grep -w drawtext >/dev/null; then
+            brew install ffmpeg-full
+            echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Gerçek ekran ve denetim
+        run: python3 araclar/onizleme/kayit.py "$OYUN" "$CIHAZ" "$DIL"
+      - name: Yalnız denetlenen çıktıları gönder
+        run: python3 araclar/onizleme/gonder.py

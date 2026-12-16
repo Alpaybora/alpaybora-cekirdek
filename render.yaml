@@ -1,0 +1,43 @@
+# Alpaybora sunucusu, Render Blueprint (sunucu/KURULUM.md, "Render"). Gizli değerler Render panosunda girilir (sync: false).
+# Tek kopya çalışır (süren maçlar bellekte); kalıcı disk ücretli plan ister. Çekirdeğe her gönderimde maçlar kopmasın diye
+# otomatik yayın kapalıdır: yeni sürüm panodan "Manual Deploy" ile alınır.
+services:
+  - type: web
+    name: alpaybora-sunucu
+    runtime: docker
+    dockerfilePath: ./sunucu/Dockerfile
+    dockerContext: .
+    plan: starter
+    region: frankfurt
+    numInstances: 1
+    healthCheckPath: /saglik
+    autoDeployTrigger: 'off'
+    disk:
+      name: veri
+      mountPath: /veri
+      sizeGB: 1
+    envVars:
+      - key: VERI_DIZINI
+        value: /veri
+      - key: YONETICI_ANAHTARI
+        generateValue: true
+      - key: APPLE_ISSUER_ID
+        sync: false
+      - key: APPLE_KEY_ID
+        sync: false
+      - key: APPLE_KEY_P8
+        sync: false
+      - key: APPLE_ROOT_CA
+        sync: false
+      - key: APPLE_UYGULAMA_NO
+        sync: false
+      - key: GOOGLE_HIZMET_HESABI
+        sync: false
+      - key: PAKETLER
+        sync: false
+      - key: AD_IZINLERI
+        sync: false
+      - key: CLOUDFLARE_TURN_KEY_ID
+        sync: false
+      - key: CLOUDFLARE_TURN_API_TOKEN
+        sync: false

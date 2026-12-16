@@ -12,7 +12,7 @@ Bu sunucu üç iş yapar:
 - Node.js 22 ya da üstü, kalıcı disk (kayıt `veri/kayit.json`), https ve wss veren bir adres.
 - **Tek kopya çalışır.** Süren maçlar, kuyruk ve odalar sunucunun belleğindedir; iki kopya açılırsa iki oyuncu ayrı kopyalara düşüp eşleşemez. Barındırmada örnek sayısı 1, otomatik ölçekleme kapalı.
 - Seçilen barındırma (kullanıcı kararı, 15 Aralık 2026): hazır barındırma (Render, Railway ya da Fly). Üçü de WebSocket taşır. Uyumamalı (ücretsiz katmanlar boşta uyur; uyuyan sunucuda maç kopar) ve kalıcı diski olmalı: Render'da "Disk", Railway'de "Volume", Fly'da `fly volumes`. Diskin bağlandığı klasör `VERI_DIZINI` ile verilir.
-- Apple ve Google anahtarları (aşağıda). Anahtarlar depoya girmez; dosya olarak sunucuya konur.
+- Apple ve Google anahtarları (aşağıda). Anahtarlar depoya girmez; yalnız barındırmanın gizli ortam değişkenlerine (Render "Environment", Railway "Variables", `fly secrets set`) ya da sunucudaki bir dosyaya konur.
 
 ## 2. Apple anahtarları (App Store Connect)
 
@@ -41,7 +41,11 @@ Bu sunucu üç iş yapar:
 | `PAKETLER` | `hapis:com.alpaybora.hapis` | Yalnız paket kimliği `com.alpaybora.<id>` değilse |
 | `YONETICI_ANAHTARI` | uzun, rastgele bir dize | Şikayet yönetimi için |
 | `AD_IZINLERI` | `Alpaybora:<oyuncu-kimliği>` | Ayrılmış adları kullanabilecek oyuncular |
+| `CLOUDFLARE_TURN_KEY_ID` | `a1b2c3…` | Cloudflare Realtime → TURN anahtarının kimliği (sesli görüşme aktarıcısı, aşağıda 9) |
+| `CLOUDFLARE_TURN_API_TOKEN` | uzun bir dize | Aynı anahtarın API belirteci |
 | `DOGRULAMASIZ_KABUL` | `0` | Yalnız deneme kurulumu: anahtarı olmayan mağazanın alımını doğrulamadan kabul eder. Yayında 0 kalır. |
+
+**Dosya yerine içerik:** hazır barındırmalarda dosya koymak zahmetli olduğu için `APPLE_KEY_P8` `.p8` dosyasının içeriğini (`-----BEGIN PRIVATE KEY-----` ile başlayan metin; satır sonları `\n` yazılabilir), `GOOGLE_HIZMET_HESABI` JSON'un kendisini, `APPLE_ROOT_CA` sertifikanın base64 hâlini (`base64 -w0 AppleRootCA-G3.cer`) de alır.
 
 Oyun listesi çekirdeğin `oyunlar.json` dosyasından okunur (`OYUNLAR` ile başka dosya verilebilir).
 
@@ -53,7 +57,17 @@ npm install --omit=dev
 npm start
 ```
 
-Sınama: `npm test` (41 sınama; mağazaya gerçek istek yapmaz; maç sınamaları Gulbaha'nın kurallarıyla bütün bir maçı oynar). Sağlık: `GET /saglik`.
+Sınama: `npm test` (56 sınama; mağazaya gerçek istek yapmaz; maç sınamaları Gulbaha'nın kurallarıyla bütün bir maçı oynar). Sağlık: `GET /saglik`.
+
+### Barındırmaya kurulum (Render, Fly, Railway)
+
+Çekirdek deposunda üçü için hazır dosya vardır; hepsi aynı imajı kurar (`sunucu/Dockerfile`, bağlam deponun kökü: imaja yalnız `oyunlar.json` ve `sunucu/` girer, `.dockerignore`). İmaj `node` kullanıcısıyla çalışır, kalıcı disk `/veri` klasörüne bağlanır (`VERI_DIZINI=/veri`), sağlık denetimi `/saglik`.
+
+- **Render:** Dashboard → New → Blueprint → çekirdek deposu. `render.yaml` tek örnekli bir web hizmeti (Frankfurt, Starter), 1 GB disk ve ortam değişkenlerini kurar; gizliler kurulumda sorulur, `YONETICI_ANAHTARI` kendiliğinden üretilir. Ücretsiz plan uyuduğu ve disk almadığı için en az Starter gerekir. Otomatik yayın kapalıdır (çekirdeğe her gönderimde sunucu yeniden başlamasın, süren maçlar kopmasın); yeni sürüm elle "Manual Deploy" ile.
+- **Fly:** `sunucu/fly.toml` başındaki komutlar: `fly launch --no-deploy`, `fly volumes create veri --region fra --size 1`, `fly secrets set …`, `fly deploy … --ha=false .` (tek makine, uyumaz).
+- **Railway:** New Project → GitHub deposu → çekirdek. `railway.json` Dockerfile'ı ve sağlık denetimini verir; hizmete bir Volume ekle, bağlama yolu `/veri`; Variables'a `VERI_DIZINI=/veri` ve anahtarlar. Replicas 1 kalır.
+
+Kurulunca `https://<adres>/saglik` `{"ok":true}` döner; günlükte Apple, Google ya da TURN eksikse uyarı yazar.
 
 ## 6. Oyunlara bağlama
 
@@ -64,7 +78,7 @@ SERVER: 'wss://<adres>/ag',
 MAC: false,   // Gulbaha'da true (sunucuda kuralı olan oyun)
 ```
 
-Doğrulayıcı adresi bundan türetilir (`https://<adres>/dogrula?oyun=<id>`). Farklıysa `STORE.validator` ile verilir. `YASAL.kosullar` alanına Kullanım koşulları sayfasının adresi yazılır (sohbet kuralları penceresinde ve Profil'de görünür).
+Doğrulayıcı adresi bundan türetilir (`https://<adres>/dogrula?oyun=<id>`). Farklıysa `STORE.validator` ile verilir. `YASAL.kosullar` alanına Kullanım koşulları sayfasının adresi yazılır (sohbet kuralları penceresinde ve Profil'de görünür); sayfanın kendi alan adında barındırılacak kopyası onaylanınca `yayin-sayfalari/kosullar/index.html` olur (TR + EN taslağı hazır, sahibin onayını bekliyor). Boş kalırsa Apple'ın standart sözleşmesi gösterilir; o, sohbet kurallarını içermediği için koşul sayfası yayından önce açılmalı.
 
 **Sıra önemli:** sunucu anahtarlar girilmeden oyuna bağlanırsa alımlar doğrulanamaz ve bekler. Önce sunucu ve anahtarlar, sonra `SERVER`.
 
@@ -107,6 +121,6 @@ Kullanıcı kararı (15 Aralık 2026): maç içi konuşma ve yazışma mağazada
 - **App Store Connect:** Kulüp grubundan ayrı yeni bir abonelik grubu ("Maç sohbeti"), içinde üç ürün; grup içi sıra Altın > Gümüş > Bronz (yükseltme ve düşürme Apple'ca yönetilir).
 - **Google Play:** üç abonelik ürünü (her biri aylık bir temel plan) ya da tek abonelik ve üç temel plan. Oyun ürün kimliğini istediği için üç ayrı ürün daha basittir.
 - Kurallar arkadaş sohbetiyle aynıdır: 13 yaş altına kapalı (cihazda doğum yılı sorusu), süzgeç, hız sınırı, engel, şikayet (maç içinden "Şikayet et"), yaptırım. Rahatsız eden rakibin mesajları tek dokunuşla gizlenir.
-- **Ses (TURN):** ses iki cihaz arasında doğrudan akar. Hazır barındırmalar UDP vermediği için TURN bu sunucuda çalışmaz; yönetilen bir TURN hizmeti kullanılır (ör. Cloudflare TURN, Twilio Network Traversal, Metered). Adresler oyunun `config.js` dosyasına: `RTC: { ice: [{ urls: 'stun:…' }, { urls: 'turn:…', username: '…', credential: '…' }] }`. TURN olmadan farklı ağlardaki (ör. mobil veri ile ev Wi-Fi) oyuncular çoğu zaman bağlanamaz. Uygulamaya gömülen kalıcı TURN parolası okunabilir; hizmetin kısa ömürlü kimlik özelliği varsa o tercih edilir (sunucuya küçük bir ek gerekir).
+- **Ses (TURN):** ses iki cihaz arasında doğrudan akar. Hazır barındırmalar UDP vermediği için TURN bu sunucuda çalışmaz; yönetilen Cloudflare TURN kullanılır (çekirdek 43, `turn.js`). Cloudflare Dashboard → Realtime → TURN Server → anahtar oluştur; kimliği ve API belirteci `CLOUDFLARE_TURN_KEY_ID` ve `CLOUDFLARE_TURN_API_TOKEN` olarak sunucuya girer. Uygulama görüşmeden önce sunucudan (`{t:'ice'}`) 6 saat geçerli bir kimlik ister; sunucu bunu yalnız Kulüp üyesine ya da sohbet kademesi olana verir, oyuncu başına önbellekte tutar, oyuncu kimliğini Cloudflare'a göndermez. Uygulamaya kalıcı parola gömülmez. Sunucuda TURN yoksa ya da yanıt 3 sn'de gelmezse oyunun `config.js` dosyasındaki `RTC.ice` (yalnız STUN) kullanılır; o zaman farklı ağlardaki (ör. mobil veri ile ev Wi-Fi) oyuncular çoğu zaman bağlanamaz.
 - Mağaza beyanları: kullanıcılar arası iletişim (yaş derecelendirmesi formunda "Kullanıcı etkileşimi"), mikrofon izni (iOS `NSMicrophoneUsageDescription`, Android `RECORD_AUDIO`, ikisi de projelerde var), gizlilik etiketlerinde "Diğer kullanıcı içeriği" (mesajlar saklanmaz; şikayette kanıt olarak tutulur).
 

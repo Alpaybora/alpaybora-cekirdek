@@ -1,0 +1,11 @@
+# Sunucu imajı yalnız bunları alır (sunucu/Dockerfile): oyun listesi ve sunucu klasörü.
+*
+!oyunlar.json
+!sunucu/
+sunucu/node_modules
+sunucu/veri
+sunucu/test
+sunucu/*.p8
+sunucu/*.cer
+sunucu/hizmet-hesabi*.json
+sunucu/.env
