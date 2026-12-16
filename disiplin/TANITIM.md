@@ -71,4 +71,4 @@ Kullanıcı: "yayındaki oyunlar için oyun içi yani oynanış animasyonları l
 - Biçim: 9:16 1080×1920 30 sn ana film, 15 sn kesim, 16:9 ve 1:1 yeniden çerçeve, TR + EN ekran metni. İnsan yüzü, el, logo, mağaza rozeti, kumar çağrıştıran görüntü yok; künye Alpaybora.
 - Kullanım yeri: sosyal medya ve reklam ağları. **App Store önizleme videosu olarak kullanılmaz** (Apple önizlemede yalnız uygulamanın kendi ekran kaydını kabul eder); mağaza önizlemesi oyunun gerçek oynanışından kaydedilir.
 - Video gelince denetlenir: kural doğruluğu, pul ve zar sayısı, Türkçe harfler, metnin önemli anı örtmemesi.
-
+- Yazılan istemler: Gulbaha `gulbaha/docs/istemler/reklam-animasyonu.md`; öteki 14 tavla oyunu tek toplu istemde `varliklar/tavla/REKLAM-ANIMASYON-TOPLU-ISTEM.md` (16 Aralık 2026).
