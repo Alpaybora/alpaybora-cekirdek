@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## Bekleyen (numara verilmedi) · Ming Mang kaydı yeni yapıya göre
+Kullanıcının Masaüstü Oyunları listesindeki 5. iş: Ming Mang, Adugo ve Bizingo'nun yeni yapısıyla ayrı uygulama olarak baştan kuruldu (Alpaybora/MingMang). Kullanıcı yamayı onayladı ("Gönder", 16 Aralık 2026).
+- `oyunlar.json`: `mingmang` modülleri `ag, cekirdek, duzen, seramik, takim` (eski `masa-ek` çıktı, `takim` girdi); ayar dosyası `oyun.json` yerine `masalar.json`.
+- `disiplin/OYUNLAR.md`: Ming Mang satırının durumu güncellendi.
+- Kod değişmedi; SURUM artmaz. Oyun Ağı kaydı (`com.alpaybora.mingmang`, gizli) zaten vardı.
+
 ## 42 (16 Aralık 2026) · Ticari hazırlık: ince ürün listesi, gizlilik sayfası
 Kullanıcı: "tavla oyunları yayına hazır mı? eksik kalan bir şey var mı? ticari tarafta hazır mı?" → "yap".
 - **`araclar/urunler-ilk.js`**: her oyunun `docs/urunler.csv` listesinden ilk yayında açılacak 13 ürünü `docs/urunler-ilk.csv`'ye yazar (tam sürüm, reklamsız, başlangıç paketi, Kulüp 1/6/12 ay, sezon bileti, kumbara, iki inci paketi, koleksiyon ve iki karışık paket). Oyun başına ~115 ürün yerine 13; öteki görünümler sonraki güncellemelerde. Kod değişmez: mağazada açılmamış ürün satıştan kalkar (`kit/native.js`). Maç sohbeti kademeleri sunucu kurulunca eklenir. `--hepsi ..` ile 15 oyuna yazıldı.
