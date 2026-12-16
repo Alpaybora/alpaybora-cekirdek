@@ -61,3 +61,14 @@ Kullanıcı kararı (12 Aralık 2026): her oyunun ekran görüntüleri, giriş a
 | Trictrac | Salon | puan ekonomisi, yatırım kararı | ortada italik, tüy kalemle yazılır |
 | Jacquet | Kafile | öncülük, yolu açmak | emaye tabela iner |
 | İzkapan | Miras | ortak kaynağı yönetmek, bıraktığın konumun bedeli | altta altın, iz çizgisi soldan sağa çizilir |
+
+## Oynanış animasyonu (16 Aralık 2026)
+
+Kullanıcı: "yayındaki oyunlar için oyun içi yani oynanış animasyonları lazım. hem reklamda hem oyun tanıtımında kullanacağız. bundan sonra oyunlar yayına girerken bu animasyonlar her biri için ayrı ayrı yaratılsın."
+
+- Her oyun yayına girerken kendi animasyonunu alır; yayındaki oyunlara da yapılır. Claude istemi yazar (`docs/istemler/reklam-animasyonu.md`), ChatGPT videoyu üretir.
+- İstem oyunun gerçek kuralına uyar (pul sayısı, başlangıç dizilişi, kırma var mı, çift kuralı, mars türleri) ve oyunun imza anını gösterir. İmza tahtası, renkler, açı ve metinler öteki oyunlarınkine benzemez (yukarıdaki kimlik kuralı).
+- Biçim: 9:16 1080×1920 30 sn ana film, 15 sn kesim, 16:9 ve 1:1 yeniden çerçeve, TR + EN ekran metni. İnsan yüzü, el, logo, mağaza rozeti, kumar çağrıştıran görüntü yok; künye Alpaybora.
+- Kullanım yeri: sosyal medya ve reklam ağları. **App Store önizleme videosu olarak kullanılmaz** (Apple önizlemede yalnız uygulamanın kendi ekran kaydını kabul eder); mağaza önizlemesi oyunun gerçek oynanışından kaydedilir.
+- Video gelince denetlenir: kural doğruluğu, pul ve zar sayısı, Türkçe harfler, metnin önemli anı örtmemesi.
+
