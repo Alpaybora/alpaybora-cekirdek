@@ -1,7 +1,7 @@
 {
  "ad": "tavla",
  "aile": "tavla",
- "aciklama": "Tavla ailesinin ortak görünüm katmanı ve dönem vitrini motoru: gorunum.css (game.css'ten sonra), gorunum.js (game.js'ten sonra), donem.js, agiz.js (ağız söz havuzu; game.js'ten önce yüklenir). Kaynak: tavlalar. Yayın araçları (18; kaynağı 40'tan beri cekirdek/yayin, masa oyunları aynı dosyaları yayin modülüyle alır): tools/yayin-denetle.js (ortak mağaza denetimi; oyuna özel ekler tools/yayin-ek.js), tools/reklam-kur.js (AdMob kimliklerini oyuna yazar).",
+ "aciklama": "Tavla ailesinin ortak görünüm katmanı ve dönem vitrini motoru: gorunum.css (game.css'ten sonra), gorunum.js (game.js'ten sonra), donem.js, agiz.js (ağız söz havuzu; game.js'ten önce yüklenir), yerlesim.js (41: pul dizme kuralı ve görsel ölçüsünü tahta birimine çevirme, Kit.tavlaYerlesim; game.js'ten önce yüklenir) ve içinde katalogdaki görselli tahta ölçüleri (üretilir: node araclar/tahta-olcu.js). Kaynak: tavlalar. Yayın araçları (18; kaynağı 40'tan beri cekirdek/yayin, masa oyunları aynı dosyaları yayin modülüyle alır): tools/yayin-denetle.js (ortak mağaza denetimi; oyuna özel ekler tools/yayin-ek.js), tools/reklam-kur.js (AdMob kimliklerini oyuna yazar).",
  "dosyalar": [
   {
    "kaynak": "gorunum.css",
@@ -10,6 +10,10 @@
   {
    "kaynak": "gorunum.js",
    "hedef": "{kit}/gorunum.js"
+  },
+  {
+   "kaynak": "yerlesim.js",
+   "hedef": "{kit}/yerlesim.js"
   },
   {
    "kaynak": "zar-eli.webp",
