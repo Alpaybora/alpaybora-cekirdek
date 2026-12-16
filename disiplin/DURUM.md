@@ -1,0 +1,23 @@
+# Durum özeti (yeni oturumda önce bunu oku)
+
+Son güncelleme: 16 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
+
+## Çekirdek
+- SURUM 42. 15 tavla oyununa kurulu sürüm: 40 (+ 41/42 yalnız araç ve belge). Masa oyunları ayrı (`OYUNLAR.md`).
+- Çevrimiçi maç (sunucu hakem) yalnız Gulbaha'da hazır; sunucu kurulu değil (`sunucu/KURULUM.md`). `SERVER` boş, `MAC: false`.
+
+## Tavla oyunları (15)
+- Gulbaha App Store'da yayında; öteki 14'ü Aşama 6 hazırlığında, kod tarafı temiz (`npm test`, `npm run yayin`: yalnız AdMob maddesi).
+- Açık kapılar (sahip): her oyunda 5 oyun, 3 yeni oyuncu eğitimi yardımsız bitirsin, gerçek telefon ve tablet.
+- İlk yayında oyun başına 13 ürün: `docs/urunler-ilk.csv` (`araclar/urunler-ilk.js`).
+- Gizlilik sayfası claude.ai'de güncel, kopyası `yayin-sayfalari/gizlilik/`; herkese açık paylaşılmalı, destek e-postası boş (sahip).
+- Reklam animasyonu istemleri: Gulbaha `docs/istemler/reklam-animasyonu.md`, öteki 14 `varliklar/tavla/REKLAM-ANIMASYON-TOPLU-ISTEM.md`.
+- App Store önizleme videoları: Codex istemi `ONIZLEME-VIDEOSU-CODEX-ISTEMI.md`. Gulbaha'nın 4 videosu üretildi (iPhone/iPad, TR/EN, Apple ölçüsünde); son sahnede Saray salonu ₺59,99 görünüyor: ürün açılmayacaksa son sahne fiyatsız yeniden kaydedilmeli.
+
+## Sırada
+- Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
+- Kardeş oyun görevleri: yayında iki oyun olunca (`ILK-GENEL-GUNCELLEME.md`).
+- Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
+
+## Çalışma kuralları (kısa)
+Önce `00-OKU-BENI.md`. Ortak dosya önce çekirdekte, `kur.js` ile oyunlara. Gönderim `[skip ci]`, derleme `[derle]`. Metin TR + EN. Künye Alpaybora. Ayrılmış adlar: Alpaybora, Neslihan, Boran Semi, Süleyman (+ Kağan, Gökhan, Leyle).

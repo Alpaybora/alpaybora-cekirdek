@@ -25,6 +25,7 @@ Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` 
    - Bir güncellemeyi ya da düzeltmeyi bir ailenin bütün oyunlarına uygulamak, uygulama adı → `TOPLU.md`
    - Eski telefon, tablet ve Apple cihazlarına uyum (iOS 15.5, Android WebView 105 tabanı) → `UYUM.md`
    - Mac (Intel + Apple Silicon) ve Windows sürümü, masaüstü kabuğu, masaüstü ödemesi → `PLATFORMLAR.md`
+   - Projenin kısa durum özeti (yeni oturumda önce bu) → `DURUM.md`
    - Kardeş oyun işlerinin sırası (Fırsat'ta kardeş oyun görevleri; yalnız yayındaki oyunlar, her yeni yayında çekirdekten güncelleme) → `ILK-GENEL-GUNCELLEME.md`
 
 ## On yasa
