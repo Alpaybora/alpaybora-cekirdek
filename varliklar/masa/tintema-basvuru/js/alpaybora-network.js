@@ -37,7 +37,7 @@
     { id: 'terstavla', ad: 'Ters Tavla', paket: 'com.alpaybora.terstavla', ikon: '⇆', renk: '#4f81bd', yayin: { android: false, ios: false }, ios: null },
     { id: 'hapis', ad: 'Hapis', paket: 'com.alpaybora.hapis', ikon: '⛓', renk: '#7a3550', yayin: { android: false, ios: false }, ios: null },
     // gizli: oyun kataloğa kayıtlıdır (kendi kopyası çalışsın diye) ama öteki oyunların listesinde ve yerel sorgularında görünmez. Paket kimliği kesinleşip oyun yayına yaklaşınca kaldırılır.
-    { id: 'bizingo', ad: 'Bizingo', paket: 'com.bizingo.bizingo', ikon: '▲', renk: '#1e4442', yayin: { android: false, ios: false }, ios: null, gizli: true },
+    { id: 'bizingo', ad: 'Bizingo', paket: 'com.alpaybora.bizingo', ikon: '▲', renk: '#140e09', yayin: { android: false, ios: false }, ios: null, gizli: true },
     { id: 'komikan', ad: 'Komikan', paket: 'com.alpaybora.komikan', ikon: '◆', renk: '#b3261e', yayin: { android: false, ios: false }, ios: null, gizli: true },
   ];
   const sema = id => 'alpaybora-' + id;

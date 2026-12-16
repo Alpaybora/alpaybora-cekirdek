@@ -21,7 +21,7 @@ Tek yer. Yeni oyun açılınca satır eklenir; durum değişince güncellenir. M
 | uzunnardi | Kaf Yolu (oyun türü: Uzun Nardi) | tavla | mağaza hazırlığı (14 Ara 2026; Bräde tabanı, kırmasız, baş kuralı, altılı duvar yasağı; açılış "Kaf Dağı", rakip Ejder; Kut ve tılsımlar ikinci sürüme) | Alpaybora/Uzun-Nardi | `com.alpaybora.uzunnardi` | `oyun/kit` ← çekirdek (kur.js) |
 | tintema | Tintema (eski Çintemani) | masa | **yayında** (28 Kas) | Alpaybora/Tintema | `com.cintemani.cintemani` | kit dışı (`www/js/app.js`); çekirdekten yalnız Oyun Ağı |
 | izkapan | İzkapan (Trike'tan) | masa | mağaza hazırlığı | Alpaybora/izkapan | `com.izkapan.izkapan` | `kit` (kökte) ← çekirdek (kur.js) |
-| bizingo | Bizingo | masa | geliştirmede | Alpaybora/bizingo | `com.bizingo.bizingo` (kesinleşmedi) | `www/kit` ← çekirdek (kur.js) |
+| bizingo | Bizingo | masa | geliştirmede | Alpaybora/bizingo | `com.alpaybora.bizingo` | `kit` (kökte) ← çekirdek (kur.js) |
 | komikan | Komikan ve Adugo | masa | geliştirmede | Alpaybora/komikanadugo | `com.alpaybora.komikan` | `kit` (kökte) ← çekirdek (kur.js) |
 | adugo | Adugo | masa | geliştirmede (16 Ara 2026; Komikan'dan ayrı uygulama, eğitimle başlar; Oyun Ağı'nda gizli) | Alpaybora/adugo | `com.alpaybora.adugo` (kesinleşmedi) | `kit` (kökte) ← çekirdek (kur.js) |
 | mingmang | Ming Mang | masa | geliştirmede (16 Ara 2026; Adugo ve Bizingo yapısıyla baştan kuruldu: 3B açılış, Blender tahta ve taşlar, eğitimle başlar; ayar `masalar.json`; Oyun Ağı'nda gizli) | Alpaybora/MingMang | `com.alpaybora.mingmang` (kesinleşmedi) | `kit` (kökte) ← çekirdek (kur.js) |
