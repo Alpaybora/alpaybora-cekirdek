@@ -236,6 +236,25 @@
    "durum": "geliştirmede"
   },
   {
+   "id": "adugo",
+   "ad": "Adugo",
+   "depo": "github.com/Alpaybora/adugo",
+   "klasor": "adugo",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "renk-tas",
+    "seramik",
+    "takim"
+   ],
+   "aile": "masa",
+   "ayar": "masalar.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
    "id": "mingmang",
    "ad": "Ming Mang",
    "depo": "github.com/Alpaybora/MingMang",

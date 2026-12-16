@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 41 (16 Aralık 2026) · Adugo Oyun Ağı'nda
+Kullanıcı: "Oyun Ağı: Adugo listede yok. … bunları yapalım", ardından "durma onay isteme". Adugo, Komikan'dan ayrı uygulama olarak kendi deposunda (Alpaybora/adugo).
+- **Oyun Ağı (`ag`)**: `adugo` katalogda (`com.alpaybora.adugo`, ikon ✶, renk #0f5a52), `gizli: true` (yayına yaklaşınca kalkar); TR + EN tanıtım satırları (`d_adugo`, `b_adugo`); `ag_yerel.py` listeleri.
+- `oyunlar.json` ve `disiplin/OYUNLAR.md`: Adugo eklendi (aile masa, ayar `masalar.json`, kit kökte). Komikan kaydı değişmedi.
+- Sınama: `npm test` temiz. Kurulduğu yer: Adugo. Öteki oyunlara genel güncellemede gider.
+
 ## 40 (15 Aralık 2026) · Yayın araçları masa oyunlarında
 Kullanıcı: "izkapanı yayına hazır hale getir. çekirdeği kullan". Yayın denetimi ve reklam kurulumu yalnız tavla ailesinde vardı (`aileler/tavla/gorunum`); İzkapan ikinci aile olduğu için iki oyun kuralıyla çekirdeğe taşındı.
 - **Yeni modül `yayin`** (`cekirdek/yayin/`): `tools/yayin-denetle.js` ve `tools/reklam-kur.js` artık burada durur (tek kaynak). Tavla ailesi aynı dosyaları kendi `gorunum` modülüyle almaya devam eder (modül aynı kaynağa bakar; tavla oyunlarında değişen bir şey yok). Masa oyunları `masalar.json` içinde `"yayin": true` ile ister.
