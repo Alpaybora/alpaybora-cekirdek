@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## Bekleyen (numara verilmedi) · Pretwa kaydı yeni yapıya göre
+Kullanıcının Masaüstü Oyunları listesindeki 6. iş: Pretwa, Ming Mang'ın yeni yapısıyla ayrı uygulama olarak baştan kuruldu (Alpaybora/Pretwa). Kullanıcı yamayı onayladı ("Gönder", 16 Aralık 2026).
+- `oyunlar.json`: `pretwa` modülleri `ag, cekirdek, duzen, seramik, takim` (eski `masa-ek` çıktı, `takim` girdi); ayar dosyası `oyun.json` yerine `masalar.json`.
+- `disiplin/OYUNLAR.md`: Pretwa satırının durumu güncellendi.
+- Kod değişmedi; SURUM artmaz. Oyun Ağı kaydı (`com.alpaybora.pretwa`, gizli) zaten vardı.
+
 ## Bekleyen (numara verilmedi) · Ming Mang kaydı yeni yapıya göre
 Kullanıcının Masaüstü Oyunları listesindeki 5. iş: Ming Mang, Adugo ve Bizingo'nun yeni yapısıyla ayrı uygulama olarak baştan kuruldu (Alpaybora/MingMang). Kullanıcı yamayı onayladı ("Gönder", 16 Aralık 2026).
 - `oyunlar.json`: `mingmang` modülleri `ag, cekirdek, duzen, seramik, takim` (eski `masa-ek` çıktı, `takim` girdi); ayar dosyası `oyun.json` yerine `masalar.json`.
