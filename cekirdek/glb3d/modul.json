@@ -1,0 +1,7 @@
+{
+ "aciklama": "Seçili GLB pul ve piyonlarını çevrimdışı yükleyen Three.js modülü",
+ "dosyalar": [
+  {"kaynak":"vendor/","hedef":"{kit}/vendor/"},
+  {"kaynak":"glb3d.js","hedef":"{kit}/glb3d.js"}
+ ]
+}

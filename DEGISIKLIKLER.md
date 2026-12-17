@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 50 · Seçilebilir GLB pul ve piyonlar
+
+- Ortak katalog 117 pul ve 39 piyon içerir. Tek renk, çift ve türe göre seçim desteklenir.
+- İsteğe bağlı `glb3d` modülü modelleri çevrimdışı yükler ve oyun ölçülerine uyarlar.
+- Eski seçimler ve oyuna özel tahtalar korunur. Kurulum örnekleri [eşya rehberindedir](disiplin/ESYA.md).
+
 ## 49 · İzkapan için ortak altyapı ve uzak sürüm 46 ile birleşim
 ### Oyuna özgü GLB desteği
 - Yerel eşya kataloğu gömülü dokulu GLB 2.0 modellerini kabul eder. İzkapan modelleri yalnız kendi projesinde bulunur.

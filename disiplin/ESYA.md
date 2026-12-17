@@ -16,3 +16,38 @@ Her oyunun mevcut oyun.json veya masalar.json ayarına sadece gerekli alanları 
 - Önce `node araclar/kur.js ../izkapan --fark` ardından kurulum ve `--denetle`. Seçimden çıkan dosya ancak önceki kilitle eşleşirse ortak esya dizininden kaldırılır. Yerel değişiklikte işlem durur.
 - Otomatik güncelleme için her oyun bir kez otomatik modülünü kurup kilidi ve iş akışını kaydeder. Çekirdek main dalında sürüm 49 veya sonrası gerekli. Günlük 03.23 UTC ve elle tetikleme desteklenir. GitHub Actions çalışmalı ve varsayılan dala yazabilmeli. Sınamalar, sürüm veya kilit denetimi başarısızsa gönderim yapılmaz. İş akışı değişiklikleri yetkili kurulumla yapılır. Otomatik mağaza yayını yapılmaz.
 - Standart ios-ipa.yml bulunan projelerde araç denetimi otomatik eklenir. Özel derleme düzeninde tools/ios-sdk.py --active ve arşiv oluşturulduktan sonra tools/ios-sdk.py --archive <arşiv yolu> komutlarını python3 ile çalıştırın. Hata durumunda yüklemeyi durdurun.
+
+## GLB pul ve piyonlar · sürüm 50
+
+`oyun.json` veya `masalar.json` içindeki mevcut seçimlere gerekli kimlikleri ekleyin. Babür'ün iki pulunu ve piyonunu kullanan bir oyun için örnek ayarlar
+
+```json
+{
+  "esyalar": ["glb.pul.mughal", "glb.piyon.mughal"],
+  "moduller": {"glb3d": true}
+}
+```
+
+| Seçim | Kurulan modeller |
+| --- | --- |
+| `glb.pul.mughal` | A ve B renkleri |
+| `glb.pul.mughal.a` | Yalnız A rengi |
+| `glb.piyon.mughal` | Yalnız piyon |
+| `glb.pul.*` | 57 çift ve 3 tek pul |
+| `glb.piyon.*` | 39 piyon |
+
+Tam liste `varliklar/secim/glb.json` dosyasındadır. Seçimler çakışırsa her dosya bir kez kurulur. Model seçmeyen oyuna GLB eklenmez. Oyun tahtaları ilgili oyunda kalır. Kaynaklar İzkapan'ın 7e7e21d sürümündeki modellerden alındı. Sonraki ortak değişikliklerin kaynağı bu depodaki `varliklar/secim/glb/` dizinidir.
+
+Kendi GLB yükleyicisi olan oyunlar `glb3d` modülünü atlayabilir. Yükleyici Meshopt, WebP ve nicemlenmiş ağları desteklemelidir. Modülü seçen oyunlarda Three.js ve kod çözücü yerel olarak kurulur. Sahnenin Three.js sürümüyle uyum için `kit/vendor/three.module.min.js` kullanın.
+
+```js
+import {katalogAc} from './kit/glb3d.js';
+const raf = await katalogAc();
+const pul = await raf.yukle('glb.pul.mughal.a', 44);
+const piyon = await raf.yukle('glb.piyon.mughal', 70);
+sahne.add(pul, piyon);
+```
+
+İkinci parametre sahne biriminde pul çapı veya piyon yüksekliğidir. Taban Y=0 düzlemine oturur. Farklı klasör düzeninde `katalogAc(new URL('./oyun/game/', document.baseURI))` gibi oyun klasörünü verin. `raf.liste` yalnız kurulu modelleri içerir. Nesnelerin konumları bağımsızdır. Geometri ve malzemeler paylaşılır. Ayrı renk gerekiyorsa malzemeyi klonlayın. Sahne kapatılırken modelleri kaldırıp `await raf.kapat()` çağırın.
+
+`npm test` seçimi ve kilit korumasını sınar. Chromium ve Python Playwright kuruluysa `python3 araclar/test/glb-browser.py` tüm modelleri yükler ve Babür takımını çizer.
