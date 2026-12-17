@@ -84,6 +84,7 @@ const giris = varMi(W('game/giris-' + GIRIS + '.js')) ? oku(W('game/giris-' + GI
 bak(!!giris, 'oyuna özel açılış sahnesi', W('game/giris-' + GIRIS + '.js'));
 bak(!/Aparial/i.test(oyun + html + oku(W('config.js')) + giris), 'künye: oyunda yalnız Alpaybora');
 bak(/Geliştirici/.test(oyun + giris) && /Alpaybora/.test(oyun + giris), 'açılışta "Geliştirici Alpaybora"');
+uyar(varMi(W('game/ses/acilis.mp3')), 'oyuna özgü açılış müziği (game/ses/acilis.mp3)', 'araclar/acilis-muzik-uret.py');
 const say = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? (['tools', 'tests', 'lang'].includes(e.name) ? 0 : say(path.join(d, e.name))) : 1), 0);
 const n = say(path.join(KOK, WEB)); bak(n <= 512, 'yayın dosya sayısı 512 sınırında', n + ' dosya');
 ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));

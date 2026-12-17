@@ -7,6 +7,8 @@ description: Bir Alpaybora oyununun mağaza tanıtımını hazırlarken ya da ye
 
 Kullanıcı kararı (12 Aralık 2026): her oyunun ekran görüntüleri, giriş animasyonu ve tanıtım yazıları ötekilerden farklı olur, birbirine benzemez. Oyun zekâ, strateji, yönetim ve liderlik oyunu bağlamında anlatılır. Görseller, yazılar ve bütün çalışma oyuncuyu oyunu indirmeye ikna etmeyi amaçlar.
 
+Kullanıcı kararı (17 Aralık 2026): her oyunun açılış animasyonunda o oyuna özgü, heyecanlı ve meydan okuyan bir müzik olur (`game/ses/acilis.mp3`, `araclar/acilis-muzik-uret.py`). Müziğin dizisi, temposu, çalgıları ve ezgisi seri içindeki öteki oyunlarınkine benzemez; sahnenin temasından doğar. Telifli ya da tanınmış bir esere öykünülmez.
+
 ## Sabit kurallar
 
 - Künye: geliştirici **Alpaybora**. Kullanıcı başka bir ad söylemedikçe oyunlarda ve belgelerde künye yalnız Alpaybora olur.

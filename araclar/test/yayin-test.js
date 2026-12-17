@@ -32,6 +32,7 @@ function ornek() {
   yaz('oyun/index.html', '<title>Örnek</title>');
   yaz('oyun/game/game.js', '// oyun');
   yaz('oyun/game/giris-ornek.js', "const k = 'Geliştirici Alpaybora';");
+  yaz('oyun/game/ses/acilis.mp3', 'x');
   ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => yaz('oyun/' + f, 'x'));
   yaz('TELIF.md', 'Alpay Bora Altıntaş');
   yaz('docs/yayin.md', '#'); yaz('docs/urunler.csv', 'id');
