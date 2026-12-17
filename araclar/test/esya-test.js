@@ -11,6 +11,9 @@ function install(esyalar){
 }
 try{
  fs.mkdirSync(file('game/ozel'),{recursive:true});
+ put('game/ozel/yerel.glb','hatalı');
+ put('game/ozel/esya.json',JSON.stringify([{id:'iz',tr:'İz',en:'Trace',url:'ozel/yerel.glb'}]));
+ assert.throws(()=>install([]),/Geçersiz GLB/);
  put('game/ozel/yerel.svg','<svg/>');
  put('game/ozel/esya.json',JSON.stringify([{id:'iz',tr:'İz',en:'Trace',url:'ozel/yerel.svg'}]));
  install(['avatar.camci']);

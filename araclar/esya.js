@@ -44,7 +44,14 @@ module.exports=function(root,A,K,jobs,hash){
  const local=file(game+'/ozel/esya.json');
  if(Object.hasOwn(A,'esyalar')&&fs.existsSync(local)){
   for(const {id,tr,en,url} of JSON.parse(fs.readFileSync(local,'utf8'))){
-   if(!/^[a-z0-9_-]+$/.test(id)||!tr||!en||!/^ozel\/[\w-]+\.(svg|webp|png)$/.test(url)||!fs.statSync(file(game+'/'+url)).isFile())throw Error('Geçersiz özel eşya');
+   if(!/^[a-z0-9_-]+$/.test(id)||!tr||!en||!/^ozel\/[\w-]+\.(svg|webp|png|glb)$/.test(url)||!fs.statSync(file(game+'/'+url)).isFile())throw Error('Geçersiz özel eşya');
+   if(url.endsWith('.glb')){
+    const data=fs.readFileSync(file(game+'/'+url));
+    if(data.length<20||data.toString('ascii',0,4)!=='glTF'||data.readUInt32LE(4)!==2||
+       data.readUInt32LE(8)!==data.length||data.toString('ascii',16,20)!=='JSON')throw Error('Geçersiz GLB: '+url);
+    const doc=JSON.parse(data.toString('utf8',20,20+data.readUInt32LE(12)));
+    if(doc.asset?.version!=='2.0'||!doc.meshes?.length||[...doc.buffers||[],...doc.images||[]].some(a=>a.uri&&!a.uri.startsWith('data:')))throw Error('Bağımsız GLB gerekli: '+url);
+   }
    const key=A.oyun+'.'+id;
    if(items.some(i=>i.id===key))throw Error('Tekrarlanan kimlik: '+key);
    items.push({id:key,tr,en,url})

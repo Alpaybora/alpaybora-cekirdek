@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 48 · Oyuna özgü GLB desteği
+- Yerel eşya kataloğu gömülü dokulu GLB 2.0 modellerini kabul eder. İzkapan modelleri yalnız kendi projesinde bulunur.
+
 ## 47 · Seçimli eşya kataloğu ve günlük güncelleme
 - Oyun ayarındaki esyalar ortak kataloğu süzer. Özel içerikler oyunda kalır. İsteğe bağlı otomatik modülü kilitli dosyaları sınar ve günceller. Ayrıntılar disiplin/ESYA.md içinde.
 
