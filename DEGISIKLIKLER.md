@@ -1,13 +1,23 @@
 # Değişiklikler
 
-## 48 · Oyuna özgü GLB desteği
+## 49 · İzkapan için ortak altyapı ve uzak sürüm 46 ile birleşim
+### Oyuna özgü GLB desteği
 - Yerel eşya kataloğu gömülü dokulu GLB 2.0 modellerini kabul eder. İzkapan modelleri yalnız kendi projesinde bulunur.
 
-## 47 · Seçimli eşya kataloğu ve günlük güncelleme
+### Seçimli eşya kataloğu ve günlük güncelleme
 - Oyun ayarındaki esyalar ortak kataloğu süzer. Özel içerikler oyunda kalır. İsteğe bağlı otomatik modülü kilitli dosyaları sınar ve günceller. Ayrıntılar disiplin/ESYA.md içinde.
 
-## 46 · ITMS-90725
+### ITMS-90725
 - yerli.json üzerinden Xcode ve iOS SDK en az 27. kur.js standart .github/workflows/ios-ipa.yml dosyasına etkin araç ve arşiv kontrollerini kurar. Özel iş akışları için yerli-denetle.js ile ayrıca doğrulayın. Minimum cihaz sürümü değişmez.
+
+## 46 (17 Aralık 2026) · Uyarı ve bildirimler tahtanın dışında
+Kullanıcı: "tüm oyunlarda uyarılar ve bildirimlerin yazıları oyun alanı dışında bir yerde yazsın. oynamayı engelliyor." Yeni oyunlar için de kalıcı kural.
+- **`Kit.yuva(öğe)`** (`ui.js`): bildirimi tahtaya (`#stage`) değmeyen boş yere koyar. Sıra: durum satırı, tahtanın üstü, altı, sağı, solu; hiçbiri sığmazsa en geniş boş alan, gerekirse yazı kırpılır ama tahtanın üstüne asla binmez. Döndürme ve boyut değişince yeniden yerleşir. Tahta yoksa, pencere açıkken ya da açılış sahnesinde eski yerinde (üstte) kalır.
+- **`Kit.toast`** ve **anlık notlar** (`ek.js` `notGoster`) artık bu yuvayı kullanır. `Kit.toastKapat(yazı)`: yalnız o yazı görünüyorsa kapatır.
+- **Tavla ailesi** (`gorunum.js`/`gorunum.css`): tahta üstündeki pas şeridi (`#gbPass`: "Kalan hamleleri rakip oynayacak" vb.) bildirime taşındı (`Kit.gorunum.uyariKur()`), tahtadaki "Sıra sende" hapı gizlendi (durum satırı zaten söylüyor), uzun durum yazısı yukarı, tahtaya doğru değil aşağı açılır.
+- **Kural**: `disiplin/YENI-OYUN-RECETESI.md` 4. bölüm: yeni oyunlarda tahta üstüne yazı, şerit, balon yok; `Kit.toast` kullanılır.
+- **Sınama**: `araclar/test/bildirim-yuva-test.js` (npm test'e eklendi; tarayıcısız): dikey, yatay, küçük ekranda uzun yazı, pencere/açılış/tahtasız durum, 3000 rastgele ekranda tahtaya hiç değmeme, döndürme, `toastKapat`, tavla pas şeridinin bildirime aktarılması.
+- Oyunlara: çekirdek 46 kurulunca kendiliğinden. Trictrac'ta oyuna ait "DELİK!/MARS!" tahta yazısı ve zar adı bildirime/durum satırına, "Kal/Kalk" kartı tahtanın altına alındı (`oyun/game/game.js`, `game.css`).
 
 ## 45 (17 Aralık 2026) · Her oyuna kendi açılış müziği
 Kullanıcı: "tüm oyunların girişindeki animasyonlarda onlara özgü müzikler olmalı. heyecanlı ve meydan okuyan müzikler". Yeni oyunlar için de kalıcı kural.

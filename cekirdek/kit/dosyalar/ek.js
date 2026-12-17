@@ -576,6 +576,7 @@
     let e = el('gbNot');
     if (!e) { e = document.createElement('div'); e.id = 'gbNot'; e.className = 'anliknot'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite'); e.addEventListener('click', () => e.classList.remove('on')); document.body.appendChild(e); }
     e.innerHTML = '<span aria-hidden="true">' + ikon + '</span><span>' + x + '</span>';
+    Kit.yuva(e);   // tahtanın dışına (ui.js)
     e.classList.add('on'); clearTimeout(NOT.zaman); NOT.zaman = setTimeout(() => e.classList.remove('on'), 4000);
   }
   setInterval(() => {

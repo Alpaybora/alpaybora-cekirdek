@@ -26,7 +26,7 @@ jobs:
           node-version: 22
       - name: Kaynağı ve sürümü doğrula
         run: |
-          test "$(cat ortak/SURUM)" -ge 47
+          test "$(cat ortak/SURUM)" -ge 49
           test "$(cat ortak/SURUM)" -ge "$(node -p 'Number(require("./oyun/cekirdek.kilit.json").surum)')"
           cd ortak
           npm test
