@@ -1,0 +1,18 @@
+# Oyunların kaynak seçimi
+
+Her oyunun mevcut oyun.json veya masalar.json ayarına sadece gerekli alanları ekleyin. İzkapan örneğinde mevcut seramik, renk-tas ve takim modülleri yerinde kalır.
+
+```json
+{
+  "esyalar": ["avatar.camci", "avatar.hattat", "avatar.kutup", "tas.safir", "tas.kehribar"],
+  "moduller": {"seramik": true, "otomatik": true}
+}
+```
+
+- Seçim listesi yoksa yeni katalog kurulmaz. Piyon kullanan oyun piyon.fildisi seçebilir. Tüm koleksiyon gereken oyunlar mevcut toplu modülleri kullanabilir.
+- Kaynak varliklar/secim/katalog.json. @seramik ile başlayan yollar kurulu pakete başvurur. Bu seçim seramik paketinin içeriğini küçültmez. Ayrı dosyalar yalnız seçilirse kopyalanır.
+- Oyunun game/ozel/esya.json dosyası yerel kimlik, tr, en ve url taşır. Örnek `[{"id":"iz-muhru","tr":"İz mührü","en":"Trail seal","url":"ozel/iz-muhru.svg"}]`. Kurucu bu kaynakları değiştirmez. Kimlik oyun adıyla başlar. Mağaza ve kayıt için sıra numarası yerine kalıcı kimliği saklayın. Satın alınmış ürünlerin kimliğini silmeyin.
+- Arayüz game/esya/katalog.json okur. Görsel yolları game klasörüne göredir. Katalog hak vermez, ekonomi ve oyun içi seçim ayrı kalır.
+- Önce `node araclar/kur.js ../izkapan --fark` ardından kurulum ve `--denetle`. Seçimden çıkan dosya ancak önceki kilitle eşleşirse ortak esya dizininden kaldırılır. Yerel değişiklikte işlem durur.
+- Otomatik güncelleme için her oyun bir kez otomatik modülünü kurup kilidi ve iş akışını kaydeder. Çekirdek main dalında sürüm 47 veya sonrası gerekli. Günlük 03.23 UTC ve elle tetikleme desteklenir. GitHub Actions çalışmalı ve varsayılan dala yazabilmeli. Sınamalar, sürüm veya kilit denetimi başarısızsa gönderim yapılmaz. İş akışı değişiklikleri yetkili kurulumla yapılır. Otomatik mağaza yayını yapılmaz.
+- Standart ios-ipa.yml bulunan projelerde araç denetimi otomatik eklenir. Özel derleme düzeninde tools/ios-sdk.py --active ve arşiv oluşturulduktan sonra tools/ios-sdk.py --archive <arşiv yolu> komutlarını python3 ile çalıştırın. Hata durumunda yüklemeyi durdurun.

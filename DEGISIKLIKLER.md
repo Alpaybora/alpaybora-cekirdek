@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 47 · Seçimli eşya kataloğu ve günlük güncelleme
+- Oyun ayarındaki esyalar ortak kataloğu süzer. Özel içerikler oyunda kalır. İsteğe bağlı otomatik modülü kilitli dosyaları sınar ve günceller. Ayrıntılar disiplin/ESYA.md içinde.
+
 ## 46 · ITMS-90725
 - yerli.json üzerinden Xcode ve iOS SDK en az 27. kur.js standart .github/workflows/ios-ipa.yml dosyasına etkin araç ve arşiv kontrollerini kurar. Özel iş akışları için yerli-denetle.js ile ayrıca doğrulayın. Minimum cihaz sürümü değişmez.
 

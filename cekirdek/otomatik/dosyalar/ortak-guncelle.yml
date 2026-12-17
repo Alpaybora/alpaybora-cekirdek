@@ -1,0 +1,63 @@
+name: Ortak güncelleme
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ortak-guncelle
+jobs:
+  guncelle:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: oyun
+      - uses: actions/checkout@v4
+        with:
+          repository: Alpaybora/alpaybora-cekirdek
+          ref: main
+          persist-credentials: false
+          path: ortak
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kaynağı ve sürümü doğrula
+        run: |
+          test "$(cat ortak/SURUM)" -ge 47
+          test "$(cat ortak/SURUM)" -ge "$(node -p 'Number(require("./oyun/cekirdek.kilit.json").surum)')"
+          cd ortak
+          npm test
+      - name: Seçili modülleri güncelle ve sına
+        working-directory: oyun
+        run: |
+          node ../ortak/araclar/kur.js .
+          node ../ortak/araclar/kur.js . --denetle
+          node - <<'NODE'
+          const {execFileSync:run}=require('node:child_process');
+          const before=JSON.parse(run('git',['show','HEAD:cekirdek.kilit.json']));
+          const after=require('./cekirdek.kilit.json');
+          const files=new Set([...Object.keys(before.dosyalar),...Object.keys(after.dosyalar),'cekirdek.kilit.json']);
+          const changed=run('git',['ls-files','-z','-mo','--exclude-standard']).toString().split('\0').filter(Boolean);
+          for(const f of changed)if(!files.has(f))throw Error('Kilit dışı değişiklik: '+f);
+          if(changed.length)run('git',['--literal-pathspecs','add','--',...changed]);
+          NODE
+          if ! git diff --cached --quiet -- .github/workflows; then
+            echo "::error::İş akışı güncellemesi için yetkili bir kurulum gerekli."
+            exit 1
+          fi
+          if test -f package.json; then
+            if test -f package-lock.json; then npm ci; fi
+            npm test --if-present
+          fi
+          git diff --exit-code
+      - name: Doğrulanmış güncellemeyi kaydet
+        working-directory: oyun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Ortak çekirdek $(cat ../ortak/SURUM)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

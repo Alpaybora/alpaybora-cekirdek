@@ -102,6 +102,7 @@ function plan(oyunKok) {
     (m.sonra || []).forEach(k => komut.push(coz(k, A)));
   }
   (A.sonra || []).forEach(k => komut.push(coz(k, A)));
+  require('./esya')(oyunKok,A,K,is,ozet);
   return { A, K, KY, is, komut };
 }
 
@@ -111,9 +112,9 @@ function kur(oyunKok, o) {
   const yaz = (b, t) => console.log('  ' + b.padEnd(10) + t);
   console.log('ÇEKİRDEK ' + SURUM + ' → ' + P.A.oyun + ' (' + P.A.aile + ', ayar: ' + P.A._dosya + ')');
   const goster = P.is.filter(i => i.durum !== 'ayni');
-  goster.slice(0, 60).forEach(i => yaz({ yeni: 'YENİ', guncelle: 'GÜNCEL', elle: 'ELLE', farkli: 'FARKLI', bekliyor: 'BEKLİYOR' }[i.durum], i.hedef + (i.neden ? ' · ' + i.neden : '')));
+  goster.slice(0, 60).forEach(i => yaz({ kaldir:'KALDIR', yeni: 'YENİ', guncelle: 'GÜNCEL', elle: 'ELLE', farkli: 'FARKLI', bekliyor: 'BEKLİYOR' }[i.durum], i.hedef + (i.neden ? ' · ' + i.neden : '')));
   if (goster.length > 60) console.log('  … ' + (goster.length - 60) + ' dosya daha');
-  console.log('  özet: ' + ['ayni', 'yeni', 'guncelle', 'bekliyor', 'elle', 'farkli'].filter(k => say[k]).map(k => say[k] + ' ' + ({ ayni: 'aynı', guncelle: 'güncellenecek', elle: 'oyunda elle değişmiş', farkli: 'oyunda farklı (hiç kurulmamış)', bekliyor: 'bekliyor' }[k] || k)).join(', '));
+  console.log('  özet: ' + ['ayni', 'kaldir', 'yeni', 'guncelle', 'bekliyor', 'elle', 'farkli'].filter(k => say[k]).map(k => say[k] + ' ' + ({ ayni: 'aynı', guncelle: 'güncellenecek', elle: 'oyunda elle değişmiş', farkli: 'oyunda farklı (hiç kurulmamış)', bekliyor: 'bekliyor' }[k] || k)).join(', '));
   if (o.fark) return engel.length ? 1 : 0;
   if (engel.length) {
     console.log('\nKURULMADI. Yukarıdaki ELLE ve FARKLI dosyalar oyunda ortak sürümden farklı. Seçenekler:\n  - Oyundaki değişiklik doğruysa ortak depoya al:  node araclar/kur.js ' + oyunKok + ' --al <yol>\n  - Henüz birleştirilemiyorsa oyunun ayarında "beklet" listesine nedeniyle yaz\n  - Ortak sürüm geçerliyse üstüne yaz:  --zorla');
@@ -122,6 +123,7 @@ function kur(oyunKok, o) {
   const dosyalar = {}, bekleyen = {}; let yazilan = 0;
   for (const i of P.is) {
     if (i.durum === 'bekliyor') { bekleyen[i.hedef] = i.neden === true ? '' : i.neden; continue; }
+    if (i.sil) { fs.unlinkSync(i.tam); yazilan++; continue; }
     if (i.durum !== 'ayni') { fs.mkdirSync(path.dirname(i.tam), { recursive: true }); fs.writeFileSync(i.tam, i.yeni); yazilan++; }
     if (!i.parca) dosyalar[i.hedef] = { modul: i.modul, ozet: i.oy };
   }
