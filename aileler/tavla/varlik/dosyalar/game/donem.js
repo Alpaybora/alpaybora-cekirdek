@@ -14,9 +14,13 @@
 //   pul:   { c: [[ana, açık, koyu, yazı, doku], [ana, açık, koyu, yazı, doku]], fiyat }   (iki takım: sen ve rakip)
 //   zar:   { c: [yüz, kenar, nokta, gölge], fiyat }
 //   av:    { bg, d: '<svg içeriği, viewBox 0 0 24 24>', fiyat }
+//   zem:   { a, b, bg?, img?, fx?, fiyat }   masa zemini, tahtanın arkası (17 Aralık 2026). a/b: yedek degradenin iki rengi (aynı zamanda
+//          masa rengi), bg: yedeğin üstüne ek CSS katmanı, img: 'game/img/zemin/<öğe kimliği>.webp' (görsel gelince otomatik görünür,
+//          yoksa yedek görünür), fx: canlı katmanlar (oyunun parilti, mum, toz, duman, yildiz, su; motorun kar). Oyunun game.js'inde
+//          ZEM'den sonra `Object.assign(ZEM, GV.ZEM || {})` satırı olmalı.
 //   Ad ve açıklama dil dil verilir: { tr, en }; olmayan dil İngilizceye, o da yoksa Türkçeye düşer.
 //   Fiyatlar inci cinsindendir.
-//   mevcut: { av: ['x_...'], pul: ['ap_...'], zar: [...], tahta: [...] } — çarşıda zaten satılan öğeleri bu döneme bağlar.
+//   mevcut: { av: ['x_...'], pul: ['ap_...'], zar: [...], zem: [...], tahta: [...] } — çarşıda zaten satılan öğeleri bu döneme bağlar.
 //     Dönem açıkken dönem rafında ⏳ ile öne çıkar; bitince tek tek satıştan kalkar, alanlarda ve onları içeren paketlerde kalır.
 //
 // Yeni tasarım örneği (taslak olarak eklenir, onaydan sonra taslak satırı silinir):
@@ -36,6 +40,32 @@ window.GB_DONEM = [
     mevcut: {
       av: ['x_neon_hacker', 'x_gelecek_android'],
       pul: ['ap_neon_hacker', 'ap_gelecek_android']
+    }
+  },
+  {
+    // 2. dönem (17 Aralık 2026, kullanıcı onayıyla yayında): Yılbaşı. İki masa zemini (tahtanın arkası); görseller ChatGPT'den gelince
+    // game/img/zemin/dn_yilbasi2026_<anahtar>.webp olarak eklenir (araclar/donem-zemin.py), o zamana kadar kodla çizilen yedek görünür.
+    id: 'yilbasi2026',
+    ad: { tr: 'Yılbaşı', en: 'New Year' },
+    aciklama: { tr: 'Yeni yıla karlı bir masada gir. Kısa süreliğine çarşıda.', en: 'Welcome the new year at a snowy table. In the bazaar for a short time.' },
+    bas: '2026-12-18', bit: '2027-01-07',
+    zem: {
+      yilbasi: {
+        ad: { tr: 'Yılbaşı gecesi', en: "New Year's Eve" },
+        aciklama: { tr: 'Gece mavisi lake masa, kenarlarda altın süsler ve ışık zinciri, yavaşça yağan kar.', en: 'Midnight blue lacquer table, gold ornaments and string lights at the edges, gently falling snow.' },
+        a: '#25365f', b: '#070b1c',
+        bg: 'radial-gradient(3px 3px at 6% 10%,rgba(255,214,120,.9),transparent 70%),radial-gradient(3px 3px at 94% 8%,rgba(255,214,120,.85),transparent 70%),radial-gradient(3px 3px at 4% 90%,rgba(255,120,110,.8),transparent 70%),radial-gradient(3px 3px at 96% 92%,rgba(140,220,255,.8),transparent 70%),radial-gradient(45% 30% at 50% 0%,rgba(255,206,120,.16),transparent 70%)',
+        img: 'game/img/zemin/dn_yilbasi2026_yilbasi.webp',
+        fx: ['kar', 'parilti'], fiyat: 80
+      },
+      dagevi: {
+        ad: { tr: 'Karlı dağ evi', en: 'Snowy mountain lodge' },
+        aciklama: { tr: 'Çam tahtası masa, buzlu pencere kenarı, şömine ışığı ve dışarıda süren kar.', en: 'Pine plank table, frosted window edge, fireplace glow and snow falling outside.' },
+        a: '#6a4528', b: '#180d06',
+        bg: 'linear-gradient(180deg,rgba(235,245,255,.22) 0%,transparent 12%),radial-gradient(40% 30% at 92% 92%,rgba(255,150,60,.22),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 64px)',
+        img: 'game/img/zemin/dn_yilbasi2026_dagevi.webp',
+        fx: ['kar', 'mum'], fiyat: 80
+      }
     }
   }
 ];

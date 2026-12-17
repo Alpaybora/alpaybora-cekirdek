@@ -16,9 +16,9 @@ Güncel bir olaya, mevsime ya da akıma yönelik tahta, pul, zar ve avatarlar be
 6. Tarihler oyuncunun yerel günüdür, iki uç dahil. Saat tek yönlü (`Kit.now`): saati geri alıp biten dönemi açmak işe yaramaz.
 
 ## Yeni dönem eklemek (adım adım)
-1. `game/donem.js` listesine bir nesne ekle (örnek dosyanın içinde: `neon1`). Alanlar: `id`, `ad {tr, en}`, `aciklama {tr, en}`, `bas`, `bit`, `taslak`, ve `tahta` / `pul` / `zar` / `av` grupları. Biçimler dosyanın başında yazar.
+1. `game/donem.js` listesine bir nesne ekle (örnek dosyanın içinde: `neon1`). Alanlar: `id`, `ad {tr, en}`, `aciklama {tr, en}`, `bas`, `bit`, `taslak`, ve `tahta` / `pul` / `zar` / `av` / `zem` grupları. Biçimler dosyanın başında yazar.
 2. `python3 hepsi.py ~/tavla-oyunlari --kur` ya da her oyun için `python3 kur.py ../<oyun>`.
-3. Sınama: `python3 tools/donem-sinama.py ../<oyun>` (açık, biten, başlamamış, taslak, satın alma sonrası bitiş) — bkz. aşağıdaki kontrol listesi.
+3. Sınama: `node araclar/test/donem-test.js` (tarayıcısız, her npm test'te) ve `python3 tools/donem-sinama.py ../<oyun>` (açık, biten, başlamamış, taslak, satın alma sonrası bitiş) — bkz. aşağıdaki kontrol listesi.
 4. Onay → `taslak` kaldır → kur → gönder (`[skip ci]`). Mağaza sürümüne bir sonraki derlemeyle girer; web sürümünde hemen.
 
 ## Çarşıda zaten olan öğeyi döneme bağlamak (`mevcut`)
@@ -29,6 +29,13 @@ Tasarım önceden çarşıya eklenmişse yeniden çizilmez; dönem nesnesine `me
 - Bunun için oyun `GAME.aks`'i verir (her tavlanın `game.js`'inde `aks: AKS,` satırı, 29 Kasım 2026).
 
 İlk dönem: `neon2026` "Neon gece" (29 Kasım – 31 Aralık 2026): Neon Hacker ve Neon Android avatarları ile avatarlı pulları. Güncel bir açık dünya oyununun çıkışına denk gelir; o oyunun adı, logosu ya da karakteri kullanılmaz, görseller özgündür.
+
+## Masa zemini (tahtanın arkası, `zem`; 17 Aralık 2026)
+- Biçim: `zem: { <anahtar>: { ad, aciklama, a, b, bg, img, fx, fiyat } }`. `a`/`b` kodla çizilen yedeğin iki rengi ve masa rengi; `bg` yedeğin üstüne ek CSS; `img` `game/img/zemin/dn_<dönem>_<anahtar>.webp`; `fx` canlı katmanlar (oyunun `parilti`, `mum`, `toz`, `duman`, `yildiz`, `su`; motorun `kar`).
+- Görsel gelmeden de satılabilir: yedek görünür. Görsel gelince `python3 araclar/donem-zemin.py <dönem> <klasör>` (1200 px kare, WebP kalite 80) → kur → gönder; veri değişmez.
+- Oyunda gerekli tek satır: `game.js`'te ZEM tanımından sonra `Object.assign(ZEM, GV.ZEM || {});`. Yoksa zemin kataloğa girmez (`node araclar/test/donem-test.js <oyun klasörü>` denetler).
+- İstem biçimi: `varliklar/tavla/istemler/Gulbaha_Arka_Zemin_Istemleri.md` kuralları (tam tepeden, kare, ortası sakin). Örnek: `Yilbasi_Zemin_Istemleri.md`.
+- İkinci dönem: `yilbasi2026` "Yılbaşı" (18 Aralık 2026 – 7 Ocak 2027, 17 Aralık'ta onaylandı): Yılbaşı gecesi ve Karlı dağ evi zeminleri.
 
 ## Dönemi erken bitirmek / değiştirmek
 - Erken bitirmek: `bit` tarihini öne çek. Öğe silinmez.

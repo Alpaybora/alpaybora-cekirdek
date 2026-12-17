@@ -1,8 +1,8 @@
 'use strict';
 // DÖNEM VİTRİNİ MOTORU · game/donem.js'teki dönemleri çarşıya koyar ve süresi bitince satıştan kaldırır.
 // Yükleme yeri: game/vitrin.js ile game/donem.js'ten SONRA, game/game.js'ten ÖNCE (kur.py index.html'e kendisi yazar).
-// Oyun koduna dokunmaz: öğeleri vitrin kataloğuna (window.GBV) ekler; game.js onları kendi tahta, pul, zar ve avatar
-// listelerine zaten alır. Çarşının "Öne çıkan" sekmesinin başına dönem rafını koyar (GAME.shopCat / shopTop sarılır).
+// Oyun koduna dokunmaz: öğeleri vitrin kataloğuna (window.GBV) ekler; game.js onları kendi tahta, pul, zar, avatar ve
+// masa zemini listelerine alır (zemin için game.js'te `Object.assign(ZEM, GV.ZEM || {})` satırı gerekir, 17 Aralık 2026). Çarşının "Öne çıkan" sekmesinin başına dönem rafını koyar (GAME.shopCat / shopTop sarılır).
 //
 // Kurallar:
 //  - Açık dönem (bas <= bugün <= bit): öğeler satılır, adın başında ⏳, açıklamada bitiş tarihi (gerçek tarih; sahte geri sayım yok).
@@ -10,7 +10,7 @@
 //    "satıştan kalktı, sende kalır" notuyla. Satın alınmış hiçbir şey kaybolmaz.
 //  - Saat tek yönlüdür (Kit.now): saati geri alıp biten dönemi yeniden açmak işe yaramaz.
 //  - taslak dönem yalnız DEV_TOOLS açık yapıda görünür.
-//  - mevcut: { av: [...], pul: [...], zar: [...], tahta: [...] } — çarşıda zaten olan öğeleri döneme bağlar (kimlik değişmez).
+//  - mevcut: { av: [...], pul: [...], zar: [...], zem: [...], tahta: [...] } — çarşıda zaten olan öğeleri döneme bağlar (kimlik değişmez).
 //    Açıkken dönem rafında ve ⏳ ile; bitince tek tek satıştan kalkar (pk: yalnız pakette), sahibinde ve satılan paketlerde kalır.
 //    Bunun için oyun GAME.aks'i (AKS kataloğu) verir.
 (function () {
@@ -22,7 +22,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const DEV = !!(Kit.cfg && Kit.cfg.DEV_TOOLS);
   const bugun = () => Kit.dayStr(new Date(Kit.now()));
-  const TUR = { tahta: 'SETS', pul: 'PUL', zar: 'ZAR', av: 'AV' };
+  const TUR = { tahta: 'SETS', pul: 'PUL', zar: 'ZAR', av: 'AV', zem: 'ZEM' };
+  GV.ZEM = GV.ZEM || {};
+  // Masa zemini (tahtanın arkası): görsel gelmeden kodla çizilen yedek; görsel gelince img onun üstüne serilir, yüklenemezse yedek görünür.
+  const zemBg = o => (o.img ? 'url(' + o.img + ') center/cover no-repeat,' : '') + (o.bg ? o.bg + ',' : '') + 'radial-gradient(120% 90% at 50% 38%,' + o.a + ' 0%,' + o.b + ' 80%)';
   const kimlik = (d, k) => 'dn_' + d.id + '_' + k;
 
   // Oyuncunun sahip oldukları ve kullandıkları: kayıt yalnız okunur, hiçbir şey yazılmaz.
@@ -32,7 +35,7 @@
     (p.sets || []).forEach(id => sahip.add('tahta:' + id));
     if (p.set) sahip.add('tahta:' + p.set);
     const ak = (p.rec && p.rec.aks) || {};
-    ['pul', 'zar', 'av'].forEach(k => { if (!ak[k]) return; (ak[k].own || []).forEach(id => sahip.add(k + ':' + id)); if (ak[k].on) sahip.add(k + ':' + ak[k].on); });
+    ['pul', 'zar', 'av', 'zem'].forEach(k => { if (!ak[k]) return; (ak[k].own || []).forEach(id => sahip.add(k + ':' + id)); if (ak[k].on) sahip.add(k + ':' + ak[k].on); });
   } catch (err) {}
 
   const durum = d => {
@@ -60,6 +63,9 @@
             vars: GV.vars({ frame: o.frame, field: o.field, a: o.a, b: o.b, tbl: o.tbl || [o.frame, '#000000'], acc: o.acc || o.a, tx: o.tx, pf: o.pf, pc: o.pc }) };
         } else if (tur === 'av') {
           it = { name: ad, price: o.fiyat || 15, bg: o.bg, d: o.d };
+        } else if (tur === 'zem') {
+          it = { name: ad, desc: (acik ? acik + ' ' : '') + not, price: o.fiyat || 80, tier: 'donem', a: o.a, b: o.b, bg: zemBg(o) };
+          if (o.fx) it.fx = o.fx;
         } else {
           it = { name: ad, price: o.fiyat || 30, c: o.c };
           if (acik || not) it.desc = (acik ? acik + ' ' : '') + not;
@@ -78,6 +84,7 @@
   const oge = (tur, id) => { const G = window.GAME; return tur === 'tahta' ? ((G && G.sets && G.sets[id]) || GV.SETS[id]) : ((G && G.aks && G.aks[tur] && G.aks[tur][id]) || GV[TUR[tur]][id]); };
   const onizle = (tur, id) => {
     const it = oge(tur, id);
+    if (tur === 'zem') return '<i class="dn-prev"><em class="dn-zem" style="background:' + (it.img ? 'url(' + it.img + ') center/cover' : it.bg) + '"></em></i>';
     if (tur !== 'tahta' && it.img) return '<i class="dn-prev"><em style="background:' + (it.bg || '#1a1a22') + ' center/cover url(' + (Array.isArray(it.img) ? it.img[0] : it.img) + ')"></em></i>';
     if (tur === 'tahta') return window.GAME && GAME.setPreview ? GAME.setPreview(id) : '<i class="sw" style="background:' + it.vars['--frame'] + '"></i>';
     if (tur === 'pul') return '<i class="dn-prev">' + it.c.map(c => '<b style="background:' + c[0] + ';border-color:' + c[2] + '"></b>').join('') + '</i>';
@@ -150,7 +157,12 @@
     + '.dn-prev b{width:18px;height:18px;border-radius:50%;border:2px solid;box-shadow:0 1px 2px rgba(0,0,0,.4)}'
     + '.dn-prev u{position:relative;display:block;width:24px;height:24px;border-radius:5px;border:2px solid}'
     + '.dn-prev s{position:absolute;width:5px;height:5px;border-radius:50%}.dn-prev s:first-child{left:4px;top:4px}.dn-prev s+s{right:4px;bottom:4px}'
-    + '.dn-prev em{display:block;width:32px;height:32px;border-radius:50%;overflow:hidden}.dn-prev svg{width:100%;height:100%}';
+    + '.dn-prev em{display:block;width:32px;height:32px;border-radius:50%;overflow:hidden}.dn-prev svg{width:100%;height:100%}'
+    + '.dn-prev em.dn-zem{width:44px;border-radius:6px}'
+    // Kar yağışı: dönem zeminlerinin canlı katmanı (fx: ['kar']); iki kat, farklı hız. "Hareketi azalt" açıkken oyun katmanı hiç çizmez.
+    + '.zfx.kar,.zfx.kar::after{inset:0;background-image:radial-gradient(2px 2px at 10% 12%,rgba(255,255,255,.85),transparent 70%),radial-gradient(1.5px 1.5px at 32% 40%,rgba(255,255,255,.7),transparent 70%),radial-gradient(2.5px 2.5px at 58% 22%,rgba(255,255,255,.8),transparent 70%),radial-gradient(1.5px 1.5px at 76% 64%,rgba(255,255,255,.65),transparent 70%),radial-gradient(2px 2px at 90% 88%,rgba(255,255,255,.75),transparent 70%);background-size:220px 220px;animation:dnKar 18s linear infinite}'
+    + '.zfx.kar::after{content:"";position:absolute;background-size:150px 150px;opacity:.55;animation:dnKar2 27s linear infinite}'
+    + '@keyframes dnKar{to{background-position:0 220px}}@keyframes dnKar2{to{background-position:0 150px}}';
   (document.head || document.documentElement).appendChild(st);
 
   Kit.donem = { liste: () => yuklenen.map(x => ({ donem: x.d.id, tur: x.tur, id: x.id, satista: x.satista })), durum: id => { const d = LISTE.find(x => x.id === id); return d ? durum(d) : null; }, raf };

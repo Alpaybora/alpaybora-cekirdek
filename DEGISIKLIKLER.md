@@ -1,5 +1,14 @@
 # Değişiklikler
 
+## 44 (17 Aralık 2026, kullanıcı onayıyla) · Dönem vitrinine masa zemini, Yılbaşı dönemi
+Görev: tavla oyunlarına Yılbaşı dönem temasını (tahta arkası zemin) eklemek.
+- **`kit/donem.js` masa zemini (`zem`)**: dönem verisinde `zem: { <anahtar>: { a, b, bg?, img?, fx?, fiyat } }` ve `mevcut.zem`. Öğe kimliği `dn_<dönem>_<anahtar>`, `tier: 'donem'` (lüks zemin paketine ve öneri havuzlarına girmez), açıkken ⏳ ve bitiş tarihi, bitince sahibinde kalır (öteki türlerle aynı kurallar). Görsel (`img`) kodla çizilen yedeğin üstüne serilir; görsel yoksa ya da yüklenemezse yedek görünür. Dönem rafında zemin önizlemesi.
+- **Kar katmanı**: canlı zemin efektlerine `kar` (iki kat, kesintisiz döngü). CSS motorla gelir; oyunun `game.css`'ine dokunulmaz. "Hareketi azalt" ve canlı efekt ayarı oyunun kendi kuralıyla geçerli.
+- **Oyunlarda tek satır**: `game.js`'te ZEM'den sonra `Object.assign(ZEM, GV.ZEM || {});` (oyuna ait dosya; bu sürümle birlikte 10 tavlaya eklenir).
+- **Yılbaşı dönemi** (`game/donem.js`, `yilbasi2026`, yayında): 18 Aralık 2026 – 7 Ocak 2027; "Yılbaşı gecesi" (kar + parıltı) ve "Karlı dağ evi" (kar + mum), 80'er inci. Görseller gelince `python3 araclar/donem-zemin.py yilbasi2026 <klasör>` 1200 px WebP olarak `game/img/zemin/`e yazar.
+- **ChatGPT istemi**: `varliklar/tavla/istemler/Yilbasi_Zemin_Istemleri.md` (iki zemin, tek mesaj).
+- **Sınama**: `araclar/test/donem-test.js` (npm test'e eklendi; tarayıcısız): taslak, açık, biten (sahip / değil), başlamamış, mevcut.zem, raf, görsel katmanı ve yedek, kar CSS'i.
+
 ## Bekleyen (numara verilmedi) · Pretwa kaydı yeni yapıya göre
 Kullanıcının Masaüstü Oyunları listesindeki 6. iş: Pretwa, Ming Mang'ın yeni yapısıyla ayrı uygulama olarak baştan kuruldu (Alpaybora/Pretwa). Kullanıcı yamayı onayladı ("Gönder", 16 Aralık 2026).
 - `oyunlar.json`: `pretwa` modülleri `ag, cekirdek, duzen, seramik, takim` (eski `masa-ek` çıktı, `takim` girdi); ayar dosyası `oyun.json` yerine `masalar.json`.
