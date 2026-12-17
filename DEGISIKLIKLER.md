@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 46 · ITMS-90725
+- yerli.json üzerinden Xcode ve iOS SDK en az 27. kur.js standart .github/workflows/ios-ipa.yml dosyasına etkin araç ve arşiv kontrollerini kurar. Özel iş akışları için yerli-denetle.js ile ayrıca doğrulayın. Minimum cihaz sürümü değişmez.
+
 ## 45 (17 Aralık 2026) · Her oyuna kendi açılış müziği
 Kullanıcı: "tüm oyunların girişindeki animasyonlarda onlara özgü müzikler olmalı. heyecanlı ve meydan okuyan müzikler". Yeni oyunlar için de kalıcı kural.
 - **`araclar/acilis-muzik-uret.py`**: 24 oyunun açılış müziği tamamen kodla sentezlenir (numpy/scipy + ffmpeg; kayıt, örnek ya da dış hizmet yok, telifsiz). Her oyunun tarifi ayrı: dizi (nihavent, hicaz, frig, In, pelog, Tibet...), tempo, çalgılar (ud, koto, sitar, kora, balalayka, ney, zurna, bakır, gamelan...), ezgi ve sahneye uyan ortam (rüzgâr, dalga, gök gürültüsü, zincir, kar). Uzunluk açılışın `sure` değeri; son vuruş sahne kapanmadan hemen önce. Çıktı ~55-80 KB mp3 (64 kb/sn mono), telefon hoparlörü için orta bölgeye göre eşit ses düzeyi.

@@ -76,11 +76,19 @@ function koruUygula(yeni, tam, koru) {
 // Bir oyunun kurulum planı: her ortak dosya için kaynak, hedef ve durum.
 function plan(oyunKok) {
   const A = ayar(oyunKok), KY = kilitYolu(oyunKok), K = KY.okunan ? json(KY.okunan) : { dosyalar: {} }, is = [], komut = [];
+  const akis = '.github/workflows/ios-ipa.yml', wf = path.join(oyunKok, akis);
+  const ios = require('./ios-akis');
+  if (var_(wf)) {
+    const src = oku(wf).toString(), yeni = Buffer.from(ios.update(src));
+    A.moduller = {...A.moduller, 'ios-sdk':true};
+    // İş akışı oyunundur. Yalnız tanınan denetim adımlarını her kurulumda yeniden hesapla.
+    is.push({modul:'ios-sdk', hedef:akis, tam:wf, yeni, parca:true, durum:src===yeni.toString()?'ayni':'guncelle'});
+  }
   for (const ad of Object.keys(A.moduller || {})) {
     const a = A.moduller[ad]; if (!a) continue; const m = modul(ad), bek = (a && a.beklet) || {};
     for (const d0 of m.dosyalar) for (const d of ac(m, d0)) {
       const hedef = coz(d.hedef, A).replace(/\\/g, '/'), kay = path.join(m.klasor, d.kaynak), tam = path.join(oyunKok, hedef), ad2 = path.basename(hedef);
-      const yeni = koruUygula(oku(kay), tam, d.koru), oy = ozet(yeni), simdi = var_(tam) ? ozet(oku(tam)) : null, kilit = (K.dosyalar[hedef] || {}).ozet || null;
+      const yeni = ad === "ios-sdk" ? Buffer.from(ios.script(oku(kay).toString())) : koruUygula(oku(kay), tam, d.koru), oy = ozet(yeni), simdi = var_(tam) ? ozet(oku(tam)) : null, kilit = (K.dosyalar[hedef] || {}).ozet || null;
       const nb = bek[ad2] || bek[hedef] || bek[path.relative(coz('{kit}', A), hedef).replace(/\\/g, '/')];
       let durum;
       if (nb) durum = 'bekliyor';
@@ -115,7 +123,7 @@ function kur(oyunKok, o) {
   for (const i of P.is) {
     if (i.durum === 'bekliyor') { bekleyen[i.hedef] = i.neden === true ? '' : i.neden; continue; }
     if (i.durum !== 'ayni') { fs.mkdirSync(path.dirname(i.tam), { recursive: true }); fs.writeFileSync(i.tam, i.yeni); yazilan++; }
-    dosyalar[i.hedef] = { modul: i.modul, ozet: i.oy };
+    if (!i.parca) dosyalar[i.hedef] = { modul: i.modul, ozet: i.oy };
   }
   const g = gonderim(), kilit = { not: 'Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
   if (g) kilit.gonderim = g;
@@ -149,6 +157,7 @@ function al(oyunKok, yol) {
   const P = plan(oyunKok), h = yol.replace(/\\/g, '/'), i = P.is.find(x => x.hedef === h || path.basename(x.hedef) === h);
   if (!i) { console.log('Bu yol hiçbir modülün dosyası değil: ' + yol); return 1; }
   if (!var_(i.tam)) { console.log('Oyunda böyle bir dosya yok: ' + i.hedef); return 1; }
+  if (!i.kay || i.modul === "ios-sdk") throw Error("Üretilen dosya geri alınamaz");
   fs.copyFileSync(i.tam, i.kay); console.log('alındı: ' + i.hedef + ' → ' + path.relative(KOK, i.kay).replace(/\\/g, '/'));
   console.log('Şimdi: SURUM dosyasını artır, DEGISIKLIKLER.md içine yaz, sonra  node araclar/kur.js --hepsi <üst klasör>');
   return 0;

@@ -70,7 +70,11 @@ function oyunDenetle(kok) {
   iosF.forEach(f => {
     const s = metin[f];
     bak(new RegExp('runs-on: ' + Y.ios.kosucu).test(s), f + ': koşucu ' + Y.ios.kosucu, /runs-on: (\S+)/.test(s) ? 'şu an ' + s.match(/runs-on: (\S+)/)[1] : '');
-    bak(/-showsdks/.test(s) && new RegExp('\\b' + Y.ios.enAzSdk + '\\b').test(s), f + ': SDK sürümü derlemeden önce denetleniyor (en az ' + Y.ios.enAzSdk + ')');
+    const ios = require('./ios-akis');
+    let ok = false;
+    try { ok = ios.update(s) === s; } catch {}
+    bak(ok, f + ': ITMS-90725 etkin SDK ve arşiv denetimi');
+    bak(oku(path.join(kok,'tools/ios-sdk.py')) === ios.script(oku(path.join(__dirname,'../cekirdek/ios-sdk/dosyalar/ios-sdk.py'))), 'iOS SDK denetim betiği güncel');
   });
 
   // depoda duran yerli klasörler
