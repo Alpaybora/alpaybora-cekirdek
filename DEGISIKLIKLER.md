@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 51 · Oyunlara göre GLB dağıtımı
+
+- Tavlada isteğe bağlı babur eki mevcut s3 paketine iki model ekler.
+- İki boyutlu tahtalar seçilmiş iki modelin görünümünü tek WebGL bağlamında üretir.
+
 ## 50 · Seçilebilir GLB pul ve piyonlar
 
 - Ortak katalog 117 pul ve 39 piyon içerir. Tek renk, çift ve türe göre seçim desteklenir.

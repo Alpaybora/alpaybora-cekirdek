@@ -88,7 +88,8 @@ function plan(oyunKok) {
     const a = A.moduller[ad]; if (!a) continue; const m = modul(ad), bek = (a && a.beklet) || {};
     for (const d0 of m.dosyalar) for (const d of ac(m, d0)) {
       const hedef = coz(d.hedef, A).replace(/\\/g, '/'), kay = path.join(m.klasor, d.kaynak), tam = path.join(oyunKok, hedef), ad2 = path.basename(hedef);
-      const yeni = ad === "ios-sdk" ? Buffer.from(ios.script(oku(kay).toString())) : koruUygula(oku(kay), tam, d.koru), oy = ozet(yeni), simdi = var_(tam) ? ozet(oku(tam)) : null, kilit = (K.dosyalar[hedef] || {}).ozet || null;
+      const paket = A.moduller.babur && ad === 'tavla-varlik' && d.kaynak === 'game/glb/s3.json';
+      const yeni = paket ? require('./pul-paket')(oku(kay)) : ad === "ios-sdk" ? Buffer.from(ios.script(oku(kay).toString())) : koruUygula(oku(kay), tam, d.koru), oy = ozet(yeni), simdi = var_(tam) ? ozet(oku(tam)) : null, kilit = (K.dosyalar[hedef] || {}).ozet || null;
       const nb = bek[ad2] || bek[hedef] || bek[path.relative(coz('{kit}', A), hedef).replace(/\\/g, '/')];
       let durum;
       if (nb) durum = 'bekliyor';

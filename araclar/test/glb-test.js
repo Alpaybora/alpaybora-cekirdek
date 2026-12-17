@@ -36,3 +36,11 @@ try{
  assert(fs.existsSync(file(pul+'.b.glb')));
  console.log('GLB seçimi, takım, kaldırma ve kilit koruması geçti');
 }finally{fs.rmSync(root,{recursive:true,force:true})}
+
+const pack=JSON.parse(require('../pul-paket')(Buffer.from('{"onceki":1}')));
+assert.equal(pack.onceki,1);
+for(const side of ['a','b']){
+ const bytes=fs.readFileSync(path.join(__dirname,'../../varliklar',models['glb.pul.mughal.'+side][2]));
+ const buf=pack['mughal_'+side].buffers[0],offset=28+bytes.readUInt32LE(12);
+ assert.deepEqual(Buffer.from(buf.uri.split(',')[1],'base64'),bytes.subarray(offset,offset+buf.byteLength));
+}

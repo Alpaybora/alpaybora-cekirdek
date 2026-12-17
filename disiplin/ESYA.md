@@ -51,3 +51,9 @@ sahne.add(pul, piyon);
 İkinci parametre sahne biriminde pul çapı veya piyon yüksekliğidir. Taban Y=0 düzlemine oturur. Farklı klasör düzeninde `katalogAc(new URL('./oyun/game/', document.baseURI))` gibi oyun klasörünü verin. `raf.liste` yalnız kurulu modelleri içerir. Nesnelerin konumları bağımsızdır. Geometri ve malzemeler paylaşılır. Ayrı renk gerekiyorsa malzemeyi klonlayın. Sahne kapatılırken modelleri kaldırıp `await raf.kapat()` çağırın.
 
 `npm test` seçimi ve kilit korumasını sınar. Chromium ve Python Playwright kuruluysa `python3 araclar/test/glb-browser.py` tüm modelleri yükler ve Babür takımını çizer.
+
+## İki taraflı 2B tahtalar
+
+`glb3d` etkinse `esyalar` listesine önce birinci, ardından ikinci oyuncunun modelini yazın. `await tasCifti()` bu iki modelden saydam PNG veri adresleri üretir. `await taslariBag()` bunları .stone ve .stone.red sınıflarına uygular. SVG için `await taslariBag(board)` çağrısı sonrası `window.glbTas(oyuncu, yaricap)` bir image öğesi verir. Oyuncu 1 ilk modeli, -1 ikinciyi kullanır. WebGL yoksa oyun kendi çizimiyle devam eder.
+
+Tavla ailesinde `ek` listesine `babur` eklenince mevcut s3.json paketine mughal_a ve mughal_b eklenir. İki önizleme img/pul/r dizinine kurulur. Mağaza ve fiyat oyun tarafından belirlenir.

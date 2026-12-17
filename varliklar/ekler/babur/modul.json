@@ -1,0 +1,7 @@
+{
+ "aciklama":"Tavla için Babür pul çifti. Modeller s3 paketine, görseller pul dizinine gider.",
+ "dosyalar":[
+  {"kaynak":"izk_tas_mughal_a.webp","hedef":"{oyun}/img/pul/r/mughal_a.webp"},
+  {"kaynak":"izk_tas_mughal_b.webp","hedef":"{oyun}/img/pul/r/mughal_b.webp"}
+ ]
+}

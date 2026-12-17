@@ -65,3 +65,49 @@ export async function katalogAc(oyunYolu=new URL('../game/',import.meta.url)){
  }
  return {liste,yukle,kapat};
 }
+
+// 2B tahtalarda her taş için WebGL bağlamı açmadan iki tarafı bir kez çiz.
+export async function tasCifti(){
+ const T=await import('./vendor/three.module.min.js');
+ const raf=await katalogAc();
+ let renderer;
+ try{
+  if(raf.liste.length!==2)throw Error('İki model seçilmeli');
+  renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+  renderer.setSize(192,192);
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1.1,1.1,1.1,-1.1,.01,20);
+  const sun=new T.DirectionalLight(0xfff8ed,2.3);
+  sun.position.set(-3,6,4);
+  scene.add(sun,new T.HemisphereLight(0xfffaf4,0x9daac9,1.65));
+  const pair=[];
+  for(const {id} of raf.liste){
+   const pawn=id.startsWith('glb.piyon.'),model=await raf.yukle(id,2);
+   camera.position.set(0,pawn?3:7,pawn?6:1.8);
+   camera.lookAt(0,pawn?1:.16,0);
+   scene.add(model);
+   renderer.render(scene,camera);
+   pair.push(renderer.domElement.toDataURL());
+   scene.remove(model);
+  }
+  return pair;
+ }finally{
+  renderer?.dispose();
+  renderer?.forceContextLoss();
+  await raf.kapat();
+ }
+}
+
+export async function taslariBag(redraw){
+ const pair=await tasCifti();
+ if(redraw){
+  // Kısa blob adresleri SVG dizgesinin her hamlede büyümesini önler.
+  const urls=await Promise.all(pair.map(async src=>URL.createObjectURL(await (await fetch(src)).blob())));
+  window.glbTas=(p,r)=>'<image href="'+urls[p===1?0:1]+'" x="'+(-r)+'" y="'+(-r)+'" width="'+2*r+'" height="'+2*r+'" pointer-events="none"/>';
+  redraw();
+ }else{
+  const style=document.createElement('style');
+  style.textContent=pair.map((src,i)=>'.stone'+(i?'.red':':not(.red)')+'{background:url("'+src+'") center/contain no-repeat!important;box-shadow:none!important;border-color:transparent!important}').join('');
+  document.head.append(style);
+ }
+ document.documentElement.dataset.glb='ready';
+}
