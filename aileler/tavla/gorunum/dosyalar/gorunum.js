@@ -19,7 +19,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ustKur); else ustKur();
   setTimeout(ustKur, 300);   // oyun üst şeridi kurduktan sonra bir kez daha
   // Durum satırı tek sütunlu düzende sabit boydadır (gorunum.css §10; kullanıcı, 8 Aralık 2026: tahta oynarken büyüyüp küçülmesin).
-  // Satıra sığmayan cümle önce sıkı yazıyla (.sik) yerinde denenir; yine sığmazsa satıra .uzun konur, yazı satırın üstüne oturan bilgi kutusuna geçer. Satırın boyu değişmez.
+  // Satıra sığmayan cümle önce sıkı yazıyla (.sik) yerinde denenir; yine sığmazsa satıra .uzun konur, yazı satırın yerinden aşağıya, düğmelerin üstüne açılan
+  // bilgi kutusuna geçer (tahtayı kapatmaz; 17 Aralık 2026'ya dek yukarı, tahtaya doğru açılıyordu). Satırın boyu değişmez.
   // Ölçüm değişikliğin hemen ardından, çizimden önce yapılır (gözle görülen sıçrama olmaz). Yan sütunlu düzende satır serbest boydadır, .uzun hiç konmaz.
   function durumKur() {
     const st = document.getElementById('status'), row = st && st.closest ? st.closest('.srow') : null;
@@ -34,7 +35,21 @@
     olc();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', durumKur); else durumKur();
-  if (window.Kit) Kit.gorunum = { ustKur, durumKur };
+  // Tahtanın üstündeki geçici uyarı (#gbPass: "kalan zarı rakip oynayacak", "daha oynayabileceğin hamle var") tahtada gösterilmez;
+  // aynı yazı ortak bildirimle tahtanın dışında çıkar, oyun uyarıyı kapatınca bildirim de kapanır (kullanıcı, 17 Aralık 2026:
+  // "tüm oyunlarda uyarılar ve bildirimlerin yazıları oyun alanı dışında bir yerde yazsın. oynamayı engelliyor."). game.js'e dokunulmaz.
+  function uyariKur() {
+    const st = document.getElementById('stage'); if (!st || !window.MutationObserver || st._uyari) return; st._uyari = 1;
+    let son = '';
+    const bak = () => {
+      const e = document.getElementById('gbPass'), x = e && !e.hidden ? (e.textContent || '').trim() : '';
+      if (x && x !== son) { son = x; if (window.Kit && Kit.toast) Kit.toast(x, 7000); }
+      else if (!x && son) { if (window.Kit && Kit.toastKapat) Kit.toastKapat(son); son = ''; }
+    };
+    new MutationObserver(bak).observe(st, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', uyariKur); else uyariKur();
+  if (window.Kit) Kit.gorunum = { ustKur, durumKur, uyariKur };
 })();
 
 // El ve parmak örtüsü aynı sayfada. Her satırda altı poz, son iki sırada

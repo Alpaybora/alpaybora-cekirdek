@@ -26,6 +26,7 @@ node araclar/kur.js yeni <id> --aile masa|tavla --ad "<Ad>" --hedef ../<id>
 ## 4 · Görünüm bağdaştırıcısı
 - [ ] `game.js`: `GAME` nesnesi + `render`. Tahta, taş, sürükleme, efekt **aile motorundan** çağrılır; yalnız oyuna özel çizim burada.
 - [ ] "3B" denince gerçek 3B tahta (aile motorunun `tahta3d`'si); düz doku yetmez.
+- [ ] Uyarı ve bildirim yazıları **tahtanın dışında**: `Kit.toast` (ya da `Kit.not`) kullan, tahta (`#stage`) üstüne yazı, şerit ya da balon koyma. Çekirdek bunları tahtaya değmeyen boş yere yerleştirir (`Kit.yuva`). Oyunun kendi duyurusu varsa `Kit.toast`a yönlendir (kullanıcı, 17 Aralık 2026: "oynamayı engelliyor").
 
 ## 5 · Eğitim (zorunlu, oyunun ilk ekranı)
 - [ ] `dersler.js`: adım adım öğreten dersler (ders motoru çalıştırır). İlk açılışta `settings.train = true`.
