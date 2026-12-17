@@ -1,6 +1,6 @@
 # Değişiklikler
 
-## 45 (17 Aralık 2026, onay bekliyor) · Her oyuna kendi açılış müziği
+## 45 (17 Aralık 2026) · Her oyuna kendi açılış müziği
 Kullanıcı: "tüm oyunların girişindeki animasyonlarda onlara özgü müzikler olmalı. heyecanlı ve meydan okuyan müzikler". Yeni oyunlar için de kalıcı kural.
 - **`araclar/acilis-muzik-uret.py`**: 24 oyunun açılış müziği tamamen kodla sentezlenir (numpy/scipy + ffmpeg; kayıt, örnek ya da dış hizmet yok, telifsiz). Her oyunun tarifi ayrı: dizi (nihavent, hicaz, frig, In, pelog, Tibet...), tempo, çalgılar (ud, koto, sitar, kora, balalayka, ney, zurna, bakır, gamelan...), ezgi ve sahneye uyan ortam (rüzgâr, dalga, gök gürültüsü, zincir, kar). Uzunluk açılışın `sure` değeri; son vuruş sahne kapanmadan hemen önce. Çıktı ~55-80 KB mp3 (64 kb/sn mono), telefon hoparlörü için orta bölgeye göre eşit ses düzeyi.
 - **`Kit.acilisMuzigi`** (`core.js`): oyunun `game/ses/acilis.mp3`'ünü açılış sahnesi öğesi (id'si `...Splash`) sayfaya girince çalar; game.js'e dokunulmaz. Ses kapalıysa, "hareketi azalt" açıksa ya da sahne durağansa (`.sabit`) çalmaz; `.out`, sayfadan çıkış ya da arka plan olunca 0,5 sn'de kısılır. Geç yüklenirse sahneyle eş gitsin diye aradan başlar. Düzey 0,5: oyunların `girisSesi()` efektleri üstte kalır. Müziği olmayan oyunda sessizce geçer.
