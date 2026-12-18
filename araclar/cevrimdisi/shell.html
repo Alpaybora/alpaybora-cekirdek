@@ -1,0 +1,34 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpaybora · Oyunlar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#174741,#071c23 62%);min-height:100dvh;color:#fff2d9;font:16px system-ui}main{width:min(960px,92%);margin:auto;padding:6vh 0}header,nav,a{display:flex;align-items:center;justify-content:space-between}header{font-weight:700;letter-spacing:.18em}span{color:#94dfc1;font-size:.8rem;letter-spacing:.05em}h1{font:normal clamp(32px,5vw,58px) Georgia;margin:5vh 0 3vh}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}a{gap:14px;text-decoration:none;border:1px solid #96cbbb45;border-radius:15px;background:#ffffff07;color:inherit;padding:23px 18px;font-size:20px}small,b{font-size:14px;color:#81c4af}b{margin-left:auto}a:first-child,a:hover{background:#f6d7a0;color:#142d2d}a:first-child *,a:hover *{color:#82501a}nav{height:40px;padding:0 14px}button{cursor:pointer;color:inherit;background:none;font:inherit;border:0}iframe{border:0;width:100%;height:calc(100dvh - 40px);display:block}details{margin-top:32px;color:#92bcb0}pre{white-space:pre-wrap}[hidden]{display:none!important}
+</style>
+<main><header>ALPAYBORA <span>● Çevrimdışı</span></header><h1>Masa oyunları</h1><section>@cards</section><details><summary>Lisanslar</summary><pre>@licenses</pre></details></main>
+<div hidden id="room"><nav><button onclick="home()">‹ Oyunlar</button><span id="state"></span></nav></div>
+@payload
+<script>
+const main=document.querySelector('main'),room=document.querySelector('#room'),statusEl=document.querySelector('#state');
+let seq=0;
+async function raw(key){
+ const data=atob(document.getElementById('f-'+key).textContent);
+ const bytes=new Uint8Array(data.length);
+ for(let i=0;i<bytes.length;i++)bytes[i]=data.charCodeAt(i);
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+}
+async function read(k){return new TextDecoder().decode(await raw(k))}
+function home(){location.hash=''}
+async function openGame(){
+ const id=++seq,k=location.hash.slice(1),a=[...main.querySelectorAll('a')].find(v=>v.hash===location.hash);
+ room.querySelector('iframe')?.remove();room.hidden=!a;main.hidden=!!a;
+ if(!a)return;
+ statusEl.textContent='Hazırlanıyor…';
+ try{
+ const [doc,models]=await Promise.all([read(k),read(k==='izkapan'?'studio':'shared')]);
+ if(id!==seq)return;
+ const frame=document.createElement('iframe');
+ frame.title=a.childNodes[1].textContent;
+ frame.srcdoc=doc.replace('@@MODELS@@',()=>models.replace(/<\/script/ig,'<\\/script'));
+ room.append(frame);statusEl.textContent=frame.title;frame.focus()
+ }catch(e){statusEl.textContent='Dosyayı güncel Chrome ile açın.';console.error(e)}
+}
+window.onhashchange=openGame;openGame()
+</script></html>

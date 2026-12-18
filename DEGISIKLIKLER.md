@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 52 · Çevrimdışı paketleme
+
+- 14 oyunun yerel web dosyalarından tek HTML ve ZIP üreten araç eklendi. Oyun kaynakları paketi oluşturan bilgisayarda kalır.
+
 ## 51 · Oyunlara göre GLB dağıtımı
 
 - Tavlada isteğe bağlı babur eki mevcut s3 paketine iki model ekler.
