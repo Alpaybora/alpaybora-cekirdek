@@ -1,5 +1,17 @@
 # Değişiklikler
 
+## 66 (20 Aralık 2026) · Kit kullanmayan oyunlar için seçili modüller: Zincirleme Makine ilk sürüm hazırlığı
+Kullanıcı: "oyunu bitirelim ve ilk sürümünü çıkaralım. yayına hazırla. çekirdekten alınması gerekenleri al." Zincirleme Makine kendi kodlu bir fizik bulmacasıdır (Matter.js); Tintema gibi `kurulum: kendi`, çekirdekten yalnız seçili modülleri alır. Kullanıcı onayıyla gönderildi (20 Aralık 2026: "github gönder").
+- **Yeni modül `uyum`** (`cekirdek/uyum`): `kit/uyum.js` ve `kit/eski-webview.html`. Kaynakları `cekirdek/kit/dosyalar` içinde kalır, modül yalnız onları gösterir (tek kaynak).
+- **Yeni modül `ortak-ses`** (`cekirdek/ortak-ses`): standart ses setinden genel üç ses (`dugme`, `pul_koyma`, `oyun_kazanma`) `{kit}/ses/` altına. Kaynakları yine `kit/dosyalar/ses`.
+- **`yayin-denetle.js`:** `GAMECFG.SESLI === false` yazan oyunda (sesli görüşmesi olmayan) mikrofon izni aranmaz; tersine, izin istenmediği denetlenir. Kit oyunlarında davranış aynı.
+- **Oyun Ağı kataloğu** (`alpaybora-network.js`, `ag_yerel.py`): `zincirleme` (`com.alpaybora.zincirlememakine`, `gizli: true`); tr ve en tanıtım satırları. Yayına girince `gizli` kalkar ve kardeş oyunlara kurulur.
+- **Açılış müziği:** `araclar/acilis-muzik-uret.py` içine "zincirleme" tarifi (Dor, 148 bpm, başka oyunda yok; saat tıkırtısı, marimba dişlileri, hızlanan tempo).
+- **Sürüm haberi (Android):** `yayin-sayfalari/surum/zincirleme.json` (`GAMECFG.SURUM_ADRES` buradan ham GitHub adresiyle okur). Her Play sürümünde güncellenir.
+- **`oyunlar.json` ve `disiplin/OYUNLAR.md`:** zincirleme satırı. Oyun ayrıca `masa-zemin` (arka zemin) modülünü kullanıyor. Çarşısı yok, bu yüzden zeminlerin hepsi ücretsiz; VIP zeminler gösterilmiyor. Seçici oyunun kendi penceresinde, modül değişmedi.
+- Gizlilik ve destek sayfası: canlı sayfaya (claude.ai, sürüm 1797675900-49dd) "Bulmaca oyunları: Zincirleme Makine" satırı eklendi. Depodaki `yayin-sayfalari/gizlilik/index.html` canlı sayfanın gerisinde (19 Aralık oyun listesi yok); bir sonraki sayfa işinde canlıdan eşitlenmeli.
+- Not: `yerli.json` Capacitor 8.6.3 diyor; Capacitor 9.2 artık kararlı ama iOS 16 ister (15.5 tabanını bozar). Zincirleme 8.7.1 ile kuruldu; 9'a geçiş ayrı karar.
+
 ## 65 (20 Aralık 2026) · ALPGAMMON tavla ailesine alındı (on altıncı tavla oyunu)
 Kullanıcı ALPGAMMON v0.5.6 prototipini yükledi: "alpgammonu da tavlalara ekle ve son haline getir." Oyun `Alpaybora/alpgammon` deposunda, Siper'den türetildi: klasik motor + özel zar (bir çift, iki kombinasyon, üç boş yüz), Zar atölyesi, lig bütçesi, Miras tahtaları (yalnız o oyunda).
 - Kayıt: `oyunlar.json`, `disiplin/OYUNLAR.md`, Oyun Ağı kataloğu (`alpaybora-network.js`, `gizli`; `ag_yerel.py`). Açılış müziği tarifi: `araclar/acilis-muzik-uret.py` ("alpgammon").

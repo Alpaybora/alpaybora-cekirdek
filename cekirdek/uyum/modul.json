@@ -1,0 +1,14 @@
+{
+ "ad": "uyum",
+ "aciklama": "Eski cihaz uyumu, kit kullanmayan oyunlar için (20 Aralık 2026, çekirdek 66; ilk kullanan Zincirleme Makine). Dosyaların tek kaynağı cekirdek/kit/dosyalar: uyum.js sayfanın ilk betiğidir, eski-webview.html Android'de capacitor.config.json server.errorPath sayfasıdır. Bkz. disiplin/UYUM.md.",
+ "dosyalar": [
+  {
+   "kaynak": "../../kit/dosyalar/uyum.js",
+   "hedef": "{kit}/uyum.js"
+  },
+  {
+   "kaynak": "../../kit/dosyalar/eski-webview.html",
+   "hedef": "{kit}/eski-webview.html"
+  }
+ ]
+}

@@ -824,6 +824,15 @@ TARIF = {
         ritim={"j": ("x..x....x..x.x..", 1.0), "T": ("....x.......x..x", 0.6), "c": ("....x.......x...", 0.4), "h": ("x.x.x.x.x.x.x.x.", 0.28)},
         ostinato=[("carango", [0, 2, 3, 2, 4, 3, 2, 3, 0, 2, 3, 5, 4, 3, 2, 1], 0.42, 1), ("kalin_bas", [0, _, _, 0, _, _, 0, _, -1, _, _, -1, _, -2, _, _], 0.6, -1)],
         ezgi=("yayli", [(5, 2), (6, 2), (5, 1), (3, 1), (2, 2), (3, 4), (6, 2), (5, 2), (3, 2), (1, 2), (0, 4)], 0.6, 0, 1), akor=[0, 2, 3], son=[("carango", 0.55, 1), ("bakir", 0.5, 0)]),
+    # Zincirleme Makine "Saat Kurgusu": bir Rube Goldberg düzeneği kuruluyor; saat çarkı tıklar, marimba dişlileri döner,
+    # zincir gerilir, tempo zincirleme tepki gibi giderek hızlanır. Dor, 148 bpm (başka oyunda yok); glokenşpil çağrısı, korno meydan okuması.
+    "zincirleme": dict(sure=7.4, bpm=148, kok=58, dizi="dor", giris=1.4, hizlan=0.3,
+        dron=("yayli_yavas", 0.22), cagri=[(0.15, 0, 0.3, "glok", 0.5), (0.4, 2, 0.3, "glok", 0.52), (0.65, 4, 0.3, "glok", 0.55), (0.9, 7, 0.6, "korno", 0.55)],
+        ritim={"w": ("x.x.x.x.x.x.x.x.", 0.42), "k": ("x..x..x...x..x..", 0.85), "s": ("....x.......x..x", 0.55), "z": ("............x...", 0.4), "h": ("..x...x...x...x.", 0.25)},
+        ostinato=[("marimba", [0, 2, 4, 2, 0, 2, 4, 6, 1, 3, 5, 3, 1, 3, 5, 7], 0.4, 1),
+                  ("kalin_bas", [0, _, 0, _, 0, _, 0, 0, 1, _, 1, _, -1, _, -1, -1], 0.6, -1)],
+        ezgi=("korno", [(4, 2), (5, 1), (6, 1), (7, 2), (4, 2), (6, 1), (7, 1), (8, 2), (9, 2), (7, 4)], 0.62, 0, 1), akor=[0, 2, 4],
+        son=[("bakir", 0.55, 0), ("glok", 0.4, 1)], gecis="m"),
 }
 
 

@@ -1,0 +1,18 @@
+{
+ "ad": "ortak-ses",
+ "aciklama": "Standart ses setinden (kit/dosyalar/ses, 8 Aralık 2026 kararı: \"tüm oyunlara geçsin, oyuncuya standart verilsin\") kit kullanmayan oyunların da kullanabildiği genel sesler: düğme, parça koyma, kazanma. Tek kaynak kit/dosyalar/ses; bu modül yalnız seçer (20 Aralık 2026, çekirdek 66; ilk kullanan Zincirleme Makine).",
+ "dosyalar": [
+  {
+   "kaynak": "../../kit/dosyalar/ses/dugme.mp3",
+   "hedef": "{kit}/ses/dugme.mp3"
+  },
+  {
+   "kaynak": "../../kit/dosyalar/ses/pul_koyma.mp3",
+   "hedef": "{kit}/ses/pul_koyma.mp3"
+  },
+  {
+   "kaynak": "../../kit/dosyalar/ses/oyun_kazanma.mp3",
+   "hedef": "{kit}/ses/oyun_kazanma.mp3"
+  }
+ ]
+}

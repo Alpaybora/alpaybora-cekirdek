@@ -4,6 +4,7 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 
 ## Çekirdek
 - SURUM 65 (20 Aralık): ALPGAMMON kaydı. Kullanıcı onayıyla gönderildi ve on altı tavla oyununa kuruldu (20 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 66 (20 Aralık): Zincirleme Makine (kendi kodlu fizik bulmacası, `kurulum: kendi`) için seçili modüller `uyum`, `ortak-ses`; Oyun Ağı'na gizli kayıt, açılış müziği tarifi, `SESLI:false` denetimi. Kullanıcı onayıyla gönderildi. Oyunun GitHub deposu henüz yok (Alpaybora/zincirleme açılınca proje oraya gider).
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
 - Çekirdek 45: her oyuna kendi açılış müziği. 46: uyarı ve bildirimler tahtanın dışında. 53: güncelleme bilgisi uygulama içinde. 55: çevrimiçi maç on beş tavla oyununda.
 - Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.

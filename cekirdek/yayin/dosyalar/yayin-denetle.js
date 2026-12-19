@@ -51,8 +51,13 @@ bak(!!gad && !!andApp, 'AdMob uygulama kimliği alanları projelerde var (Info.p
 bak(/NSUserTrackingUsageDescription/.test(plist), 'iOS izleme izni açıklaması (ATT)');
 bak(/SKAdNetworkItems/.test(plist), 'iOS SKAdNetwork listesi');
 // Sesli görüşme (çekirdek ek.js, sunucu ve Kulüp üyeliğiyle açılır) mikrofon ister: açıklama yoksa iOS uygulamayı kapatır, izin yoksa Android sessiz kalır (çekirdek 20).
-bak(/NSMicrophoneUsageDescription/.test(plist), 'iOS mikrofon açıklaması (sesli görüşme)');
-bak(/android\.permission\.RECORD_AUDIO/.test(manifest) && /android\.permission\.MODIFY_AUDIO_SETTINGS/.test(manifest), 'Android mikrofon izni (sesli görüşme)');
+// Sesli görüşmesi olmayan oyun (kit kullanmayan oyunlar, ör. Zincirleme Makine) config.js'te SESLI: false yazar; o zaman mikrofon istenmez (�çekirdek 66).
+if (C.SESLI === false) {
+  bak(!/NSMicrophoneUsageDescription/.test(plist) && !/android\.permission\.RECORD_AUDIO/.test(manifest), 'sesli görüşme yok: mikrofon izni istenmiyor');
+} else {
+  bak(/NSMicrophoneUsageDescription/.test(plist), 'iOS mikrofon açıklaması (sesli görüşme)');
+  bak(/android\.permission\.RECORD_AUDIO/.test(manifest) && /android\.permission\.MODIFY_AUDIO_SETTINGS/.test(manifest), 'Android mikrofon izni (sesli görüşme)');
+}
 if (ads) {
   bak(gercek(ads.ios) && gercek(ads.android), 'reklam birimleri gerçek kimliklerle', 'iOS ve Android');
   bak(!DENEME_ADMOB.test(gad) && !DENEME_ADMOB.test(andApp), 'AdMob uygulama kimlikleri gerçek (Google deneme kimliği değil)', gad + ' / ' + andApp);

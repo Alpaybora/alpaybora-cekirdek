@@ -755,6 +755,26 @@
    "ayar": "oyun.json",
    "kurulum": "cekirdek",
    "durum": "geliştirmede"
+  },
+  {
+   "id": "zincirleme",
+   "ad": "Zincirleme Makine",
+   "aile": "masa",
+   "durum": "mağaza hazırlığı (19 Aralık 2026, sürüm 1.0.0)",
+   "depo": "(henüz yok; proje paketi zincirleme-makine)",
+   "klasor": "zincirleme-makine",
+   "cekirdek": "kendi kodu (js/, Matter.js fizik); kit kullanmaz",
+   "moduller": [
+    "ag",
+    "yayin",
+    "uyum",
+    "ortak-ses",
+    "glb3d",
+    "masa-zemin"
+   ],
+   "ayar": "oyun.json",
+   "kurulum": "kendi",
+   "oyun_turu": "fizik bulmacası"
   }
  ]
 }

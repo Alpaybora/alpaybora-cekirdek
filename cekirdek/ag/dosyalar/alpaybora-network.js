@@ -77,6 +77,7 @@
     { id: 'ur', ad: 'Ur', paket: 'com.alpaybora.ur', ikon: '✿', renk: '#1b2a52', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 18 Aralık 2026: yeni oyun; yayına yaklaşınca gizli kalkar
     { id: 'temas', ad: 'Temas', paket: 'com.alpaybora.temas', ikon: '◭', renk: '#1d2633', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 19 Aralık 2026: yeni özgün oyun; yayına yaklaşınca gizli kalkar
     { id: 'ucyol', ad: 'Üçyol', paket: 'com.alpaybora.ucyol', ikon: '⟁', renk: '#22183a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 19 Aralık 2026: özgün oyun (Trike deposu); yayına yaklaşınca gizli kalkar
+    { id: 'zincirleme', ad: 'Zincirleme Makine', paket: 'com.alpaybora.zincirlememakine', ikon: '⚙', renk: '#1f5f8b', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 19 Aralık 2026: fizik bulmacası, ilk sürüm hazırlığı (kendi kodu, çekirdekten ag/yayin/uyum); yayına girince gizli kalkar
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -139,7 +140,7 @@
     'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo', 'd_komikan', 'b_komikan',
     'altSade', 'hatirSade', 'd_limuzin', 'b_limuzin', 'd_brade', 'b_brade', 'd_trictrac', 'b_trictrac', 'd_jacquet', 'b_jacquet', 'd_tabula', 'b_tabula', 'd_hypergammon', 'b_hypergammon', 'd_nackgammon', 'b_nackgammon', 'd_alpgammon', 'b_alpgammon', 'd_uzunnardi', 'b_uzunnardi', 'd_ikibir', 'b_ikibir', 'd_hollanda', 'b_hollanda', 'd_rustavlasi', 'b_rustavlasi', 'd_kovalama', 'b_kovalama', 'd_mingmang', 'b_mingmang', 'd_pretwa', 'b_pretwa', 'd_yote', 'b_yote', 'd_surakarta', 'b_surakarta', 'd_adugo', 'b_adugo',
     'd_hex', 'b_hex', 'd_alquerque', 'b_alquerque', 'd_fanorona', 'b_fanorona', 'd_ayhalkasi', 'b_ayhalkasi', 'd_buzizi', 'b_buzizi', 'd_feneragi', 'b_feneragi', 'd_ikiziz', 'b_ikiziz', 'd_gelgit', 'b_gelgit', 'd_yildizdokusu', 'b_yildizdokusu', 'd_bizanssatranci', 'b_bizanssatranci', 'd_toguzkorgool', 'b_toguzkorgool', 'd_tilkikaz', 'b_tilkikaz', 'd_hasamishogi', 'b_hasamishogi', 'd_dortmuhur', 'b_dortmuhur', 'd_konane', 'b_konane', 'd_senet', 'b_senet', 'd_mutorere', 'b_mutorere', 'd_ur', 'b_ur',
-    'd_temas', 'b_temas', 'd_ucyol', 'b_ucyol'];
+    'd_temas', 'b_temas', 'd_ucyol', 'b_ucyol', 'd_zincirleme', 'b_zincirleme'];
   // Son 10 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
@@ -238,6 +239,9 @@
   T.en.push("Edgewise · touch and turn", "Lay triangular tiles on the hexagon board; when your edge beats the opponent edge it touches, that tile turns to your colour. Two equal contacts make a pincer. When the board is full, whoever owns more tiles wins.");
   T.tr.push('Üçyol · yolunu ör, tahtayı böl', "Kendi piyonunu düz çizgilerde yürüt; ayrıldığın her hücrede iz taşın kalır. Piyonlar birbirinden kopunca bölgesi büyük olan kazanır. Biri iki yeri kurar, öteki seçer.");
   T.en.push("Wayfold · build your path, split the board", "Slide your own pawn in straight lines; every cell you leave keeps your trail stone. When the pawns are cut apart, the larger region wins. One sets two spots, the other chooses.");
+  // 19 Aralık 2026: Zincirleme Makine (d_/b_); yalnız tr ve en.
+  T.tr.push('Zincirleme Makine · parçaları diz, tepkiyi başlat', "Kalas, boru, lazer, mıknatıs ve sarkaçla düzenek kur; Başlat'a bas, fizik gerisini yapsın. 214 bölüm, her yeni parça önce bir eğitimle öğretilir.");
+  T.en.push('Chain Machine · place the parts, start the reaction', "Build contraptions from planks, pipes, lasers, magnets and pendulums; press Start and let physics do the rest. 214 levels, every new part taught first.");
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
