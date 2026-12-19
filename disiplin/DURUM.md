@@ -3,7 +3,7 @@
 Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
-- SURUM 60. Tavla oyunlarının hepsine kurulu (19 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 61. Tavla oyunlarının hepsine kurulu (19 Aralık). 61: masa oyunlarına yayın katmanı (`npm run yayin:denetle`, ortak `native_ayar.py`). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
 - Çekirdek 45: her oyuna kendi açılış müziği. 46: uyarı ve bildirimler tahtanın dışında. 53: güncelleme bilgisi uygulama içinde. 55: çevrimiçi maç on beş tavla oyununda.
 - Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.

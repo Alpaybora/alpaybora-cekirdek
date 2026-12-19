@@ -1,6 +1,6 @@
 {
  "ad": "yayin",
- "aciklama": "Yayın araçları (çekirdek 40): tools/yayin-denetle.js (mağaza sürümü denetimi; oyuna özel ekler tools/yayin-ek.js) ve tools/reklam-kur.js (AdMob kimliklerini oyuna yazar). Tek kaynak burasıdır; tavla ailesi aynı dosyaları kendi gorunum modülüyle alır, masa oyunları bu modülü ister (\"yayin\": true). Web klasörü oyunun ayarındaki yollar.web (yoksa oyun/); mağaza derlemesi ayrı klasörde hazırlanıyorsa yayin.derleme (ör. www).",
+ "aciklama": "Yayın araçları (çekirdek 40, 61): tools/yayin-denetle.js (mağaza sürümü denetimi; oyuna özel ekler tools/yayin-ek.js), tools/reklam-kur.js (AdMob kimliklerini oyuna yazar), tools/native_ayar.py (masa oyunları: derlemede üretilen Android ve iOS projesini mağaza ayarına getirir; imza gizlisinin ön eki ayardaki yayin.imza) ve tools/yayin-sina.js (masa oyunları: derlemeyi geçici kopyada benzetip denetimi orada çalıştırır; npm run yayin:denetle). Tek kaynak burasıdır; tavla ailesi denetimi kendi gorunum modülüyle alır, masa oyunları bu modülü ister (\"yayin\": true). Web klasörü oyunun ayarındaki yollar.web (yoksa oyun/); mağaza derlemesi ayrı klasörde hazırlanıyorsa yayin.derleme (masa oyunlarında www).",
  "dosyalar": [
   {
    "kaynak": "yayin-denetle.js",
@@ -9,6 +9,14 @@
   {
    "kaynak": "reklam-kur.js",
    "hedef": "{araclar}/reklam-kur.js"
+  },
+  {
+   "kaynak": "native_ayar.py",
+   "hedef": "{araclar}/native_ayar.py"
+  },
+  {
+   "kaynak": "yayin-sina.js",
+   "hedef": "{araclar}/yayin-sina.js"
   }
  ]
 }

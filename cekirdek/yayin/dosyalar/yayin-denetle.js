@@ -11,6 +11,10 @@ let hata = 0, bekleyen = 0;
 const bak = (kosul, ad, ek) => { console.log((kosul ? '  tamam    ' : '  HATA     ') + ad + (ek ? ' · ' + ek : '')); if (!kosul) hata++; return kosul; };
 const uyar = (kosul, ad, ek) => { console.log((kosul ? '  tamam    ' : '  BEKLİYOR ') + ad + (ek ? ' · ' + ek : '')); if (!kosul) bekleyen++; return kosul; };
 const DENEME_ADMOB = /ca-app-pub-3940256099942544/;
+// Masa oyunları (çekirdek 61): android/ ve ios/ depoda tutulmaz, derleme akışında `cap add` + tools/native_ayar.py ile üretilir.
+// tools/yayin-sina.js bu üretimi geçici bir kopyada yapar ve denetimi YAYIN_CI=1 ile o kopyada çalıştırır. Bu kipte AdMob kimlikleri
+// GitHub gizlilerinden (ADMOB_*) derlemede yazıldığı için burada deneme kimliği görülmesi sahibin işidir (BEKLİYOR), kod hatası değil.
+const CI = process.env.YAYIN_CI === '1';
 
 const cap = JSON.parse(oku('capacitor.config.json'));
 const KIMLIK = cap.appId;
@@ -30,12 +34,14 @@ console.log('Ayarlar (' + W('config.js') + ') · ' + id);
 bak(!!id && /^[a-z0-9]+$/.test(id), 'oyun kimliği', id);
 bak(C.DEV_TOOLS === false, 'DEV_TOOLS kapalı');
 bak(C.DENEME_ALIM === false, 'DENEME_ALIM kapalı (yoksa her şey bedava alınır)');
-bak(C.TUM_ESYA === false, 'TUM_ESYA kapalı');
+bak(!C.TUM_ESYA, 'TUM_ESYA kapalı');
 bak(!C.SINIRSIZ_INCI, 'SINIRSIZ_INCI kapalı');
-bak(C.STORE && C.STORE.test === false, 'STORE.test kapalı');
+const denemeReklam = DENEME_ADMOB.test(JSON.stringify((C.STORE || {}).ads || {}));
+if (CI && C.STORE && C.STORE.test && denemeReklam) uyar(false, 'STORE.test açık: reklam kimlikleri deneme', 'ADMOB_BANNER_* ve ADMOB_REWARDED_* gizlileri girilince derlemede kapanır (tools/www.py --yayin)');
+else bak(C.STORE && C.STORE.test === false, 'STORE.test kapalı');
 bak(C.YASAL && /^https:\/\//.test(C.YASAL.gizlilik || ''), 'gizlilik politikası adresi dolu', C.YASAL && C.YASAL.gizlilik);
 bak(C.SERVER === '' || /^wss:\/\//.test(C.SERVER || ''), 'sunucu adresi boş ya da wss://', C.SERVER || 'boş: sohbet ve makbuz doğrulaması kapalı');
-bak(C.MAC === false || !!C.SERVER, 'çevrimiçi maç yalnız sunucu varken açık');
+bak(!C.MAC || !!C.SERVER, 'çevrimiçi maç yalnız sunucu varken açık');
 const U = Object.entries((C.STORE || {}).products || {});
 bak(U.length > 0 && U.every(([k, v]) => v === KIMLIK + '.' + k), 'ürün kimlikleri ' + KIMLIK + '.<ad> biçiminde', U.length + ' ürün');
 bak(new Set(U.map(u => u[1])).size === U.length, 'ürün kimlikleri tekil');
@@ -53,7 +59,10 @@ bak(/SKAdNetworkItems/.test(plist), 'iOS SKAdNetwork listesi');
 // Sesli görüşme (çekirdek ek.js, sunucu ve Kulüp üyeliğiyle açılır) mikrofon ister: açıklama yoksa iOS uygulamayı kapatır, izin yoksa Android sessiz kalır (çekirdek 20).
 bak(/NSMicrophoneUsageDescription/.test(plist), 'iOS mikrofon açıklaması (sesli görüşme)');
 bak(/android\.permission\.RECORD_AUDIO/.test(manifest) && /android\.permission\.MODIFY_AUDIO_SETTINGS/.test(manifest), 'Android mikrofon izni (sesli görüşme)');
-if (ads) {
+if (ads && CI) {
+  uyar(gercek(ads.ios) && gercek(ads.android), 'reklam birimleri gerçek kimliklerle', 'GitHub gizlileri ADMOB_BANNER_IOS, ADMOB_REWARDED_IOS, ADMOB_BANNER_ANDROID, ADMOB_REWARDED_ANDROID');
+  uyar(!DENEME_ADMOB.test(gad) && !DENEME_ADMOB.test(andApp), 'AdMob uygulama kimlikleri gerçek', 'GitHub gizlileri ADMOB_APP_IOS, ADMOB_APP_ANDROID');
+} else if (ads) {
   bak(gercek(ads.ios) && gercek(ads.android), 'reklam birimleri gerçek kimliklerle', 'iOS ve Android');
   bak(!DENEME_ADMOB.test(gad) && !DENEME_ADMOB.test(andApp), 'AdMob uygulama kimlikleri gerçek (Google deneme kimliği değil)', gad + ' / ' + andApp);
 } else {
@@ -92,7 +101,9 @@ uyar(varMi(W('game/ses/acilis.mp3')), 'oyuna özgü açılış müziği (game/se
 const say = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? (['tools', 'tests', 'lang'].includes(e.name) ? 0 : say(path.join(d, e.name))) : 1), 0);
 // 512 yalnız claude.ai web önizlemesinin sınırıdır; mağaza derlemesini bağlamaz (karar 19 Aralık 2026): bilgi olarak yazılır.
 const n = say(path.join(KOK, WEB)); console.log((n <= 512 ? '  tamam    yayın dosya sayısı 512 sınırında' : '  bilgi    yayın dosya sayısı 512 üstünde: web önizlemesi yok, mağaza derlemesi etkilenmez') + ' · ' + n + ' dosya');
-['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));
+// Masa oyunlarında simgeler derlemede assets/ klasöründen üretilir (@capacitor/assets); tavla oyunlarında web klasöründe durur.
+if (CI || varMi('assets/icon-only.png')) ['assets/icon-only.png', 'assets/icon-foreground.png', 'assets/icon-background.png', 'assets/splash.png', 'assets/splash-dark.png'].forEach(f => bak(varMi(f), 'simge kaynağı ' + f, f.endsWith('.png') ? 'araclar/simge-uret.js' : ''));
+else ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));
 bak(varMi('ios/App/App/PrivacyInfo.xcprivacy'), 'iOS gizlilik bildirimi (PrivacyInfo.xcprivacy)');
 bak(varMi('TELIF.md'), 'hak sahipliği belgesi (TELIF.md)');
 ['docs/yayin.md', 'docs/MAGAZA.md', 'docs/urunler.csv'].forEach(f => bak(varMi(f), 'belge ' + f));

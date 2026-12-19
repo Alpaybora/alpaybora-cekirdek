@@ -210,7 +210,8 @@
     "masa-zemin",
     "renk-tas",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
@@ -232,7 +233,8 @@
     "masa3b",
     "renk-tas",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
@@ -254,7 +256,8 @@
     "masa3b",
     "renk-tas",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
@@ -275,7 +278,8 @@
     "masa-zemin",
     "masa3b",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
@@ -294,7 +298,8 @@
     "duzen",
     "masa-zemin",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
@@ -315,7 +320,8 @@
     "masa-zemin",
     "masa3b",
     "seramik",
-    "takim"
+    "takim",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "masalar.json",
@@ -336,7 +342,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -356,7 +363,8 @@
     "glb3d",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -377,7 +385,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -398,7 +407,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -418,7 +428,8 @@
     "glb3d",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -439,7 +450,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -460,7 +472,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -481,7 +494,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -502,7 +516,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -522,7 +537,8 @@
     "glb3d",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -541,7 +557,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -560,7 +577,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -581,7 +599,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -602,7 +621,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -621,7 +641,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -642,7 +663,8 @@
     "masa-ek",
     "masa-zemin",
     "masa3b",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -662,7 +684,8 @@
     "glb3d",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -681,7 +704,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -700,7 +724,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -719,7 +744,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",
@@ -738,7 +764,8 @@
     "duzen",
     "masa-ek",
     "masa-zemin",
-    "seramik"
+    "seramik",
+    "yayin"
    ],
    "aile": "masa",
    "ayar": "oyun.json",

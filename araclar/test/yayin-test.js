@@ -145,5 +145,50 @@ const sonra = kos(b, 'yayin-denetle.js');
 ok(/bilgi\s+yayın dosya sayısı 512 üstünde: web önizlemesi yok/.test(sonra.stdout), '512: aşılınca bilgi verir');
 ok(sonra.status === once.status && !/HATA\s+yayın dosya/.test(sonra.stdout) && (sonra.stdout.match(/BEKLİYOR/g) || []).length === (once.stdout.match(/BEKLİYOR/g) || []).length, '512: aşım hata ya da bekleyen saymaz');
 fs.rmSync(b, { recursive: true, force: true });
+
+// Çekirdek 61 · masa oyunları: derleme akışında yazılan kimlikler (YAYIN_CI=1) sahibin işidir, kod hatası değil
+const c = ornek();
+const wc = fs.readFileSync(path.join(c, 'oyun/config.js'), 'utf8').replace('test: false', 'test: true').replace('ads: null', "ads: { ios: { banner: 'ca-app-pub-3940256099942544/2934735716', rewarded: 'ca-app-pub-3940256099942544/1712485313' }, android: { banner: 'ca-app-pub-3940256099942544/6300978111', rewarded: 'ca-app-pub-3940256099942544/5224354917' } }")
+  .replace("inci60: 'com.alpaybora.ornek.inci60'", "inci60: 'com.alpaybora.ornek.inci60', reklamsiz: 'com.alpaybora.ornek.reklamsiz'").replace('TUM_ESYA: false,', '').replace('MAC: false', 'RTC: {}');
+fs.writeFileSync(path.join(c, 'oyun/config.js'), wc);
+r = kos(c, 'yayin-denetle.js');
+ok(r.status === 1 && /HATA\s+STORE\.test kapalı/.test(r.stdout) && /HATA\s+reklam birimleri gerçek/.test(r.stdout), 'masa: CI kipi dışında deneme reklamı hatadır');
+fs.mkdirSync(path.join(c, 'assets'));
+['icon-only', 'icon-foreground', 'icon-background', 'splash', 'splash-dark'].forEach(f => fs.writeFileSync(path.join(c, 'assets', f + '.png'), 'x'));
+r = spawnSync(process.execPath, [path.join(c, 'tools/yayin-denetle.js')], { encoding: 'utf8', env: Object.assign({}, process.env, { YAYIN_CI: '1' }) });
+ok(r.status === 0 && /BEKLİYOR STORE\.test açık/.test(r.stdout) && /BEKLİYOR reklam birimleri gerçek/.test(r.stdout) && /BEKLİYOR AdMob uygulama kimlikleri gerçek/.test(r.stdout), 'masa: CI kipinde deneme reklamı ve AdMob kimliği beklemede');
+ok(/tamam\s+TUM_ESYA kapalı/.test(r.stdout) && /tamam\s+çevrimiçi maç yalnız sunucu varken açık/.test(r.stdout), 'masa: TUM_ESYA ve MAC anahtarı hiç yazılmamışsa kapalı sayılır');
+fs.rmSync(path.join(c, 'assets/icon-only.png'));
+r = spawnSync(process.execPath, [path.join(c, 'tools/yayin-denetle.js')], { encoding: 'utf8', env: Object.assign({}, process.env, { YAYIN_CI: '1' }) });
+ok(r.status === 1 && /HATA\s+simge kaynağı assets\/icon-only\.png/.test(r.stdout), 'masa: simge kaynakları assets/ içinde aranır');
+fs.rmSync(c, { recursive: true, force: true });
+
+// Çekirdek 61 · native_ayar.py: imza ön eki ayardan, mikrofon izni, PrivacyInfo Xcode kaynaklarında, iOS 15.5; ikinci çalıştırma aynı sonucu verir
+const py = spawnSync('python3', ['--version']);
+if (py.status === 0) {
+  const n = fs.mkdtempSync(path.join(os.tmpdir(), 'zy-native-'));
+  const yz = (p, s) => { fs.mkdirSync(path.dirname(path.join(n, p)), { recursive: true }); fs.writeFileSync(path.join(n, p), s); };
+  yz('package.json', JSON.stringify({ version: '1.2.0' }));
+  yz('masalar.json', JSON.stringify({ oyun: 'ornek', yayin: { imza: 'ORN' } }));
+  yz('android/app/src/main/AndroidManifest.xml', '<manifest><application></application>\n    <uses-permission android:name="android.permission.INTERNET" />\n</manifest>');
+  yz('android/app/build.gradle', 'android {\n    defaultConfig {\n        versionCode 1\n        versionName "1.0"\n    }\n    buildTypes {\n        release {\n            minifyEnabled false\n        }\n    }\n}\n');
+  yz('ios/App/App/Info.plist', '<plist>\n<dict>\n</dict>\n</plist>');
+  yz('ios/App/App.xcodeproj/project.pbxproj', ['/* Begin PBXBuildFile section */', '/* End PBXBuildFile section */', '/* Begin PBXFileReference section */', '/* End PBXFileReference section */',
+    '\t\t\t\t504EC3131FED79650016851F /* Info.plist */,', '\t\t504EC3021FED79650016851F /* Resources */ = {', '\t\t\tisa = PBXResourcesBuildPhase;', '\t\t\tfiles = (', '\t\t\t);',
+    'IPHONEOS_DEPLOYMENT_TARGET = 15.0;', 'MARKETING_VERSION = 1.0;', 'CURRENT_PROJECT_VERSION = 1;'].join('\n'));
+  fs.mkdirSync(path.join(n, 'tools')); fs.copyFileSync(path.join(KAYNAK, 'native_ayar.py'), path.join(n, 'tools/native_ayar.py'));
+  const na = a => spawnSync('python3', [path.join(n, 'tools/native_ayar.py'), a], { encoding: 'utf8', env: Object.assign({}, process.env, { YAPI: '7' }) });
+  ok(na('android').status === 0 && na('ios').status === 0, 'native_ayar: Android ve iOS ayarı çalışır');
+  const oku1 = p => fs.readFileSync(path.join(n, p), 'utf8');
+  const man = oku1('android/app/src/main/AndroidManifest.xml'), gr = oku1('android/app/build.gradle'), pl = oku1('ios/App/App/Info.plist'), pb = oku1('ios/App/App.xcodeproj/project.pbxproj');
+  ok(/RECORD_AUDIO/.test(man) && /MODIFY_AUDIO_SETTINGS/.test(man) && /NSMicrophoneUsageDescription/.test(pl), 'native_ayar: mikrofon izni ve açıklaması');
+  ok(/System\.getenv\("ORN_KEYSTORE"\)/.test(gr) && /versionCode 7/.test(gr) && /versionName "1\.2\.0"/.test(gr), 'native_ayar: imza ön eki ayardan, sürüm package.json\'dan');
+  ok(fs.existsSync(path.join(n, 'ios/App/App/PrivacyInfo.xcprivacy')) && (pb.match(/PrivacyInfo\.xcprivacy in Resources/g) || []).length === 2 && /IPHONEOS_DEPLOYMENT_TARGET = 15\.5;/.test(pb), 'native_ayar: PrivacyInfo kaynaklarda, iOS en düşük 15.5');
+  na('android'); na('ios');
+  ok(oku1('android/app/src/main/AndroidManifest.xml') === man && oku1('ios/App/App.xcodeproj/project.pbxproj') === pb && oku1('ios/App/App/Info.plist') === pl, 'native_ayar: ikinci çalıştırma bir şey eklemez');
+  fs.writeFileSync(path.join(n, 'masalar.json'), JSON.stringify({ oyun: 'ornek' }));
+  ok(spawnSync('python3', [path.join(n, 'tools/native_ayar.py'), 'android'], { encoding: 'utf8', env: Object.assign({}, process.env, { IMZA_ONEK: '' }) }).status !== 0, 'native_ayar: imza ön eki yoksa durur');
+  fs.rmSync(n, { recursive: true, force: true });
+} else console.log('atlandı native_ayar (python3 yok)');
 console.log(hata ? hata + ' HATA' : 'Yayın araçları sınaması temiz.');
 process.exit(hata ? 1 : 0);

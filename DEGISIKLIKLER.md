@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 61 (19 Aralık 2026) · Masa oyunlarına yayın katmanı
+Kullanıcı: "masa üstü oyunları da tamamlayıp yayına verelim." Tavla oyunlarının aldığı yayın katmanı masa ailesinde yoktu: yayın denetimi yalnız İzkapan'ın kaydındaydı, 27 masa oyununda mağaza belgesi, gizlilik adresi, ürün listesi yoktu; 22'sinde simge kaynağı (`assets/`) yoktu ve derleme akışı simge adımında düşerdi.
+- **`yayin` modülü masa oyunlarına** (`oyunlar.json`: İzkapan ve Tintema dışındaki 27 masa oyunu). Yeni dosyalar:
+  - `tools/native_ayar.py` (ortak, oyunlardaki 27 ayrı kopyanın yerine): derlemede `cap add` ile üretilen Android ve iOS projesini mağaza ayarına getirir. Ön ek oyunun ayarındaki `yayin.imza` (ör. `BZG_KEYSTORE`). Ekler: iOS `NSMicrophoneUsageDescription` ve Android `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS` (kit/ek.js sesli görüşmesi mikrofon ister; açıklama yoksa iOS uygulamayı kapatır), `PrivacyInfo.xcprivacy` (Ters Tavla'daki bildirim) Xcode kaynaklarına eklenir, iOS en düşük 15.5. İkinci çalıştırma bir şey eklemez.
+  - `tools/yayin-sina.js` (`npm run yayin:denetle`): oyunun geçici kopyasında derlemeyi benzetir (`www.py --yayin`, `cap add android/ios`, `native_ayar.py`) ve ortak denetimi orada `YAYIN_CI=1` ile çalıştırır. Oyun klasörüne yazmaz.
+- **`yayin-denetle.js`**: `YAYIN_CI=1` kipinde deneme AdMob kimlikleri ve `STORE.test` sahibin işidir (BEKLİYOR: GitHub gizlileri `ADMOB_*`), kod hatası değil. Simgeler `assets/` varsa (ya da CI kipinde) orada aranır. `TUM_ESYA` ve `MAC` hiç yazılmamışsa kapalı sayılır (masa ayarlarında bu anahtarlar yok).
+- **Yeni araçlar** (çekirdekten çalışır, oyuna kurulmaz): `araclar/simge-uret.js` (icon.svg'den `assets/` PNG'leri; App Store simgesi saydamsız, Android ön katmanı güvenli alanda; var olan Blender simgelerine dokunmaz), `araclar/urunler-masa.js` (`docs/urunler.csv` ve `docs/urunler-ilk.csv`; oyunun kodunda geçmeyen ürün listeye girmez), `araclar/yayin-belge.js` (`docs/yayin.md` iskeleti).
+- **Oyunlarda** (her oyun kendi deposunda): ayara `"yayin": true` ve `yayin: { derleme: "www", imza }`; `config.js`'e ortak gizlilik sayfası (`YASAL.gizlilik`, tavla oyunlarıyla aynı adres); `STORE_YAYIN`'dan oyunda karşılığı olmayan `koleksiyon` ürünü çıktı; `capacitor.config.json` `webContentsDebuggingEnabled: false`; `npm run yayin:denetle`. Mū Tōrere ve Ur imza gizlisi Surakarta'dan kopya `SRK_` idi: `MTR_`, `URR_` oldu.
+- **Sınama**: `yayin-test.js`'e CI kipi, masa simgeleri ve `native_ayar.py` (ön ek, mikrofon, PrivacyInfo, 15.5, ikinci çalıştırma, ön eksiz durma).
+- Kalan: her oyunun `docs/MAGAZA.md`'si (TR + EN mağaza metinleri) ve sahibin maddeleri (gizlilik sayfasının herkese açıklığı, AdMob, imza, mağaza kayıtları, telefon denemeleri). İzkapan ayrı: açık PR'ı (v76) main'in gerisinde.
+
 ## 60 (19 Aralık 2026) · İmza tahtası yalnız kendi oyununda: Gül Bahçesi ortak modülden çıktı
 Kullanıcı: "her tavla oyununun kendine ait tavlasını diğeriyle paylaşma."
 - On üç imza tahtası zaten yalnız kendi oyunundaydı (çekirdek 37); Gulbaha'nın imza tahtası **Gül Bahçesi** ise ortak `tavla-varlik` modülünden on beş oyunun hepsine dosya olarak gidiyordu (öteki oyunlarda çarşıda görünmüyordu ama paketle taşınıyordu).
