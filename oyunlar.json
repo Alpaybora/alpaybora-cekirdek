@@ -300,11 +300,11 @@
     "ag",
     "cekirdek",
     "duzen",
-    "masa-ek",
-    "seramik"
+    "seramik",
+    "takim"
    ],
    "aile": "masa",
-   "ayar": "oyun.json",
+   "ayar": "masalar.json",
    "kurulum": "cekirdek",
    "durum": "geliştirmede"
   },

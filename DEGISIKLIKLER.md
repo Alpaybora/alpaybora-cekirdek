@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## Bekleyen (numara verilmedi) · Yoté kaydı yeni yapıya göre
+Kullanıcının Masaüstü Oyunları listesindeki 7. iş: Yoté, Pretwa'nın yeni yapısıyla ayrı uygulama olarak baştan kuruldu (Alpaybora/Yotee).
+- `oyunlar.json`: `yote` modülleri `ag, cekirdek, duzen, seramik, takim` (eski `masa-ek` çıktı, `takim` girdi); ayar dosyası `oyun.json` yerine `masalar.json`.
+- `disiplin/OYUNLAR.md`: Yoté satırının durumu güncellendi.
+- Kod değişmedi; SURUM artmaz. Oyun Ağı kaydı (`com.alpaybora.yote`, gizli) zaten vardı.
+
 ## 54 (19 Aralık 2026) · Temas ve Üçyol kaydı
 Kullanıcı onayıyla ("Gönder"). İki özgün yeni masa oyunu: Temas (depo Alpaybora/Contack; kenarları güç yarıştıran üçgen karolar) ve Üçyol (depo Alpaybora/Trike; iz bırakan iki piyon, alan oyunu, İzkapan'dan ayrı).
 - `oyunlar.json`, `disiplin/OYUNLAR.md`: 2 satır. Oyun Ağı: iki oyun katalogda, gizli; `d_`/`b_` metinleri tr ve en. `araclar/acilis-muzik-uret.py`: iki tarif.
