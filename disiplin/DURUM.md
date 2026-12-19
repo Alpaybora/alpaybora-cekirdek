@@ -16,7 +16,7 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - İlk yayında oyun başına 13 ürün: `docs/urunler-ilk.csv` (`araclar/urunler-ilk.js`).
 - Gizlilik sayfası claude.ai'de güncel, kopyası `yayin-sayfalari/gizlilik/`; herkese açık paylaşılmalı, destek e-postası boş (sahip).
 - Reklam animasyonu istemleri: Gulbaha `docs/istemler/reklam-animasyonu.md`, öteki 14 `varliklar/tavla/REKLAM-ANIMASYON-TOPLU-ISTEM.md`.
-- App Store önizleme videoları: Codex istemi `ONIZLEME-VIDEOSU-CODEX-ISTEMI.md`. Gulbaha'nın 4 videosu üretildi (iPhone/iPad, TR/EN, Apple ölçüsünde); son sahnede Saray salonu ₺59,99 görünüyor: ürün açılmayacaksa son sahne fiyatsız yeniden kaydedilmeli.
+- App Store önizleme videoları: Codex istemi `ONIZLEME-VIDEOSU-CODEX-ISTEMI.md`. Gulbaha'nın 4 videosu üretildi (iPhone/iPad, TR/EN, Apple ölçüsünde). Son sahnedeki Saray salonu ₺59,99 kalır: ürün Gulbaha'da satışta olacak (kullanıcı, 19 Aralık); App Store Connect'te `saray` ürünü açık olmalı. İngilizce videoda fiyat TL görünüyor.
 
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
