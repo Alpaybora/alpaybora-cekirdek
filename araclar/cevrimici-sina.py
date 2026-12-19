@@ -31,11 +31,11 @@ async def main():
             b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
             S = []
             for ad in 'AB':
-                cx = await b.new_context(viewport={'width': 900, 'height': 700}, locale='tr-TR'); pg = await cx.new_page()
+                cx = await b.new_context(viewport={'width': 900, 'height': 700}, locale='tr-TR', reduced_motion='reduce'); pg = await cx.new_page()   # hareketi azalt: açılış sahnesi durağan kalır (yazılım WebGL'de iki sayfa ana işi kilitlemesin)
                 pg.on('pageerror', lambda e, ad=ad: hata.append(ad + ' sayfa hatası: ' + str(e)[:200]))
                 await cx.route('**/config.js*', lambda r: r.fulfill(body=config, content_type='application/javascript'))
                 await pg.add_init_script(ON); await pg.goto('http://localhost:%d/index.html' % WEB); S.append(pg)
-            for pg in S: await pg.wait_for_function("typeof Kit !== 'undefined' && Kit.net && Kit.shell && typeof Rules !== 'undefined'", timeout=30000)
+            for pg in S: await pg.wait_for_function("typeof Kit !== 'undefined' && Kit.net && Kit.shell && typeof Rules !== 'undefined'", timeout=90000)
             await asyncio.sleep(2.0)
             for i, pg in enumerate(S):
                 await pg.evaluate("""(ad) => { const s = document.getElementById('gbSplash'); if (s) s.remove(); if (Kit.cineOn && Kit.skipCine) Kit.skipCine(); Kit.closeDlg(); Kit.settings.sound = false;
