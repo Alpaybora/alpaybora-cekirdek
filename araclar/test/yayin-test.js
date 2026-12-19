@@ -163,6 +163,30 @@ r = spawnSync(process.execPath, [path.join(c, 'tools/yayin-denetle.js')], { enco
 ok(r.status === 1 && /HATA\s+simge kaynağı assets\/icon-only\.png/.test(r.stdout), 'masa: simge kaynakları assets/ içinde aranır');
 fs.rmSync(c, { recursive: true, force: true });
 
+// Çekirdek 61 · magaza-belge.js: TANITIM.md tablosundan docs/MAGAZA.md; elle yazılmışa dokunmaz, sınırı aşanı yazmaz, çıktı denetimden geçer
+{
+  const g = ornek(), MB = path.join(__dirname, '..', 'magaza-belge.js'), gc = path.join(g, 'oyun/config.js');
+  fs.writeFileSync(gc, fs.readFileSync(gc, 'utf8').replace("inci60: 'com.alpaybora.ornek.inci60'", "inci60: 'com.alpaybora.ornek.inci60', reklamsiz: 'com.alpaybora.ornek.reklamsiz'"));
+  const uzun = 'Uzun açıklama.\n\nİkinci paragraf.';
+  const tanitim = (ad) => ['# Örnek', '## 2. Mağaza metinleri', '| Alan | TR | EN |', '|---|---|---|',
+    `| Ad (≤30) | ${ad} | Sample: Test |`, '| Alt başlık, App Store (≤30) | Kısa | Short |', '| Tanıtım metni, App Store (≤170) | Tanıtım | Promo |',
+    '| Kısa açıklama, Google Play (≤80) | Kısa açıklama | Short description |', '| Anahtar sözcükler, App Store (≤100) | a,b | a,b |', '',
+    '### Uzun açıklama · TR', '', uzun, '', '### Uzun açıklama · EN', '', 'Long.', '', '### Yenilikler', '', '- TR: İlk sürüm.', '- EN: First release.', '', '## 3. Ekran'].join('\n');
+  fs.writeFileSync(path.join(g, 'TANITIM.md'), tanitim('Örnek: Deneme'));
+  const elle = fs.readFileSync(path.join(g, 'docs/MAGAZA.md'), 'utf8');
+  const mb = (...a) => spawnSync(process.execPath, [MB, g, ...a], { encoding: 'utf8' });
+  ok(mb().status !== 0 && fs.readFileSync(path.join(g, 'docs/MAGAZA.md'), 'utf8') === elle, 'magaza-belge: elle yazılmış MAGAZA.md --zorla olmadan korunur');
+  const r = mb('--zorla'), M = fs.readFileSync(path.join(g, 'docs/MAGAZA.md'), 'utf8');
+  ok(r.status === 0 && M.includes('`Örnek: Deneme`') && M.includes('`Sample: Test`') && M.includes(uzun) && M.includes('https://ornek.com/gizlilik'), 'magaza-belge: tablo biçimi okunur, gizlilik adresi config.js\'ten');
+  const yd = kos(g, 'yayin-denetle.js'); if (yd.status) console.log(yd.stdout.split('\n').filter(x => /HATA/.test(x)).join('\n'));
+  ok(yd.status === 0, 'magaza-belge: üretilen belge yayın denetiminden geçer');
+  ok(mb().status === 0, 'magaza-belge: kendi ürettiği belgeyi yeniden yazar');
+  fs.writeFileSync(path.join(g, 'TANITIM.md'), tanitim('Örnek: Otuz harften uzun bir uygulama adı'));
+  const r2 = mb();
+  ok(r2.status !== 0 && /ad 4\d \/ 30/.test(r2.stdout) && fs.readFileSync(path.join(g, 'docs/MAGAZA.md'), 'utf8') === M, 'magaza-belge: sınırı aşan ad yazılmaz');
+  fs.rmSync(g, { recursive: true, force: true });
+}
+
 // Çekirdek 61 · native_ayar.py: imza ön eki ayardan, mikrofon izni, PrivacyInfo Xcode kaynaklarında, iOS 15.5; ikinci çalıştırma aynı sonucu verir
 const py = spawnSync('python3', ['--version']);
 if (py.status === 0) {
