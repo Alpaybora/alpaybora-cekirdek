@@ -3,7 +3,7 @@
 Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
-- SURUM 55. Tavla oyunlarının hepsine kurulu (19 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 60. Tavla oyunlarının hepsine kurulu (19 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
 - Çekirdek 45: her oyuna kendi açılış müziği. 46: uyarı ve bildirimler tahtanın dışında. 53: güncelleme bilgisi uygulama içinde. 55: çevrimiçi maç on beş tavla oyununda.
 - Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.
@@ -24,6 +24,8 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - Pullar çerçeveye değsin (kullanıcı, 19 Aralık): Gulbaha'da 61 tahtada düzeltildi ve oyun içinde denetlendi, yerelde; kullanıcı onayından sonra öteki 14 oyuna aynı yöntemle (`araclar/tahta-olcum/OKU.md`).
 - İlk maç hediyesi kahvehane ağzı: 15 oyunda hazır. Yılbaşı takımı (ilk 7 günlük hediye paketi) ve Ayna pulları: ChatGPT görselleri bekleniyor (`varliklar/tavla/istemler/Yilbasi_Takimi_ve_Ayna_Pullari_Toplu_Istem.md`).
 - Sahip erişimi: TestFlight (`KARARLAR.md`); kod işi yok.
+- Basit eşyaların kaldırılması: tahta, zar ve zemin için karar bekliyor (paketler; `KARARLAR.md`).
+- 512 dosya sınırı: engel değil (kullanıcı, 19 Aralık). Tavla oyunları 449-510 dosyada; geçen oyunda web önizlemesi yapılmaz, mağaza derlemesi etkilenmez.
 - Kardeş oyun görevleri: yayında iki oyun var, başlanabilir (`ILK-GENEL-GUNCELLEME.md`); Oyun Ağı kataloğu için Gulbaha ve Ters Tavla'nın App Store numarası gerekli.
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
 

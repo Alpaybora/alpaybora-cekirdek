@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 60 (19 Aralık 2026) · İmza tahtası yalnız kendi oyununda: Gül Bahçesi ortak modülden çıktı
+Kullanıcı: "her tavla oyununun kendine ait tavlasını diğeriyle paylaşma."
+- On üç imza tahtası zaten yalnız kendi oyunundaydı (çekirdek 37); Gulbaha'nın imza tahtası **Gül Bahçesi** ise ortak `tavla-varlik` modülünden on beş oyunun hepsine dosya olarak gidiyordu (öteki oyunlarda çarşıda görünmüyordu ama paketle taşınıyordu).
+- `gulbahce.webp` ve `gulbahce_k.webp` ortak modülden çıkarıldı; kaynağı `varliklar/tavla/tahta-tasarim/gulbaha/`. Gulbaha'da oyunun kendi dosyasıdır (`game/img/tahta/`), öteki on dört oyundan kurulumla silinir (oyun başına 2 dosya az).
+- Kural `disiplin/KARARLAR.md`'de: bir oyunun imza takımı (tahta, pul, zar, zemin) başka oyuna girmez.
+- **512 dosya sınırı artık engel değil** (kullanıcı, 19 Aralık 2026: "web önizlemesine ihtiyacım yok 512'yi geçtikten sonra. her şeyi eski halinde gönder"). Görseller tek dosyada toplanmaz, olduğu gibi kalır. `yayin-denetle.js` sayıyı yalnız bilgi olarak yazar (512'yi geçince "web önizlemesi yok" der, hata ya da bekleyen saymaz); `tavla_sonra.py` aşımda kurulumu durdurmaz. Sınama: `yayin-test.js`.
+
 ## 59 (19 Aralık 2026) · `masa-zemin` 26 masa oyununun kaydına yazıldı
 58'deki arka zemin modülü ve Çarşı sekmeleri masa oyunlarına yayıldı (her oyun kendi deposunda, sınamalar geçti). `oyunlar.json`: tintema, izkapan ve bizingo dışındaki 26 masa oyununun `moduller` listesine `masa-zemin` eklendi. Tintema'da zemin ve türlere ayrılmış Çarşı zaten var; İzkapan'ın kendi zemin sistemi var, yalnız sekmeleri aldı. Kod değişmedi. Gönderim kullanıcı onayıyla ("Gönder").
 

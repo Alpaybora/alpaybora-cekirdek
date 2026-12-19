@@ -90,7 +90,8 @@ bak(!/Aparial/i.test(oyun + html + oku(W('config.js')) + giris), 'künye: oyunda
 bak(/Geliştirici/.test(oyun + giris) && /Alpaybora/.test(oyun + giris), 'açılışta "Geliştirici Alpaybora"');
 uyar(varMi(W('game/ses/acilis.mp3')), 'oyuna özgü açılış müziği (game/ses/acilis.mp3)', 'araclar/acilis-muzik-uret.py');
 const say = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? (['tools', 'tests', 'lang'].includes(e.name) ? 0 : say(path.join(d, e.name))) : 1), 0);
-const n = say(path.join(KOK, WEB)); bak(n <= 512, 'yayın dosya sayısı 512 sınırında', n + ' dosya');
+// 512 yalnız claude.ai web önizlemesinin sınırıdır; mağaza derlemesini bağlamaz (karar 19 Aralık 2026): bilgi olarak yazılır.
+const n = say(path.join(KOK, WEB)); console.log((n <= 512 ? '  tamam    yayın dosya sayısı 512 sınırında' : '  bilgi    yayın dosya sayısı 512 üstünde: web önizlemesi yok, mağaza derlemesi etkilenmez') + ' · ' + n + ' dosya');
 ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));
 bak(varMi('ios/App/App/PrivacyInfo.xcprivacy'), 'iOS gizlilik bildirimi (PrivacyInfo.xcprivacy)');
 bak(varMi('TELIF.md'), 'hak sahipliği belgesi (TELIF.md)');

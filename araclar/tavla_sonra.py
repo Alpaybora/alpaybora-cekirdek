@@ -4,7 +4,7 @@
 1) Dil paketi: kit/lang ve game/lang kaynaklarından kit/diller.js ve game/diller.js üretilir, index.html'in LANG-SCRIPTS bölümü yazılır;
    dönem vitrini satırları (game/donem.js, kit/donem.js) yoksa eklenir.
 2) Önbellek sürümü: bu kurulumda dosya yazıldıysa (KUR_YAZILAN > 0) ya da dil paketi değiştiyse index.html'deki ?v=N bir artar.
-3) Yayın sınırı: bir yayın sürümü en çok 512 dosya taşır; aşılırsa uyarır.
+3) Yayın sınırı: bir yayın sürümü en çok 512 dosya taşır; aşılırsa bilgi verir (yalnız web önizlemesinin sınırıdır; kurulumu durdurmaz).
 """
 import os, re, sys
 SINIR = 512
@@ -79,6 +79,6 @@ def main():
         n = surum_artir(oyun); print('  önbellek sürümü: ?v=%s' % n)
     yayin = sum(1 for _ in yayin_dosyalari(oyun))
     print('  yayın: %d dosya (sınır %d; tools, tests ve dil kaynakları sayılmaz)' % (yayin, SINIR))
-    if yayin > SINIR: print('  UYARI: %d dosya sınırı aşıldı; kullanılmayan görseller ayrılmalı ya da paketlenmeli.' % SINIR); sys.exit(1)
+    if yayin > SINIR: print('  bilgi: %d dosya sınırı aşıldı; web önizlemesi yapılamaz, mağaza derlemesi etkilenmez.' % SINIR)
 
 main()

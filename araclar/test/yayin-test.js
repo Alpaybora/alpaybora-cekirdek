@@ -134,5 +134,16 @@ r = kos(m, 'reklam-kur.js', ...GECERLI);
 const wm = {}; new Function('window', fs.readFileSync(path.join(m, 'config.js'), 'utf8'))(wm);
 ok(r.status === 0 && wm.GAMECFG.STORE.ads.ios.banner === `ca-app-pub-${P}/3333333333`, 'masa: reklam-kur kökteki config.js\'e yazar (yollar.web ".")');
 fs.rmSync(m, { recursive: true, force: true });
+
+// 512 dosya sınırı yalnız web önizlemesinindir (karar 19 Aralık 2026): aşım bilgi verir, hata ya da bekleyen saymaz
+const b = ornek();
+const once = kos(b, 'yayin-denetle.js');
+ok(/tamam\s+yayın dosya sayısı 512 sınırında/.test(once.stdout), '512: sınırın altında "tamam" yazar');
+fs.mkdirSync(path.join(b, 'oyun/game/img/cok'), { recursive: true });
+for (let i = 0; i < 520; i++) fs.writeFileSync(path.join(b, 'oyun/game/img/cok', i + '.webp'), 'x');
+const sonra = kos(b, 'yayin-denetle.js');
+ok(/bilgi\s+yayın dosya sayısı 512 üstünde: web önizlemesi yok/.test(sonra.stdout), '512: aşılınca bilgi verir');
+ok(sonra.status === once.status && !/HATA\s+yayın dosya/.test(sonra.stdout) && (sonra.stdout.match(/BEKLİYOR/g) || []).length === (once.stdout.match(/BEKLİYOR/g) || []).length, '512: aşım hata ya da bekleyen saymaz');
+fs.rmSync(b, { recursive: true, force: true });
 console.log(hata ? hata + ' HATA' : 'Yayın araçları sınaması temiz.');
 process.exit(hata ? 1 : 0);

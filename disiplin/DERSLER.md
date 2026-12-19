@@ -14,7 +14,7 @@ Her ders: ne oldu → neden → kural. Yeni ders en alta.
 9. **Deneyim tek yerde.** Proje hafızası, proje belgeleri ve oyun `docs/`'ları dağınıktı. → `disiplin/` tek hafıza; oyunun kendi notu `docs/<oyun>.md`.
 
 ## Teknik dersler
-- Bir yayın sürümü (claude.ai web sürümü) en çok **512 dosya** taşır; kurulum betiği sayar. Sınırı en çok zorlayan şey boyut değil dosya sayısıdır: 96 dil betiği iki dosyada birleştirildi (`diller.js`, 29 Kas 2026; tavlalar 506/556 → 412/462). Sayım yalnız yayına girenleri saymalı: eski sayım testleri de sayıyor, Gulbaha'yı 655 gösteriyordu. Sıradaki aday: tahta küçük resimleri ve pul/avatar görsellerinin paketlenmesi.
+- Bir yayın sürümü (claude.ai web sürümü) en çok **512 dosya** taşır; kurulum betiği sayar. Sınırı en çok zorlayan şey boyut değil dosya sayısıdır: 96 dil betiği iki dosyada birleştirildi (`diller.js`, 29 Kas 2026; tavlalar 506/556 → 412/462). Sayım yalnız yayına girenleri saymalı: eski sayım testleri de sayıyor, Gulbaha'yı 655 gösteriyordu. 19 Aralık 2026 kararı: sınır yalnız web önizlemesini bağlar, mağaza derlemesini bağlamaz; geçen oyunda önizleme yapılmaz, paketleme yapılmayacak (`KARARLAR.md`).
 - Bulut oturumunda Maven/Google deposu kapalı olabilir: APK GitHub Actions'ta (`[derle]`) ya da yerelde (`npx cap sync android && ./gradlew assembleDebug`).
 - iOS yapı numarası tarih-saat tabanlı (her yüklemede büyür).
 - `.glb` yayınlanmaz, JSON pakete çevrilir. three.js MIT (lisans dosyası kit'te).
