@@ -1,9 +1,11 @@
 # Durum özeti (yeni oturumda önce bunu oku)
 
-Son güncelleme: 16 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
+Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
-- SURUM 53. 15 tavla oyununa kurulu sürüm: 40 (+ 41/42 yalnız araç ve belge). Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 53. Tavla oyunlarında kurulu sürüm (yerel klasörler, 19 Aralık): gulbaha 53, hapis 42, terstavla 42, limuzin 42, brade 42, trictrac 42, jacquet 42, tabula 42, hypergammon 42, nackgammon 42, uzun-nardi 42, ikibir 42, hollanda-tavlasi 42, rus-tavlasi 42, hornaskella 42. Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
+- Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
+- Çekirdek 45: her oyuna kendi açılış müziği. Çekirdek 46: uyarı ve bildirimler tahtanın dışında. Çekirdek 53: güncelleme bilgisi uygulama içinde.
 - Çevrimiçi maç (sunucu hakem) yalnız Gulbaha'da hazır; sunucu kurulu değil (`sunucu/KURULUM.md`). `SERVER` boş, `MAC: false`.
 
 ## Tavla oyunları (15)
