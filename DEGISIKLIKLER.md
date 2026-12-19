@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 54 (19 Aralık 2026) · Temas ve Üçyol kaydı
+Kullanıcı onayıyla ("Gönder"). İki özgün yeni masa oyunu: Temas (depo Alpaybora/Contack; kenarları güç yarıştıran üçgen karolar) ve Üçyol (depo Alpaybora/Trike; iz bırakan iki piyon, alan oyunu, İzkapan'dan ayrı).
+- `oyunlar.json`, `disiplin/OYUNLAR.md`: 2 satır. Oyun Ağı: iki oyun katalogda, gizli; `d_`/`b_` metinleri tr ve en. `araclar/acilis-muzik-uret.py`: iki tarif.
+
 ## 53 (19 Aralık 2026) · Güncelleme bilgisi uygulama içinde
 Kullanıcı (18 Aralık 2026): "yayındaki oyunlara yeni güncelleme geldiğinde kullanıcıya güncelleme bilgisini uygulama içinde hemen vermeliyiz. tüm yayındakiler için geçerli kuraldır." Karar: `disiplin/KARARLAR.md`.
 - **`kit/ek.js` "Sürüm bilgisi"**: yalnız mağaza uygulamasında çalışır (sürüm `@capacitor/app` ile okunur; tarayıcıda hiçbir şey çıkmaz).

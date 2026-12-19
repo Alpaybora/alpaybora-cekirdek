@@ -802,6 +802,21 @@ TARIF = {
                   ("kora", [0, 3, 4, 3, 0, 3, 5, 4, 0, 3, 4, 3, 1, 3, 4, 1], 0.34, 1)],
         ezgi=("ney", [(4, 2), (5, 1), (4, 1), (3, 2), (4, 2), (5, 2), (7, 2), (6, 1), (5, 1), (4, 4)], 0.72, 1, 1), akor=[0, 2, 4],
         son=[("bakir", 0.5, 0), ("yayli", 0.45, 0)], gecis="D"),
+    # Temas "Kor ile Buz": döküm atölyesinde iki gücün çarpışması. Nihavent, 152 bpm; öncü pizzikato koşan ezgi (kenar kenara değen kıvılcımlar),
+    # yükselen pizzikato çağrısı ve bakır vuruş, kırık kick + alkış + sık zil, tom geçişi; ezgi yükselip kıskaç gibi iki kez aynı sese çarpar.
+    "temas": dict(sure=7.4, bpm=152, kok=60, dizi="nihavent", giris=1.3,
+        dron=("yayli_yavas", 0.26), cagri=[(0.1, 0, 0.2, "pizz", 0.7), (0.22, 2, 0.2, "pizz", 0.7), (0.34, 4, 0.2, "pizz", 0.72), (0.46, 6, 0.2, "pizz", 0.75), (0.62, 7, 0.9, "bakir", 0.6)],
+        ritim={"k": ("x..x..x.x.x..x..", 0.9), "c": ("....x.......x...", 0.55), "h": ("xxxx.xxxxx.xxx.x", 0.22), "T": ("x.........x.x...", 0.5)},
+        ostinato=[("kalin_bas", [0, _, 0, 0, _, 0, _, 0, -2, _, -2, -2, _, -1, _, -1], 0.6, -1),
+                  ("pizz", [0, 4, 2, 4, 0, 4, 2, 4, -1, 3, 1, 3, -1, 3, 1, 6], 0.3, 1)],
+        ezgi=("pizz", [(7, 1), (8, 1), (7, 1), (6, 1), (7, 2), (4, 2), (5, 1), (6, 1), (7, 1), (9, 1), (8, 2), (6, 2), (7, 2), (7, 2)], 0.78, 1, 1), akor=[0, 2, 4],
+        son=[("bakir", 0.55, 0), ("yayli", 0.5, 0)], gecis="T"),
+    # Üçyol: çöl kavşağında iki gezgin; piyonlar düz çizgilerde kayar, iz bırakır, tahta ikiye bölünür. Pelog, korno çağrısı, çarango tremolosu, davul ve gergin yaylı.
+    "ucyol": dict(sure=7.4, bpm=136, kok=55, dizi="pelog", giris=1.3, ortam=["ruzgar"],
+        dron=("yayli_yavas", 0.3), cagri=[(0.1, 0, 1.0, "korno", 0.55), (0.42, 3, 0.6, "carango", 0.6), (0.68, 5, 1.2, "korno", 0.55)],
+        ritim={"j": ("x..x....x..x.x..", 1.0), "T": ("....x.......x..x", 0.6), "c": ("....x.......x...", 0.4), "h": ("x.x.x.x.x.x.x.x.", 0.28)},
+        ostinato=[("carango", [0, 2, 3, 2, 4, 3, 2, 3, 0, 2, 3, 5, 4, 3, 2, 1], 0.42, 1), ("kalin_bas", [0, _, _, 0, _, _, 0, _, -1, _, _, -1, _, -2, _, _], 0.6, -1)],
+        ezgi=("yayli", [(5, 2), (6, 2), (5, 1), (3, 1), (2, 2), (3, 4), (6, 2), (5, 2), (3, 2), (1, 2), (0, 4)], 0.6, 0, 1), akor=[0, 2, 3], son=[("carango", 0.55, 1), ("bakir", 0.5, 0)]),
 }
 
 

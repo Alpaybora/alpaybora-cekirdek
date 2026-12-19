@@ -660,6 +660,42 @@
    "ayar": "oyun.json",
    "kurulum": "cekirdek",
    "durum": "geliştirmede"
+  },
+  {
+   "id": "temas",
+   "ad": "Temas",
+   "depo": "github.com/Alpaybora/Contack",
+   "klasor": "contack",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "ucyol",
+   "ad": "Üçyol",
+   "depo": "github.com/Alpaybora/Trike",
+   "klasor": "trike",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
   }
  ]
 }
