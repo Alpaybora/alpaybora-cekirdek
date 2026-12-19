@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 59 (19 Aralık 2026) · `masa-zemin` 26 masa oyununun kaydına yazıldı
+58'deki arka zemin modülü ve Çarşı sekmeleri masa oyunlarına yayıldı (her oyun kendi deposunda, sınamalar geçti). `oyunlar.json`: tintema, izkapan ve bizingo dışındaki 26 masa oyununun `moduller` listesine `masa-zemin` eklendi. Tintema'da zemin ve türlere ayrılmış Çarşı zaten var; İzkapan'ın kendi zemin sistemi var, yalnız sekmeleri aldı. Kod değişmedi. Gönderim kullanıcı onayıyla ("Gönder").
+
 ## 58 (19 Aralık 2026) · Arka zemin modülü (`masa-zemin`) ve Çarşı'da her eşya türüne ayrı sekme
 İlk kaynak Bizingo (commit 53b9483, 7d9c1e3); öneriler `masa-oyunlari/cekirdek-yamalar/carsi-sekmeler.md`. Gönderim kullanıcı onayıyla ("Gönder"). Öteki masa oyunlarına yayma ayrı iş.
 - **Yeni modül `masa-zemin`** (`aileler/masa/zemin/`): `game/masa-zemin.js` (window.MasaZemin; 21 seçenek: Açık ekran ve Gece mavisi bedava, 10 desenli zemin 40 inci, 6 canlı manzara 60 inci, 3 Kulüp zemini yalnız VIP) ve 9 zemin görseli. Görseller `varliklar/masa/tintema-basvuru/img/zemin/` klasöründen kurulur (kopya yok). Kayıt, ödeme, VIP ve görsel yolu `MasaZemin.kur({...})` ile oyundan gelir. `oyunlar.json`: bizingo.
