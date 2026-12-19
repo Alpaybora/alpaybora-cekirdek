@@ -104,6 +104,7 @@ Yapılmayacak: <yazı, logo, gerçek marka, devlet/din simgesi, kopya görsel yo
 - [ ] Hak sahipliği beyanı (5.2.1); künye Alpaybora
 - [ ] Ödüller Apple 3.2.2(vi) ile uyumlu (başka uygulama karşılığı ödül yok)
 - [ ] Oyuna özel oynanış animasyonu (reklam ve tanıtım için; kullanıcı, 16 Aralık 2026): ChatGPT video istemi `docs/istemler/reklam-animasyonu.md` (9:16 30 sn, 15 sn kesim, 16:9 ve 1:1, TR + EN metin), her oyunda ayrı ve ötekilere benzemez; App Store önizlemesi ayrıca oyunun gerçek ekran kaydından (`disiplin/TANITIM.md`)
+- [ ] Güncelleme bilgisi uygulama içinde (kullanıcı, 18 Aralık 2026; yayındaki bütün oyunlar): yeni sürüm çıkınca oyun açılışta haber verir, güncellemeden sonraki ilk açılışta sürüm notunu gösterir; her güncelleme sürüm notuyla (TR + EN) gönderilir (`KARARLAR.md`)
 - [ ] Kardeş oyunlar kataloğuna kayıt; `OYUNLAR.md` durum "yayında"
 - [ ] Mağazaya çıkınca: çekirdekte katalogda "yayında" işareti ve kardeş oyun görevleri havuza; `SURUM` artar; `kur.js --hepsi ..` ile yayındaki öteki oyunlar güncellenir (bütün oyunların yayını beklenmez; `ILK-GENEL-GUNCELLEME.md`)
 

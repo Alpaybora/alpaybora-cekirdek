@@ -16,6 +16,8 @@ Son güncelleme: 16 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
+- Güncelleme bilgisi uygulama içinde (kural 18 Aralık 2026, `KARARLAR.md`): çekirdekte kodu yazılacak (yeni sürüm haberi + sürüm notu), sonra yayındaki oyunlara kurulacak.
+- Açılış müziği (kural 17 Aralık 2026): her oyunun açılışına özgü, heyecanlı ve meydan okuyan müzik; başlanmadı.
 - Kardeş oyun görevleri: yayında iki oyun olunca (`ILK-GENEL-GUNCELLEME.md`).
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
 
