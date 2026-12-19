@@ -57,7 +57,7 @@ npm install --omit=dev
 npm start
 ```
 
-Sınama: `npm test` (56 sınama; mağazaya gerçek istek yapmaz; maç sınamaları Gulbaha'nın kurallarıyla bütün bir maçı oynar). Sağlık: `GET /saglik`.
+Sınama: `npm test` (116 sınama; mağazaya gerçek istek yapmaz; maç sınamaları on beş tavla oyununun her birinde bütün maçları oynar, `test/oyunlar.test.js`). Kural dosyaları oyunlardan `node araclar/kural-esitle.js` ile kopyalanır; bir oyunun `logic.js`'i değişince yeniden koşulur. Sağlık: `GET /saglik`.
 
 ### Barındırmaya kurulum (Render, Fly, Railway)
 

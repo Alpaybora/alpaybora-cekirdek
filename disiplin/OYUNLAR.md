@@ -6,7 +6,7 @@ Tek yer. Yeni oyun açılınca satır eklenir; durum değişince güncellenir. M
 |---|---|---|---|---|---|---|
 | gulbaha | Gulbaha (Gülbahar) | tavla | **yayında** (28 Kas) | Alpaybora/Gulbaha | Android `com.alpaybora.gulbaha`, iOS `com.gulbaha.gulbaha` | `oyun/kit` ← çekirdek (kur.js) |
 | hapis | Hapis | tavla | mağaza hazırlığı (7 Ara; `docs/MAGAZA.md`, `docs/yayin.md`; yayın denetimi temiz, AdMob kimlikleri bekliyor) | Alpaybora/Hapis | `com.alpaybora.hapis` | `oyun/kit` ← çekirdek (kur.js) |
-| terstavla | Ters Tavla | tavla | mağaza hazırlığı | Alpaybora/TersTavla | `com.alpaybora.terstavla` | `oyun/kit` ← çekirdek (kur.js) |
+| terstavla | Ters Tavla | tavla | **yayında** (App Store; kullanıcı bildirdi, 19 Aralık 2026) | Alpaybora/TersTavla | `com.alpaybora.terstavla` | `oyun/kit` ← çekirdek (kur.js) |
 | limuzin | Limuzin Tavla | tavla | mağaza hazırlığı (7 Aralık 2026; Ters Tavla deposundan türedi, klasik tavla) | Alpaybora/Limuzin | `com.alpaybora.limuzin` | `oyun/kit` ← çekirdek (kur.js) |
 | brade | Viking Tavlası (Bräde, İsveç tavlası) | tavla | mağaza hazırlığı (8 Ara 2026 Aşama 6; kod mağaza ayarında, yayın denetimi temiz; insan denemeleri, simge ve AdMob kimlikleri bekliyor) | Alpaybora/brade | `com.alpaybora.brade` | `oyun/kit` ← çekirdek (kur.js) |
 | trictrac | Marki (oyun türü: Le Grand Trictrac, Fransız puan tavlası; ad 13 Ara 2026'da değişti) | tavla | mağaza hazırlığı (Aşama 6, 12 Ara 2026; kod mağaza ayarında, sürüm 1.0.0, Android ve iOS projeleri kurulu, yayın denetimi temiz; Aşama 3-5'in insan denemeleri açık: kullanıcının 5 oyunu, üç yeni oyuncu, gerçek cihaz) | Alpaybora/trictrac | `com.alpaybora.trictrac` | `oyun/kit` ← çekirdek (kur.js, ayar `oyun.json`; modüller cekirdek, diller, ag, tavla, tavla-varlik, tintema-avatarlari) |

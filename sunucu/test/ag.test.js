@@ -4,14 +4,14 @@ const { Ag } = require('../ag');
 const { Depo } = require('../depo');
 
 const GUN = 864e5;
-const AYAR = { oyunlar: { hapis: { paket: 'com.alpaybora.hapis' }, brade: { paket: 'com.alpaybora.brade' } }, ayrilmisAdlar: ['Alpaybora'], adIzinleri: {} };
+const AYAR = { oyunlar: { hapis: { paket: 'com.alpaybora.hapis' }, brade: { paket: 'com.alpaybora.brade' }, adugo: { paket: 'com.alpaybora.adugo' } }, ayrilmisAdlar: ['Alpaybora'], adIzinleri: {} };
 function ortam() {
   let saat = 1_800_000_000_000;
   const depo = new Depo(''), ag = new Ag({ ayar: AYAR, depo, simdi: () => saat });
-  const oyuncu = (n, kod) => {
+  const oyuncu = (n, kod, oyun) => {
     const b = { gelen: [], gonder: m => b.gelen.push(m), kapat() {}, pid: '', oyun: '' };
     const pid = n + '0000000-0000-4000-8000-000000000000';
-    ag.ileti(b, { t: 'hello', v: 1, game: 'hapis', pid });
+    ag.ileti(b, { t: 'hello', v: 1, game: oyun || 'hapis', pid });
     b.token = b.gelen.find(m => m.t === 'welcome').token;
     b.kod = kod; b.pidim = pid;
     return b;
@@ -30,8 +30,8 @@ test('kimlik: anahtarı bilmeyen aynı kimliği kullanamaz', () => {
   ag.ileti(sahte, { t: 'hello', v: 1, game: 'hapis', pid: a.pidim, token: a.token });
   assert.strictEqual(sahte.gelen[1].t, 'welcome');
 });
-test('çevrimiçi maç kapalı', () => {
-  const { ag, oyuncu, son } = ortam(); const a = oyuncu('a', 'AAAAAAAA');
+test('çevrimiçi maç kapalı (maç kaydı olmayan oyun: Adugo)', () => {
+  const { ag, oyuncu, son } = ortam(); const a = oyuncu('a', 'AAAAAAAA', 'adugo');
   ag.ileti(a, { t: 'queue' }); assert.deepStrictEqual(son(a), { t: 'error', code: 'kapali' });
 });
 test('sohbet: karşılıklı arkadaş ve iki üye arasında süzülerek geçer; from sunucu yazar', () => {

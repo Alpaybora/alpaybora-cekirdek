@@ -1,5 +1,14 @@
 # Değişiklikler
 
+## 55 (19 Aralık 2026) · Çevrimiçi maç on beş tavla oyununda; Ters Tavla yayında
+Kullanıcı: "kod yalnız Gulbaha'da hazır... diğerleri de hazır edilsin. ters tavla app store da yayında." Deneme kapıları için: "tamamlandı. sorun yok."
+- **Sunucu (`sunucu/`)**: öteki on dört tavla oyunu maç kaydına girdi (`oyunlar.js`: hapis, terstavla, limuzin, brade, trictrac, jacquet, tabula, kovalama, ikibir, rustavlasi, hypergammon, nackgammon, hollanda, uzunnardi). Ortak uyarlayıcı `tavla()`: Orta lig kuralları, jokersiz, hedef oyunun Orta ligdeki ilk seviyesinin puanı (en çok 5; Gulbaha 5). Kural dosyaları `kurallar/<id>.js` = oyunun `logic.js`'i (`araclar/kural-esitle.js` kopyalar, `--denetle` farkı söyler).
+- **Zar (`mac.js` uygula)**: zarı artık her oyunda sunucu çeker ve kurala `Rules.cheat` ile verir (maçın gizli tohumundan türer); istemciye giden `m.z` kuralın kullandığı sayılardır. Böylece zar biçimi oyuna göre değişse de (Tabula'da üç zar, Trictrac, tur kendiliğinden kapansa da) tek yol çalışır. Yeni oyunun açılışında `m.z` (açılış zarı) yanında `m.r` (başlayan oyuncu) gider. Gulbaha'nın yayındaki istemcisi aynı iletilerle çalışır.
+- **İstemci (14 oyunun `game.js`'i)**: `step` çevrimiçi maçta zar ve yeni oyun adımını sunucuya sorar; `GAME.netMove` sunucudan gelen zarı ve açılışı uygular (kural düzeyinde `oyunlar.js` `istemciUygula` ile aynı). `config.js`: maç sohbeti ürünleri (`sohbet_bronz/gumus/altin`), `MAC: false` (sunucu kurulunca açılır). `tools/urunler.js` ve `docs/urunler.csv`: üç maç sohbeti ürünü.
+- **Sınama**: `sunucu/test/oyunlar.test.js` (60 madde): her oyunda kural dosyası oyundakiyle aynı mı, çevrimiçi kurulum, altı bütün maç (iki istemci kopyası her adımda sunucuyla birebir), süre aşımı ve kuralsız adım. Sunucu toplamı 116 sınama. `araclar/cevrimici-sina.py`: gerçek sunucu ve aynı oyunun iki tarayıcı sayfası; oyunların `game.js`'inde yalnız `DEV_TOOLS` açıkken kurulan `window.__adim` kancasıyla adım atar, her adımda tahtayı sunucununkiyle karşılaştırır.
+- **Kayıt**: Ters Tavla `oyunlar.json` ve `OYUNLAR.md`'de "yayında (App Store)". Yayında iki oyun var: kardeş oyun görevleri başlayabilir (`ILK-GENEL-GUNCELLEME.md`); Oyun Ağı kataloğunda "yayında" işareti için iki oyunun App Store numarası gerekir.
+- **Belgeler**: 14 oyunun `docs/yayin.md`'sinde deneme kapıları (Aşama 3-5) kapandı; `DURUM.md`.
+- Çevrimiçi maç gerçek cihazda ve barındırılan sunucuyla denenmedi; sunucu kurulana kadar bütün oyunlarda kapalıdır.
 ## Bekleyen (numara verilmedi) · Yoté kaydı yeni yapıya göre
 Kullanıcının Masaüstü Oyunları listesindeki 7. iş: Yoté, Pretwa'nın yeni yapısıyla ayrı uygulama olarak baştan kuruldu (Alpaybora/Yotee).
 - `oyunlar.json`: `yote` modülleri `ag, cekirdek, duzen, seramik, takim` (eski `masa-ek` çıktı, `takim` girdi); ayar dosyası `oyun.json` yerine `masalar.json`.

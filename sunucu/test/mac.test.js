@@ -6,7 +6,7 @@ const { Depo } = require('../depo');
 const { izin } = require('../mac');
 
 const GUN = 864e5;
-const AYAR = { oyunlar: { gulbaha: { paket: 'com.alpaybora.gulbaha' }, hapis: { paket: 'com.alpaybora.hapis' } }, ayrilmisAdlar: ['Alpaybora', 'Neslihan', 'Boransemi', 'Süleyman'], adIzinleri: {} };
+const AYAR = { oyunlar: { gulbaha: { paket: 'com.alpaybora.gulbaha' }, hapis: { paket: 'com.alpaybora.hapis' }, adugo: { paket: 'com.alpaybora.adugo' } }, ayrilmisAdlar: ['Alpaybora', 'Neslihan', 'Boransemi', 'Süleyman'], adIzinleri: {} };
 const R = require('../kurallar/gulbaha.js');
 
 // Sahte saat: zamanlayıcılar elle ilerletilir.
@@ -209,7 +209,7 @@ test('oda maçında Bronz iki taraf sesli görüşür', () => {
 });
 
 test('maç kaydı olmayan oyunda çevrimiçi maç kapalı', () => {
-  const E = ortam(), h = E.oyuncu('h', '', 'hapis');
+  const E = ortam(), h = E.oyuncu('h', '', 'adugo');   // tavla oyunlarının hepsi kayıtlı (19 Aralık 2026); masa oyunlarının maç kaydı yok
   E.ag.ileti(h, { t: 'queue' }); assert.strictEqual(E.son(h, 'error').code, 'kapali');
 });
 

@@ -3,14 +3,16 @@
 Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
-- SURUM 53. Tavla oyunlarında kurulu sürüm (uzak depolar, 19 Aralık): Gulbaha 53, Ters Tavla 51, öteki 11 oyun 46; Tabula ve Hornaskella'nın uzak deposu bu oturumdan okunamadı (yerelde 42). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 55. Tavla oyunlarının hepsine kurulu (19 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
-- Çekirdek 45: her oyuna kendi açılış müziği. Çekirdek 46: uyarı ve bildirimler tahtanın dışında. Çekirdek 53: güncelleme bilgisi uygulama içinde.
-- Çevrimiçi maç (sunucu hakem) yalnız Gulbaha'da hazır; sunucu kurulu değil (`sunucu/KURULUM.md`). `SERVER` boş, `MAC: false`.
+- Çekirdek 45: her oyuna kendi açılış müziği. 46: uyarı ve bildirimler tahtanın dışında. 53: güncelleme bilgisi uygulama içinde. 55: çevrimiçi maç on beş tavla oyununda.
+- Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.
 
 ## Tavla oyunları (15)
-- Gulbaha App Store'da yayında; öteki 14'ü Aşama 6 hazırlığında, kod tarafı temiz (`npm test`, `npm run yayin`: yalnız AdMob maddesi).
-- Açık kapılar (sahip): her oyunda 5 oyun, 3 yeni oyuncu eğitimi yardımsız bitirsin, gerçek telefon ve tablet.
+- Gulbaha (mağazada 1.0.5; 1.0.7 hazır, sürüm notu onaylı) ve Ters Tavla App Store'da yayında; öteki 13'ü Aşama 6 hazırlığında, kod tarafı temiz (`npm test`, `npm run yayin`: yalnız AdMob maddesi).
+- Deneme kapıları (5 oyun, 3 yeni oyuncu, gerçek telefon ve tablet) kapandı (kullanıcı, 19 Aralık).
+- Ters Tavla yayında olduğu için sonraki güncellemesi sürüm notuyla gider (`game.js` `surumNotu`; sürüm 1.0.0'dan sonrası).
+- AdMob: hesap kısıtlı, Google'dan yanıt bekleniyor (19 Aralık); kimlikler en son girilecek.
 - İlk yayında oyun başına 13 ürün: `docs/urunler-ilk.csv` (`araclar/urunler-ilk.js`).
 - Gizlilik sayfası claude.ai'de güncel, kopyası `yayin-sayfalari/gizlilik/`; herkese açık paylaşılmalı, destek e-postası boş (sahip).
 - Reklam animasyonu istemleri: Gulbaha `docs/istemler/reklam-animasyonu.md`, öteki 14 `varliklar/tavla/REKLAM-ANIMASYON-TOPLU-ISTEM.md`.
@@ -19,7 +21,7 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
 - Güncelleme bilgisi uygulama içinde: çekirdek 53'te hazır, Gulbaha'ya kuruldu (ilk kez bu özelliği taşıyan sürümle çalışır; mağazadaki 1.0.5 haber veremez). Her güncellemede `game.js` `surumNotu`'na o sürümün notu yazılır. Gerçek cihazda denenmedi. Android için `SURUM_ADRES` kararı açık.
-- Kardeş oyun görevleri: yayında iki oyun olunca (`ILK-GENEL-GUNCELLEME.md`).
+- Kardeş oyun görevleri: yayında iki oyun var, başlanabilir (`ILK-GENEL-GUNCELLEME.md`); Oyun Ağı kataloğu için Gulbaha ve Ters Tavla'nın App Store numarası gerekli.
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
 
 ## Çalışma kuralları (kısa)

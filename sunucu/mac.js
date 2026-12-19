@@ -43,6 +43,9 @@ const DAVET_SURE = 60e3;
 // Kademe ve maç türüne göre izin
 function izin(katman, oda) { return { yazi: katman >= 1 && (oda || katman >= 2), ses: katman >= 1 && (oda || katman >= 3) }; }
 
+// Tohumdan [0, 1) aralığında sayı (zar için; kural dosyasındaki üretecin dışında, sunucuya özel).
+const kar32 = n => { let t = ((n >>> 0) + 0x6D2B79F5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
 class Mac {
   constructor({ ag, simdi = () => Date.now(), zamanla = setTimeout, iptal = clearTimeout, rnd = Math.random }) {
     this.ag = ag; this.simdi = simdi; this.zamanla = zamanla; this.iptal = iptal; this.rnd = rnd;
@@ -147,10 +150,18 @@ class Mac {
     M.asim[i] = 0;
     this.uygula(M, x, i, false);
   }
+  // Zarı sunucu çeker ve kurala Rules.cheat ile verir (19 Aralık 2026): kural dosyasının zar biçimi ne olursa olsun (iki zar, Tabula'da üç zar, tur
+  // kendiliğinden kapansa da) istemciye giden sayılar (x.z) kuralın kullandığı sayılardır. Sayılar maçın gizli tohumundan türetilir; tohum gönderilmez.
+  // Yeni oyunun açılış zarını kural kendi çeker (setup): sonucu x.z (açılış zarı) ve x.r (başlayan oyuncu) ile gider.
+  zarCek(G) { const z = []; for (let i = 0; i < 3; i++) z.push(1 + Math.floor(kar32(((G.seed ^ 0x9e3779b9) >>> 0) + (G.rolls + i) * 2654435761) * 6)); return z; }
   uygula(M, x, by, sureDoldu) {
-    const G = M.G, A = M.A, info = A.R.play(G, x); if (!info) return false;
-    if (x.f === -1) x.z = A.zar(G);
-    if (x.f === -3) x.z = G.open ? G.open.slice() : undefined;
+    const G = M.G, A = M.A, R = A.R, z = this.zarCek(G), r0 = G.rolls;
+    let info = null, kullanildi = false;
+    R.cheat = z.slice();
+    try { info = R.play(G, x); } finally { kullanildi = R.cheat === null; R.cheat = null; }
+    if (!info) return false;
+    if (kullanildi) x.z = z.slice(0, Math.max(2, Math.min(3, G.rolls - r0)));
+    if (x.f === -3) { x.z = G.open ? G.open.slice() : undefined; x.r = G.roller; }
     M.son = this.simdi();
     this.durumYolla(M, x, by, sureDoldu);
     const s = A.bitti(G);
