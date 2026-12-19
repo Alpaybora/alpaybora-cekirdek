@@ -3,7 +3,7 @@
 Son güncelleme: 16 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
-- SURUM 42. 15 tavla oyununa kurulu sürüm: 40 (+ 41/42 yalnız araç ve belge). Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 53. 15 tavla oyununa kurulu sürüm: 40 (+ 41/42 yalnız araç ve belge). Masa oyunları ayrı (`OYUNLAR.md`).
 - Çevrimiçi maç (sunucu hakem) yalnız Gulbaha'da hazır; sunucu kurulu değil (`sunucu/KURULUM.md`). `SERVER` boş, `MAC: false`.
 
 ## Tavla oyunları (15)
@@ -16,8 +16,7 @@ Son güncelleme: 16 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
-- Güncelleme bilgisi uygulama içinde (kural 18 Aralık 2026, `KARARLAR.md`): çekirdekte kodu yazılacak (yeni sürüm haberi + sürüm notu), sonra yayındaki oyunlara kurulacak.
-- Açılış müziği (kural 17 Aralık 2026): her oyunun açılışına özgü, heyecanlı ve meydan okuyan müzik; başlanmadı.
+- Güncelleme bilgisi uygulama içinde: çekirdek 53'te hazır, Gulbaha'ya kuruldu (ilk kez bu özelliği taşıyan sürümle çalışır; mağazadaki 1.0.5 haber veremez). Her güncellemede `game.js` `surumNotu`'na o sürümün notu yazılır. Gerçek cihazda denenmedi. Android için `SURUM_ADRES` kararı açık.
 - Kardeş oyun görevleri: yayında iki oyun olunca (`ILK-GENEL-GUNCELLEME.md`).
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
 

@@ -73,6 +73,20 @@ ok(fs.readFileSync(path.join(d, 'android/app/src/main/AndroidManifest.xml'), 'ut
 r = kos(d, 'yayin-denetle.js');
 ok(r.status === 0 && !/BEKLİYOR/.test(r.stdout), 'denetim: reklam açık örnek oyun temiz' + (r.status ? '\n' + r.stdout : ''));
 
+// Güncelleme bilgisi: ilk sürümden sonraki sürüm notsuz gönderilemez (18 Aralık 2026)
+{
+  const yaz = (p, x) => fs.writeFileSync(path.join(d, p), x), oku = p => fs.readFileSync(path.join(d, p), 'utf8');
+  const pkg0 = oku('package.json'), gr0 = oku('android/app/build.gradle'), pbx0 = oku('ios/App/App.xcodeproj/project.pbxproj'), oyun0 = oku('oyun/game/game.js');
+  yaz('package.json', JSON.stringify({ version: '1.0.1' })); yaz('android/app/build.gradle', gr0.replace('1.0.0', '1.0.1')); yaz('ios/App/App.xcodeproj/project.pbxproj', pbx0.replace('= 1.0;', '= 1.0.1;'));
+  r = kos(d, 'yayin-denetle.js');
+  ok(r.status === 1 && /SORUN[^\n]*sürüm notu yazılı|HATA[^\n]*sürüm notu yazılı|✗[^\n]*sürüm notu yazılı|sürüm notu yazılı/.test(r.stdout), 'denetim: 1.0.1 sürüm notu yokken durur');
+  yaz('oyun/game/game.js', oyun0 + "\nconst GAME = { surumNotu: () => ({ '1.0.0': [tx('Eski')] }) };");
+  r = kos(d, 'yayin-denetle.js'); ok(r.status === 1, 'denetim: başka sürümün notu yetmez');
+  yaz('oyun/game/game.js', oyun0 + "\nconst GAME = { surumNotu: () => ({ '1.0.1': [tx('Yeni sürüm çıkınca oyun haber verir.')] }) };");
+  r = kos(d, 'yayin-denetle.js'); ok(r.status === 0, 'denetim: 1.0.1 sürüm notuyla temiz' + (r.status ? '\n' + r.stdout : ''));
+  yaz('package.json', pkg0); yaz('android/app/build.gradle', gr0); yaz('ios/App/App.xcodeproj/project.pbxproj', pbx0); yaz('oyun/game/game.js', oyun0);
+}
+
 r = kos(d, 'reklam-kur.js', ...GECERLI);
 const cfg2 = fs.readFileSync(path.join(d, 'oyun/config.js'), 'utf8');
 ok(r.status === 0 && (cfg2.match(/reklamsiz:/g) || []).length === 1, 'reklam-kur: ikinci kez çalışınca ürün çiftlenmez');

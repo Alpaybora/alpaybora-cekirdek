@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 53 (19 Aralık 2026) · Güncelleme bilgisi uygulama içinde
+Kullanıcı (18 Aralık 2026): "yayındaki oyunlara yeni güncelleme geldiğinde kullanıcıya güncelleme bilgisini uygulama içinde hemen vermeliyiz. tüm yayındakiler için geçerli kuraldır." Karar: `disiplin/KARARLAR.md`.
+- **`kit/ek.js` "Sürüm bilgisi"**: yalnız mağaza uygulamasında çalışır (sürüm `@capacitor/app` ile okunur; tarayıcıda hiçbir şey çıkmaz).
+  - Yeni sürüm haberi: açılışta ve uygulamaya dönüşte (en çok 3 saatte bir) mağazadaki sürüm sorulur. iOS'ta App Store'un açık sorgusu (paket kimliğiyle; ayar gerekmez, sürüm notu ve mağaza adresi de oradan gelir). Android'de ya da ek kaynak olarak `GAMECFG.SURUM_ADRES` (https JSON: `{ "surum", "not": { "tr": [], "en": [] }, "adres" }`); Android'de bu adres girilmemişse yeni sürüm haberi çıkmaz, sürüm notu yine çalışır.
+  - Sürüm notu: güncellemeden sonraki ilk açılışta oyunun `GAME.surumNotu()` listesi (`{ '1.0.8': [tx('…')] }`) gösterilir; ilk kurulumda çıkmaz, not yazılmamışsa hiçbir şey uydurulmaz.
+  - Görünüm: tahtanın dışında anlık not (dokununca ayrıntı penceresi: sürümler, notlar, "Güncelle") ve "Yeni oyun" penceresinin başında bir satır (`kit/shell.js`). Kendiliğinden pencere açmaz, maçı durdurmaz; açılış sahnesinde ve eğitimde çıkmaz. Yeni sürüm haberi güncellenene kadar her açılışta bir kez yinelenir.
+- **Yayın denetimi** (`yayin-denetle.js`): ilk sürümden (1.0.0) sonraki her sürüm için `game.js`'te o sürümün notu aranır; notsuz güncelleme durur.
+- Metinler TR + EN (`kit/lang/en.js`), biçim `kit/ek.css`.
+- Sınama: `araclar/test/surum-test.js` (27 madde; npm test'e eklendi), `yayin-test.js`'e üç madde. Gerçek cihazda ve gerçek App Store sorgusuyla denenmedi.
+- Kurulduğu yer: Gulbaha. Öteki oyunlara genel güncellemede gider (1.0.0'da not aranmaz).
+
 ## 52 (19 Aralık 2026) · 18 masa oyununun kaydı
 Kullanıcı onayıyla ("Gönder"). Hex, Alquerque, Fanorona, Ay Halkası, Buz İzi, Fener Ağı, İkiz İz, Gelgit, Yıldız Dokusu, Bizans Satrancı, Toguz Korgool, Tilki ve Kazlar, Hasami Shogi, Dört Mühür, Kōnane, Senet, Mū Tōrere ve Ur çekirdek 51 masa yapısına geçti.
 - `oyunlar.json` ve `disiplin/OYUNLAR.md`: 18 yeni satır.

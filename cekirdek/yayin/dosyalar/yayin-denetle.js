@@ -82,6 +82,10 @@ const baslik = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
 bak(!!baslik.trim(), 'sayfa başlığı', baslik);
 const giris = varMi(W('game/giris-' + GIRIS + '.js')) ? oku(W('game/giris-' + GIRIS + '.js')) : '';
 bak(!!giris, 'oyuna özel açılış sahnesi', W('game/giris-' + GIRIS + '.js'));
+// Güncelleme bilgisi uygulama içinde (kullanıcı, 18 Aralık 2026): ilk sürümden sonraki her sürüm, oyuncuya gösterilecek sürüm notuyla gönderilir
+// (game.js: surumNotu: () => ({ '1.0.8': [tx('…')] }); kit/ek.js "Sürüm bilgisi"). İlk sürümde (1.0.0) not aranmaz.
+const notVar = v => new RegExp("surumNotu[\\s\\S]*?['\"]" + String(v).replace(/\./g, '\\.') + "['\"]\\s*:\\s*\\[\\s*tx\\(").test(oyun);
+bak(kisa(pkg.version) === '1' || notVar(pkg.version), 'bu sürümün sürüm notu yazılı (game.js surumNotu)', pkg.version);
 bak(!/Aparial/i.test(oyun + html + oku(W('config.js')) + giris), 'künye: oyunda yalnız Alpaybora');
 bak(/Geliştirici/.test(oyun + giris) && /Alpaybora/.test(oyun + giris), 'açılışta "Geliştirici Alpaybora"');
 uyar(varMi(W('game/ses/acilis.mp3')), 'oyuna özgü açılış müziği (game/ses/acilis.mp3)', 'araclar/acilis-muzik-uret.py');
