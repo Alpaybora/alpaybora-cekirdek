@@ -1,0 +1,9 @@
+{
+ "aciklama": "Masa oyunlarının gerçek 3B tahtası (19 Aralık 2026). masa3b.js: tahta GLB'sini three.js ile bir kez, üstten dik kamerayla çizer ve SVG tahtasının altına konacak saydam resmi verir; açılış sahneleri için tahtaYukle() (taban Y=0, tahta eni 1, userData.yerler). masa3b-set.js: Çarşı > Tahtalar için beş stil (imza stili bedava, öteki dördü inciyle) ve oyun içi resim yardımcısı (Masa3B). Three.js ve GLTFLoader glb3d modülünden gelir: oyun ikisini birlikte seçer. Tahta GLB'leri eşya kataloğundan kurulur (esyalar: glb.tahta.<oyun>). Üreteç: araclar/masa3b/uret.py.",
+ "aile": "masa",
+ "dosyalar": [
+  {"kaynak": "masa3b.js", "hedef": "{kit}/masa3b.js"},
+  {"kaynak": "masa3b-set.js", "hedef": "{kit}/masa3b-set.js"}
+ ],
+ "oyunda": "oyun.json: moduller { glb3d: true, masa3b: true }, esyalar [..., \"glb.tahta.<oyun>\"] (beş stil). index.html: <script src=\"kit/masa3b-set.js\"> game.js'ten önce. game.js: SETS = Object.assign(Masa3B.setler('<oyun>', {imza, ad, aciklama, renk, vars}), eski setler); build() içinde seçili setin t3b kimliği için Masa3B.resim(id, hazır olunca yeniden çiz) adres verirse SVG çerçeve/çizgi yerine Masa3B.image(...) konur; yoksa SVG tahtası (vars renkleriyle) kalır. Tahta tanımı oyunda: tools/tahta3b.js → tahta3b.json; GLB'ler çekirdekte üretilir (araclar/masa3b/uret.py). Rehber: disiplin/ESYA.md, 3B tahta bölümü."
+}

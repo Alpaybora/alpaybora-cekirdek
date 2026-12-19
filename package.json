@@ -3,7 +3,7 @@
   "private": true,
   "description": "Bütün Alpaybora oyunlarının ortak çekirdeği ve kurulum betiği",
   "scripts": {
-    "test": "node araclar/test/kur-test.js && node araclar/test/bildirim-yuva-test.js && node araclar/test/surum-test.js && node araclar/test/dil-test.js && node araclar/test/duzen-test.js && node araclar/test/takim-test.js && node araclar/test/yayin-test.js && node araclar/test/toplu-test.js && node araclar/test/uyum-test.js && node araclar/test/masaustu-test.js && node araclar/test/donem-test.js && node araclar/test/acilis-muzik-test.js && python3 araclar/test/ios-test.py && node araclar/test/esya-test.js && node araclar/test/glb-test.js",
+    "test": "node araclar/test/kur-test.js && node araclar/test/bildirim-yuva-test.js && node araclar/test/surum-test.js && node araclar/test/dil-test.js && node araclar/test/duzen-test.js && node araclar/test/takim-test.js && node araclar/test/yayin-test.js && node araclar/test/toplu-test.js && node araclar/test/uyum-test.js && node araclar/test/masaustu-test.js && node araclar/test/donem-test.js && node araclar/test/acilis-muzik-test.js && python3 araclar/test/ios-test.py && node araclar/test/esya-test.js && node araclar/test/glb-test.js && node araclar/test/masa3b-test.js",
     "kur": "node araclar/kur.js",
     "hepsi": "node araclar/kur.js --hepsi ..",
     "toplu": "node araclar/toplu.js",

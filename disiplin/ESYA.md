@@ -57,3 +57,16 @@ sahne.add(pul, piyon);
 `glb3d` etkinse `esyalar` listesine önce birinci, ardından ikinci oyuncunun modelini yazın. `await tasCifti()` bu iki modelden saydam PNG veri adresleri üretir. `await taslariBag()` bunları .stone ve .stone.red sınıflarına uygular. SVG için `await taslariBag(board)` çağrısı sonrası `window.glbTas(oyuncu, yaricap)` bir image öğesi verir. Oyuncu 1 ilk modeli, -1 ikinciyi kullanır. WebGL yoksa oyun kendi çizimiyle devam eder.
 
 Tavla ailesinde `ek` listesine `babur` eklenince mevcut s3.json paketine mughal_a ve mughal_b eklenir. İki önizleme img/pul/r dizinine kurulur. Mağaza ve fiyat oyun tarafından belirlenir.
+
+## 3B tahtalar · sürüm 56
+
+Masa oyunlarının tahtası gerçek 3B olarak çekirdekte üretilir; biçim oyunda kalır (tanım), malzeme ve kurulum ortaktır.
+
+1. **Tanım (oyunda)**: `tools/tahta3b.js` kurallardan (`logic.js`) ve çizim ölçülerinden (`game.js`) `tahta3b.json` yazar; `--denetle` npm test'te. Birim: tahtanın dış eni 1, merkez 0,0, y aşağı (SVG gibi). Alanlar: `tur` (kare | kesisim), `boyut`, `kose`, `cerceve`, isteğe bağlı `dis` (haç, elmas, üçgen inli biçim), `hucreler` [{id, p: dört köşe, r: 1 ise ikinci malzeme}], `noktalar` [{id, p}], `cizgiler` [[a, b]], `yaylar` [{m, r, a0, a1}], `ozel` (işaret, oluk, kapı). Kimlikler oyunun `data-cell` sırasıdır. Örnekler: `araclar/masa3b/ornek/`.
+2. **Üretim (çekirdekte)**: `python3 araclar/masa3b/uret.py ../<oyun>/tahta3b.json --katalog` → `varliklar/secim/glb/tahta/<oyun>.<a-e>.glb`, `onizleme/`, `<oyun>.tanim.json`, `<oyun>.yerler.json`, `glb.json` satırları. İmza stili `araclar/masa3b/malzeme.json` → `imza.<oyun>` (yoksa A).
+3. **Oyunun ayarı**: `moduller: {"glb3d": true, "masa3b": true}`, `esyalar: [..., "glb.tahta.<oyun>"]`; `index.html`'de `kit/masa3b-set.js` logic.js'ten önce. Bu üçünü ve npm test denetimini `node araclar/masa3b/oyuna-kur.js ../<oyun> [--uret]` yapar (`--uret`: 2. adım ve kurulum).
+4. **game.js**: `SETS = Object.assign(Masa3B.setler('<oyun>', {imza, ad, aciklama, renk, fiyat, swatch, vars}), eski setler)`; `build()` içinde seçili setin `t3b` kimliği için `Masa3B.resim(id, yeniden çiz, en)` adres verirse çerçeve, yüz ve çizgiler yerine `Masa3B.image(url, cx, cy, tahtanın SVG eni, [en, boy])` konur; adres yoksa SVG tahtası (setin `vars` renkleriyle) kalır. Resim tanımın dış kutusunu kaplar.
+5. **Çarşı**: beş set "Tahtalar" sekmesinde; imza 0 inci (yeni oyuncunun varsayılanı), öteki dördü `fiyat` inci. Kimlikler kalıcıdır (`t3b-<harf>`); satılmış kimlik silinmez.
+6. **Açılış sahnesi**: `import {tahtaYukle} from './kit/masa3b.js'` → three.js nesnesi (taban Y=0, eni 1), `userData.yerler` taşların konumu.
+
+Sınama: `npm test` (masa3b-test.js). Oyun tarafı: oyunun `npm test`'i, `kur.js --denetle`.

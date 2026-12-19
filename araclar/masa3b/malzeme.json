@@ -1,0 +1,787 @@
+{
+ "not": "Masa oyunu 3B tahta malzeme kütüphanesi (araclar/masa3b/uret.py). Renkler sRGB. desen: ahsap, mermer, firca (fırçalanmış metal), sir, cam, tas, duz, zellige. olcek: tahta eni boyunca desen tekrarı. puruz: pürüzlülük, metal: 0..1, kabartma: desenin yüzey kabartması (normal), isik: ışıyan renk. doku/<ad>.webp|png varsa desen yerine o görsel kullanılır.",
+ "malzemeler": {
+  "ceviz": {
+   "desen": "ahsap",
+   "renk": [
+    "#3b2112",
+    "#6f4527"
+   ],
+   "puruz": 0.5,
+   "olcek": 2.2,
+   "kabartma": 0.25
+  },
+  "ceviz_koyu": {
+   "desen": "ahsap",
+   "renk": [
+    "#21120a",
+    "#4a2c18"
+   ],
+   "puruz": 0.45,
+   "olcek": 2.6,
+   "kabartma": 0.25
+  },
+  "akcaagac": {
+   "desen": "ahsap",
+   "renk": [
+    "#d2b183",
+    "#f1dfbd"
+   ],
+   "puruz": 0.42,
+   "olcek": 3.0,
+   "kabartma": 0.15
+  },
+  "kaya": {
+   "desen": "ahsap",
+   "renk": [
+    "#c18a40",
+    "#e6ba6e"
+   ],
+   "puruz": 0.45,
+   "olcek": 1.8,
+   "kabartma": 0.2
+  },
+  "kaya_acik": {
+   "desen": "ahsap",
+   "renk": [
+    "#d4a258",
+    "#efcd8c"
+   ],
+   "puruz": 0.42,
+   "olcek": 1.8,
+   "kabartma": 0.18
+  },
+  "kaya_koyu": {
+   "desen": "ahsap",
+   "renk": [
+    "#7a4d1d",
+    "#a8712f"
+   ],
+   "puruz": 0.45,
+   "olcek": 2.4,
+   "kabartma": 0.25
+  },
+  "cam_agaci": {
+   "desen": "ahsap",
+   "renk": [
+    "#d9c39a",
+    "#f3e6c9"
+   ],
+   "puruz": 0.5,
+   "olcek": 2.0,
+   "kabartma": 0.2
+  },
+  "sert_agac": {
+   "desen": "ahsap",
+   "renk": [
+    "#4a1e10",
+    "#83401f"
+   ],
+   "puruz": 0.45,
+   "olcek": 2.4,
+   "kabartma": 0.25
+  },
+  "tik": {
+   "desen": "ahsap",
+   "renk": [
+    "#6b4420",
+    "#a8763d"
+   ],
+   "puruz": 0.5,
+   "olcek": 2.0,
+   "kabartma": 0.22
+  },
+  "badana": {
+   "desen": "ahsap",
+   "renk": [
+    "#cfcac0",
+    "#f2efe8"
+   ],
+   "puruz": 0.65,
+   "olcek": 2.0,
+   "kabartma": 0.2
+  },
+  "boya_kirmizi": {
+   "desen": "sir",
+   "renk": [
+    "#8e1d16",
+    "#b4321f"
+   ],
+   "puruz": 0.4,
+   "olcek": 1.5
+  },
+  "boya_altin": {
+   "desen": "sir",
+   "renk": [
+    "#c58a1c",
+    "#e8b445"
+   ],
+   "puruz": 0.35,
+   "olcek": 1.5
+  },
+  "pirinc": {
+   "desen": "firca",
+   "renk": [
+    "#9a6b25",
+    "#e2bd6a"
+   ],
+   "puruz": 0.28,
+   "metal": 1,
+   "olcek": 3,
+   "kabartma": 0.05
+  },
+  "altin": {
+   "desen": "firca",
+   "renk": [
+    "#b8862b",
+    "#f5d77a"
+   ],
+   "puruz": 0.22,
+   "metal": 1,
+   "olcek": 3,
+   "kabartma": 0.04
+  },
+  "gumus": {
+   "desen": "firca",
+   "renk": [
+    "#8f9396",
+    "#e1e4e6"
+   ],
+   "puruz": 0.25,
+   "metal": 1,
+   "olcek": 3,
+   "kabartma": 0.04
+  },
+  "bronz": {
+   "desen": "firca",
+   "renk": [
+    "#5a3a1d",
+    "#9a6a3c"
+   ],
+   "puruz": 0.36,
+   "metal": 1,
+   "olcek": 2.5,
+   "kabartma": 0.06
+  },
+  "mermer_beyaz": {
+   "desen": "mermer",
+   "renk": [
+    "#a9a299",
+    "#f4f1ec"
+   ],
+   "puruz": 0.22,
+   "olcek": 1.2
+  },
+  "mermer_krem": {
+   "desen": "mermer",
+   "renk": [
+    "#bfa47c",
+    "#f5ead6"
+   ],
+   "puruz": 0.24,
+   "olcek": 1.2
+  },
+  "mermer_yesil": {
+   "desen": "mermer",
+   "renk": [
+    "#123528",
+    "#3c7a5c"
+   ],
+   "puruz": 0.2,
+   "olcek": 1.2
+  },
+  "bazalt": {
+   "desen": "tas",
+   "renk": [
+    "#26272a",
+    "#4b4d51"
+   ],
+   "puruz": 0.72,
+   "olcek": 2.0,
+   "kabartma": 0.35
+  },
+  "lav": {
+   "desen": "tas",
+   "renk": [
+    "#1c1a1a",
+    "#46403c"
+   ],
+   "puruz": 0.8,
+   "olcek": 2.4,
+   "kabartma": 0.5
+  },
+  "kumtasi": {
+   "desen": "tas",
+   "renk": [
+    "#a77c50",
+    "#dcb88a"
+   ],
+   "puruz": 0.82,
+   "olcek": 1.8,
+   "kabartma": 0.35
+  },
+  "kizil_tas": {
+   "desen": "tas",
+   "renk": [
+    "#7a2d1c",
+    "#b65335"
+   ],
+   "puruz": 0.75,
+   "olcek": 1.8,
+   "kabartma": 0.35
+  },
+  "andezit": {
+   "desen": "tas",
+   "renk": [
+    "#5d554c",
+    "#9b9083"
+   ],
+   "puruz": 0.78,
+   "olcek": 1.8,
+   "kabartma": 0.35
+  },
+  "deniz_tasi": {
+   "desen": "tas",
+   "renk": [
+    "#3d4f57",
+    "#7f979c"
+   ],
+   "puruz": 0.6,
+   "olcek": 1.6,
+   "kabartma": 0.3
+  },
+  "yosunlu_tas": {
+   "desen": "tas",
+   "renk": [
+    "#3f4a33",
+    "#7f8a62"
+   ],
+   "puruz": 0.75,
+   "olcek": 1.6,
+   "kabartma": 0.35
+  },
+  "mine_lacivert": {
+   "desen": "sir",
+   "renk": [
+    "#0f2a5c",
+    "#21509e"
+   ],
+   "puruz": 0.14,
+   "olcek": 1.4
+  },
+  "mine_firuze": {
+   "desen": "sir",
+   "renk": [
+    "#0d6a6e",
+    "#27a6a3"
+   ],
+   "puruz": 0.14,
+   "olcek": 1.4
+  },
+  "mine_kirmizi": {
+   "desen": "sir",
+   "renk": [
+    "#7d1420",
+    "#b5303a"
+   ],
+   "puruz": 0.14,
+   "olcek": 1.4
+  },
+  "mine_gece": {
+   "desen": "sir",
+   "renk": [
+    "#0a1430",
+    "#1a2c62"
+   ],
+   "puruz": 0.14,
+   "olcek": 1.4
+  },
+  "sir_krem": {
+   "desen": "sir",
+   "renk": [
+    "#e4dac5",
+    "#faf5ea"
+   ],
+   "puruz": 0.12,
+   "olcek": 1.6
+  },
+  "sir_kobalt": {
+   "desen": "sir",
+   "renk": [
+    "#123f8f",
+    "#2b64c6"
+   ],
+   "puruz": 0.12,
+   "olcek": 1.6
+  },
+  "sir_firuze": {
+   "desen": "sir",
+   "renk": [
+    "#17808a",
+    "#43bdbb"
+   ],
+   "puruz": 0.12,
+   "olcek": 1.6
+  },
+  "derz": {
+   "desen": "tas",
+   "renk": [
+    "#cfc8b8",
+    "#ebe6da"
+   ],
+   "puruz": 0.9,
+   "olcek": 3,
+   "kabartma": 0.2
+  },
+  "cam_buzlu": {
+   "desen": "cam",
+   "renk": [
+    "#90aab8",
+    "#d2e3eb"
+   ],
+   "puruz": 0.32,
+   "olcek": 2
+  },
+  "cam_buz": {
+   "desen": "cam",
+   "renk": [
+    "#a8cfe0",
+    "#e8f6fb"
+   ],
+   "puruz": 0.28,
+   "olcek": 2
+  },
+  "cam_dumanli": {
+   "desen": "cam",
+   "renk": [
+    "#161c22",
+    "#2c3640"
+   ],
+   "puruz": 0.2,
+   "olcek": 2
+  },
+  "isik_camgobegi": {
+   "desen": "duz",
+   "renk": [
+    "#8ef7ff",
+    "#8ef7ff"
+   ],
+   "puruz": 0.3,
+   "isik": "#38dcff"
+  },
+  "isik_buz": {
+   "desen": "duz",
+   "renk": [
+    "#e8fbff",
+    "#e8fbff"
+   ],
+   "puruz": 0.3,
+   "isik": "#9fe8ff"
+  },
+  "lake_siyah": {
+   "desen": "duz",
+   "renk": [
+    "#141111",
+    "#1e1a19"
+   ],
+   "puruz": 0.28
+  },
+  "zellige": {
+   "desen": "zellige",
+   "renk": [
+    "#1b4d8c",
+    "#efe8d6",
+    "#1d7a5c"
+   ],
+   "puruz": 0.15,
+   "olcek": 17
+  }
+ },
+ "stiller": {
+  "a": {
+   "tr": "Kakma ahşap",
+   "en": "Inlaid wood",
+   "aciklama": [
+    "Ceviz yüz, akçaağaç kakma çizgiler, pirinç köşeler",
+    "Walnut face, maple inlaid lines, brass corners"
+   ],
+   "cerceve": "ceviz_koyu",
+   "yuz": "ceviz",
+   "alan": "ceviz",
+   "kose": "pirinc",
+   "cizgi": {
+    "kip": "kakma",
+    "malzeme": "akcaagac",
+    "en": 0.0075
+   },
+   "yuva": {
+    "kip": "kakma",
+    "malzeme": "pirinc",
+    "r": 0.016
+   },
+   "isaret": {
+    "kip": "kakma",
+    "malzeme": "pirinc",
+    "r": 0.008
+   },
+   "hucre": {
+    "kip": "cizgili"
+   },
+   "hucre2": "akcaagac"
+  },
+  "b": {
+   "tr": "Oyma taş",
+   "en": "Carved stone",
+   "aciklama": [
+    "Mermer yüze oyulmuş çizgiler, bazalt çerçeve",
+    "Lines carved into marble, basalt frame"
+   ],
+   "cerceve": "bazalt",
+   "yuz": "mermer_beyaz",
+   "alan": "mermer_beyaz",
+   "cizgi": {
+    "kip": "oyuk",
+    "en": 0.011,
+    "derin": 0.0035
+   },
+   "yuva": {
+    "kip": "oyuk",
+    "r": 0.022,
+    "derin": 0.004
+   },
+   "isaret": {
+    "kip": "oyuk",
+    "r": 0.009,
+    "derin": 0.002
+   },
+   "hucre": {
+    "kip": "cizgili"
+   },
+   "hucre2": "bazalt"
+  },
+  "c": {
+   "tr": "Mine ve metal",
+   "en": "Enamel and metal",
+   "aciklama": [
+    "Bronz gövde, renkli mine, altın tel",
+    "Bronze body, coloured enamel, gold wire"
+   ],
+   "cerceve": "bronz",
+   "yuz": "mine_lacivert",
+   "alan": "mine_lacivert",
+   "hucre2": "mine_firuze",
+   "cizgi": {
+    "kip": "tel",
+    "malzeme": "altin",
+    "en": 0.0065
+   },
+   "yuva": {
+    "kip": "tel",
+    "malzeme": "altin",
+    "r": 0.017
+   },
+   "isaret": {
+    "kip": "kakma",
+    "malzeme": "altin",
+    "r": 0.008
+   },
+   "hucre": {
+    "kip": "mine"
+   }
+  },
+  "d": {
+   "tr": "Sırlı çini",
+   "en": "Glazed tile",
+   "aciklama": [
+    "El sırlı karolar, kobalt çizgiler, firuze kenar",
+    "Hand-glazed tiles, cobalt lines, turquoise border"
+   ],
+   "cerceve": "sir_firuze",
+   "yuz": "sir_krem",
+   "alan": "sir_krem",
+   "derz": "derz",
+   "cizgi": {
+    "kip": "boya",
+    "malzeme": "sir_kobalt",
+    "en": 0.009
+   },
+   "yuva": {
+    "kip": "boya",
+    "malzeme": "sir_kobalt",
+    "r": 0.017
+   },
+   "isaret": {
+    "kip": "boya",
+    "malzeme": "sir_kobalt",
+    "r": 0.008
+   },
+   "hucre": {
+    "kip": "karo"
+   },
+   "hucre2": "sir_firuze"
+  },
+  "e": {
+   "tr": "Cam ve ışık",
+   "en": "Glass and light",
+   "aciklama": [
+    "Buzlu cam yüz, ışıyan çizgiler",
+    "Frosted glass face, glowing lines"
+   ],
+   "cerceve": "cam_dumanli",
+   "yuz": "cam_buzlu",
+   "alan": "cam_buzlu",
+   "derz": "cam_dumanli",
+   "kenar_isik": "isik_camgobegi",
+   "cizgi": {
+    "kip": "isik",
+    "malzeme": "isik_camgobegi",
+    "en": 0.005
+   },
+   "yuva": {
+    "kip": "isik",
+    "malzeme": "isik_camgobegi",
+    "r": 0.016
+   },
+   "isaret": {
+    "kip": "isik",
+    "malzeme": "isik_camgobegi",
+    "r": 0.007
+   },
+   "hucre": {
+    "kip": "karo"
+   },
+   "hucre2": "cam_buz"
+  }
+ },
+ "imza": {
+  "alquerque": {
+   "stil": "b",
+   "tr": "Endülüs mermeri",
+   "en": "Andalusian marble",
+   "aciklama": [
+    "Krem mermer, oyma çizgiler, zellige kenar",
+    "Cream marble, carved lines, zellige border"
+   ],
+   "degis": {
+    "yuz": "mermer_krem",
+    "alan": "mermer_krem",
+    "cerceve": "zellige"
+   }
+  },
+  "hasamishogi": {
+   "stil": "a",
+   "tr": "Usta kaya ağacı",
+   "en": "Master kaya wood",
+   "aciklama": [
+    "Açık sarı kaya ağacı, siyah lake çizgiler",
+    "Pale golden kaya wood, black lacquer lines"
+   ],
+   "degis": {
+    "yuz": "kaya",
+    "alan": "kaya_acik",
+    "cerceve": "kaya_koyu",
+    "cizgi": {
+     "kip": "kakma",
+     "malzeme": "lake_siyah",
+     "en": 0.0045
+    },
+    "isaret": {
+     "kip": "kakma",
+     "malzeme": "lake_siyah",
+     "r": 0.008
+    },
+    "kose": null
+   }
+  },
+  "adugo": {
+   "stil": "a",
+   "tr": "Pantanal sert ağacı",
+   "en": "Pantanal hardwood",
+   "aciklama": [
+    "Koyu kızıl sert ağaç, açık kakma",
+    "Dark red hardwood, pale inlay"
+   ],
+   "degis": {
+    "yuz": "sert_agac",
+    "alan": "sert_agac"
+   }
+  },
+  "komikanadugo": {
+   "stil": "b",
+   "tr": "And taşı",
+   "en": "Andean stone",
+   "aciklama": [
+    "Andezit yüz, kumtaşı çerçeve",
+    "Andesite face, sandstone frame"
+   ],
+   "degis": {
+    "yuz": "andezit",
+    "alan": "andezit",
+    "cerceve": "kumtasi"
+   }
+  },
+  "tilkikaz": {
+   "stil": "a",
+   "tr": "Kuzey ahşabı",
+   "en": "Nordic wood",
+   "aciklama": [
+    "Açık çam, kar beyazı çerçeve",
+    "Pale pine, snow-white frame"
+   ],
+   "degis": {
+    "yuz": "cam_agaci",
+    "alan": "cam_agaci",
+    "cerceve": "badana",
+    "cizgi": {
+     "kip": "kakma",
+     "malzeme": "ceviz",
+     "en": 0.0065
+    },
+    "kose": "gumus"
+   }
+  },
+  "fanorona": {
+   "stil": "b",
+   "tr": "Madagaskar kızıl taşı",
+   "en": "Malagasy red stone",
+   "aciklama": [
+    "Kızıl taşa oyulmuş tahta",
+    "Board carved in red stone"
+   ],
+   "degis": {
+    "yuz": "kizil_tas",
+    "alan": "kizil_tas",
+    "cerceve": "lav"
+   }
+  },
+  "surakarta": {
+   "stil": "a",
+   "tr": "Cava tik ağacı",
+   "en": "Javanese teak",
+   "aciklama": [
+    "Tik ağacı, altın halkalar",
+    "Teak wood, golden loops"
+   ],
+   "degis": {
+    "yuz": "tik",
+    "alan": "tik",
+    "cizgi": {
+     "kip": "kakma",
+     "malzeme": "altin",
+     "en": 0.0075
+    }
+   }
+  },
+  "konane": {
+   "stil": "b",
+   "tr": "Lav taşı",
+   "en": "Lava stone",
+   "aciklama": [
+    "Lav taşına oyulmuş yuvalar",
+    "Hollows carved in lava stone"
+   ],
+   "degis": {
+    "yuz": "lav",
+    "alan": "lav",
+    "cerceve": "bazalt"
+   }
+  },
+  "mingmang": {
+   "stil": "a",
+   "tr": "Tibet boyalı ahşabı",
+   "en": "Tibetan painted wood",
+   "aciklama": [
+    "Kırmızı boyalı ahşap, altın çizgiler",
+    "Red painted wood, gold lines"
+   ],
+   "degis": {
+    "yuz": "boya_kirmizi",
+    "alan": "boya_kirmizi",
+    "cizgi": {
+     "kip": "boya",
+     "malzeme": "boya_altin",
+     "en": 0.006
+    }
+   }
+  },
+  "yotee": {
+   "stil": "b",
+   "tr": "Sahel kumtaşı",
+   "en": "Sahel sandstone",
+   "aciklama": [
+    "Kumtaşına oyulmuş çukurlar",
+    "Hollows carved in sandstone"
+   ],
+   "degis": {
+    "yuz": "kumtasi",
+    "alan": "kumtasi",
+    "cerceve": "kizil_tas"
+   }
+  },
+  "buzizi": {
+   "stil": "e",
+   "tr": "Buz camı",
+   "en": "Ice glass",
+   "aciklama": [
+    "Buz mavisi cam, beyaz ışık",
+    "Ice-blue glass, white light"
+   ],
+   "degis": {
+    "yuz": "cam_buz",
+    "alan": "cam_buz",
+    "cizgi": {
+     "kip": "isik",
+     "malzeme": "isik_buz",
+     "en": 0.005
+    },
+    "kenar_isik": "isik_buz"
+   }
+  },
+  "feneragi": {
+   "stil": "b",
+   "tr": "Deniz taşı ve pirinç",
+   "en": "Sea stone and brass",
+   "aciklama": [
+    "Deniz taşı, pirinç kakma",
+    "Sea stone, brass inlay"
+   ],
+   "degis": {
+    "yuz": "deniz_tasi",
+    "alan": "deniz_tasi",
+    "cizgi": {
+     "kip": "kakma",
+     "malzeme": "pirinc",
+     "en": 0.006
+    }
+   }
+  },
+  "gelgit": {
+   "stil": "b",
+   "tr": "Kıyı taşı",
+   "en": "Shore stone",
+   "aciklama": [
+    "Yosunlu kıyı taşı",
+    "Mossy shore stone"
+   ],
+   "degis": {
+    "yuz": "yosunlu_tas",
+    "alan": "yosunlu_tas",
+    "cerceve": "deniz_tasi"
+   }
+  },
+  "ikiziz": {
+   "stil": "c",
+   "tr": "İkiz mine",
+   "en": "Twin enamel",
+   "aciklama": [
+    "İki renk mine, altın tel",
+    "Two-tone enamel, gold wire"
+   ],
+   "degis": {
+    "yuz": "mine_kirmizi",
+    "alan": "mine_kirmizi",
+    "hucre2": "mine_gece"
+   }
+  }
+ }
+}

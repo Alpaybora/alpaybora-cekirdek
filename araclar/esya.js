@@ -8,6 +8,11 @@ function expand(id){
   return Object.keys(models).filter(key=>key.startsWith(id.slice(0,-1)));
  if(typeof id==='string' && id.startsWith('glb.pul.') && Object.hasOwn(models,id+'.a'))
   return [id+'.a',id+'.b'];
+ // glb.tahta.<oyun>: oyunun beş 3B tahta stili (aileler/masa/masa3b)
+ if(typeof id==='string' && /^glb\.tahta\.[a-z0-9_-]+$/.test(id)){
+  const all=Object.keys(models).filter(key=>key.startsWith(id+'.'));
+  if(all.length)return all;
+ }
  return [id];
 }
 function validateGLB(data,url,packed=false){

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const {kur,denetle}=require('../kur');
-const models=require('../../varliklar/secim/glb.json');
+const models=Object.fromEntries(Object.entries(require('../../varliklar/secim/glb.json')).filter(([k])=>!k.startsWith('glb.tahta.')));   // tahtalar: masa3b-test.js
 const root=fs.mkdtempSync(path.join(require('os').tmpdir(),'glb-'));
 const file=f=>path.join(root,'web/game/esya',f);
 function install(esyalar,glb3d=false){

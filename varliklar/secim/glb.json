@@ -154,5 +154,15 @@
   "glb.pul.yesim.a": ["Yeşim Bahçesi · A", "Jade Garden · A", "secim/glb/yesim-a.glb"],
   "glb.pul.yesim.b": ["Yeşim Bahçesi · B", "Jade Garden · B", "secim/glb/yesim-b.glb"],
   "glb.pul.zellige.a": ["Turkuaz Zellige · A", "Turquoise Zellige · A", "secim/glb/zellige-a.glb"],
-  "glb.pul.zellige.b": ["Turkuaz Zellige · B", "Turquoise Zellige · B", "secim/glb/zellige-b.glb"]
+  "glb.pul.zellige.b": ["Turkuaz Zellige · B", "Turquoise Zellige · B", "secim/glb/zellige-b.glb"],
+  "glb.tahta.alquerque.a": ["Kakma ahşap", "Inlaid wood", "secim/glb/tahta/alquerque.a.glb"],
+  "glb.tahta.alquerque.b": ["Endülüs mermeri", "Andalusian marble", "secim/glb/tahta/alquerque.b.glb"],
+  "glb.tahta.alquerque.c": ["Mine ve metal", "Enamel and metal", "secim/glb/tahta/alquerque.c.glb"],
+  "glb.tahta.alquerque.d": ["Sırlı çini", "Glazed tile", "secim/glb/tahta/alquerque.d.glb"],
+  "glb.tahta.alquerque.e": ["Cam ve ışık", "Glass and light", "secim/glb/tahta/alquerque.e.glb"],
+  "glb.tahta.hasamishogi.a": ["Usta kaya ağacı", "Master kaya wood", "secim/glb/tahta/hasamishogi.a.glb"],
+  "glb.tahta.hasamishogi.b": ["Oyma taş", "Carved stone", "secim/glb/tahta/hasamishogi.b.glb"],
+  "glb.tahta.hasamishogi.c": ["Mine ve metal", "Enamel and metal", "secim/glb/tahta/hasamishogi.c.glb"],
+  "glb.tahta.hasamishogi.d": ["Sırlı çini", "Glazed tile", "secim/glb/tahta/hasamishogi.d.glb"],
+  "glb.tahta.hasamishogi.e": ["Cam ve ışık", "Glass and light", "secim/glb/tahta/hasamishogi.e.glb"]
 }
