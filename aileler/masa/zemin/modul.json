@@ -1,0 +1,10 @@
+{
+ "aciklama": "Arka zemin (çekirdek 58, 19 Aralık 2026; ilk kaynak Bizingo): masanın dışında görülen ekran zemini ve hareketli efekt katmanı (#zemFx). 21 seçenek: Açık ekran (varsayılan) ve Gece mavisi bedava; 10 desenli zemin 40 inci; 6 canlı manzara 60 inci; 3 Kulüp zemini yalnız VIP görünüm açıkken. masa-zemin.js (window.MasaZemin) oyuna özgü hiçbir şeye bağlı değildir ve kendi CSS'ini ekler. Görselli zeminlerin resimleri varliklar/masa/tintema-basvuru/img/zemin/ klasöründen kurulur (tek kaynak).",
+ "ad": "masa-zemin",
+ "aile": "masa",
+ "dosyalar": [
+  {"kaynak": "masa-zemin.js", "hedef": "{oyun}/masa-zemin.js"},
+  {"kaynak": "../../../../varliklar/masa/tintema-basvuru/img/zemin/", "hedef": "{oyun}/img/zemin/"}
+ ],
+ "oyunda": "index.html: game.js'ten önce <script src=\"game/masa-zemin.js\">. game.js mount içinde: MasaZemin.kur({ kayit: () => kayıt.zem (yoksa { own: [], on: 'acik' }), kaydet, ode: n => S.pay(n), hepsi: () => tam sürüm, vip: () => Kit.vip.gorunum(), vipGoster, img: yol çözücü, olc, sonra: () => yeniden çiz }); E.applySet sonrası MasaZemin.uygula(). Çarşı: shopCats içinde ['zemin', 'Arka zemin']; oyunun shopCat('zemin') boş dönerse çekirdek MasaZemin.raf() koyar. Koleksiyonum: sahipCats içinde ['zemin', 'Arka zemin'] (çekirdek MasaZemin.raf(true) koyar). Düğmeler data-act=\"mz-zem\" ve \"mz-fx\" Kit.on ile kendiliğinden bağlanır."
+}

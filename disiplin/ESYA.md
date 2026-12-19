@@ -70,3 +70,9 @@ Masa oyunlarının tahtası gerçek 3B olarak çekirdekte üretilir; biçim oyun
 6. **Açılış sahnesi**: `import {tahtaYukle} from './kit/masa3b.js'` → three.js nesnesi (taban Y=0, eni 1), `userData.yerler` taşların konumu.
 
 Sınama: `npm test` (masa3b-test.js). Oyun tarafı: oyunun `npm test`'i, `kur.js --denetle`.
+
+## Arka zemin ve Çarşı sekmeleri · sürüm 58
+
+Arka zemin (masanın dışındaki ekran zemini) `masa-zemin` modülüdür: oyunun ayarına `"masa-zemin": true`, index.html'de game.js'ten önce `<script src="game/masa-zemin.js">`, mount içinde `MasaZemin.kur({ kayit, kaydet, ode, hepsi, vip, vipGoster, img, olc, sonra })`. Görseller `varliklar/masa/tintema-basvuru/img/zemin/` klasöründen `game/img/zemin/` altına kurulur; yeni zemin oraya ve `masa-zemin.js` içindeki ZEM satırına eklenir. Çarşı'da `['zemin', 'Arka zemin']` sekmesi, Koleksiyonum'da aynı kimlik: oyun raf vermezse çekirdek `MasaZemin.raf()` koyar.
+
+Her eşya türü ayrı sekme olduğunda: `GAME.shopSerit: true` (yana kayan tek şerit), tahtalar kendi raflarındaysa `GAME.shopTumTahta: false`, Koleksiyonum için `GAME.sahipCats` + `GAME.sahipCat(kimlik)`. `ifade` sekmesi raf vermezse `Kit.ek.raf()` (Koleksiyonum'da `Kit.ek.sahipRaf()`) gelir. Bu alanları vermeyen oyun eskisi gibi davranır.

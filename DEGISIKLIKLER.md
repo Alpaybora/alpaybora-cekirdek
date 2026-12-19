@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 58 (19 Aralık 2026) · Arka zemin modülü (`masa-zemin`) ve Çarşı'da her eşya türüne ayrı sekme
+İlk kaynak Bizingo (commit 53b9483, 7d9c1e3); öneriler `masa-oyunlari/cekirdek-yamalar/carsi-sekmeler.md`. Gönderim kullanıcı onayıyla ("Gönder"). Öteki masa oyunlarına yayma ayrı iş.
+- **Yeni modül `masa-zemin`** (`aileler/masa/zemin/`): `game/masa-zemin.js` (window.MasaZemin; 21 seçenek: Açık ekran ve Gece mavisi bedava, 10 desenli zemin 40 inci, 6 canlı manzara 60 inci, 3 Kulüp zemini yalnız VIP) ve 9 zemin görseli. Görseller `varliklar/masa/tintema-basvuru/img/zemin/` klasöründen kurulur (kopya yok). Kayıt, ödeme, VIP ve görsel yolu `MasaZemin.kur({...})` ile oyundan gelir. `oyunlar.json`: bizingo.
+- **`kit/shell.js` Çarşı sözleşmesi** (vermeyen oyun eskisi gibi): `GAME.shopSerit` sekmeleri her ekranda yana kayan tek şerit yapar (`kit.css .ctabs.serit`, 44 px); seçili sekme şerit taşınca ortaya kaydırılır. `GAME.shopTumTahta === false` "Bütün tahtalar" rafını çizmez. Oyunun `shopCat` boş döndüğü `ifade` sekmesine `Kit.ek.raf()`, `zemin` sekmesine (MasaZemin varsa) `MasaZemin.raf()` konur.
+- **Koleksiyonum sekmeleri**: `GAME.sahipCats` (`[[kimlik, ad, çarşı sekmesi?]]` ya da işlev) + `GAME.sahipCat(kimlik)`; şerit ve seçim (`S.sahipCat`, `data-act="sahip-kat"`) çekirdekte. Boş `ifade` → `Kit.ek.sahipRaf()`, boş `zemin` → `MasaZemin.raf(true)`, yine boşsa "Çarşıda gör" düğmeli boş durum. `sahipCats` vermeyen oyunda `GAME.sahip()` eskisi gibi.
+- **`kit/ek.js`**: `Kit.ek.sahipRaf()`; zarsız oyunda (`GAME.noDice`) Sohbet paketindeki 🎲 yerine ♟️.
+- **`kit/lang/en.js`**: yeni metinlerin ve arka zemin adlarının İngilizcesi.
+
 ## 57 (19 Aralık 2026) · 3B tahta kalan 12 masa oyununda
 56'daki `masa3b` altyapısı (üreteç, modül, beş stil) öteki on iki masa oyununa kuruldu; gönderim kullanıcı onayıyla (bu tahta işi için). Kod (üreteç, modül) değişmedi.
 - **Tahtalar** (`varliklar/secim/glb/tahta/`, önizleme, tanım kopyası, yerler; `glb.json` satırları): buzizi, feneragi (kırpık sekizgen), gelgit (kapı yuvaları), ikiziz (iki renkli hücre), konane (oyuk yuvalar, oluk), mingmang6 ve mingmang8 (iki boy), yote-s, yote-m, yote-l (üç boy; raflar oluk), fanorona, adugo ve komikan (alan + üçgen in, inin yanlarında oyuk), tilkikaz (haç), surakarta (sekiz halka, oluk). Her biri beş stil, tek imza.
