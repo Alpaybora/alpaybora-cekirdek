@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 61 (19 Aralık 2026) · Tahta ölçüleri tek kaynakta: pullar on beş tavla oyununda çerçeveye değer
+Kullanıcı: "ayrı ölç ya da ölçmene gerek yok çünkü hepsi aynı kaynaktan alıyor. kaynağı değiştirip güncellemek sorunu çözer."
+- Görselli tahtalar on beş oyunda aynı dosyalardır; Gulbaha'da ölçülen üst kenar (61 tahta) ve alt kenar (18 tahta) tabloları oyunun `game.js`'inden çıkıp ortak `game/vitrin.js`'e taşındı: `GBV.OLCU` (`ust`, `alt`, `kenarUst`, `kenarAlt`, `yigin`) ve `GBV.olcuUygula(SETS)`.
+- On beş oyunun `game.js`'i tabloyu oradan okur (bir kez yamalandı: `GV.olcuUygula(SETS)` ve `slot()` kenar payı). Bundan sonra bir tahtanın ölçüsü yalnız burada düzeltilir, kurulumla bütün oyunlara gelir.
+- On dört imza tahtası (Kuşatma, Ayna, Arka Kabin, Saga, Salon, Kafile, Porfir, Fırtına, Mevzi, Masal, Güverte, Delft, Ayaz, Fener) ortak ölçüye birebir çizilmiş; yakın çekimle ölçüldü, tabloya girmeleri gerekmedi.
+- Hane ortası düzeltmesi de tek kaynakta (`GBV.OLCU.hane`: Lale Devri, Bizans, Viking, Masai). On iki oyunun `game.js`'inde duruyordu, Gulbaha, Hapis ve Jacquet'te yoktu (pul üçgenin ortasından 14 birime kadar kayıktı); artık on beşi de alır.
+- Sınama: `araclar/test/olcu-test.js` (`npm test` içinde). Araçlar: `araclar/tahta-olcum/` (`imza-yakin.py`, `yakin-buyut.py` eklendi).
+
 ## 60 (19 Aralık 2026) · İmza tahtası yalnız kendi oyununda: Gül Bahçesi ortak modülden çıktı
 Kullanıcı: "her tavla oyununun kendine ait tavlasını diğeriyle paylaşma."
 - On üç imza tahtası zaten yalnız kendi oyunundaydı (çekirdek 37); Gulbaha'nın imza tahtası **Gül Bahçesi** ise ortak `tavla-varlik` modülünden on beş oyunun hepsine dosya olarak gidiyordu (öteki oyunlarda çarşıda görünmüyordu ama paketle taşınıyordu).

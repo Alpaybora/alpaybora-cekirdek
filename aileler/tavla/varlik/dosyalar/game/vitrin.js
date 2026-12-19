@@ -182,4 +182,18 @@
   // Bayrak çizimi: verilen kutuya, ortası kesilerek sığdırılır.
   G.flagSVG = (k, x, y, w, h) => { const f = G.FLAGS[k] || G.FLAGS.tr; return '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + f.vb + '" preserveAspectRatio="xMidYMid slice">' + f.s + '</svg>'; };
   G.flagPrev = k => '<i class="prev flagprev"><svg viewBox="0 0 30 20" aria-hidden="true">' + G.flagSVG(k, 0, 0, 30, 20) + '</svg></i>';
+  // Tahta ölçüleri: tek kaynak (çekirdek 61; kullanıcı, 19 Aralık 2026: "pullar tahtanın altına ve üstüne temas etmiyor" ve "hepsi aynı kaynaktan alıyor.
+  // kaynağı değiştirip güncellemek sorunu çözer"). Görselli tahtalar bütün tavla oyunlarında aynı dosyalardır; çerçevenin iç kenarı görsele göre değişir.
+  // ust: üst kenar (geo.top), alt: çerçevesi hane tabanından aşağıda olan tahtalarda alt kenar (geo.bot); görsel birimiyle. Hanenin ucu yerinde kalır, hane boyu (ph) fark kadar değişir.
+  // kenarUst / kenarAlt: ilk pulun kutusu kenardan bu kadar taşar (pulun görünen yüzü kutusunun üstten yüzde 3,5, alttan yüzde 11 içindedir); yigin: yığında aralık en çok çapın bu oranıdır.
+  // Yöntem ve araçlar: araclar/tahta-olcum/OKU.md. Ortak ölçüye (CGEO) birebir çizilen imza tahtaları tabloda yer almaz; ölçülüp doğrulandı.
+  G.OLCU = { kenarUst: -1.8, kenarAlt: -6, yigin: 0.9,
+    ust: {"gulbahce3": 61, "iznik3": 72, "misir3": 58, "roma3": 62, "yunan3": 65, "pers3": 65, "selcuklu3": 68, "lale3": 50, "bizans3": 49, "viking3": 65, "sovalye3": 66, "samuray3": 50, "hanedan3": 54, "maya3": 65, "endulus3": 67, "sarikirmizi3": 73, "lacivertsari3": 89, "siyahbeyaz3": 76, "bordomavi3": 76, "fas3": 59, "babur3": 74, "kente3": 72, "masai3": 63, "kristal3": 70, "celik3": 73, "oyma3": 73, "polinezya3": 51, "arktik3": 52, "inka3": 58, "najeon3": 83, "venedik3": 73, "kilim3": 70, "col3": 85, "bahce3": 87, "mercan3": 88, "orman3": 89, "gunbatimi3": 85, "kar3": 89, "kiraz3": 84, "rock3": 85, "arcade3": 78, "noir3": 93, "vahsibati3": 62, "korsan3": 119, "steampunk3": 97, "ejderha3": 75, "buyucu3": 84, "gotik3": 111, "kahraman3": 95, "kahvehane3": 87, "sinema3": 94, "galaktik3": 76, "siber3": 93, "hologram3": 85, "mars3": 97, "robot3": 86, "kuantum3": 102, "biyolum3": 100, "krom3": 81, "artdeco3": 88, "siyahaltin3": 83},
+    alt: {"gulbahce3": 1020, "lacivertsari3": 1103, "oyma3": 1114, "roma3": 1004, "pers3": 1002, "endulus3": 998, "sarikirmizi3": 1111, "siyahbeyaz3": 1088, "bordomavi3": 1088, "celik3": 1109, "polinezya3": 1125, "col3": 1083, "korsan3": 1029, "buyucu3": 1068, "artdeco3": 1071, "kahvehane3": 1031, "mars3": 1066, "robot3": 1046},
+    // hane: hane ortaları ortak ölçüye oturmayan dört tahta (kullanıcı, 23 Kasım 2026, Bizans görüntüsüyle: "pullar tavla zemininde yerinde değil"); on iki oyunda vardı, tek kaynağa alındı.
+    hane: {"lale3": [101.5, 204, 304.5, 407.5, 508.5, 611, 772, 873, 975, 1077, 1178, 1280], "bizans3": [105, 204, 305, 407, 509, 610, 774, 874.5, 975, 1076.5, 1178.5, 1281], "viking3": [113, 212, 310.5, 409.5, 508.5, 608, 783, 882, 979.5, 1078.5, 1177.5, 1275], "masai3": [118.5, 213.5, 310.5, 407, 503, 600, 786.5, 884, 980, 1078, 1175.5, 1273]} };
+  G.olcuUygula = S => { const O = G.OLCU;
+    for (const id in O.alt) { const st = S[id]; if (!st || !st.geo) continue; const g = st.geo = Object.assign({}, st.geo); g.ph += O.alt[id] - g.bot; g.bot = O.alt[id]; }
+    for (const id in O.ust) { const st = S[id]; if (!st || !st.geo) continue; const g = st.geo = Object.assign({}, st.geo); g.ph += g.top - O.ust[id]; g.top = O.ust[id]; }
+    for (const id in O.hane) { const st = S[id]; if (!st || !st.geo) continue; const g = st.geo = Object.assign({}, st.geo); g.cx = O.hane[id].slice(); g.mid = (g.cx[5] + g.cx[6]) / 2; } };
 })();
