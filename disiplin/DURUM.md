@@ -3,7 +3,7 @@
 Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
-- SURUM 61. Tavla oyunlarının hepsine kurulu (19 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
+- SURUM 62. Tavla oyunlarının hepsine kurulu (19 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
 - Çekirdek 45: her oyuna kendi açılış müziği. 46: uyarı ve bildirimler tahtanın dışında. 53: güncelleme bilgisi uygulama içinde. 55: çevrimiçi maç on beş tavla oyununda.
 - Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.
@@ -21,6 +21,7 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
 - Güncelleme bilgisi uygulama içinde: çekirdek 53'te hazır, Gulbaha'ya kuruldu (ilk kez bu özelliği taşıyan sürümle çalışır; mağazadaki 1.0.5 haber veremez). Her güncellemede `game.js` `surumNotu`'na o sürümün notu yazılır. Gerçek cihazda denenmedi. Android için `SURUM_ADRES` kararı açık.
+- Açılış müziği: on beş tavla oyununda Gulbaha'nın dosyası (kullanıcı, 19 Aralık); masa oyunlarında her oyunun kendi müziği.
 - Pullar çerçeveye değer (kullanıcı, 19 Aralık): ölçüler tek kaynakta (`game/vitrin.js`, `GBV.OLCU`, çekirdek 61); on beş tavla oyununun hepsi oradan okur. Yeni tahtada ölçü oraya yazılır (`araclar/tahta-olcum/OKU.md`).
 - İlk maç hediyesi kahvehane ağzı: 15 oyunda hazır. Yılbaşı takımı (ilk 7 günlük hediye paketi) ve Ayna pulları: ChatGPT görselleri bekleniyor (`varliklar/tavla/istemler/Yilbasi_Takimi_ve_Ayna_Pullari_Toplu_Istem.md`).
 - Sahip erişimi: TestFlight (`KARARLAR.md`); kod işi yok.

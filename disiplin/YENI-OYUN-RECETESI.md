@@ -43,7 +43,7 @@ node araclar/kur.js yeni <id> --aile masa|tavla --ad "<Ad>" --hedef ../<id>
 
 ## 8 · Açılış ve kimlik
 - [ ] `giris-<id>.js`: oyuna özel açılış, en altta "Geliştirici Alpaybora".
-- [ ] `game/ses/acilis.mp3`: oyuna özgü, heyecanlı ve meydan okuyan açılış müziği (kullanıcı kararı, 17 Aralık 2026). Tarif `araclar/acilis-muzik-uret.py`'ye eklenir: ötekilerde olmayan dizi, tempo, çalgı ve ezgi; uzunluk açılışın `sure` değeri. Çekirdek sahne öğesi (`...Splash`) gelince kendiliğinden çalar.
+- [ ] `game/ses/acilis.mp3`: oyuna özgü, heyecanlı ve meydan okuyan açılış müziği (kullanıcı kararı, 17 Aralık 2026). Tarif `araclar/acilis-muzik-uret.py`'ye eklenir: ötekilerde olmayan dizi, tempo, çalgı ve ezgi; uzunluk açılışın `sure` değeri. Çekirdek sahne öğesi (`...Splash`) gelince kendiliğinden çalar. **Tavla ailesi ayrıdır** (kullanıcı kararı, 19 Aralık 2026): tavla oyununa Gulbaha'nın `acilis.mp3` dosyası birebir kopyalanır, yeni müzik yazılmaz.
 - [ ] Simgeler (1024, 512, 180, SVG), açılış ekranı.
 
 ## 9 · Denetim

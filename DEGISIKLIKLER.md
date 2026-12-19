@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 62 (19 Aralık 2026) · Tavla oyunları Gulbaha'nın giriş müziğiyle başlar
+Kullanıcı: "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle."
+- On beş tavla oyununun `game/ses/acilis.mp3` dosyası artık Gulbaha'nınkinin birebir kopyasıdır (aynı dosya). 17 Aralık'taki "her oyuna kendi açılış müziği" kuralı tavla ailesinde kalktı; masa oyunlarında sürer.
+- `araclar/acilis-muzik-uret.py`: tavla kimlikleri Gulbaha'nın tarifine bağlandı; on dört oyunun kendi tarifi `TAVLA_KENDI`'de durur (karar dönerse geri alınır).
+- On iki oyunun sahneye bağlı efektleri (`girisSesi()`: pulun kayması, zarın vurması) yerinde; müziğin üstünde çalar.
+- Sınama: `araclar/tavla-muzik-sina.py <oyun> ...` oyunu gerçek tarayıcıda açar; istenen dosyanın Gulbaha'nınkiyle aynı olduğunu, çözülüp çalındığını ve sahnenin hatasız kapandığını denetler. On beş oyunda temiz.
+- Kural: `disiplin/KARARLAR.md`, `disiplin/YENI-OYUN-RECETESI.md`, `oyun-tanitim-kimligi` becerisi.
+
 ## 61 (19 Aralık 2026) · Tahta ölçüleri tek kaynakta: pullar on beş tavla oyununda çerçeveye değer
 Kullanıcı: "ayrı ölç ya da ölçmene gerek yok çünkü hepsi aynı kaynaktan alıyor. kaynağı değiştirip güncellemek sorunu çözer."
 - Görselli tahtalar on beş oyunda aynı dosyalardır; Gulbaha'da ölçülen üst kenar (61 tahta) ve alt kenar (18 tahta) tabloları oyunun `game.js`'inden çıkıp ortak `game/vitrin.js`'e taşındı: `GBV.OLCU` (`ust`, `alt`, `kenarUst`, `kenarAlt`, `yigin`) ve `GBV.olcuUygula(SETS)`.
