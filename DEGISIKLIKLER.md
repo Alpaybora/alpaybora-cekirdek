@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 57 (19 Aralık 2026) · 3B tahta kalan 12 masa oyununda
+56'daki `masa3b` altyapısı (üreteç, modül, beş stil) öteki on iki masa oyununa kuruldu; gönderim kullanıcı onayıyla (bu tahta işi için). Kod (üreteç, modül) değişmedi.
+- **Tahtalar** (`varliklar/secim/glb/tahta/`, önizleme, tanım kopyası, yerler; `glb.json` satırları): buzizi, feneragi (kırpık sekizgen), gelgit (kapı yuvaları), ikiziz (iki renkli hücre), konane (oyuk yuvalar, oluk), mingmang6 ve mingmang8 (iki boy), yote-s, yote-m, yote-l (üç boy; raflar oluk), fanorona, adugo ve komikan (alan + üçgen in, inin yanlarında oyuk), tilkikaz (haç), surakarta (sekiz halka, oluk). Her biri beş stil, tek imza.
+- **`araclar/masa3b/malzeme.json` imza**: konane'ye ve yote boylarına büyük oyuk yuva (SVG'deki çukurla aynı boy); `mingmang` → `mingmang6`/`mingmang8` kopyası; `yotee` → `yote-s/-m/-l`, `komikanadugo` → `komikan` (oyunların kimliğiyle aynı).
+- **`oyunlar.json`**: 12 oyunun modüllerine `glb3d` ve `masa3b`.
+- Oyunlarda: `tools/tahta3b.js` (tanım logic.js ve game.js'ten; npm test denetler), Çarşı > Tahtalar'da beş stil (imza bedava ve yeni oyuncunun varsayılanı, öteki dördü 30 inci), WebGL yoksa SVG tahtası. Mingmang, Yoté, Adugo ve Komikan'da Çarşı'nın kendi raflarına "3B tahtalar" rafı eklendi.
+- Kurulduğu yerler: hasamishogi, alquerque (56) ve buzizi, feneragi, gelgit, ikiziz, konane, mingmang, yotee, fanorona, adugo, komikanadugo, tilkikaz, surakarta. Gerçek tarayıcıda (WebGL ile) çizim yine denenmedi.
+
 ## 56 (19 Aralık 2026) · Masa oyunlarına gerçek 3B tahta: üreteç, `masa3b` modülü, beş stil
 Plan: `3B-ESYA-GRUPLARI.md` bölüm 2 ve 5 (sıra 1: tahta üreteci, kare ve kesişim türleri, A–E stilleri). Gönderim kullanıcı onayıyla.
 - **Üreteç `araclar/masa3b/uret.py`** (Python + numpy + PIL): tanım JSON (birim: tahta eni 1; `tur` kare | kesisim, `hucreler`, `noktalar`, `cizgiler`, `yaylar`, `ozel`: işaret, oluk, kapı; `dis` ile haç, elmas kırpık, üçgen inli biçimler) + stil → tahta GLB (glTF 2.0 ikili, gömülü WebP renk/normal/ORM ve ışık dokusu, metal-pürüzlülük PBR, taban Y=0, dış kutu 0,0 merkezli), önizleme PNG, `yerler` (her nokta/hücrenin 3B konumu, yüz yüksekliği; GLB `extras.masa3b` içinde de). Çerçeve pahlı, oyun yüzü çukur; çizgiler, yuvalar, yaylar, oluklar doku olarak oyulur/kakılır; sırlı ve cam stillerde karolar gerçek geometri. `--katalog` GLB'leri `varliklar/secim/glb/tahta/`ye, satırları `glb.json`'a yazar.

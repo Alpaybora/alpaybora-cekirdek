@@ -606,20 +606,6 @@
     "alan": "sert_agac"
    }
   },
-  "komikanadugo": {
-   "stil": "b",
-   "tr": "And taşı",
-   "en": "Andean stone",
-   "aciklama": [
-    "Andezit yüz, kumtaşı çerçeve",
-    "Andesite face, sandstone frame"
-   ],
-   "degis": {
-    "yuz": "andezit",
-    "alan": "andezit",
-    "cerceve": "kumtasi"
-   }
-  },
   "tilkikaz": {
    "stil": "a",
    "tr": "Kuzey ahşabı",
@@ -683,7 +669,12 @@
    "degis": {
     "yuz": "lav",
     "alan": "lav",
-    "cerceve": "bazalt"
+    "cerceve": "bazalt",
+    "yuva": {
+     "kip": "oyuk",
+     "r": 0.048,
+     "derin": 0.007
+    }
    }
   },
   "mingmang": {
@@ -702,20 +693,6 @@
      "malzeme": "boya_altin",
      "en": 0.006
     }
-   }
-  },
-  "yotee": {
-   "stil": "b",
-   "tr": "Sahel kumtaşı",
-   "en": "Sahel sandstone",
-   "aciklama": [
-    "Kumtaşına oyulmuş çukurlar",
-    "Hollows carved in sandstone"
-   ],
-   "degis": {
-    "yuz": "kumtasi",
-    "alan": "kumtasi",
-    "cerceve": "kizil_tas"
    }
   },
   "buzizi": {
@@ -781,6 +758,113 @@
     "yuz": "mine_kirmizi",
     "alan": "mine_kirmizi",
     "hucre2": "mine_gece"
+   }
+  },
+  "mingmang6": {
+   "stil": "a",
+   "tr": "Tibet boyalı ahşabı",
+   "en": "Tibetan painted wood",
+   "aciklama": [
+    "Kırmızı boyalı ahşap, altın çizgiler",
+    "Red painted wood, gold lines"
+   ],
+   "degis": {
+    "yuz": "boya_kirmizi",
+    "alan": "boya_kirmizi",
+    "cizgi": {
+     "kip": "boya",
+     "malzeme": "boya_altin",
+     "en": 0.006
+    }
+   }
+  },
+  "mingmang8": {
+   "stil": "a",
+   "tr": "Tibet boyalı ahşabı",
+   "en": "Tibetan painted wood",
+   "aciklama": [
+    "Kırmızı boyalı ahşap, altın çizgiler",
+    "Red painted wood, gold lines"
+   ],
+   "degis": {
+    "yuz": "boya_kirmizi",
+    "alan": "boya_kirmizi",
+    "cizgi": {
+     "kip": "boya",
+     "malzeme": "boya_altin",
+     "en": 0.006
+    }
+   }
+  },
+  "yote-s": {
+   "stil": "b",
+   "tr": "Sahel kumtaşı",
+   "en": "Sahel sandstone",
+   "aciklama": [
+    "Kumtaşına oyulmuş çukurlar",
+    "Hollows carved in sandstone"
+   ],
+   "degis": {
+    "yuz": "kumtasi",
+    "alan": "kumtasi",
+    "cerceve": "kizil_tas",
+    "yuva": {
+     "kip": "oyuk",
+     "r": 0.0689,
+     "derin": 0.007
+    }
+   }
+  },
+  "yote-m": {
+   "stil": "b",
+   "tr": "Sahel kumtaşı",
+   "en": "Sahel sandstone",
+   "aciklama": [
+    "Kumtaşına oyulmuş çukurlar",
+    "Hollows carved in sandstone"
+   ],
+   "degis": {
+    "yuz": "kumtasi",
+    "alan": "kumtasi",
+    "cerceve": "kizil_tas",
+    "yuva": {
+     "kip": "oyuk",
+     "r": 0.0572,
+     "derin": 0.007
+    }
+   }
+  },
+  "yote-l": {
+   "stil": "b",
+   "tr": "Sahel kumtaşı",
+   "en": "Sahel sandstone",
+   "aciklama": [
+    "Kumtaşına oyulmuş çukurlar",
+    "Hollows carved in sandstone"
+   ],
+   "degis": {
+    "yuz": "kumtasi",
+    "alan": "kumtasi",
+    "cerceve": "kizil_tas",
+    "yuva": {
+     "kip": "oyuk",
+     "r": 0.0489,
+     "derin": 0.007
+    }
+   }
+  },
+  "komikan": {
+   "stil": "b",
+   "tr": "And taşı",
+   "en": "Andean stone",
+   "aciklama": [
+    "Andezit yüz, kumtaşı çerçeve",
+    "Andesite face, sandstone frame"
+   ],
+   "degis": {
+    "yuz": "andezit",
+    "alan": "andezit",
+    "cerceve": "kumtasi"
    }
   }
  }

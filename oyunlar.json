@@ -226,6 +226,8 @@
     "ag",
     "cekirdek",
     "duzen",
+    "glb3d",
+    "masa3b",
     "renk-tas",
     "seramik",
     "takim"
@@ -245,6 +247,8 @@
     "ag",
     "cekirdek",
     "duzen",
+    "glb3d",
+    "masa3b",
     "renk-tas",
     "seramik",
     "takim"
@@ -264,6 +268,8 @@
     "ag",
     "cekirdek",
     "duzen",
+    "glb3d",
+    "masa3b",
     "seramik",
     "takim"
    ],
@@ -300,6 +306,8 @@
     "ag",
     "cekirdek",
     "duzen",
+    "glb3d",
+    "masa3b",
     "seramik",
     "takim"
    ],
@@ -318,7 +326,9 @@
     "ag",
     "cekirdek",
     "duzen",
+    "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -377,6 +387,7 @@
     "duzen",
     "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -415,6 +426,7 @@
     "duzen",
     "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -434,6 +446,7 @@
     "duzen",
     "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -453,6 +466,7 @@
     "duzen",
     "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -472,6 +486,7 @@
     "duzen",
     "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -544,7 +559,9 @@
     "ag",
     "cekirdek",
     "duzen",
+    "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
@@ -602,6 +619,7 @@
     "duzen",
     "glb3d",
     "masa-ek",
+    "masa3b",
     "seramik"
    ],
    "aile": "masa",
