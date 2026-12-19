@@ -21,7 +21,8 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
 - Güncelleme bilgisi uygulama içinde: çekirdek 53'te hazır, Gulbaha'ya kuruldu (ilk kez bu özelliği taşıyan sürümle çalışır; mağazadaki 1.0.5 haber veremez). Her güncellemede `game.js` `surumNotu`'na o sürümün notu yazılır. Gerçek cihazda denenmedi. Android için `SURUM_ADRES` kararı açık.
-- Pullar tahtanın üst ve alt kenarına değmiyor (kullanıcı, 19 Aralık): tanı ve yarım araçlar `araclar/tahta-olcum/OKU.md`; oyunlarda henüz değişiklik yok. Ters Tavla Ayna tahtasında pullar soluk (çizim işi).
+- Pullar çerçeveye değsin (kullanıcı, 19 Aralık): Gulbaha'da 61 tahtada düzeltildi ve oyun içinde denetlendi, yerelde; kullanıcı onayından sonra öteki 14 oyuna aynı yöntemle (`araclar/tahta-olcum/OKU.md`).
+- İlk maç hediyesi kahvehane ağzı: 15 oyunda hazır. Yılbaşı takımı (ilk 7 günlük hediye paketi) ve Ayna pulları: ChatGPT görselleri bekleniyor (`varliklar/tavla/istemler/Yilbasi_Takimi_ve_Ayna_Pullari_Toplu_Istem.md`).
 - Sahip erişimi: TestFlight (`KARARLAR.md`); kod işi yok.
 - Kardeş oyun görevleri: yayında iki oyun var, başlanabilir (`ILK-GENEL-GUNCELLEME.md`); Oyun Ağı kataloğu için Gulbaha ve Ters Tavla'nın App Store numarası gerekli.
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).

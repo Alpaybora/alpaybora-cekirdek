@@ -22,6 +22,7 @@ Her tahtadan iki görsel isteyeceğim:
   • 24 üçgen hane; 12'si üst kenarda, 12'si alt kenarda, uçları ortaya bakar.
   • Hane sütunlarının ortası (soldan %): 7,7 · 14,5 · 21,4 · 28,1 · 35,0 · 41,9 | 54,0 · 60,7 · 67,5 · 74,3 · 81,2 · 88,0
   • Hane taban genişliği %6,8; boyu yüksekliğin %34'ü. Üst sıranın tabanı üstten %6,5'te, alt sıranın tabanı üstten %92,7'de.
+  • ÖNEMLİ (19 Aralık 2026): hanelerin tabanı çerçevenin iç kenarına TAM dayanır; çerçeve ile hane tabanı arasında şerit, boşluk, gölge bandı ya da ikinci bir çizgi olmaz. Üst ve alt çerçevenin iç kenarı dümdüz, yatay ve tek çizgidir.
   • Orta çubuk soldan %45,3 ile %50,5 arası, yukarıdan aşağı uzanır.
   • Sağ kenarda iki pul toplama oluğu: soldan %91,8 ile %96,2 arası, biri üst yarıda biri alt yarıda.
   • Oyun alanının dışındaki her şey çerçevedir; bütün süs çerçevede ve orta çubuktadır. Hanelerin arası düz, sade keçe ya da deri; pul konacak yer süssüz.
