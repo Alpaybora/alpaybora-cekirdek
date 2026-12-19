@@ -135,6 +135,26 @@ const wm = {}; new Function('window', fs.readFileSync(path.join(m, 'config.js'),
 ok(r.status === 0 && wm.GAMECFG.STORE.ads.ios.banner === `ca-app-pub-${P}/3333333333`, 'masa: reklam-kur kökteki config.js\'e yazar (yollar.web ".")');
 fs.rmSync(m, { recursive: true, force: true });
 
+// Tavla ailesi: pul ve zar sesleri Gulbaha'dakiyle aynı kalır (kural 19 Aralık 2026)
+const SESLER = ['zar_sallama', 'zar_atma', 'zar_donme_dongu', 'zar_durma_1', 'zar_durma_2', 'cift_zar', 'pul_koyma', 'pul_kayma', 'pul_toplama', 'pul_kirma'];
+const KANCA = "Kit.sesOzel = ad => (ad === 'tak' || ad === 'tik' || ad === 'dice') && !!SND[onOf('tsk')] && onOf('tsk') !== 'ahsap';";
+const tavla = (oyunJs, atla) => { const d = ornek(); fs.writeFileSync(path.join(d, 'tavla-ortak.json'), '{}'); fs.mkdirSync(path.join(d, 'oyun/kit/ses'), { recursive: true });
+  SESLER.forEach(f => { if (f !== atla) fs.writeFileSync(path.join(d, 'oyun/kit/ses', f + '.mp3'), 'x'); }); fs.writeFileSync(path.join(d, 'oyun/game/game.js'), oyunJs);
+  const r = kos(d, 'yayin-denetle.js'); fs.rmSync(d, { recursive: true, force: true }); return r.stdout; };
+const sesHata = c => (c.match(/HATA\s+tavla: [^\n]*/g) || []).length, sesTamam = c => (c.match(/tamam\s+tavla: [^\n]*/g) || []).length;
+let tc = tavla('// oyun\n' + KANCA);
+ok(sesTamam(tc) === 3 && sesHata(tc) === 0, 'tavla sesi: dosyalar ve ortak kanca yerindeyse üç madde temiz');
+tc = tavla('// oyun\n' + KANCA, 'zar_atma');
+ok(/HATA\s+tavla: pul ve zar ses dosyaları[^\n]*zar_atma/.test(tc), 'tavla sesi: eksik ses dosyası hata');
+tc = tavla('// oyun\nKit.sesOzel = ad => true;');
+ok(/HATA\s+tavla: varsayılan pul ve zar sesi/.test(tc), 'tavla sesi: oyun varsayılanı kendi sesine çevirirse hata');
+tc = tavla('// oyun\n' + KANCA + "\nKit.SES_STD.tak = ['baska', 1];");
+ok(/HATA\s+tavla: oyun ortak ses tablosunu/.test(tc), 'tavla sesi: ortak ses tablosunu değiştirmek hata');
+tc = tavla('// oyun\n' + KANCA + '\nif (Kit.SES_STD.tak) Kit.sfx(x === 1 ? "tik" : "tak");');
+ok(sesHata(tc) === 0, 'tavla sesi: tabloyu okumak ve ses çalmak hata değil');
+{ const d = ornek(); const c = kos(d, 'yayin-denetle.js').stdout; fs.rmSync(d, { recursive: true, force: true }); ok(!/tavla: /.test(c), 'tavla sesi: masa oyununda bu maddeler aranmaz'); }
+{ const d = ornek(); fs.writeFileSync(path.join(d, 'oyun.json'), JSON.stringify({ aile: 'tavla' })); const c = kos(d, 'yayin-denetle.js').stdout; fs.rmSync(d, { recursive: true, force: true }); ok(/HATA\s+tavla: pul ve zar ses dosyaları/.test(c), 'tavla sesi: ayarı oyun.json olan tavla oyununda da aranır (aile: tavla)'); }
+
 // 512 dosya sınırı yalnız web önizlemesinindir (karar 19 Aralık 2026): aşım bilgi verir, hata ya da bekleyen saymaz
 const b = ornek();
 const once = kos(b, 'yayin-denetle.js');

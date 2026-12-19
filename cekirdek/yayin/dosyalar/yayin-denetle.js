@@ -89,6 +89,16 @@ bak(kisa(pkg.version) === '1' || notVar(pkg.version), 'bu sürümün sürüm not
 bak(!/Aparial/i.test(oyun + html + oku(W('config.js')) + giris), 'künye: oyunda yalnız Alpaybora');
 bak(/Geliştirici/.test(oyun + giris) && /Alpaybora/.test(oyun + giris), 'açılışta "Geliştirici Alpaybora"');
 uyar(varMi(W('game/ses/acilis.mp3')), 'oyuna özgü açılış müziği (game/ses/acilis.mp3)', 'araclar/acilis-muzik-uret.py');
+// Tavla ailesi: pul ve zar sesleri her oyunda Gulbaha'dakiyle aynıdır (kullanıcı kuralı, 19 Aralık 2026). Çekirdeğin kayıtlı sesleri (kit/ses) varsayılandır;
+// oyun onları yalnız çarşıdan seçilen taş sesi paketi için bırakır (Kit.sesOzel), ortak ses tablosunu (Kit.SES_STD) ve Kit.sfx'i değiştirmez.
+// Dosyaların içeriği kurulum kilidiyle denetlenir (kur.js . --denetle).
+if (varMi('tavla-ortak.json') || AYAR.aile === 'tavla') {   // Trictrac'ın ayarı oyun.json'dadır (aile: tavla)
+  const eksik = ['zar_sallama', 'zar_atma', 'zar_donme_dongu', 'zar_durma_1', 'zar_durma_2', 'cift_zar', 'pul_koyma', 'pul_kayma', 'pul_toplama', 'pul_kirma'].filter(f => !varMi(W('kit/ses/' + f + '.mp3')));
+  bak(!eksik.length, 'tavla: pul ve zar ses dosyaları yerinde (kit/ses)', eksik.join(', '));
+  const kanca = oyun.match(/Kit\.sesOzel\s*=\s*([^;]*);/g) || [];
+  bak(kanca.every(k => /onOf\('tsk'\)\s*!==\s*'ahsap'/.test(k)), 'tavla: varsayılan pul ve zar sesi ortak kayıtlı ses (Kit.sesOzel yalnız seçilen ses paketi için)');
+  bak(!/Kit\.SES_STD\s*=|Kit\.SES_STD\s*(\.\w+|\[[^\]]*\])\s*=[^=]|Kit\.sfx\s*=[^=]/.test(oyun), 'tavla: oyun ortak ses tablosunu değiştirmiyor (Kit.SES_STD, Kit.sfx)');
+}
 const say = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? (['tools', 'tests', 'lang'].includes(e.name) ? 0 : say(path.join(d, e.name))) : 1), 0);
 // 512 yalnız claude.ai web önizlemesinin sınırıdır; mağaza derlemesini bağlamaz (karar 19 Aralık 2026): bilgi olarak yazılır.
 const n = say(path.join(KOK, WEB)); console.log((n <= 512 ? '  tamam    yayın dosya sayısı 512 sınırında' : '  bilgi    yayın dosya sayısı 512 üstünde: web önizlemesi yok, mağaza derlemesi etkilenmez') + ' · ' + n + ' dosya');

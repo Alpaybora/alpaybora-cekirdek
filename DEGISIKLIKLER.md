@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 64 (19 Aralık 2026) · Kural: bütün tavla oyunlarında pul ve zar sesleri Gulbaha'dakiyle aynı
+Kullanıcı: "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle ... Tavlanın içindeki sesler, oyun sesleri." Sorulunca: pul ve zar sesleri; fark duyduğu için değil, kural olarak.
+- Durum: on beş oyun zaten aynı sesi çalıyor (çekirdeğin kayıtlı sesleri `kit/ses/`, aynı çağrılar, aynı `Kit.sesOzel` kancası); oyun kodu değişmedi.
+- Kural kalıcı olsun diye `yayin-denetle.js` tavla oyunlarında üç madde arar: pul ve zar ses dosyaları yerinde; `Kit.sesOzel` yalnız çarşıdan seçilen ses paketi için; oyun `Kit.SES_STD` ve `Kit.sfx`'i değiştirmiyor. Biri bozulursa yayın denetimi hata verir.
+- Sınama: `araclar/test/yayin-test.js` (+7). Kural: `disiplin/KARARLAR.md`, `disiplin/YENI-OYUN-RECETESI.md`.
+
 ## 63 (19 Aralık 2026) · 62 geri alındı: açılış müziği her oyunda kendi müziği
 62'de kullanıcının "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle" sözü açılış müziği diye anlaşılmış, on beş tavla oyununa Gulbaha'nın `acilis.mp3` dosyası konmuştu. Kullanıcı düzeltti: "Hayır, giriş müziği değil. Tavlanın içindeki sesler, oyun sesleri. Her birinin giriş müziği farklı."
 - On dört oyunun kendi açılış müziği geri kondu; `araclar/acilis-muzik-uret.py`'deki tavla bağı ve `tavla-muzik-sina.py` kaldırıldı. "Her oyuna kendi açılış müziği" kuralı (17 Aralık) tavlalarda da geçerli.
