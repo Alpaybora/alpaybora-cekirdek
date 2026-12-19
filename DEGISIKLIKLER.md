@@ -1,12 +1,9 @@
 # Değişiklikler
 
-## 62 (19 Aralık 2026) · Tavla oyunları Gulbaha'nın giriş müziğiyle başlar
-Kullanıcı: "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle."
-- On beş tavla oyununun `game/ses/acilis.mp3` dosyası artık Gulbaha'nınkinin birebir kopyasıdır (aynı dosya). 17 Aralık'taki "her oyuna kendi açılış müziği" kuralı tavla ailesinde kalktı; masa oyunlarında sürer.
-- `araclar/acilis-muzik-uret.py`: tavla kimlikleri Gulbaha'nın tarifine bağlandı; on dört oyunun kendi tarifi `TAVLA_KENDI`'de durur (karar dönerse geri alınır).
-- On iki oyunun sahneye bağlı efektleri (`girisSesi()`: pulun kayması, zarın vurması) yerinde; müziğin üstünde çalar.
-- Sınama: `araclar/tavla-muzik-sina.py <oyun> ...` oyunu gerçek tarayıcıda açar; istenen dosyanın Gulbaha'nınkiyle aynı olduğunu, çözülüp çalındığını ve sahnenin hatasız kapandığını denetler. On beş oyunda temiz.
-- Kural: `disiplin/KARARLAR.md`, `disiplin/YENI-OYUN-RECETESI.md`, `oyun-tanitim-kimligi` becerisi.
+## 63 (19 Aralık 2026) · 62 geri alındı: açılış müziği her oyunda kendi müziği
+62'de kullanıcının "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle" sözü açılış müziği diye anlaşılmış, on beş tavla oyununa Gulbaha'nın `acilis.mp3` dosyası konmuştu. Kullanıcı düzeltti: "Hayır, giriş müziği değil. Tavlanın içindeki sesler, oyun sesleri. Her birinin giriş müziği farklı."
+- On dört oyunun kendi açılış müziği geri kondu; `araclar/acilis-muzik-uret.py`'deki tavla bağı ve `tavla-muzik-sina.py` kaldırıldı. "Her oyuna kendi açılış müziği" kuralı (17 Aralık) tavlalarda da geçerli.
+- Oyun içi sesler: kodda on beş oyun zaten aynı sesleri kullanıyor (çekirdeğin 18 kayıtlı sesi `kit/ses/`, aynı dört anlatıcı, aynı taş sesi kancası); kullanıcının hangi sesi kastettiği soruldu (`disiplin/DURUM.md`).
 
 ## 61 (19 Aralık 2026) · Tahta ölçüleri tek kaynakta: pullar on beş tavla oyununda çerçeveye değer
 Kullanıcı: "ayrı ölç ya da ölçmene gerek yok çünkü hepsi aynı kaynaktan alıyor. kaynağı değiştirip güncellemek sorunu çözer."

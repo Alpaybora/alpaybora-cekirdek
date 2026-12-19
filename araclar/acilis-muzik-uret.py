@@ -820,17 +820,6 @@ TARIF = {
 }
 
 
-# Tavla ailesi Gulbaha'nın giriş müziğiyle başlar (kullanıcı, 19 Aralık 2026: "Tüm tavla oyunları gülbahanın giriş sesleri ile
-# başlasın. ilk tavla oynandığındaki seslerle"). On beş tavla oyununun `game/ses/acilis.mp3` dosyası Gulbaha'nınkinin birebir
-# kopyasıdır (aynı dosya; yeniden üretilmez, kopyalanır). On dört oyunun kendi tarifi TAVLA_KENDI'de durur: karar dönerse
-# bu blok kaldırılır. Açılışı 7,2 sn'den uzun oyunlarda müzik sahne bitmeden az önce söner, kısa olanda sahneyle birlikte kısılır.
-TAVLA = ["hapis", "terstavla", "limuzin", "brade", "trictrac", "jacquet", "tabula", "kovalama", "ikibir", "rustavlasi",
-         "hypergammon", "nackgammon", "hollanda", "uzunnardi"]
-TAVLA_KENDI = {o: TARIF[o] for o in TAVLA}
-for _o in TAVLA:
-    TARIF[_o] = TARIF["gulbaha"]
-
-
 def uret(oyun, cikti):
     r = TARIF[oyun]
     y = besteci(r)
