@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 52 (19 Aralık 2026) · 18 masa oyununun kaydı
+Kullanıcı onayıyla ("Gönder"). Hex, Alquerque, Fanorona, Ay Halkası, Buz İzi, Fener Ağı, İkiz İz, Gelgit, Yıldız Dokusu, Bizans Satrancı, Toguz Korgool, Tilki ve Kazlar, Hasami Shogi, Dört Mühür, Kōnane, Senet, Mū Tōrere ve Ur çekirdek 51 masa yapısına geçti.
+- `oyunlar.json` ve `disiplin/OYUNLAR.md`: 18 yeni satır.
+- Oyun Ağı (`cekirdek/ag/dosyalar/alpaybora-network.js`, `ag_yerel.py`): 18 oyun katalogda, hepsi gizli; `d_`/`b_` metinleri yalnız tr ve en. Kayıt girmeden `ag_yerel.py <id>` ve derlemedeki aynı adım düşüyordu.
+- `araclar/acilis-muzik-uret.py`: 18 oyunun özgün açılış müziği tarifi.
+- Trike kaydedilmedi: İzkapan zaten Trike'tan türetilmiş oyun.
+
 ## 51 · Oyunlara göre GLB dağıtımı
 
 - Tavlada isteğe bağlı babur eki mevcut s3 paketine iki model ekler.

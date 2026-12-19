@@ -325,6 +325,341 @@
    "ayar": "oyun.json",
    "kurulum": "cekirdek",
    "durum": "geliştirmede"
+  },
+  {
+   "id": "hex",
+   "ad": "Hex",
+   "depo": "github.com/Alpaybora/Hex",
+   "klasor": "hex",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "alquerque",
+   "ad": "Alquerque",
+   "depo": "github.com/Alpaybora/alquerque",
+   "klasor": "alquerque",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "fanorona",
+   "ad": "Fanorona",
+   "depo": "github.com/Alpaybora/fonorona",
+   "klasor": "fanorona",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "ayhalkasi",
+   "ad": "Ay Halkası",
+   "depo": "github.com/Alpaybora/AyHalkasi",
+   "klasor": "ayhalkasi",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "buzizi",
+   "ad": "Buz İzi",
+   "depo": "github.com/Alpaybora/Buzizi",
+   "klasor": "buzizi",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "feneragi",
+   "ad": "Fener Ağı",
+   "depo": "github.com/Alpaybora/Feneragi",
+   "klasor": "feneragi",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "ikiziz",
+   "ad": "İkiz İz",
+   "depo": "github.com/Alpaybora/ikiziz",
+   "klasor": "ikiziz",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "gelgit",
+   "ad": "Gelgit",
+   "depo": "github.com/Alpaybora/Gelgit",
+   "klasor": "gelgit",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "yildizdokusu",
+   "ad": "Yıldız Dokusu",
+   "depo": "github.com/Alpaybora/Yildizdokusu",
+   "klasor": "yildizdokusu",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "bizanssatranci",
+   "ad": "Bizans Satrancı",
+   "depo": "github.com/Alpaybora/byzantinechess",
+   "klasor": "bizanssatranci",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "toguzkorgool",
+   "ad": "Toguz Korgool",
+   "depo": "github.com/Alpaybora/ToguzKorgool",
+   "klasor": "toguzkorgool",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "tilkikaz",
+   "ad": "Tilki ve Kazlar",
+   "depo": "github.com/Alpaybora/FoxandGees",
+   "klasor": "tilkikaz",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "hasamishogi",
+   "ad": "Hasami Shogi",
+   "depo": "github.com/Alpaybora/Hasami-Shogi",
+   "klasor": "hasamishogi",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "dortmuhur",
+   "ad": "Dört Mühür",
+   "depo": "github.com/Alpaybora/Dortmuhur",
+   "klasor": "dortmuhur",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "konane",
+   "ad": "Kōnane",
+   "depo": "github.com/Alpaybora/konane",
+   "klasor": "konane",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "senet",
+   "ad": "Senet",
+   "depo": "github.com/Alpaybora/senet",
+   "klasor": "senet",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "glb3d",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "mutorere",
+   "ad": "Mū Tōrere",
+   "depo": "github.com/Alpaybora/mu-torere",
+   "klasor": "mutorere",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
+  },
+  {
+   "id": "ur",
+   "ad": "Ur",
+   "depo": "github.com/Alpaybora/ur",
+   "klasor": "ur",
+   "cekirdek": "kit (kökte)",
+   "moduller": [
+    "ag",
+    "cekirdek",
+    "duzen",
+    "masa-ek",
+    "seramik"
+   ],
+   "aile": "masa",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "durum": "geliştirmede"
   }
  ]
 }
