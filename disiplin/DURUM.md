@@ -19,6 +19,8 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - Reklam animasyonu istemleri: Gulbaha `docs/istemler/reklam-animasyonu.md`, öteki 14 `varliklar/tavla/REKLAM-ANIMASYON-TOPLU-ISTEM.md`.
 - App Store önizleme videoları: Codex istemi `ONIZLEME-VIDEOSU-CODEX-ISTEMI.md`. Gulbaha'nın 4 videosu üretildi (iPhone/iPad, TR/EN, Apple ölçüsünde). Son sahnedeki Saray salonu ₺59,99 kalır: ürün Gulbaha'da satışta olacak (kullanıcı, 19 Aralık); App Store Connect'te `saray` ürünü açık olmalı. İngilizce videoda fiyat TL görünüyor.
 
+- **Oynanabilir claude.ai sayfaları (20 Aralık):** her oyun için ayrı sayfa (yalnız sahibine açık, bütün eşyalar açık). Biten: alpgammon https://claude.ai/artifact/5peKQDp1CFd2uUoanwedkh, gulbaha https://claude.ai/artifact/DYoWUdM7ypnzqFxYpyVojX, hapis https://claude.ai/artifact/SC8G5qYwYnDDyaFzPyrcZb, terstavla https://claude.ai/artifact/RWKtXZFPEexXgMsWrLvSER, limuzin https://claude.ai/artifact/YMgfaN3VD56tdWKj9Hcf1j, brade https://claude.ai/artifact/JZgyLjbfE6Fi7KjPrLWQbv. Kalanlar ve yöntem: `/home/claude/w/OKU.md`, `durum.json` (oturum klasörü; kalıcı değil). Oyun başına ~500 dosya, iki yayın çağrısı.
+
 ## Sırada
 - Sahip: AdMob kimlikleri (en son), mağaza sözleşme/banka/vergi, ürünleri açma ve fiyat, sunucu + TURN.
 - Güncelleme bilgisi uygulama içinde: çekirdek 53'te hazır, Gulbaha'ya kuruldu (ilk kez bu özelliği taşıyan sürümle çalışır; mağazadaki 1.0.5 haber veremez). Her güncellemede `game.js` `surumNotu`'na o sürümün notu yazılır. Gerçek cihazda denenmedi. Android için `SURUM_ADRES` kararı açık.
