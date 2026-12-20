@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 65 (20 Aralık 2026) · ALPGAMMON tavla ailesine alındı (on altıncı tavla oyunu)
+Kullanıcı ALPGAMMON v0.5.6 prototipini yükledi: "alpgammonu da tavlalara ekle ve son haline getir." Oyun `Alpaybora/alpgammon` deposunda, Siper'den türetildi: klasik motor + özel zar (bir çift, iki kombinasyon, üç boş yüz), Zar atölyesi, lig bütçesi, Miras tahtaları (yalnız o oyunda).
+- Kayıt: `oyunlar.json`, `disiplin/OYUNLAR.md`, Oyun Ağı kataloğu (`alpaybora-network.js`, `gizli`; `ag_yerel.py`). Açılış müziği tarifi: `araclar/acilis-muzik-uret.py` ("alpgammon").
+- Bilerek eklenmeyen: `sunucu/oyunlar.js` (sunucu zarı standart atıyor; özel zar için protokol gerekir, oyunda `MAC: false`) ve önizleme videosu seçicisi (`cekirdek/onizleme`; imza anı tanımı yazılmadı).
+- Ders: kabuk açılışta arkadaki oyuna `G.bos = 1` yazar (`kit/shell.js`); oyun motoru bu adı kendi alanı için kullanmamalı (`disiplin/DERSLER.md`).
+- Öteki on beş oyunun kurulu dosyalarından yalnız Oyun Ağı kataloğu değişir (yeni giriş gizli, oyuncu görmez).
+
 ## 64 (19 Aralık 2026) · Kural: bütün tavla oyunlarında pul ve zar sesleri Gulbaha'dakiyle aynı
 Kullanıcı: "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle ... Tavlanın içindeki sesler, oyun sesleri." Sorulunca: pul ve zar sesleri; fark duyduğu için değil, kural olarak.
 - Durum: on beş oyun zaten aynı sesi çalıyor (çekirdeğin kayıtlı sesleri `kit/ses/`, aynı çağrılar, aynı `Kit.sesOzel` kancası); oyun kodu değişmedi.

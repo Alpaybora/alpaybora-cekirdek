@@ -142,6 +142,17 @@
    "klasor": "nackgammon"
   },
   {
+   "id": "alpgammon",
+   "ad": "ALPGAMMON",
+   "oyun_turu": "Özel zarlı tavla (oyuncu zarını kendi kurar)",
+   "aile": "tavla",
+   "durum": "mağaza hazırlığı",
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek",
+   "depo": "github.com/Alpaybora/alpgammon",
+   "klasor": "alpgammon"
+  },
+  {
    "id": "hollanda",
    "ad": "Hollanda Tavlası",
    "oyun_turu": "Hollanda tavlası",

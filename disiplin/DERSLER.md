@@ -31,3 +31,4 @@ Her ders: ne oldu → neden → kural. Yeni ders en alta.
 - Kullanıcının "3D tahta" isteği gerçek 3B tahtadır (Bizingo'da düz doku "gelmemiş" sayıldı).
 - Zarsız oyunda çarşıda "zar" sözcüğü kalınca yanlış görünür (İzkapan).
 - İlk 3B görsellerin kalitesi düşük bulundu: görsel üretimi istem şablonlarıyla (`varliklar/istemler/`) yapılır, yeni görsel aynı tarzda üretilir.
+- **Kabuğun oyun durumuna yazdığı alanlar (20 Aralık 2026):** `kit/shell.js` açılışta arkada duran oyuna `G.bos = 1` yazar. ALPGAMMON motoru boş atış sayacına `G.bos` demişti; açılış sınaması "Cannot create property on number" ile yakaladı. Motora yeni alan eklerken `grep -n "G\.<ad>" oyun/kit/*.js` ile kabuğun aynı adı kullanmadığına bak.

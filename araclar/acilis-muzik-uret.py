@@ -597,6 +597,13 @@ TARIF = {
         ostinato=[("kalin_bas", [0, _, 0, _, 0, _, 2, _, -2, _, -2, _, -3, _, -1, _], 0.6, -1),
                   ("yayli", [0, "-", "-", "-", 2, "-", "-", "-", -2, "-", "-", "-", -1, "-", "-", "-"], 0.35, 1)],
         ezgi=("bakir", [(4, 4), (2, 2), (4, 2), (5, 4), (4, 2), (2, 2)], 0.55, 0, 1)),
+    # ALPGAMMON "Zar atölyesi": üç damga vuruşu (çan), hızlı klavsen arpeji, aksak dum-tek; G diyez hicaz, 148.
+    "alpgammon": dict(sure=7.6, bpm=148, kok=56, dizi="hicaz", giris=1.1, ortam=[],
+        dron=("yayli_yavas", 0.25), cagri=[(1.2, 0, 0.5, "can", 0.5), (2.0, 4, 0.5, "can", 0.5), (2.8, 7, 0.7, "can", 0.55)],
+        ritim={"d": ("x..x..x.x..x..x.", 0.9), "t": ("..x..x...x..x.xx", 0.5), "z": ("x.x.x.x.x.x.x.x.", 0.22)},
+        ostinato=[("kalin_bas", [0, _, 0, 7, _, 0, 1, _, 0, _, 0, 7, _, 4, 1, _], 0.6, -1),
+                  ("klavsen", [0, 4, 7, 4, 1, 4, 7, 4, 0, 4, 7, 4, 3, 4, 1, 0], 0.3, 1)],
+        ezgi=("bakir", [(0, 2), (1, 1), (4, 1), (7, 2), (5, 2), (4, 4), (7, 4)], 0.5, 0, 1), akor=[0, 4, 7]),
     # Hollanda "Yel değirmeni": dönen arpej (kanat), pizzikato, glokenşpil, armonik minör.
     "hollanda": dict(sure=8.0, bpm=144, kok=57, dizi="cift_hicaz", giris=1.5, ortam=["ruzgar"],
         dron=None, cagri=[(0.1, 0, 0.9, "glok", 0.6), (0.3, 4, 0.9, "glok", 0.6), (0.5, 7, 0.9, "glok", 0.6), (0.7, 11, 0.9, "glok", 0.6)],
