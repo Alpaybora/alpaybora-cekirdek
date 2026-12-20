@@ -8,7 +8,7 @@ Kullanıcı: "75 puanın üstündeki dört oyun sürekli içerik üretebilen oyu
   - Hedefler: kazan, fark, al, hamle (≤), kayıp (≤) ya da oyuna özel sayı; hepsi önce kazanmayı ister. Kayıt `rec.yen`. Ölçüm: `yenilik_basla`, `yenilik_bitti`; görev sayacı `Kit.ek.olay('yenilik')`.
   - Yeni oyun penceresinin üstüne iki satır, sonuç penceresine hedef / ödül / seri satırları.
 - **`kit/shell.js`**: `G.puz` maçları `G.puzAd` / `G.puzAlt` adlarıyla gösterilir (üst şerit ve açılış kartı); vermeyen oyunda eskisi gibi "Günün bulmacası".
-- `oyunlar.json`: temas `masa-yenilik` aldı. Kural: `disiplin/KARARLAR.md` (Sürekli yenilik). Sınama: `araclar/test/yenilik-test.js` (`npm test` içinde).
+- `oyunlar.json`: temas ve buzizi `masa-yenilik` aldı. Kural: `disiplin/KARARLAR.md` (Sürekli yenilik). Sınama: `araclar/test/yenilik-test.js` (`npm test` içinde).
 
 ## 64 (19 Aralık 2026) · Kural: bütün tavla oyunlarında pul ve zar sesleri Gulbaha'dakiyle aynı
 Kullanıcı: "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle ... Tavlanın içindeki sesler, oyun sesleri." Sorulunca: pul ve zar sesleri; fark duyduğu için değil, kural olarak.
