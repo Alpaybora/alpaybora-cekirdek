@@ -59,7 +59,7 @@
   S.render = function () {
     const G = S.G; if (!G) return;
     G.players.forEach((p, k) => { const c = $('#chip' + k); c.querySelector('.nm').textContent = p.name; c.querySelector('.sc').textContent = p.score; c.classList.toggle('turn', !GAME.over(G) && GAME.seat(G) === k); });
-    $('#mid').innerHTML = G.mode === 'online' ? tx('<b>Çevrimiçi</b>') : G.k ? tx('Seviye <b>{0}</b> · ', G.k) + esc(GAME.stages[G.k].name) : G.puz ? tx('<b>Günün bulmacası</b>') : tx('<b>Alıştırma</b>');
+    $('#mid').innerHTML = G.mode === 'online' ? tx('<b>Çevrimiçi</b>') : G.k ? tx('Seviye <b>{0}</b> · ', G.k) + esc(GAME.stages[G.k].name) : G.puz ? (G.puzAd ? '<b>' + esc(G.puzAd) + '</b>' : tx('<b>Günün bulmacası</b>')) : tx('<b>Alıştırma</b>');
     GAME.render(G, S);
     $('#status span').innerHTML = S.warn ? '<b class="warn">' + S.warn + '</b>' : (S.note ? S.note + ' ' : '') + GAME.status(G, S);
     const acts = G.mode === 'online' ? [] : GAME.actions ? GAME.actions(G, S) : [];
@@ -174,7 +174,7 @@
   });
   function introHtml(G) {
     const st = G.k ? GAME.stages[G.k] : null;
-    return (GAME.introArt ? '<div class="iwrap">' + GAME.introArt(G) : '') + '<div class="icard' + (G.vip ? ' vipc' : '') + '"><small>' + (G.vip ? tx('VIP MASASI') + ' · ' : '') + (st ? tx('SEVİYE {0} · {1}', G.k, esc(GAME.ligs[st.lig].name).toUpperCase()) : (G.puz ? tx('GÜNÜN BULMACASI') : tx('ALIŞTIRMA'))) + '</small><b>' + (st ? esc(st.name) : G.puz ? tx('Tek raunt, kurulu konum') : tx('Isınma turu')) + '</b><span>'
+    return (GAME.introArt ? '<div class="iwrap">' + GAME.introArt(G) : '') + '<div class="icard' + (G.vip ? ' vipc' : '') + '"><small>' + (G.vip ? tx('VIP MASASI') + ' · ' : '') + (st ? tx('SEVİYE {0} · {1}', G.k, esc(GAME.ligs[st.lig].name).toUpperCase()) : (G.puz ? (G.puzAd ? esc(G.puzAd).toLocaleUpperCase(I18N.locale) : tx('GÜNÜN BULMACASI')) : tx('ALIŞTIRMA'))) + '</small><b>' + (st ? esc(st.name) : G.puz ? (G.puzAlt ? esc(G.puzAlt) : tx('Tek raunt, kurulu konum')) : tx('Isınma turu')) + '</b><span>'
       + (G.fee ? tx('Giriş <i class="akce"></i> {0}', fmt(G.fee)) + ' · ' + tx('Ödül <i class="akce"></i> {0}', fmt(G.prize)) : tx('Ücretsiz')) + '</span></div>' + (GAME.introArt ? '</div>' : '');
   }
   function aiTurn() {

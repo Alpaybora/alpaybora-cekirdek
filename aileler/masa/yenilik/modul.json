@@ -1,0 +1,9 @@
+{
+ "aciklama": "Yenilik motoru (çekirdek 65, 20 Aralık 2026; kullanıcı: oyun sürekli yenilik getirmeli, zorlaşarak ilerlemeli). Yenilik.kur(GAME, { haftalik, meydan, yarat, veri }): Günün meydan okuması (tarih tohumlu, herkese aynı tahta + değiştirici + hedef; günde bir ödül, seri, 7 günde bonus) ve Haftanın kuralı (oyunun değiştirici listesinden her pazartesi sıradaki; liste bitince yeni sezon; haftada 3 ödüllü galibiyet). Yeni oyun penceresinin üstüne iki satır koyar, sonuç penceresine hedef ve ödül satırları ekler. Maçlar kabuğun G.puz yolundan oynanır (ücretsiz, ilerlemesiz); adları G.puzAd / G.puzAlt (kit/shell.js). Saf yardımcılar (tohum, hafta, hedefOk, isle) Node'da sınanır.",
+ "ad": "masa-yenilik",
+ "aile": "masa",
+ "dosyalar": [
+  { "kaynak": "masa-yenilik.js", "hedef": "{oyun}/masa-yenilik.js" }
+ ],
+ "oyunda": "index.html: game.js'ten önce <script src=\"game/masa-yenilik.js\">. game.js: window.GAME = MasaEk.bagla({...}) satırından sonra Yenilik.kur(window.GAME, { haftalik: [{ id, ad, desc, ayar, hedef? }], meydan: (rnd, gun) => ({ ayar, hedef, alt? }), yarat: ayar => R.create({ mode: 'ai', ... }), veri: G => ({ fark, al, hamle, kayip }) }). Oyunun create'i ayar değiştiricilerini anlamalıdır (kural katmanı logic.js'te)."
+}

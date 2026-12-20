@@ -1,5 +1,15 @@
 # Değişiklikler
 
+## 65 (20 Aralık 2026) · Yenilik motoru (`masa-yenilik`): günün meydan okuması ve haftanın kuralı
+Kullanıcı: "75 puanın üstündeki dört oyun sürekli içerik üretebilen oyunlar ... 60 ile 74 arasındakiler yenilik sistemi ekleyelim. kurallara tamamen bağlı olmak zorunda değiliz." İlk oyun Temas.
+- **Yeni modül `masa-yenilik`** (`aileler/masa/yenilik/`, `game/masa-yenilik.js`, `window.Yenilik`). Oyun `Yenilik.kur(GAME, { haftalik, meydan, yarat, veri })` ile yalnız kendi kural değiştiricilerini ve maç sayılarını verir.
+  - Günün meydan okuması: oyun kimliği + tarih tohumlu (herkese aynı tahta, değiştirici, hedef). Günde bir ödül (1 inci, 40 akçe; seriyle günde +20 akçe, en çok 7 gün), her 7 günlük seride +3 inci.
+  - Haftanın kuralı: oyunun listesinden her pazartesi sıradaki (Sezon 1: 21 Aralık 2026); liste bitince yeni sezon. Haftada 3 galibiyet ödüllü (1 inci, 30 akçe).
+  - Hedefler: kazan, fark, al, hamle (≤), kayıp (≤) ya da oyuna özel sayı; hepsi önce kazanmayı ister. Kayıt `rec.yen`. Ölçüm: `yenilik_basla`, `yenilik_bitti`; görev sayacı `Kit.ek.olay('yenilik')`.
+  - Yeni oyun penceresinin üstüne iki satır, sonuç penceresine hedef / ödül / seri satırları.
+- **`kit/shell.js`**: `G.puz` maçları `G.puzAd` / `G.puzAlt` adlarıyla gösterilir (üst şerit ve açılış kartı); vermeyen oyunda eskisi gibi "Günün bulmacası".
+- `oyunlar.json`: temas `masa-yenilik` aldı. Kural: `disiplin/KARARLAR.md` (Sürekli yenilik). Sınama: `araclar/test/yenilik-test.js` (`npm test` içinde).
+
 ## 64 (19 Aralık 2026) · Kural: bütün tavla oyunlarında pul ve zar sesleri Gulbaha'dakiyle aynı
 Kullanıcı: "Tüm tavla oyunları gülbahanın giriş sesleri ile başlasın. ilk tavla oynandığındaki seslerle ... Tavlanın içindeki sesler, oyun sesleri." Sorulunca: pul ve zar sesleri; fark duyduğu için değil, kural olarak.
 - Durum: on beş oyun zaten aynı sesi çalıyor (çekirdeğin kayıtlı sesleri `kit/ses/`, aynı çağrılar, aynı `Kit.sesOzel` kancası); oyun kodu değişmedi.
