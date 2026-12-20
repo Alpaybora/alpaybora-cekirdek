@@ -13,6 +13,8 @@
 //  - mevcut: { av: [...], pul: [...], zar: [...], zem: [...], tahta: [...] } — çarşıda zaten olan öğeleri döneme bağlar (kimlik değişmez).
 //    Açıkken dönem rafında ve ⏳ ile; bitince tek tek satıştan kalkar (pk: yalnız pakette), sahibinde ve satılan paketlerde kalır.
 //    Bunun için oyun GAME.aks'i (AKS kataloğu) verir.
+//  - Görselli öğeler (20 Aralık 2026): tahta { img, kucuk, geo? }, pul { img: [açık, koyu], c }, zar { img: 'game/img/zar/<ad>_', c }.
+//  - hediye: dönem açıkken her oyuncuya bir kez, sayılı gün için verilen ve takılan takım (aşağıda "Dönem hediyesi").
 (function () {
   const LISTE = window.GB_DONEM || [], GV = window.GBV;
   if (!GV || typeof Kit === 'undefined') return;
@@ -25,7 +27,9 @@
   const TUR = { tahta: 'SETS', pul: 'PUL', zar: 'ZAR', av: 'AV', zem: 'ZEM' };
   GV.ZEM = GV.ZEM || {};
   // Masa zemini (tahtanın arkası): görsel gelmeden kodla çizilen yedek; görsel gelince img onun üstüne serilir, yüklenemezse yedek görünür.
-  const zemBg = o => (o.img ? 'url(' + o.img + ') center/cover no-repeat,' : '') + (o.bg ? o.bg + ',' : '') + 'radial-gradient(120% 90% at 50% 38%,' + o.a + ' 0%,' + o.b + ' 80%)';
+  // Görsel adresi mutlak yazılır: zemin bir CSS değişkeniyle (--zem-bg) verildiğinde göreli adres stil dosyasının klasörüne göre çözülür (game/game/img/... bulunamaz).
+  const mutlak = u => { try { return new URL(u, document.baseURI).href; } catch (err) { return u; } };
+  const zemBg = o => (o.img ? 'url(' + mutlak(o.img) + ') center/cover no-repeat,' : '') + (o.bg ? o.bg + ',' : '') + 'radial-gradient(120% 90% at 50% 38%,' + o.a + ' 0%,' + o.b + ' 80%)';
   const kimlik = (d, k) => 'dn_' + d.id + '_' + k;
 
   // Oyuncunun sahip oldukları ve kullandıkları: kayıt yalnız okunur, hiçbir şey yazılmaz.
@@ -61,6 +65,7 @@
         if (tur === 'tahta') {
           it = { name: ad, desc: (acik ? acik + ' ' : '') + not, price: o.fiyat || 50, tier: 'dunya', pat: o.pat, patc: o.patc, swatch: '--frame',
             vars: GV.vars({ frame: o.frame, field: o.field, a: o.a, b: o.b, tbl: o.tbl || [o.frame, '#000000'], acc: o.acc || o.a, tx: o.tx, pf: o.pf, pc: o.pc }) };
+          if (o.img) { it.tier = 'foto'; it.price = o.fiyat || 250; it.img = o.img; it.thumb = o.kucuk || o.img; it.geo = Object.assign({}, o.geo || GV.CGEO); }   // gerçek görselli tahta (20 Aralık 2026): ölçü ailenin ortak yerleşimi (vitrin.js GBV.CGEO), kenar düzeltmesi GBV.OLCU'da
         } else if (tur === 'av') {
           it = { name: ad, price: o.fiyat || 15, bg: o.bg, d: o.d };
         } else if (tur === 'zem') {
@@ -68,6 +73,7 @@
           if (o.fx) it.fx = o.fx;
         } else {
           it = { name: ad, price: o.fiyat || 30, c: o.c };
+          if (o.img) { it.img = o.img; it.tier = 'foto'; }   // görselli pul: [açık, koyu]; görselli zar: 'game/img/zar/<ad>_' (1..6.webp eklenir)
           if (acik || not) it.desc = (acik ? acik + ' ' : '') + not;
         }
         it.donem = d.id; it.satista = satista;
@@ -85,7 +91,7 @@
   const onizle = (tur, id) => {
     const it = oge(tur, id);
     if (tur === 'zem') return '<i class="dn-prev"><em class="dn-zem" style="background:' + (it.img ? 'url(' + it.img + ') center/cover' : it.bg) + '"></em></i>';
-    if (tur !== 'tahta' && it.img) return '<i class="dn-prev"><em style="background:' + (it.bg || '#1a1a22') + ' center/cover url(' + (Array.isArray(it.img) ? it.img[0] : it.img) + ')"></em></i>';
+    if (tur !== 'tahta' && it.img) return '<i class="dn-prev"><em style="background:' + (it.bg || '#1a1a22') + ' center/cover url(' + (Array.isArray(it.img) ? it.img[0] : tur === 'zar' ? it.img + '5.webp' : it.img) + ')"></em></i>';   // görselli zarın img'i önektir: önizlemede 5 yüzü
     if (tur === 'tahta') return window.GAME && GAME.setPreview ? GAME.setPreview(id) : '<i class="sw" style="background:' + it.vars['--frame'] + '"></i>';
     if (tur === 'pul') return '<i class="dn-prev">' + it.c.map(c => '<b style="background:' + c[0] + ';border-color:' + c[2] + '"></b>').join('') + '</i>';
     if (tur === 'zar') return '<i class="dn-prev"><u style="background:' + it.c[0] + ';border-color:' + it.c[1] + '"><s style="background:' + it.c[2] + '"></s><s style="background:' + it.c[2] + '"></s></u></i>';
@@ -151,6 +157,63 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bagla); else setTimeout(bagla, 0);
 
+  // ---------- Dönem hediyesi (20 Aralık 2026; kullanıcı, 19 Aralık: "tüm tavlaların açılış hediye tavla takımı yılbaşı olsun", 7 günlük hediye paketi) ----------
+  // Veri: d.hediye = { gun: 7, oge: { tahta: 'takim', pul: 'takim', zar: 'takim', zem: 'yilbasi' }, mesaj: { tr, en }, bitti: { tr, en } }.
+  // Dönem açıkken oyunu açan her oyuncuya öğeler bir kez, `gun` günlüğüne verilir ve takılır; oyuncunun önceki seçimi saklanır.
+  // Süre bitince yalnız hediye olarak verilenler geri alınır (oyuncunun zaten sahip olduğu kalır) ve önceki seçim geri gelir.
+  // Kayıt: p.rec.dnH[<dönem>] = { bit, ver: { tur: kimlik }, once: { tur: kimlik }, son }. Saat Kit.now (tek yönlü): saati geri almak süreyi uzatmaz.
+  const HTUR = ['tahta', 'pul', 'zar', 'zem'];
+  function hediye() {
+    const e = E(), p = e && e.p, G = window.GAME;
+    if (!p || !G || !G.aks || !p.sets) return false;
+    const r = p.rec = p.rec || {}, a = r.aks;
+    if (!a || !a.pul || !a.zar || !a.zem) return false;       // oyun eşya kaydını henüz kurmadı (game.js aks())
+    const H = r.dnH = r.dnH || {}, now = Kit.now(), soz = [];
+    const var_ = (tur, id) => !!oge(tur, id);
+    const sahipMi = (tur, id) => tur === 'tahta' ? p.sets.indexOf(id) >= 0 : a[tur].own.indexOf(id) >= 0;
+    const takili = tur => tur === 'tahta' ? p.set : a[tur].on;
+    const tak = (tur, id) => { if (tur === 'tahta') p.set = id; else a[tur].on = id; };
+    let degisti = false;
+    LISTE.forEach(d => {
+      if (!d || !d.id || !d.hediye) return;
+      const hd = d.hediye, h = H[d.id];
+      if (!h) {
+        if (durum(d) !== 'acik') return;
+        const k = H[d.id] = { bit: now + (hd.gun || 7) * 864e5, ver: {}, once: {} };
+        HTUR.forEach(tur => {
+          const id = hd.oge && hd.oge[tur] && kimlik(d, hd.oge[tur]);
+          if (!id || !var_(tur, id)) return;
+          if (!sahipMi(tur, id)) { if (tur === 'tahta') p.sets.push(id); else a[tur].own.push(id); k.ver[tur] = id; }
+          k.once[tur] = takili(tur); tak(tur, id);
+        });
+        degisti = true;
+      } else if (!h.son && now >= h.bit) {
+        HTUR.forEach(tur => {
+          const id = h.ver && h.ver[tur];
+          if (!id) return;                                      // hediye olarak verilmedi (oyuncunun kendi malı): dokunulmaz
+          if (tur === 'tahta') p.sets = p.sets.filter(x => x !== id); else a[tur].own = a[tur].own.filter(x => x !== id);
+          if (takili(tur) === id) { const o = h.once && h.once[tur]; tak(tur, o && o !== id && var_(tur, o) && sahipMi(tur, o) ? o : (tur === 'tahta' ? p.sets[0] : a[tur].own[0])); }
+        });
+        h.son = 1; degisti = true; if (hd.bitti) soz.push([yaz(hd.bitti), null]);
+      }
+      const k = H[d.id];
+      if (k && !k.son && !k.gor && hd.mesaj) soz.push([yaz(hd.mesaj), k]);   // veriliş bildirimi görülene kadar her açılışta sırada bekler
+    });
+    if (degisti) { try { e.save(); if (e.applySet) e.applySet(); } catch (err) {} }
+    // Bildirim oyun alanının dışında (ortak bildirim şeridi) ve oyuncu meşgul değilken görünür: açılış, eğitim (rec.okul) ve açık pencere bitene kadar bekler.
+    const mesgul = () => { try { return !!((document.getElementById && document.getElementById('gbSplash')) || Kit.cineOn || !r.okul || (Kit.dlg && Kit.dlg.kind) || (Kit.shell && Kit.shell.G && Kit.shell.G.ders != null)); } catch (err) { return false; } };
+    let tur_ = 0;
+    const de = () => {
+      if (mesgul() && ++tur_ < 3000) return setTimeout(de, 600);
+      soz.forEach((m, i) => setTimeout(() => { if (Kit.toast) Kit.toast(m[0], 6500); if (m[1]) { m[1].gor = 1; try { e.save(); } catch (err) {} } }, 900 + i * 7000));
+    };
+    if (soz.length) setTimeout(de, 600);
+    return true;
+  }
+  let hDeneme = 0;
+  const hBekle = () => { let ok = false; try { ok = hediye(); } catch (err) { ok = true; } if (!ok && ++hDeneme < 120) setTimeout(hBekle, 500); };
+  if (LISTE.some(d => d && d.hediye)) setTimeout(hBekle, 0);
+
   const st = document.createElement('style');
   st.textContent = '.dn-raf>span{color:var(--ui-acc,#f0cf6a)}'
     + '.dn-prev{display:inline-flex;gap:3px;align-items:center;justify-content:center;min-width:44px;height:34px;flex:none}'
@@ -165,5 +228,5 @@
     + '@keyframes dnKar{to{background-position:0 220px}}@keyframes dnKar2{to{background-position:0 150px}}';
   (document.head || document.documentElement).appendChild(st);
 
-  Kit.donem = { liste: () => yuklenen.map(x => ({ donem: x.d.id, tur: x.tur, id: x.id, satista: x.satista })), durum: id => { const d = LISTE.find(x => x.id === id); return d ? durum(d) : null; }, raf };
+  Kit.donem = { hediye, liste: () => yuklenen.map(x => ({ donem: x.d.id, tur: x.tur, id: x.id, satista: x.satista })), durum: id => { const d = LISTE.find(x => x.id === id); return d ? durum(d) : null; }, raf };
 })();

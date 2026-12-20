@@ -14,11 +14,11 @@ const BUGUN = new Date('2026-12-20T12:00:00Z');
 function calistir({ veri, kayit = {}, dev = false, simdi = BUGUN, zemMevcut = {} }) {
   const stil = [], kuyruk = [];
   const ZEM = Object.assign({ ceviz: { name: 'Ceviz masa', price: 0, a: '#5a3a24', b: '#1e120a', bg: 'x' } }, zemMevcut);
-  const eco = { p: Object.assign({ inci: 0, sets: [], set: 'lig', rec: { aks: {} } }, kayit), owns: id => false, ip: n => n };
+  const soz = [], eco = { p: Object.assign({ inci: 0, sets: [], set: 'lig', rec: { aks: {} } }, kayit), owns: id => false, ip: n => n, kayitN: 0, save: () => { eco.kayitN++; } };
   const ctx = {
     window: {}, console, Date, setTimeout: f => kuyruk.push(f), I18N: { lang: 'tr' },
     document: { readyState: 'complete', head: { appendChild: e => stil.push(e.textContent) }, createElement: () => ({}) },
-    Kit: { cfg: { DEV_TOOLS: dev }, now: () => simdi.getTime(), dayStr: d => d.toISOString().slice(0, 10), store: { get: () => kayit }, eco }
+    Kit: { cfg: { DEV_TOOLS: dev }, toast: m => soz.push(m), now: () => simdi.getTime(), dayStr: d => d.toISOString().slice(0, 10), store: { get: () => kayit }, eco }
   };
   ctx.window = ctx; vm.createContext(ctx);
   ctx.GBV = ctx.window.GBV = { SETS: {}, PUL: {}, ZAR: {}, AV: {}, vars: o => ({ '--frame': o.frame }) };
@@ -26,8 +26,8 @@ function calistir({ veri, kayit = {}, dev = false, simdi = BUGUN, zemMevcut = {}
   vm.runInContext(MOTOR, ctx);
   Object.assign(ZEM, ctx.GBV.ZEM || {});                 // oyunun game.js'indeki satır
   ctx.window.GAME = ctx.GAME = { sets: {}, aks: { zem: ZEM, pul: {}, zar: {}, av: {} }, shopCat: c => '<' + c + '>' };
-  kuyruk.forEach(f => f());                              // game.js yüklendikten sonra: bagla (mevcut, raf sarma)
-  return { ctx, ZEM, stil };
+  for (let i = 0; i < kuyruk.length && i < 40; i++) kuyruk[i]();   // game.js yüklendikten sonra: bagla (mevcut, raf sarma), hediye ve bildirimi (sonradan kuyruğa girenler de)
+  return { ctx, ZEM, stil, eco, soz };
 }
 
 // 1. Gerçek veri: taslak Yılbaşı mağaza yapısında görünmez, geliştirmede görünür.
@@ -72,6 +72,45 @@ r = calistir({ veri: mv(gun(BUGUN, -9), gun(BUGUN, -1)), zemMevcut: kar1() });
 bak(r.ZEM.kar1.pk === 'donem' && r.ZEM.kar1.satista === false, 'mevcut.zem bitti, sahip değil: tek tek satıştan kalktı (pk)');
 r = calistir({ veri: mv(gun(BUGUN, -9), gun(BUGUN, -1)), zemMevcut: kar1(), kayit: { rec: { aks: { zem: { own: ['kar1'], on: 'kar1' } } } } });
 bak(!r.ZEM.kar1.pk && /sende kalır/.test(r.ZEM.kar1.desc), 'mevcut.zem bitti, sahip: elinde, "sende kalır"');
+
+// 5. Görselli dönem takımı ve dönem hediyesi (20 Aralık 2026): süreli verilir, takılır; süre bitince geri alınır, önceki seçim döner.
+const hv = (bas, bit) => [{ id: 'h', ad: { tr: 'H' }, bas, bit, hediye: { gun: 7, oge: { tahta: 't', pul: 'p', zar: 'z', zem: 'm' }, mesaj: { tr: 'verildi' }, bitti: { tr: 'bitti' } },
+  tahta: { t: { ad: { tr: 'T' }, img: 'game/img/tahta/x.webp', kucuk: 'game/img/tahta/x_k.webp', frame: '#000', field: '#111', a: '#fff', b: '#222' } },
+  pul: { p: { ad: { tr: 'P' }, img: ['a.webp', 'b.webp'], c: [[], []] } }, zar: { z: { ad: { tr: 'Z' }, img: 'game/img/zar/x_', c: [] } }, zem: { m: { ad: { tr: 'M' }, a: '#111', b: '#222' } } }];
+const hk = () => ({ sets: ['lig'], set: 'lig', rec: { okul: 1, aks: { pul: { own: ['p0'], on: 'p0' }, zar: { own: ['z0'], on: 'z0' }, zem: { own: ['ceviz'], on: 'ceviz' } } } });
+r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: hk() });
+let P = r.eco.p, A = P.rec.aks;
+bak(r.ctx.GBV.SETS.dn_h_t.img === 'game/img/tahta/x.webp' && r.ctx.GBV.SETS.dn_h_t.tier === 'foto' && r.ctx.GBV.SETS.dn_h_t.thumb === 'game/img/tahta/x_k.webp' && r.ctx.GBV.SETS.dn_h_t.price === 250, 'görselli dönem tahtası: img, küçük görsel, foto katmanı, 250 inci');
+bak(Array.isArray(r.ctx.GBV.PUL.dn_h_p.img) && r.ctx.GBV.ZAR.dn_h_z.img === 'game/img/zar/x_', 'görselli dönem pulu ve zarı: img alanı');
+bak(P.set === 'dn_h_t' && A.pul.on === 'dn_h_p' && A.zar.on === 'dn_h_z' && A.zem.on === 'dn_h_m', 'hediye: tahta, pul, zar, zemin takıldı');
+bak(P.sets.indexOf('dn_h_t') >= 0 && A.pul.own.indexOf('dn_h_p') >= 0 && A.zem.own.indexOf('dn_h_m') >= 0, 'hediye: öğeler oyuncunun elinde');
+bak(P.rec.dnH.h.once.tahta === 'lig' && P.rec.dnH.h.once.pul === 'p0' && Object.keys(P.rec.dnH.h.ver).length === 4, 'hediye: önceki seçim ve verilenler kayıtta');
+bak(r.soz.length === 1 && r.soz[0] === 'verildi' && P.rec.dnH.h.gor === 1, 'hediye: bildirim bir kez verildi ve görüldü diye işaretlendi');
+r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: P, simdi: new Date(BUGUN.getTime() + 3 * 864e5) }); P = r.eco.p; A = P.rec.aks;
+bak(P.set === 'dn_h_t' && A.pul.on === 'dn_h_p' && !r.soz.length && !r.eco.kayitN, '3. gün: takım duruyor, yeniden verilmedi, bildirim yok');
+{ const y = hk(); let q = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: y }); delete q.eco.p.rec.dnH.h.gor;   // bildirim görülmeden oyun kapandı
+  q = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: q.eco.p, simdi: new Date(BUGUN.getTime() + 864e5) });
+  bak(q.soz.length === 1 && q.soz[0] === 'verildi', 'bildirim görülmediyse sonraki açılışta yeniden gösterilir'); }
+P.set = 'lig';   // oyuncu tahtayı kendi değiştirdi
+r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: P, simdi: new Date(BUGUN.getTime() + 7 * 864e5 + 1000) }); P = r.eco.p; A = P.rec.aks;
+bak(P.sets.indexOf('dn_h_t') < 0 && A.pul.own.indexOf('dn_h_p') < 0 && A.zar.own.indexOf('dn_h_z') < 0 && A.zem.own.indexOf('dn_h_m') < 0, '7 gün doldu: hediye öğeleri geri alındı');
+bak(P.set === 'lig' && A.pul.on === 'p0' && A.zar.on === 'z0' && A.zem.on === 'ceviz' && P.rec.dnH.h.son === 1 && r.soz[0] === 'bitti', '7 gün doldu: önceki seçim geri geldi, bildirim verildi');
+r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: P, simdi: new Date(BUGUN.getTime() + 9 * 864e5) }); P = r.eco.p;
+bak(P.sets.indexOf('dn_h_t') < 0 && !r.soz.length, 'süre bittikten sonra: yeniden verilmez');
+const hk2 = hk(); hk2.sets.push('dn_h_t');   // tahtayı önceden satın almış oyuncu
+r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: hk2 }); P = r.eco.p;
+r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: P, simdi: new Date(BUGUN.getTime() + 8 * 864e5) }); P = r.eco.p;
+bak(P.sets.indexOf('dn_h_t') >= 0 && P.set === 'dn_h_t' && P.rec.aks.pul.own.indexOf('dn_h_p') < 0, 'satın alınmış tahta süre bitince de oyuncuda ve takılı kalır; hediye pul geri alınır');
+r = calistir({ veri: hv(gun(BUGUN, 1), gun(BUGUN, 18)), kayit: hk() });
+bak(r.eco.p.set === 'lig' && !(r.eco.p.rec.dnH && r.eco.p.rec.dnH.h), 'başlamamış dönem: hediye verilmez');
+{ const y = hk(); delete y.rec.okul; const q = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: y });
+  bak(q.eco.p.set === 'dn_h_t' && !q.soz.length && !q.eco.p.rec.dnH.h.gor, 'eğitimi bitirmemiş oyuncu: takım takılır, bildirim eğitim bitene kadar bekler'); }
+r = calistir({ veri: hv(gun(BUGUN, -9), gun(BUGUN, -1)), kayit: hk() });
+bak(r.eco.p.set === 'lig' && !(r.eco.p.rec.dnH && r.eco.p.rec.dnH.h), 'bitmiş dönem: hediye verilmez');
+r = calistir({ veri: VERI, kayit: hk() }); P = r.eco.p;
+bak(P.set === 'dn_yilbasi2026_takim' && P.rec.aks.pul.on === 'dn_yilbasi2026_takim' && P.rec.aks.zar.on === 'dn_yilbasi2026_takim' && P.rec.aks.zem.on === 'dn_yilbasi2026_yilbasi', 'gerçek veri: Yılbaşı takımı (tahta, pul, zar, Yılbaşı gecesi zemini) hediye olarak takıldı');
+['game/img/tahta/yilbasi.webp', 'game/img/tahta/yilbasi_k.webp', 'game/img/pul/yilbasi_light.webp', 'game/img/pul/yilbasi_dark.webp', 'game/img/zemin/dn_yilbasi2026_yilbasi.webp'].concat([1, 2, 3, 4, 5, 6].map(n => 'game/img/zar/yilbasi_' + n + '.webp'))
+  .forEach(f => bak(fs.existsSync(path.join(KOK, 'aileler/tavla/varlik/dosyalar', f)), 'görsel yerinde: ' + f));
 
 // 4. Oyunlarda game.js satırı: zemin kataloğu GBV.ZEM'i alıyor mu (kurulu oyun klasörü verilirse).
 const oyun = process.argv[2];

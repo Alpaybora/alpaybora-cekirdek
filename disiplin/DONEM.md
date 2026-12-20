@@ -37,6 +37,13 @@ Tasarım önceden çarşıya eklenmişse yeniden çizilmez; dönem nesnesine `me
 - İstem biçimi: `varliklar/tavla/istemler/Gulbaha_Arka_Zemin_Istemleri.md` kuralları (tam tepeden, kare, ortası sakin). Örnek: `Yilbasi_Zemin_Istemleri.md`.
 - İkinci dönem: `yilbasi2026` "Yılbaşı" (18 Aralık 2026 – 7 Ocak 2027, 17 Aralık'ta onaylandı): Yılbaşı gecesi ve Karlı dağ evi zeminleri.
 
+## Görselli dönem öğeleri ve dönem hediyesi (çekirdek 67, 20 Aralık 2026)
+- Dönem öğesi gerçek görselli olabilir: tahta `{ img, kucuk, frame, field, a, b, tbl, acc, fiyat }` (yerleşim ailenin ortak ölçüsü `GBV.CGEO`; çerçevenin iç kenarı ölçülüp `GBV.OLCU.ust / alt` tablosuna dönem kimliğiyle yazılır: `araclar/tahta-olcum/OKU.md`), pul `{ img: [açık, koyu], c }`, zar `{ img: 'game/img/zar/<ad>_', c }`. Görseller `game/img/...` altına girer; pul 256 karede 225 çap, zar 160 kare, saydam zemin (`araclar/yilbasi-hazirla.py` örnek).
+- `hediye: { gun, oge: { tahta, pul, zar, zem: <öğe anahtarı> }, mesaj: { tr, en }, bitti: { tr, en } }`: dönem açıkken oyunu açan her oyuncuya (yeni ya da eski) öğeler bir kez verilir ve takılır; önceki seçim kayda yazılır. `gun` gün sonra yalnız hediye olarak verilenler geri alınır, oyuncunun önceden sahip olduğu kalır, önceki seçim geri gelir. Hediye süresince öğe "sahip" göründüğü için satın alınamaz; süre bitince dönem hâlâ açıksa çarşıdan alınır.
+- Veriliş bildirimi açılış, eğitim ve açık pencere bitene kadar bekler; görülene kadar her açılışta sırada kalır. Ortak bildirim şeridinde çıkar (oyun alanının dışında).
+- Kayıt: `p.rec.dnH[<dönem>] = { bit, ver, once, gor, son }`. Dönem ve öğe kimliği gibi bu kayıt da kalıcıdır: hediyesi verilmiş bir dönemin `hediye` satırı silinmez (silinirse süresi dolan takım geri alınmaz).
+- Önizleme yapısında (TUM_ESYA) oyuncu her şeye sahiptir: takım takılır, geri alınacak bir şey olmaz.
+
 ## Dönemi erken bitirmek / değiştirmek
 - Erken bitirmek: `bit` tarihini öne çek. Öğe silinmez.
 - Yerine yenisini koymak: yeni bir dönem nesnesi ekle (yeni `id`). Eskisi arşivde kalır.

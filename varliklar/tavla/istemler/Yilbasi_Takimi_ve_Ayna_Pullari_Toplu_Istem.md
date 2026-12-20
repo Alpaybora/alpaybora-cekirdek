@@ -1,5 +1,7 @@
 # Yılbaşı tavla takımı ve Ayna pulları · ChatGPT toplu istemi (19 Aralık 2026)
 
+> **Durum (20 Aralık 2026):** on bir görselin hepsi geldi ve oyuna girdi (çekirdek 67; Ayna pulları Ters Tavla'da). Tahtanın görseli `yilbasi_tahta_vitrin.png` kullanılmadı (çarşı tahtanın üst görselini gösteriyor).
+
 Kullanıcı (19 Aralık 2026): "tüm tavlaların açılış hediye tavla takımı yılbaşı olsun" (7 günlük ilk hediye paketi; takım yeni çizilecek). Ayrıca Ters Tavla'nın siyah beyaz Ayna tahtasında pullar düz ve soluk: yeni parlak siyah beyaz pul çifti.
 
 Kullanım: aşağıdaki kutunun tamamı ChatGPT'ye **tek mesaj** olarak verilir. Gelen görseller Claude'a gönderilir; kırpma, saydamlaştırma, boyutlandırma ve oyuna yerleştirme Claude'un işidir.

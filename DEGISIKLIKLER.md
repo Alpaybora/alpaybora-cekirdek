@@ -1,5 +1,15 @@
 # Değişiklikler
 
+## 67 (20 Aralık 2026) · Yılbaşı takımı: görselli dönem öğeleri ve 7 günlük açılış hediyesi
+Kullanıcı (19 Aralık 2026): "tüm tavlaların açılış hediye tavla takımı yılbaşı olsun" (7 günlük hediye paketi; takım yeni çizildi). Görseller 20 Aralık'ta geldi (ChatGPT; `Tum_GLB_ve_Gorseller` arşivi, `02_Yilbasi_Ayna_2026_12_19`).
+- **Dönem motoru (`aileler/tavla/gorunum/dosyalar/donem.js`):** dönem öğeleri artık gerçek görselli olabilir: tahta `{ img, kucuk, geo? }` (katman `foto`, 250 inci; yerleşim `GBV.CGEO`), pul `{ img: [açık, koyu] }`, zar `{ img: 'game/img/zar/<ad>_' }`. Kodla çizilen dönem öğeleri değişmedi.
+- **Dönem hediyesi (aynı dosya):** `hediye: { gun, oge: { tahta, pul, zar, zem }, mesaj, bitti }`. Dönem açıkken oyunu açan her oyuncuya öğeler bir kez, `gun` günlüğüne verilir ve takılır; önceki seçim saklanır. Süre bitince yalnız hediye olarak verilenler geri alınır, oyuncunun kendi malı kalır, önceki seçim geri gelir. Kayıt `p.rec.dnH`. Bildirim açılış bittikten sonra ortak bildirim şeridinde (oyun alanının dışında). Oyun kodu değişmez.
+- **`game/vitrin.js`:** `GBV.CGEO` (ailenin ortak tahta yerleşimi, oyunların `game.js`'indeki CGEO ile aynı).
+- **`game/donem.js`, `yilbasi2026`:** Yılbaşı tahtası, pulları, zarı (`dn_yilbasi2026_takim`) ve hediye tanımı. "Yılbaşı gecesi" zemininin görseli geldi (`game/img/zemin/dn_yilbasi2026_yilbasi.webp`; kırmızı kadife masa, açıklama buna göre yazıldı). "Karlı dağ evi" görseli gelmedi, kodla çizilen yedek sürüyor.
+- **Görseller (13 dosya):** `game/img/tahta/yilbasi(.webp, _k.webp)`, `game/img/pul/yilbasi_light|dark.webp`, `game/img/zar/yilbasi_1..6.webp`, zemin. `araclar/yilbasi-hazirla.py` ham görselleri ailenin biçimine çevirir (pul 256 karede 225 çap ve gölge, zar 160 kare, saydam zemin).
+- **Sınama:** `araclar/test/donem-test.js` 5. bölüm (görselli öğe, hediyenin verilmesi, 7 gün sonunda geri alınması, satın alınmış öğenin kalması, kapalı dönemde verilmemesi, görsellerin yerinde olması).
+- Zemin kataloğu satırı (`Object.assign(ZEM, GV.ZEM || {})`) altı oyunda eksikti (ALPGAMMON, Şimşek, Siper, Kaf Yolu, Hollanda, Hornaskella): oyunların `game.js`'ine eklendi; dönem zeminleri artık on altı oyunda da çarşıda.
+
 ## 66 (20 Aralık 2026) · Kit kullanmayan oyunlar için seçili modüller: Zincirleme Makine ilk sürüm hazırlığı
 Kullanıcı: "oyunu bitirelim ve ilk sürümünü çıkaralım. yayına hazırla. çekirdekten alınması gerekenleri al." Zincirleme Makine kendi kodlu bir fizik bulmacasıdır (Matter.js); Tintema gibi `kurulum: kendi`, çekirdekten yalnız seçili modülleri alır. Kullanıcı onayıyla gönderildi (20 Aralık 2026: "github gönder").
 - **Yeni modül `uyum`** (`cekirdek/uyum`): `kit/uyum.js` ve `kit/eski-webview.html`. Kaynakları `cekirdek/kit/dosyalar` içinde kalır, modül yalnız onları gösterir (tek kaynak).

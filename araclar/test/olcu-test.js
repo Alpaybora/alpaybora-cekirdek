@@ -10,7 +10,7 @@ const G = {}; vm.runInNewContext(m ? m[0] : '', { G });
 const O = G.OLCU || { ust: {}, alt: {} };
 ok(O.kenarUst < 0 && O.kenarAlt < O.kenarUst && O.yigin > 0.8 && O.yigin <= 1, 'kenar payları: pul kenardan taşar, altta daha çok; yığın aralığı çapın altında');
 ok(Object.keys(O.ust).length >= 61 && Object.keys(O.alt).length >= 18, 'tablolar dolu (üst ' + Object.keys(O.ust).length + ', alt ' + Object.keys(O.alt).length + ')');
-ok(Object.keys(O.ust).concat(Object.keys(O.alt)).every(id => /^[a-z0-9]+3$/.test(id)), 'kimlikler görselli tahta kimliği (…3)');
+ok(Object.keys(O.ust).concat(Object.keys(O.alt)).every(id => /^([a-z0-9]+3|dn_[a-z0-9]+_[a-z0-9]+)$/.test(id)), 'kimlikler görselli tahta kimliği (…3) ya da görselli dönem tahtası (dn_<dönem>_<anahtar>, çekirdek 67)');
 ok(Object.values(O.ust).every(v => v > 30 && v < 130) && Object.values(O.alt).every(v => v > 950 && v < 1140), 'değerler görsel ölçüsünün (1457 × 1079) kenar aralığında');
 const ilk = { top: 70, bot: 1000, ph: 370, cx: [1, 2] }, S = { lale3: { geo: ilk }, gulbahce3: { geo: Object.assign({}, ilk) }, yok3: {}, bordo: { geo: Object.assign({}, ilk) } };
 G.olcuUygula(S);
