@@ -9,7 +9,7 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.
 
 ## Tavla oyunları (16)
-- **ALPGAMMON (20 Aralık):** on altıncı oyun, `Alpaybora/alpgammon`. Özel zarlı tavla (v0.5.6 prototipinden). Kod tarafı temiz; insan denemeleri, gerçek cihaz, imza pulu/zarı/masası (ChatGPT istemi `docs/gorsel-istemleri.md`), mağaza ekran görüntüleri ve çevrimiçi maç eksik. Öteki on beş için kapanan deneme kapıları bu oyunu kapsamaz.
+- **ALPGAMMON (20 Aralık):** on altıncı oyun, `Alpaybora/alpgammon`. Özel zarlı tavla (v0.5.6 prototipinden). Kod ve mağaza malzemesi hazır (ekran görüntüleri, "Atölye" tanıtım seti, ürünler, reklam animasyonu istemi; açılışın önünde stüdyo logosu videosu, yalnız bu oyunda). Eksik: insan denemeleri, gerçek cihaz, imza pulu/zarı/masası ve asıl simge (ChatGPT, `docs/gorsel-istemleri.md`), App Store önizleme videosu, çevrimiçi maç (özel zar için sunucu protokolü). Öteki on beş için kapanan deneme kapıları bu oyunu kapsamaz.
 - Gulbaha (mağazada 1.0.5; 1.0.7 hazır, sürüm notu onaylı) ve Ters Tavla App Store'da yayında; öteki 13'ü Aşama 6 hazırlığında, kod tarafı temiz (`npm test`, `npm run yayin`: yalnız AdMob maddesi).
 - Deneme kapıları (5 oyun, 3 yeni oyuncu, gerçek telefon ve tablet) kapandı (kullanıcı, 19 Aralık).
 - Ters Tavla yayında olduğu için sonraki güncellemesi sürüm notuyla gider (`game.js` `surumNotu`; sürüm 1.0.0'dan sonrası).
