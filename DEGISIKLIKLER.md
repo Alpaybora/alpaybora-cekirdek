@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 70 (21 Aralık 2026) · ZARVE 2121
+
+- ZARVE 2121, tavla ailesinin 17. oyunu. Oyun kimliği `zarve2121`. Özel deposu Alpaybora/ZARVE2121.
+- Kurulum bu oyuna özgü şeffaf PNG ve kabartmalı GLB amblemi yerleştirir. Diğer oyunların amblemleri değişmez.
+- Oyun Ağı kaydı mağaza yayınına kadar gizli. Türkçe ve İngilizce iki mini bulmaca, piramidin tepesini ve eksik pulunu buldurur.
+
 ## 69 (21 Aralık 2026) · Tavlaya özel logolar
 
 - 16 oyunun PNG ve kabartma GLB çiftleri `varliklar/tavla/katalog.json` içindeki logolar bölümünde oyun kimliğine bağlıdır. Her oyuna yalnız kendi çifti kurulur. Görünüm kodu kayıt anahtarına bakmaz.

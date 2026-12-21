@@ -145,6 +145,13 @@
     ['terstavla',reverse(5,2),reverse(6,2)],
     ['tintema',match(2,4,5),match(1,3,5)],
     ['alpgammon',pair(5,3),pair(4,2)],
+    ['zarve2121',
+      {kind:'triangle',text:['Hangi boşluk 3–2–1 piramidinin tepesini tamamlar?', 'Which gap completes the peak of the 3–2–1 pyramid?'],
+       cells:['1','R','R','R','R','R','','2','',''],choices:['1','2'],answer:0,
+       result:['R','R','R','R','R','R','','','',''],tip:['Üst sıraya tek pul koy.', 'Place one checker in the top row.']},
+      {kind:'triangle',text:['Piramidin orta sırasına bir pul ekle.', 'Add one checker to the middle row of the pyramid.'],
+       cells:['R','R','1','R','R','R','','','2',''],choices:['1','2'],answer:0,
+       result:['R','R','R','R','R','R','','','',''],tip:['Üç taban pulunun üstünde iki pul olmalı.', 'The row above the three base checkers needs two checkers.']}],
     ['izkapan',trap(false),trap(true)],
     ['hex',path(false),path(true)]
   ];

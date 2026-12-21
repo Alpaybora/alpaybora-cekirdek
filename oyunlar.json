@@ -153,6 +153,18 @@
    "klasor": "alpgammon"
   },
   {
+   "id": "zarve2121",
+   "ad": "ZARVE 2121",
+   "oyunAdi": "ZARVE 2121",
+   "oyun_turu": "3–2–1 piramit tavlası",
+   "aile": "tavla",
+   "durum": "geliştirmede",
+   "ayar": "tavla-ortak.json",
+   "kurulum": "cekirdek",
+   "depo": "github.com/Alpaybora/ZARVE2121",
+   "klasor": "ZARVE2121"
+  },
+  {
    "id": "hollanda",
    "ad": "Hollanda Tavlası",
    "oyun_turu": "Hollanda tavlası",

@@ -7,7 +7,7 @@ const adlar = {
  gulbaha:'Gulbaha', hapis:'Hapis', terstavla:'Ters_Tavla', limuzin:'Limuzin_Tavla',
  brade:'Viking_Tavlasi', trictrac:'Marki', jacquet:'Peyk', tabula:'Taht',
  kovalama:'Hornaskella', ikibir:'Iki_Bir', rustavlasi:'Rus_Tavlasi', hypergammon:'Simsek',
- nackgammon:'Siper', hollanda:'Hollanda_Tavlasi', uzunnardi:'Kaf_Yolu', alpgammon:'Alpgammon'
+ nackgammon:'Siper', hollanda:'Hollanda_Tavlasi', uzunnardi:'Kaf_Yolu', alpgammon:'Alpgammon', zarve2121:'ZARVE_2121'
 };
 const T = fs.mkdtempSync(path.join(os.tmpdir(),'tavla-logo-'));
 try {
@@ -35,12 +35,13 @@ try {
    assert.equal(doc.nodes[0].name.slice(3),adlar[o.id]);
    const v=doc.bufferViews[doc.images[0].bufferView], start=j+8+(v.byteOffset||0);
    assert.ok(png.equals(glb.subarray(start,start+v.byteLength)));
-   if(o.id==='gulbaha' || o.id==='jacquet'){
+   if(['gulbaha','jacquet','zarve2121'].includes(o.id)){
      assert.equal(kur(kok,{komutsuz:true}),0);
      assert.equal(denetle(kok),0);
      assert.ok(plan(kok).is.every(i=>i.durum==='ayni'));
    }
    console.log('✓',o.id,o.ad);
  }
- assert.equal(ayrik.size,32);
+ assert.ok(oyunlar.some(o=>o.id==='zarve2121' && o.ad==='ZARVE 2121'));
+ assert.equal(ayrik.size,2*Object.keys(adlar).length);
 } finally {fs.rmSync(T,{recursive:true,force:true});}
