@@ -5,13 +5,13 @@
 <title>Alpaybora · Oynanabilir</title>
 <style>
 *{box-sizing:border-box}
-body{height:100vh;height:100dvh;margin:0;display:flex;flex-direction:column;background:#051b1a;color:#fcf0d1;font:15px system-ui,sans-serif}
+body{height:100vh;height:100dvh;margin:0;display:flex;flex-direction:column;background:#081219;color:#fcf0d1;font:15px system-ui,sans-serif}
 nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 3vw}
-nav{background:#092a27;border-bottom:1px solid #846e43}
+nav{background:#0b191e;border-bottom:1px solid #66522e}
 .brand{font:22px Georgia,serif;display:flex;gap:12px;align-items:center;letter-spacing:1px}
 .brand b{color:#dcb574;font-size:31px}
 .controls,.switch{display:flex;align-items:center;gap:6px}
-select,button{font:600 15px system-ui,sans-serif;background:#103732;border:1px solid #476962;border-radius:10px;color:#fff5de;min-width:42px;min-height:44px;cursor:pointer;padding:0 10px}
+select,button{font:600 15px system-ui,sans-serif;background:#17272d;border:1px solid #476962;border-radius:10px;color:#fff5de;min-width:42px;min-height:44px;cursor:pointer;padding:0 10px}
 option{background:#113531}
 select{width:min(240px,28vw)}
 button[aria-pressed=true]{color:#182921;background:#edc783;border-color:#fdd798}
@@ -52,7 +52,7 @@ footer{color:#b8cec7;border-top:1px solid #26413e;font-size:13px}
     const en=lang==='en', i=$('game').selectedIndex;
     const row=list[i],host=document.createElement('div');
     $('stage').appendChild(host);
-    active=window.AlpayboraPlayable.mount(host,row.data,{lang,variant,name:row.name});
+    active=window.AlpayboraPlayable.mount(host,row.data,{lang,variant,name:row.name,brand:row.brand});
     document.documentElement.lang=lang;
     $('count').textContent=(i+1)+' / '+list.length;
     $('status').textContent=en?'Offline preview · No store links':'Çevrimdışı önizleme · Mağaza bağlantıları kapalı';
@@ -67,6 +67,10 @@ footer{color:#b8cec7;border-top:1px solid #26413e;font-size:13px}
   for(const l of ['tr','en'])$(l).onclick=()=>{lang=l;show();};
   for(const v of ['A','B'])$(v).onclick=()=>{variant=v;show();};
   document.addEventListener('visibilitychange',()=>active.pause(document.hidden));
+  if(window.location&&window.location.hash){
+    const idx=list.findIndex(e=>e.data.id===window.location.hash.slice(1));
+    if(idx>=0)$('game').selectedIndex=idx;
+  }
   show();
 })(/*ITEMS*/);
 </script></body></html>

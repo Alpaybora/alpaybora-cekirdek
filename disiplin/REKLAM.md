@@ -46,9 +46,9 @@ Araç `oyun/config.js` STORE.ads, `Info.plist` ve `AndroidManifest.xml`'i yazar,
 
 Her oyunun kendi ayrıntısı: oyun deposunda `docs/MAGAZA.md`, "Reklam kuşağı: yayından önce".
 
-## Oynanabilir reklam ve oyun içi deneme · çekirdek 68
+## Oynanabilir reklam ve oyun içi deneme · çekirdek 73
 
-`ag` modülü, `alpaybora-network.js` yanına `oynanabilir.js` ve `oynanabilir-katalog.js` kurar. Kit kullanan oyunlarda sonuç penceresi bağlantısı ortaktır. Oyunun kayıtlarına, ekonomisine veya hamle üreticisine erişmeden iki kısa görev oynatılır. Oyunların bazıları aynı şablonu kullanır. Çizimler ve hamleler sadeleştirilmiştir. Her oyunda kendi kurallarıyla karşılaştırıp onaylamadan kampanya açmayın.
+`ag` modülü, `alpaybora-network.js` yanına `oynanabilir.js` ve `oynanabilir-katalog.js` kurar. Kit kullanan oyunlarda sonuç penceresi bağlantısı ortaktır. Oyunun kayıtlarına, ekonomisine veya hamle üreticisine erişmeden iki kısa görev oynatılır. Her oyunun iki konumdan oluşan kendi senaryosu vardır. Çizimler ve hamleler sadeleştirilmiştir. Her oyunda kendi kurallarıyla karşılaştırıp onaylamadan kampanya açmayın.
 
 ### Kurulum ve üretim
 
@@ -57,8 +57,9 @@ npm test
 node araclar/kur.js --hepsi ..
 node araclar/kur.js --hepsi .. --denetle
 npm run oynanabilir -- --liste
-npm run oynanabilir -- ../tanitim-68
-npm run oynanabilir -- ../tek-oyun-68 gulbaha
+npm run oynanabilir -- ../tanitim-73
+npm run oynanabilir -- ../tek-oyun-73 gulbaha
+npm run oynanabilir -- ../taslaklar-73 --taslak
 ```
 
 Üretici Node.js ve Python 3 kullanır. Python komutu farklıysa PYTHON ortam değişkeniyle belirtin. Çıktı dizini boş veya yeni olmalıdır. Üretim ve denetim kampanya açmaz.
@@ -68,6 +69,14 @@ npm run oynanabilir -- ../tek-oyun-68 gulbaha
 - `google/` altındaki her ZIP bir reklamdır. Uygulama kampanyasında aynı oyunu ve işletim sistemini seçin. Mağazayı son düğmedeki ExitApi.exit çağrısı açar. [Google teknik özellikleri](https://support.google.com/google-ads/answer/9981650?hl=en)
 - `unity/` altındaki her index.html dosyasını yalnız ilgili işletim sisteminde kullanın. MRAID hazır olana ve reklam görünene kadar oyun bekler. Mağaza son düğmedeki mraid.open ile açılır. Normal tarayıcıda denemek için preview dosyasını kullanın. [Unity teknik özellikleri](https://docs.unity.com/en-us/user-acquisition/creatives/specifications/playable)
 - Önizlemede mağazaya geçiş ve ölçüm kapalıdır. Harici reklam çıktıları ayrıca izleme kodu çalıştırmaz. Gerçek reklam ağı önizlemesinde yön değişimi, güvenli alan, ses, mağazaya geçiş ve geri dönüş test edilmelidir. Platform kabulü ayrı bir aşamadır.
+
+### Görevler, logolar ve taslaklar
+
+Galeride listeden oyun seçin. Belirli bir oyun için `index.html#zarve2121` gibi bir adres de kullanılabilir. Hedeflere ve işaretli pullara dokunun veya uygun tahtalarda sarı piyonu numaralı hedefe sürükleyin. Alternatif düğmeler klavye ve dokunmatik ekranla çalışır.
+
+Tavla oyunlarının kendi amblemlerini gömmek için üretim sırasında ImageMagick 7 ve WebP desteği kullanılır. Araç yoksa uyarı verilir ve ağ simgesi gösterilir. Diğer oyunlarda katalog simgesi ile rengi kullanılır. Üretilen her reklam yalnız seçili oyunun verisini içerir.
+
+`--taslak` bayrağı sadece mağaza hedefi bulunmayan oyunlar için `google-draft/` altında ayrı Google ZIP dosyaları ekler. Bunlar son düğmeyi sınamak içindir. Sabit mağaza adresi içermezler. Kampanyaya yüklemeyin. Oyun yayımlanınca Oyun Ağı kaydındaki kimlik ve platformu denetleyip çıktıyı yeniden üretin. Unity dosyası geçerli adres olmadan oluşmaz.
 
 ### Uygulama içi gösterim
 

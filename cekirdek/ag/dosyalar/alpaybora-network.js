@@ -518,7 +518,7 @@
       el.style.cssText='position:fixed;inset:0;z-index:2147483000;display:block;width:100%;height:100%;background:#062522';
       document.body.appendChild(el);
       const oyun=window.AlpayboraPlayable.mount(el,d.icerik,{
-        name:d.o.ad,lang:dil(),variant:d.varyant,event:say,close:deneKapat,
+        name:d.o.ad,brand:{color:d.o.renk,icon:d.o.ikon},lang:dil(),variant:d.varyant,event:say,close:deneKapat,
         exit:()=>{ if(acik && !document.hidden && izin(d.ctx) && hedefUygun(d.o)) adresAc(magazaAdresi(d.o)); }
       });
       const gorunum=()=>oyun.pause(!!document.hidden);

@@ -58,7 +58,19 @@ function finish(layer,steps){
     layer.find('move')[0].press();
     const cells=layer.find('cell target');
     const checker=layer.find('cell target checker R');
-    if(checker.length)checker.find(c=>c['aria-label']===x.choices[x.answer]).press();
+    const pawn=layer.find('cell P').find(e=>e.onpointerdown);
+    if(pawn){
+      const drag={pointerId:7,button:0,clientX:45,clientY:55};
+      pawn.setPointerCapture=()=>{};
+      layer.find('board')[0].getBoundingClientRect=()=>({left:0,top:0,width:300,height:200});
+      for(const el of cells){
+        const left=el.text===x.choices[x.answer]?35:100;
+        el.getBoundingClientRect=()=>({left,top:50,right:left+25,bottom:75});
+      }
+      pawn.onpointerdown(drag);pawn.onpointermove(drag);pawn.onpointercancel(drag);
+      assert.equal(layer.find('feedback').length,0);
+      pawn.onpointerdown(drag);pawn.onpointermove(drag);pawn.onpointerup(drag);
+    }else if(checker.length)checker.find(c=>c['aria-label']===x.choices[x.answer]).press();
     else if(cells.length)cells.find(c=>c.text===x.choices[x.answer]).press();
     else layer.find('move').concat(layer.find('move pair'))[x.answer].press();
     if(i<steps.length-1)layer.find('move')[0].press();
@@ -85,6 +97,7 @@ function preview(html,row,lang,variant,kind,url){
   else {d.document.hidden=false;d.document.fire('visibilitychange');}
   assert(layer.all().some(e=>e.text===row[variant][0].text[lang==='tr'?0:1]));
   finish(layer,row[variant]);
+  assert.equal(layer.find('success')[0].text,row.end[lang==='tr'?0:1]);
   assert.deepEqual(d.urls,[]);
   const cta=layer.find('move cta')[0];
   if(kind==='preview'){assert(!cta);return;}
@@ -94,6 +107,10 @@ function preview(html,row,lang,variant,kind,url){
 }
 async function test(){
   validate();
+  assert.equal(new Set(catalog.map(x=>x.end[0])).size,catalog.length);
+  assert.equal(new Set(catalog.map(x=>JSON.stringify(x.A))).size,catalog.length,'Yinelenen görev');
+  assert.throws(()=>ad(catalog.find(x=>x.id==='gulbaha'),'tr','A','google-draft'));
+  assert.throws(()=>ad(catalog.find(x=>x.id==='hex'),'tr','A','google','android'));
   assert.deepEqual(new Set(registry.map(g=>g.id)),new Set(catalog.map(x=>x.id)));
   assert.throws(()=>validate([catalog[0],catalog[0]]));
   assert.throws(()=>check({...catalog[0],A:[]}));
@@ -104,12 +121,12 @@ async function test(){
     const m=session(row,v,()=>{throw Error('Ölçüm hatası');});
     assert(!m.act('cta'));assert(!m.act('pick',-1));m.act('pause');assert(!m.act('pick',0));
     m.act('resume');assert(m.act('close'));assert(!m.act('again'));assert(!m.act('pick',0));
-    for(const x of row[v])if(x.kind==='grid'||x.kind==='hex'||x.kind==='triangle')
+    for(const x of row[v])if(['grid','hex','triangle','ring'].includes(x.kind))
       for(const value of x.choices)assert.equal(x.cells.filter(c=>c===value).length,1);
   }
   const out=fs.mkdtempSync(path.join(os.tmpdir(),'alpaybora-playable-'));
   try {
-    const m=build(path.join(out,'out'));
+    const m=build(path.join(out,'out'),catalog,{drafts:true});
     assert.equal(m.length,4*catalog.length);
     assert.throws(()=>build(path.join(out,'out')));
     const read=f=>fs.readFileSync(path.join(out,'out',f),'utf8');
@@ -133,6 +150,13 @@ async function test(){
       const html=read(e.preview);
       assert(!/https?:|localStorage|fetch\(/.test(html));
       preview(html,row,e.lang,e.variant,'preview');
+      assert.equal(!!e.draft,e.stores.length===0);
+      if(e.draft){
+        const draft=ad(row,e.lang,e.variant,'google-draft');
+        assert(fs.existsSync(path.join(out,'out',e.draft)));
+        assert(!/apps\.apple\.com|play\.google\.com/.test(draft));
+        preview(draft,row,e.lang,e.variant,'google');
+      }
       for(const t of e.stores){
         const h=read(t.unity);
         assert(!/<script src|localStorage|ExitApi|fetch\(/.test(h));
@@ -152,7 +176,7 @@ async function test(){
       assert(result.includes(registry.length+' oyun işlendi'));
     }
     for(const g of registry) assert.equal(fs.readFileSync(path.join(out,g.klasor,'kit/oynanabilir.js'),'utf8'),code[0]);
-    console.log('Oynanabilir · '+registry.length+' kurulum örneği, '+m.length+' önizleme, '+m.reduce((a,x)=>a+2*x.stores.length,0)+' ağ çıktısı');
+    console.log('Oynanabilir · '+registry.length+' kurulum örneği, '+m.length+' önizleme, '+m.reduce((a,x)=>a+2*x.stores.length,0)+' ağ çıktısı, '+m.filter(e=>e.draft).length+' taslak');
   }finally{fs.rmSync(out,{recursive:true,force:true});}
   for(const host of registry){
     const d=device(),a=d.init(host.id);

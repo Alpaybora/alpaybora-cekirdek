@@ -11,6 +11,26 @@ const registry=require('../oyunlar.json').oyunlar;
 const sandbox={window:{}};
 vm.runInNewContext(read('alpaybora-network.js'),sandbox,{timeout:1000});
 const network=sandbox.window.AlpayboraNetwork.OYUNLAR;
+// Amblemler yalnız üretilen dosyalara gömülür. Oyuna başka oyunların büyük PNG'leri taşınmaz.
+const badges=new Map();
+const art=require('../varliklar/tavla/katalog.json').logolar;
+function brand(o){
+  if(badges.has(o.id))return badges.get(o.id);
+  const b={color:o.renk,icon:o.ikon};
+  if(art[o.id]){
+    const file=path.resolve(__dirname,'../varliklar/tavla',art[o.id].png);
+    if(!fs.existsSync(file))throw Error('Eksik amblem: '+o.id);
+    try{
+      const buf=cp.execFileSync('magick',[file,'-thumbnail','180x180','-strip','-quality','90','webp:-'],{timeout:15000});
+      if(buf.toString('ascii',8,12)!=='WEBP')throw Error('WebP');
+      b.logo='data:image/webp;base64,'+buf.toString('base64');
+    }catch(_){
+      console.warn(o.id+' · ImageMagick WebP kullanılamadı. Oyun simgesi seçildi.');
+    }
+  }
+  badges.set(o.id,b);
+  return b;
+}
 function validate(items=catalog) {
   const ids=new Set();
   for(const row of items){
@@ -31,7 +51,7 @@ function bootstrap(c,connect){
   function draw(){
     const ok=visible&&!document.hidden;
     if(!player&&ok)player=w.AlpayboraPlayable.mount(document.getElementById('ad'),c.data,{
-      name:c.name,lang:c.lang,variant:c.variant,exit:api.exit?()=>{
+      name:c.name,brand:c.brand,lang:c.lang,variant:c.variant,exit:api.exit?()=>{
         if(visible&&!document.hidden)api.exit();
       }:null
     });
@@ -59,14 +79,18 @@ const adapters={
     };
   }
 };
+// Taslak kampanyaya yüklenmez. Mağaza adresi içermez, yalnız ağın ExitApi arayüzünü kullanır.
 function ad(row,lang,variant,kind,os) {
+  const draft=kind==='google-draft';
+  if(draft)kind='google';
   check(row);
   if(!['tr','en'].includes(lang)||!['A','B'].includes(variant)||!['google','unity','preview'].includes(kind))throw Error('Geçersiz seçenek');
   const o=network.find(x=>x.id===row.id);
   if(!o)throw Error('Oyun kayıtsız');
   const url=address(o,os);
-  if(kind!=='preview'&&!url)throw Error('Yayın adresi yok: '+row.id+' '+os);
-  const conf={name:o.ad,lang,variant,network:kind,url:kind==='unity'?url:null,data:row};
+  if(draft&&(os||address(o,'ios')||address(o,'android')))throw Error('Taslak yalnız hedefsiz oyun içindir');
+  if(!draft&&kind!=='preview'&&!url)throw Error('Yayın adresi yok: '+row.id+' '+os);
+  const conf={name:o.ad,brand:brand(o),lang,variant,network:kind,url:kind==='unity'?url:null,data:row};
   const input=JSON.stringify(conf).replace(/</g,'\\u003c');
   const code=engine+'\n;('+bootstrap.toString()+')';
   // Yalnız kendi kaynaklarımız, harici JavaScript veya uzaktan HTML alınmaz.
@@ -83,12 +107,15 @@ function ad(row,lang,variant,kind,os) {
   return html;
 }
 function gallery(items){
-  const rows=items.map(data=>({data,name:network.find(o=>o.id===data.id).ad}));
+  const rows=items.map(data=>{
+    const game=network.find(o=>o.id===data.id);
+    return {data,name:game.ad,brand:brand(game)};
+  });
   rows.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
   const template=fs.readFileSync(path.join(__dirname,'oynanabilir-galeri.html.in'),'utf8');
   return template.replace('/*ENGINE*/',()=>engine).replace('/*ITEMS*/',()=>JSON.stringify(rows).replace(/</g,'\\u003c'));
 }
-function build(out,items=catalog) {
+function build(out,items=catalog,options={}) {
   validate(items);
   const manifest=[];
   fs.mkdirSync(out,{recursive:true});
@@ -105,7 +132,7 @@ function build(out,items=catalog) {
     const key=[row.id,lang,variant].join('_');
     const preview='preview/'+key+'.html';
     put(preview,ad(row,lang,variant,'preview'));
-    const entry={id:row.id,lang,variant,preview,stores:[]};
+    const entry={id:row.id,name:o.ad,lang,variant,preview,stores:[]};
     for(const os of ['ios','android']){
       if(!address(o,os))continue;
       const file=key+'_'+os;
@@ -113,6 +140,10 @@ function build(out,items=catalog) {
       put(unity,ad(row,lang,variant,'unity',os));
       zip.push([google,ad(row,lang,variant,'google',os)]);
       entry.stores.push({os,url:address(o,os),unity,google});
+    }
+    if(options.drafts && !entry.stores.length){
+      entry.draft='google-draft/'+key+'.zip';
+      zip.push([entry.draft,ad(row,lang,variant,'google-draft')]);
     }
     manifest.push(entry);
   }
@@ -124,14 +155,14 @@ function build(out,items=catalog) {
   return manifest;
 }
 if(require.main===module) {
-  const [, ,out,id]=process.argv;
+  const args=process.argv.slice(2),[out,id]=args.filter(x=>x!=='--taslak');
   if(!out||out==='--liste'){
     console.table(registry.map(g=>({id:g.id,aile:g.aile,senaryo:catalog.some(c=>c.id===g.id)?'TR/EN · A/B':'—'})));
   }else{
     const items=catalog.filter(c=>!id||c.id===id);
     if(!items.length)throw Error('Bu oyun için senaryo yok');
-    const m=build(path.resolve(out),items);
-    console.log(m.length+' önizleme, '+m.reduce((n,e)=>n+e.stores.length,0)+' Google ve aynı sayıda Unity paketi');
+    const m=build(path.resolve(out),items,{drafts:args.includes('--taslak')});
+    console.log(m.length+' önizleme, '+m.reduce((n,e)=>n+e.stores.length,0)+' Google ve aynı sayıda Unity paketi, '+m.filter(e=>e.draft).length+' Google taslağı');
   }
 }
 module.exports={ad,build,address,catalog,network,validate,registry};

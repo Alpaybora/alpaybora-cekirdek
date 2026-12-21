@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 73 (21 Aralık 2026) · Her oyun için ayrı oynanabilir tanıtım
+
+- 17 tavla ve 30 masa oyunu için ayrı görev çiftleri ve sonuç metinleri. Türkçe ve İngilizce, iki başlangıç sırası. Uygun tahtalarda sarı piyon hedefe sürüklenebilir. Dokunarak seçim korunur.
+- Oyun Ağı renk ve simgeyi sağlar. Üretici, tavla amblemlerini önizleme ve reklam dosyalarına gömer. Galeride oyun kimliğine göre bağlantı açılabilir.
+- İsteğe bağlı `--taslak` bayrağı, mağaza hedefi olmayan oyunlara ayrı klasörde Google taslakları üretir. Görünürlük, mağaza ve platform kontrolleri değişmez. Taslaklar oyun içi tekliflere girmez.
+- Otomatik sınamalar görevlerin farklılığını, tüm dil ve başlangıç sıralarını, sürükleme iptalini, sonuç metinlerini ve taslakları da denetler.
+
 ## 72 (21 Aralık 2026) · ZARVE 2121 açılış müziği
 
 - `araclar/acilis-muzik-uret.py`: `zarve2121` tarifi ("Piramit"): lokriyen, 150 bpm, sentez arpej, taiko ve 3-2-1 çağrı motifi (üç vuruş, iki vuruş, tek uzun nota), 9 sn. Üretilen dosya oyunun `game/ses/acilis.mp3`'ünde. Kullanıcı onayıyla gönderildi ("github gönder").
