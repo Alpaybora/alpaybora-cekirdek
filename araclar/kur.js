@@ -8,6 +8,8 @@
 //   node araclar/kur.js --hepsi <üst klasör>       oyunlar.json'daki, üst klasörde bulunan bütün oyunlara uygula (öteki bayraklarla; --aile tavla|masa ile yalnız bir aile)
 //   Toplu iş (indir, kur + sına + gönder, yama, ad): araclar/toplu.js
 //   --yalniz-logo: kurulu tavlalarda yalnız logo, görünüm ve model gösterici. Genel sürüm ve diğer kilit kayıtları korunur.
+//   --yalniz-ag: kurulu oyunlarda yalnız Oyun Ağı modülü (kardeş oyunlar kataloğu ve yanındaki betikler). Genel sürüm ve diğer kilit kayıtları korunur.
+//     Kullanıcı (21 Aralık 2026): yayına giren oyun bütün oyunların kardeş oyunlarına hemen eklensin; genel güncelleme beklenmez.
 //   Bayraklar: --zorla (oyunda farklı ya da elle değişmiş dosyanın üstüne yaz), --komutsuz (kurulum sonrası komutları çalıştırma)
 //
 // Oyunun ayarı (ilk bulunan okunur):
@@ -125,6 +127,11 @@ function kur(oyunKok, o) {
     if (P.is.length !== hedefler.length || P.is.some(i => i.durum === 'bekliyor')) throw Error('Eksik ya da bekleyen logo dosyası');
     P.komut = [];
   }
+  if (o.yalnizAg) {
+    if (!P.KY.okunan || !P.A.moduller.ag) throw Error('Önce Oyun Ağı modülüyle tam kurulum gerekli');
+    P.is = P.is.filter(i => i.modul === 'ag' && !i.sil);
+    P.komut = P.komut.filter(k => /ag_yerel\.py/.test(k));
+  }
   const say = {}, engel = P.is.filter(i => (i.durum === 'elle' || i.durum === 'farkli') && !o.zorla);
   P.is.forEach(i => { say[i.durum] = (say[i.durum] || 0) + 1; });
   const yaz = (b, t) => console.log('  ' + b.padEnd(10) + t);
@@ -138,17 +145,27 @@ function kur(oyunKok, o) {
     console.log('\nKURULMADI. Yukarıdaki ELLE ve FARKLI dosyalar oyunda ortak sürümden farklı. Seçenekler:\n  - Oyundaki değişiklik doğruysa ortak depoya al:  node araclar/kur.js ' + oyunKok + ' --al <yol>\n  - Henüz birleştirilemiyorsa oyunun ayarında "beklet" listesine nedeniyle yaz\n  - Ortak sürüm geçerliyse üstüne yaz:  --zorla');
     return 1;
   }
-  const dosyalar = o.yalnizLogo ? {...P.K.dosyalar} : {}, bekleyen = o.yalnizLogo ? {...P.K.bekleyen} : {}; let yazilan = 0;
+  const kismi = o.yalnizLogo || o.yalnizAg, dosyalar = kismi ? {...P.K.dosyalar} : {}, bekleyen = kismi ? {...P.K.bekleyen} : {}; let yazilan = 0;
   for (const i of P.is) {
     if (i.durum === 'bekliyor') { bekleyen[i.hedef] = i.neden === true ? '' : i.neden; continue; }
     if (i.sil) { fs.unlinkSync(i.tam); yazilan++; continue; }
     if (i.durum !== 'ayni') { fs.mkdirSync(path.dirname(i.tam), { recursive: true }); fs.writeFileSync(i.tam, i.yeni); yazilan++; }
-    if (o.yalnizLogo) delete bekleyen[i.hedef];
+    if (kismi) delete bekleyen[i.hedef];
     if (!i.parca) dosyalar[i.hedef] = { modul: i.modul, ozet: i.oy };
   }
-  const g = gonderim(), kilit = o.yalnizLogo ? {...P.K, dosyalar, bekleyen} : { not: 'Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
+  const g = gonderim(), kilit = kismi ? {...P.K, dosyalar, bekleyen} : { not: 'Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
   if(P.K.premium) kilit.premium=P.K.premium;
-  if (g && !o.yalnizLogo) kilit.gonderim = g;
+  if (g && !kismi) kilit.gonderim = g;
+  if (o.yalnizAg) kilit.ag = SURUM;   // Oyun Ağı'nın hangi çekirdek sürümünden geldiği
+  if (o.yalnizAg && yazilan) {   // tarayıcı önbelleği eski kataloğu tutmasın
+    let web = '.'; try { web = coz('{web}', P.A); } catch (e) {}   // masa oyunlarında sayfa kökte
+    const index = path.join(oyunKok, web, 'index.html');
+    if (var_(index)) {
+      const once = oku(index).toString();
+      const sonra = once.replace(/(alpaybora-network\.js\?v=)(\d+)/g, (_, bas, n) => bas + (+n + 1));
+      if (sonra !== once) fs.writeFileSync(index, sonra);
+    }
+  }
   if (o.yalnizLogo && yazilan) {
     const index = path.join(oyunKok, coz('{web}', P.A), 'index.html');
     if (var_(index)) {
@@ -194,7 +211,7 @@ function al(oyunKok, yol) {
 }
 
 function main() {
-  const a = process.argv.slice(2), o = { yalnizLogo: a.includes('--yalniz-logo'), fark: a.includes('--fark'), zorla: a.includes('--zorla'), komutsuz: a.includes('--komutsuz') || a.includes('--fark') };
+  const a = process.argv.slice(2), o = { yalnizLogo: a.includes('--yalniz-logo'), yalnizAg: a.includes('--yalniz-ag'), fark: a.includes('--fark'), zorla: a.includes('--zorla'), komutsuz: a.includes('--komutsuz') || a.includes('--fark') };
   const deger = b => { const i = a.indexOf(b); return i >= 0 ? a[i + 1] : null; }, hepsi = deger('--hepsi'), alYol = deger('--al');
   const bank=deger('--premium');
   if(a.includes('--premium')&&(!bank||bank.startsWith('--')))throw Error('Model dizini gerekli');

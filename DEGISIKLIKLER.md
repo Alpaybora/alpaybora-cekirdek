@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 76 (21 Aralık 2026) · Kardeş oyunlar bütün oyunlarda güncel
+
+- Kullanıcı: Gulbaha ve Ters Tavla App Store'da yayında; bütün oyunların kardeş oyunlarına eklensin. Katalogda ikisi zaten yayında kayıtlıydı; eski çekirdekle kurulmuş oyunlara ulaşmamıştı.
+- `araclar/kur.js --yalniz-ag`: kurulu oyunda yalnız Oyun Ağı modülünü (katalog, ag_yerel.py, oynanabilir betikleri) kurar; genel sürüm ve öteki kilit kayıtları korunur, kilide `ag` sürümü yazılır, `index.html` içindeki katalog önbellek numarası artar. Yayına giren her yeni oyundan sonra: `node araclar/kur.js --hepsi <üst klasör> --yalniz-ag`.
+
 ## 75 (21 Aralık 2026) · Bezik ve gizli bilgili çevrimiçi maç
 
 - Bezik, masa ailesinin ilk kart oyunu. Kimliği `bezik`, deposu Alpaybora/bezik, önerilen paket `com.alpaybora.bezik`, kural dosyası `game/logic.js` (oyunlar.json `kural`).
