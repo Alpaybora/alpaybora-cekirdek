@@ -245,3 +245,58 @@
     if (Kit.settings.zarEli && !hareket.matches && el.naturalWidth===1728) baslat(e.target,e.animationName==='dfrom1');
   });
 })();
+
+// Kurulum her oyunun kendi amblemini kit'e yazar. Kayıt anahtarı ile oyun kimliği farklı olabilir.
+(function tavlaLogosu() {
+  'use strict';
+  const script = document.currentScript;
+  if (!script || !script.src || !window.MutationObserver) return;
+  const kaynak = new URL(script.src), yol = ad => new URL(ad, kaynak).href + kaynak.search;
+  const resim = new Image();
+  resim.alt = '';
+  resim.onload = function () {
+    const kok = document.documentElement;
+    kok.style.setProperty('--tavla-logo', 'url("' + resim.src + '")');
+    kok.classList.add('tavla-logolu');
+    if (typeof Kit !== 'undefined' && Kit.fitTop) Kit.fitTop();
+    const sheet = document.getElementById('sheet');
+    if (!sheet) return;
+    function yerlestir() {
+      if (!Kit.dlg || Kit.dlg.kind !== 'yeni' || sheet.querySelector('.tavla-amblem')) return;
+      const baslik = sheet.querySelector('#dlgT');
+      if (!baslik) return;
+      const dugme = document.createElement('button');
+      dugme.type = 'button';
+      dugme.className = 'tavla-amblem';
+      dugme.setAttribute('aria-label', document.title + ' · 3D');
+      dugme.setAttribute('aria-expanded', 'false');
+      dugme.appendChild(resim.cloneNode());
+      const isaret = document.createElement('span');
+      isaret.textContent = '3D';
+      dugme.appendChild(isaret);
+      baslik.insertBefore(dugme, baslik.firstChild);
+      let alan = null;
+      dugme.onclick = async function () {
+        if (alan) {
+          alan.remove(); alan = null;
+          dugme.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        const panel = document.createElement('div');
+        alan = panel;
+        panel.className = 'tavla-kabartma';
+        baslik.after(panel);
+        dugme.setAttribute('aria-expanded', 'true');
+        try {
+          const m = await import(yol('3b/goster.js'));
+          if (!panel.isConnected) return;
+          await m.ac(panel, yol('tavla-logo.glb'), Kit.calm(), true);
+          if (!panel.classList.contains('hata') && panel.querySelector('canvas')) panel.classList.add('hazir');
+        } catch (_) { panel.classList.add('hata'); } // WebGL yoksa PNG kalır.
+      };
+    }
+    new MutationObserver(yerlestir).observe(sheet, {childList:true});
+    yerlestir();
+  };
+  resim.src = yol('tavla-logo.png');
+})();

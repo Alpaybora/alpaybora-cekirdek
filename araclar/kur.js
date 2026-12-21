@@ -7,6 +7,7 @@
 //   node araclar/kur.js <oyun klasörü> --al <yol>  oyunda düzenlenmiş ortak dosyayı ortak depoya geri al (yol: oyundaki hedef yolu)
 //   node araclar/kur.js --hepsi <üst klasör>       oyunlar.json'daki, üst klasörde bulunan bütün oyunlara uygula (öteki bayraklarla; --aile tavla|masa ile yalnız bir aile)
 //   Toplu iş (indir, kur + sına + gönder, yama, ad): araclar/toplu.js
+//   --yalniz-logo: kurulu tavlalarda yalnız logo, görünüm ve model gösterici. Genel sürüm ve diğer kilit kayıtları korunur.
 //   Bayraklar: --zorla (oyunda farklı ya da elle değişmiş dosyanın üstüne yaz), --komutsuz (kurulum sonrası komutları çalıştırma)
 //
 // Oyunun ayarı (ilk bulunan okunur):
@@ -40,7 +41,14 @@ function moduller() {
 }
 function modul(ad) { const m = moduller()[ad]; if (!m) throw new Error('Böyle bir modül yok: ' + ad + ' (var olanlar: ' + Object.keys(moduller()).join(', ') + ')'); return m; }
 // Klasör kaynağı ("game/") altındaki bütün dosyalar, kaynak ve hedefe göre açılır.
-function ac(m, d) {
+function ac(m, d, A) {
+  // Bir katalogda her oyunun ayrı kaynağı, kurulumda ise sabit bir hedefi vardır.
+  if (d.katalog) {
+    const p = path.resolve(m.klasor, d.katalog), kayit = json(p)[d.grup];
+    if (!Object.prototype.hasOwnProperty.call(kayit, A.oyun)) return [];
+    const kaynak = path.resolve(path.dirname(p), kayit[A.oyun][d.alan]);
+    return [{ kaynak: path.relative(m.klasor, kaynak), hedef: d.hedef, koru: null }];
+  }
   if (!d.kaynak.endsWith('/')) return [{ kaynak: d.kaynak, hedef: d.hedef, koru: null }];
   const out = [], kok = path.join(m.klasor, d.kaynak), koru = d.koru || {};
   const gez = (k, r) => { for (const f of fs.readdirSync(k, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) {
@@ -86,7 +94,7 @@ function plan(oyunKok) {
   }
   for (const ad of Object.keys(A.moduller || {})) {
     const a = A.moduller[ad]; if (!a) continue; const m = modul(ad), bek = (a && a.beklet) || {};
-    for (const d0 of m.dosyalar) for (const d of ac(m, d0)) {
+    for (const d0 of m.dosyalar) for (const d of ac(m, d0, A)) {
       const hedef = coz(d.hedef, A).replace(/\\/g, '/'), kay = path.join(m.klasor, d.kaynak), tam = path.join(oyunKok, hedef), ad2 = path.basename(hedef);
       const paket = A.moduller.babur && ad === 'tavla-varlik' && d.kaynak === 'game/glb/s3.json';
       const yeni = paket ? require('./pul-paket')(oku(kay)) : ad === "ios-sdk" ? Buffer.from(ios.script(oku(kay).toString())) : koruUygula(oku(kay), tam, d.koru), oy = ozet(yeni), simdi = var_(tam) ? ozet(oku(tam)) : null, kilit = (K.dosyalar[hedef] || {}).ozet || null;
@@ -108,7 +116,16 @@ function plan(oyunKok) {
 }
 
 function kur(oyunKok, o) {
-  const P = plan(oyunKok), say = {}, engel = P.is.filter(i => (i.durum === 'elle' || i.durum === 'farkli') && !o.zorla);
+  const P = plan(oyunKok);
+  if (o.yalnizLogo) {
+    if (!P.KY.okunan || !P.A.moduller.tavla) throw Error('Önce tam tavla kurulumu gerekli');
+    const kit = coz('{kit}', P.A).replace(/\\/g, '/');
+    const hedefler = ['gorunum.css','gorunum.js','3b/goster.js','tavla-logo.png','tavla-logo.glb'].map(f => kit + '/' + f);
+    P.is = P.is.filter(i => hedefler.includes(i.hedef));
+    if (P.is.length !== hedefler.length || P.is.some(i => i.durum === 'bekliyor')) throw Error('Eksik ya da bekleyen logo dosyası');
+    P.komut = [];
+  }
+  const say = {}, engel = P.is.filter(i => (i.durum === 'elle' || i.durum === 'farkli') && !o.zorla);
   P.is.forEach(i => { say[i.durum] = (say[i.durum] || 0) + 1; });
   const yaz = (b, t) => console.log('  ' + b.padEnd(10) + t);
   console.log('ÇEKİRDEK ' + SURUM + ' → ' + P.A.oyun + ' (' + P.A.aile + ', ayar: ' + P.A._dosya + ')');
@@ -121,15 +138,24 @@ function kur(oyunKok, o) {
     console.log('\nKURULMADI. Yukarıdaki ELLE ve FARKLI dosyalar oyunda ortak sürümden farklı. Seçenekler:\n  - Oyundaki değişiklik doğruysa ortak depoya al:  node araclar/kur.js ' + oyunKok + ' --al <yol>\n  - Henüz birleştirilemiyorsa oyunun ayarında "beklet" listesine nedeniyle yaz\n  - Ortak sürüm geçerliyse üstüne yaz:  --zorla');
     return 1;
   }
-  const dosyalar = {}, bekleyen = {}; let yazilan = 0;
+  const dosyalar = o.yalnizLogo ? {...P.K.dosyalar} : {}, bekleyen = o.yalnizLogo ? {...P.K.bekleyen} : {}; let yazilan = 0;
   for (const i of P.is) {
     if (i.durum === 'bekliyor') { bekleyen[i.hedef] = i.neden === true ? '' : i.neden; continue; }
     if (i.sil) { fs.unlinkSync(i.tam); yazilan++; continue; }
     if (i.durum !== 'ayni') { fs.mkdirSync(path.dirname(i.tam), { recursive: true }); fs.writeFileSync(i.tam, i.yeni); yazilan++; }
+    if (o.yalnizLogo) delete bekleyen[i.hedef];
     if (!i.parca) dosyalar[i.hedef] = { modul: i.modul, ozet: i.oy };
   }
-  const g = gonderim(), kilit = { not: 'Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
-  if (g) kilit.gonderim = g;
+  const g = gonderim(), kilit = o.yalnizLogo ? {...P.K, dosyalar, bekleyen} : { not: 'Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
+  if (g && !o.yalnizLogo) kilit.gonderim = g;
+  if (o.yalnizLogo && yazilan) {
+    const index = path.join(oyunKok, coz('{web}', P.A), 'index.html');
+    if (var_(index)) {
+      const once = oku(index).toString();
+      const sonra = once.replace(/(gorunum\.(?:css|js)\?v=)(\d+)/g, (_, bas, n) => bas + (+n + 1));
+      if (sonra !== once) fs.writeFileSync(index, sonra);
+    }
+  }
   const eski = P.KY.okunan ? fs.readFileSync(P.KY.okunan, 'utf8') : '', sirali = JSON.stringify(kilit, null, 1) + '\n';
   const govde = s => { try { const j = JSON.parse(s); delete j.gonderim; delete j.surum; delete j.not; return JSON.stringify(j); } catch (e) { return ''; } };
   if (govde(eski) !== govde(sirali) || P.KY.okunan !== P.KY.y) fs.writeFileSync(P.KY.y, sirali);
@@ -167,7 +193,7 @@ function al(oyunKok, yol) {
 }
 
 function main() {
-  const a = process.argv.slice(2), o = { fark: a.includes('--fark'), zorla: a.includes('--zorla'), komutsuz: a.includes('--komutsuz') || a.includes('--fark') };
+  const a = process.argv.slice(2), o = { yalnizLogo: a.includes('--yalniz-logo'), fark: a.includes('--fark'), zorla: a.includes('--zorla'), komutsuz: a.includes('--komutsuz') || a.includes('--fark') };
   const deger = b => { const i = a.indexOf(b); return i >= 0 ? a[i + 1] : null; }, hepsi = deger('--hepsi'), alYol = deger('--al');
   const yer = a.filter((x, i) => !x.startsWith('--') && a[i - 1] !== '--al' && a[i - 1] !== '--hepsi' && a[i - 1] !== '--aile');
   const bir = kok => (a.includes('--denetle') ? denetle(kok) : alYol ? al(kok, alYol) : kur(kok, o));

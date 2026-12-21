@@ -26,17 +26,19 @@ function kur() {
   cam = new THREE.PerspectiveCamera(22, 1, 0.01, 10); cam.position.set(0, 0, 0.11);
 }
 
-export async function ac(host, url, sakin) {
+export async function ac(host, url, sakin, rozet = false) {
   if (!R) kur();
   const W = Math.max(160, Math.min(320, host.clientWidth || 260));
   R.setSize(W, W); host.appendChild(R.domElement); R.domElement.style.touchAction = 'none';
   if (model) { scene.remove(model); model = null; }
+  cancelAnimationFrame(loop);
   host.classList.add('yuk');
   const g = cache[url] || (cache[url] = yukle(url));
   let gltf; try { gltf = await g; } catch (e) { delete cache[url]; host.classList.remove('yuk'); host.classList.add('hata'); return; }
   if (!R.domElement.isConnected || R.domElement.parentNode !== host) return;   // bu arada başka pencere açıldı
   host.classList.remove('yuk');
-  model = new THREE.Group(); model.add(gltf.scene.clone()); scene.add(model);
+  model = new THREE.Group(); model.add(gltf.scene.clone()); if (rozet) model.scale.setScalar(0.017);
+  scene.add(model);
   // Kendiliğinden: yüzü öne bakarak hafifçe salınır (arka yüz dönüp gelmez). Parmakla çevrilince o açıda kalır, sonra yavaşça salınıma döner.
   let ox = 0, oy = 0, t0 = performance.now(), drag = null;
   const el = R.domElement;
@@ -45,10 +47,10 @@ export async function ac(host, url, sakin) {
   el.onpointerup = el.onpointercancel = () => { drag = null; };
   cancelAnimationFrame(loop);
   const ciz = now => {
-    if (!el.isConnected) { if (model) { scene.remove(model); model = null; } return; }
+    if (!el.isConnected || el.parentNode !== host || (rozet && host.closest('[hidden]'))) { if (model) { scene.remove(model); model = null; } return; }
     const t = ((now || performance.now()) - t0) / 1000, k = sakin ? 0 : 1;
     if (!drag) { ox *= 0.985; oy *= 0.985; }
-    const rx = Math.max(-1.5, Math.min(1.5, -0.62 + 0.12 * Math.sin(t * 0.7) * k + ox)), ry = 0.55 * Math.sin(t * 0.5) * k + oy;
+    const rx = Math.max(-1.5, Math.min(1.5, (rozet ? 0 : -0.62) + 0.12 * Math.sin(t * 0.7) * k + ox)), ry = 0.55 * Math.sin(t * 0.5) * k + oy;
     model.rotation.set(rx, ry, 0); R.render(scene, cam); loop = requestAnimationFrame(ciz);
   };
   ciz();

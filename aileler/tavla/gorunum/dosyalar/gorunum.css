@@ -294,3 +294,22 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
    oyun alanı dışında bir yerde yazsın. oynamayı engelliyor."). #gbPass yazısı gorunum.js ile ortak bildirimde (tahtanın dışında) çıkar.
    Tahtanın ortasındaki "Sıra sende" hapı da gizlidir; aynı söz durum satırında ve puan kutusunda zaten yazılı. */
 #gbPass,.passban,#gbTurn{display:none!important}
+
+/* PNG açıldıktan sonra eski işareti değiştir. Ad, künye ve oyun sahnesi korunur. */
+.tavla-logolu .top .mark>svg{display:none}
+.tavla-logolu .top .mark::before{content:"";display:block;flex:none;width:34px;height:34px;background:var(--tavla-logo) center/contain no-repeat}
+.tavla-logolu .scores.ust .top .mark::before{width:21px;height:21px}
+@media(max-width:380px){.tavla-logolu .scores.ust .top .mark::before{display:none}}
+.tavla-logolu #gbSplash:not(.sabit) .yz>b{font-size:0!important;padding:0!important;letter-spacing:0!important;line-height:0}
+.tavla-logolu #gbSplash:not(.sabit) .yz>b>span{display:none!important}
+.tavla-logolu #gbSplash:not(.sabit) .yz>b::before{content:"";display:block;width:min(45vw,25vh,205px);height:min(45vw,25vh,205px);background:var(--tavla-logo) center/contain no-repeat}
+.tavla-logolu #gbSplash.sabit .sk img{visibility:hidden}
+.tavla-logolu #gbSplash.sabit .sk{background:var(--tavla-logo) center 34%/min(43vw,38vh,240px) auto no-repeat}
+#sheet .tavla-amblem{position:relative;display:inline-grid;vertical-align:middle;margin-inline-end:10px;width:clamp(48px,9vh,76px);aspect-ratio:1;padding:0;border:0;background:transparent;cursor:pointer}
+#sheet .tavla-amblem img{width:100%;height:100%;object-fit:contain}
+#sheet .tavla-amblem span{position:absolute;bottom:0;right:-3px;font:700 10px/16px system-ui;letter-spacing:0;background:#142234;color:#fff;padding:0 4px;border-radius:5px}
+#sheet .tavla-amblem[aria-expanded=true] span{background:#965100}
+#sheet .tavla-kabartma{margin:4px auto 12px;width:min(100%,34vh,280px);aspect-ratio:1;background:var(--tavla-logo) center/contain no-repeat}
+#sheet .tavla-kabartma:not(.yuk):not(.hata) canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+#sheet .tavla-kabartma.yuk canvas,#sheet .tavla-kabartma.hata canvas{display:none}
+#sheet .tavla-kabartma.hazir{background:none}

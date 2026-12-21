@@ -30,6 +30,18 @@
   {
    "kaynak": "../../../../cekirdek/yayin/dosyalar/reklam-kur.js",
    "hedef": "{araclar}/reklam-kur.js"
+  },
+  {
+   "katalog": "../../../../varliklar/tavla/katalog.json",
+   "grup": "logolar",
+   "alan": "png",
+   "hedef": "{kit}/tavla-logo.png"
+  },
+  {
+   "katalog": "../../../../varliklar/tavla/katalog.json",
+   "grup": "logolar",
+   "alan": "glb",
+   "hedef": "{kit}/tavla-logo.glb"
   }
  ]
 }

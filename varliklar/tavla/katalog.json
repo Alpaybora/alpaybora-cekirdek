@@ -14365,5 +14365,71 @@
    },
    "shelf": "tas"
   }
- ]
+ ],
+ "logolar": {
+  "gulbaha": {
+   "png": "logolar/dosyalar/gulbaha.png",
+   "glb": "logolar/dosyalar/gulbaha.glb"
+  },
+  "hapis": {
+   "png": "logolar/dosyalar/hapis.png",
+   "glb": "logolar/dosyalar/hapis.glb"
+  },
+  "terstavla": {
+   "png": "logolar/dosyalar/terstavla.png",
+   "glb": "logolar/dosyalar/terstavla.glb"
+  },
+  "limuzin": {
+   "png": "logolar/dosyalar/limuzin.png",
+   "glb": "logolar/dosyalar/limuzin.glb"
+  },
+  "brade": {
+   "png": "logolar/dosyalar/brade.png",
+   "glb": "logolar/dosyalar/brade.glb"
+  },
+  "trictrac": {
+   "png": "logolar/dosyalar/trictrac.png",
+   "glb": "logolar/dosyalar/trictrac.glb"
+  },
+  "jacquet": {
+   "png": "logolar/dosyalar/jacquet.png",
+   "glb": "logolar/dosyalar/jacquet.glb"
+  },
+  "tabula": {
+   "png": "logolar/dosyalar/tabula.png",
+   "glb": "logolar/dosyalar/tabula.glb"
+  },
+  "kovalama": {
+   "png": "logolar/dosyalar/kovalama.png",
+   "glb": "logolar/dosyalar/kovalama.glb"
+  },
+  "ikibir": {
+   "png": "logolar/dosyalar/ikibir.png",
+   "glb": "logolar/dosyalar/ikibir.glb"
+  },
+  "rustavlasi": {
+   "png": "logolar/dosyalar/rustavlasi.png",
+   "glb": "logolar/dosyalar/rustavlasi.glb"
+  },
+  "hypergammon": {
+   "png": "logolar/dosyalar/hypergammon.png",
+   "glb": "logolar/dosyalar/hypergammon.glb"
+  },
+  "nackgammon": {
+   "png": "logolar/dosyalar/nackgammon.png",
+   "glb": "logolar/dosyalar/nackgammon.glb"
+  },
+  "hollanda": {
+   "png": "logolar/dosyalar/hollanda.png",
+   "glb": "logolar/dosyalar/hollanda.glb"
+  },
+  "uzunnardi": {
+   "png": "logolar/dosyalar/uzunnardi.png",
+   "glb": "logolar/dosyalar/uzunnardi.glb"
+  },
+  "alpgammon": {
+   "png": "logolar/dosyalar/alpgammon.png",
+   "glb": "logolar/dosyalar/alpgammon.glb"
+  }
+ }
 }

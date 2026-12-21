@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 69 (21 Aralık 2026) · Tavlaya özel logolar
+
+- 16 oyunun PNG ve kabartma GLB çiftleri `varliklar/tavla/katalog.json` içindeki logolar bölümünde oyun kimliğine bağlıdır. Her oyuna yalnız kendi çifti kurulur. Görünüm kodu kayıt anahtarına bakmaz.
+- Açılışın kendi animasyonu ve geliştirici künyesi korunur. Üst şerit ve Yeni oyun başlığı logoyu gösterir. Başlıktaki 3D düğmesi modeli ilk istek üzerine yükler. Görüntüleyici açılamazsa şeffaf PNG görünür.
+- Normal kurulum logoları içerir. Önceden kurulu tavlalarda yalnız bu beş dosyayı güncellemek için `node araclar/kur.js --hepsi .. --aile tavla --yalniz-logo` kullanılır. Bu işlem genel kilit sürümünü korur, görünümün önbellek numarasını artırır ve platform komutlarını çalıştırmaz.
+- Logo sınaması, ad eşleşmelerini, dosyaların tekilliğini ve modelde gömülü dokunun özgün PNG ile aynı olduğunu denetler.
+
 ## 68 (21 Aralık 2026) · Ortak oynanabilir reklamlar
 
 - Oyun Ağı modülü artık yerel oynatıcı ve senaryo kataloğu kurar. Kayıtlı 46 oyunda iki kısa konum, Türkçe ve İngilizce metinler, A/B sıralaması ve çevrimdışı galeri var. Aynı hamleyi kullanan oyunlar şablon paylaşır.
