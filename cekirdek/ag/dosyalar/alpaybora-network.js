@@ -442,6 +442,7 @@
 
   // Yalnız yerel paket. Betik gecikir veya eksikse sonuç ekranı beklemez.
   const kaynak = typeof document !== 'undefined' && document.currentScript && document.currentScript.src;
+  const modeller = (kaynak && document.currentScript.dataset.premium || '').split(',').filter(id=>/^[a-z0-9_-]+$/.test(id));
   const hazir = () => typeof window !== 'undefined' && window.AlpayboraPlayable && Array.isArray(window.AlpayboraSenaryolar);
   let deneme = null, acik = null, siraNo = 0, yuklendi = false;
   function denemeYukle() {
@@ -450,7 +451,10 @@
     try {
       const src = new URL(kaynak);
       if (src.origin !== window.location.origin || src.protocol !== window.location.protocol || src.host !== window.location.host) return;
-      for (const dosya of ['oynanabilir.js','oynanabilir-katalog.js']) {
+      const betikler=['oynanabilir.js','oynanabilir-katalog.js'];
+      const secilen=OYUNLAR.filter(o=>modeller.includes(o.id)&&hedefUygun(o));
+      if(secilen.length)betikler.push('premium-webgl.js',...secilen.map(o=>'premium-'+o.id+'.js'));
+      for (const dosya of betikler) {
         const betik = document.createElement('script'), yol = new URL(dosya,src);
         yol.search = src.search; betik.src = yol.href; betik.async = false;
         document.head.appendChild(betik);

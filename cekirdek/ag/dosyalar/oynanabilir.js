@@ -60,7 +60,7 @@
 *{box-sizing:border-box}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .stage{position:relative;display:flex;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 45% 38%,#16564a,#062522 67%,#021715);color:#fff6dd;font:17px Arial,sans-serif;align-items:center;justify-content:center;text-align:center;isolation:isolate}
-.box{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;width:350px;height:490px;gap:15px}
+.box{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;width:350px;height:530px;gap:12px}
 .caption{font-size:11px;color:#e0c58a;letter-spacing:2.1px;text-transform:uppercase;font-weight:bold}
 h2{margin:7px 0;font:normal 32px/1.05 Georgia,serif;color:#ffe9ae;letter-spacing:-1px}
 p{font-size:18px;line-height:1.25;margin:0;max-width:326px;text-wrap:balance}
@@ -107,6 +107,18 @@ p{font-size:17px;line-height:1.32}
 .cell.H{background:radial-gradient(circle at 30% 25%,#ff8770,#c6312b 45%,#680b16);border:2px solid #f7dfae;box-shadow:0 -12px 0 -2px #3289c5,0 -13px 0 -1px #fff3bb}
 .cell.target:active,.move:active{filter:brightness(1.5)}
 .move:not(.cta){background:linear-gradient(#ffffff15,#0003),var(--ink,#073630)}
+.board[data-3b]{width:344px;height:232px;background:radial-gradient(ellipse,#58605955,#080d18cc);isolation:isolate;border:1px solid #f1c17b99}
+[data-3b] canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 6px 6px #0009)}
+[data-3b] .rail,[data-3b] .gridlines,[data-3b] .point{display:none}
+[data-3b] .cell.R,[data-3b] .cell.B,[data-3b] .cell.P,[data-3b] .cell.H{background:none;border:none;box-shadow:none}
+[data-3b] .cell.P[style*="grabbing"]{background:radial-gradient(#fff2ad,#cc7926);box-shadow:0 4px 8px #0007}
+[data-3b] .cell.target{z-index:2}
+[data-3b] .num,[data-3b] .tile.big b{color:#ffe5a0;transform:translate(-50%,-50%);background:#071724ef;right:auto;padding:3px 7px;border:1px solid #fbd38b88;border-radius:10px}
+[data-3b] .tile.big{display:contents}
+[data-3b] .tile.big b{font-size:23px}
+[data-wide="1"] .num{display:none}
+.angle{display:none}
+[data-3b] .angle{display:block;position:absolute;right:4px;top:4px;border-radius:16px;border:1px solid #f2c98288;background:#071724e8;color:#ffe0a3;padding:7px 10px;font:bold 13px Arial;z-index:5}
 .panel{min-height:99px;gap:10px}
 .progress{display:flex;align-items:center;justify-content:center;gap:6px}
 .progress i{width:26px;height:4px;border-radius:5px;background:#fffc}
@@ -137,6 +149,11 @@ p{font-size:17px;line-height:1.32}
     const stage=node(layer,'div','stage'),box=node(stage,'div','box');
     const machine=session(item,opts.variant,opts.event);
     const brand=opts.brand||{};
+    const model=brand.model3d||(root.AlpayboraModels||{})[item.id];
+    let gpu=null;
+    if(model&&model.id===item.id&&root.AlpayboraWebGL){
+      try{gpu=root.AlpayboraWebGL.create(model);}catch(_){}
+    }
     if(/^#[0-9a-f]{6}$/i.test(brand.color))stage.style.cssText='--ink:'+brand.color;
     function identity(head,s){
       const band=node(head,'div','identity');
@@ -152,7 +169,7 @@ p{font-size:17px;line-height:1.32}
     function resize(){
       const w=host.clientWidth||root.innerWidth,h=host.clientHeight||root.innerHeight;
       const space=close?Math.max(80,h-120):h*.76;
-      const a=Math.min(w/360,space/490), b=Math.min(w/732,space/267);
+      const a=Math.min(w/360,space/530), b=Math.min(w/732,space/267);
       box.className=b>a?'box land':'box';
       box.style.transform='scale('+Math.min(1.95,Math.max(a,b))+')';
     }
@@ -206,7 +223,11 @@ p{font-size:17px;line-height:1.32}
     }
     function draw(board,x,s) {
       const won=s.phase==='next'||s.phase==='done';
-      if(x.kind==='tile'){tile(board,won?x.choices[x.answer]:x.cells.concat('?'),true);return;}
+      const labels=[],nums=[];
+      function bind3(){
+        if(gpu)try{gpu.bind(board,x,won,labels,nums,lang);}catch(_){gpu.dispose();gpu=null;board.removeAttribute('data-3b');}
+      }
+      if(x.kind==='tile'){tile(board,won?x.choices[x.answer]:x.cells.concat('?'),true);bind3();return;}
       const view=won&&x.result?x.result:x.cells;
       if(x.kind==='ring')node(board,'span','rail');
       if(x.kind==='grid')node(board,'span','gridlines');
@@ -216,7 +237,7 @@ p{font-size:17px;line-height:1.32}
         if(x.kind==='line'){
           xx=(i+.5)*100/6;yy=82;
           node(board,'span','point'+(i%2?' alt':'')).style.left=(xx-8)+'%';
-          node(board,'span','num',''+(6-i)).style.left=xx+'%';
+          nums[i]=node(board,'span','num',''+(6-i));nums[i].style.left=xx+'%';
           if(!c)return;
         }else if(x.kind==='grid'||x.kind==='row'){
           xx=50+(i%5-2)*17; yy=x.kind==='row'?50:50+(Math.floor(i/5)-1)*28;
@@ -237,6 +258,7 @@ p{font-size:17px;line-height:1.32}
         const dot=pick<0?node(board,'span','cell '+(mark<0?'':c),mark<0&&c!=='H'?c:''):
           button(board,'cell target'+(mark<0?'':' checker '+c),mark<0?c:'',()=>{if(machine.act('pick',pick))render(true);});
         if(pick>=0){dot.tabIndex=-1;targets.push({dot,pick});}
+        labels[i]=dot;
         if(c==='P')pawn=dot;
         if(c==='H')dot.className='cell H';
         if(won&&((c!==x.cells[i]&&['P','R','H','★'].includes(c))||i===x.glow)){
@@ -247,6 +269,7 @@ p{font-size:17px;line-height:1.32}
         if(x.kind==='hex'){dot.style.width='56px';dot.style.height='63px';dot.style.borderRadius='0';dot.style.clipPath='polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)';}
       });
       if(pawn&&targets.length===x.choices.length)draggable(pawn,board,targets);
+      bind3();
     }
     function render(focus) {
       if(cancelDrag)cancelDrag();
@@ -283,8 +306,8 @@ p{font-size:17px;line-height:1.32}
     render(false);resize();
     root.addEventListener('resize',resize);
     if(close)close.focus({preventScroll:true});
-    return {pause(on){if(on&&cancelDrag)cancelDrag();machine.act(on?'pause':'resume');stage.style.pointerEvents=on?'none':'';},
-      destroy(){if(cancelDrag)cancelDrag();machine.act('close');root.removeEventListener('resize',resize);host.remove();}};
+    return {pause(on){if(gpu)gpu.pause(on);if(on&&cancelDrag)cancelDrag();machine.act(on?'pause':'resume');stage.style.pointerEvents=on?'none':'';},
+      destroy(){if(gpu)gpu.dispose();if(cancelDrag)cancelDrag();machine.act('close');root.removeEventListener('resize',resize);host.remove();}};
   }
   const api={check,session,mount};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AlpayboraPlayable=api;

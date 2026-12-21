@@ -176,6 +176,20 @@ async function test(){
       assert(result.includes(registry.length+' oyun işlendi'));
     }
     for(const g of registry) assert.equal(fs.readFileSync(path.join(out,g.klasor,'kit/oynanabilir.js'),'utf8'),code[0]);
+    const bank=path.join(out,'models');
+    fs.mkdirSync(bank);
+    for(const game of registry){
+      fs.writeFileSync(path.join(bank,game.id+'.json'),JSON.stringify({id:game.id,board:{parts:[{}]},piece:{parts:[{}]}}));
+      fs.writeFileSync(path.join(out,game.klasor,'index.html'),'<script src="kit/alpaybora-network.js?v=1" data-oyun="'+game.id+'"></script>');
+    }
+    const cmd=[path.join(__dirname,'../kur.js'),'--hepsi',out,'--premium',bank];
+    cp.execFileSync(process.execPath,cmd);
+    cp.execFileSync(process.execPath,cmd.concat('--denetle'));
+    for(const game of registry){
+      const home=path.join(out,game.klasor);
+      assert(fs.readFileSync(path.join(home,'index.html'),'utf8').includes('data-premium='));
+      assert(!fs.existsSync(path.join(home,'kit/premium-'+game.id+'.js')));
+    }
     console.log('Oynanabilir · '+registry.length+' kurulum örneği, '+m.length+' önizleme, '+m.reduce((a,x)=>a+2*x.stores.length,0)+' ağ çıktısı, '+m.filter(e=>e.draft).length+' taslak');
   }finally{fs.rmSync(out,{recursive:true,force:true});}
   for(const host of registry){
@@ -196,6 +210,11 @@ async function test(){
   const installed=device();
   installed.w.Capacitor.Plugins.AppLauncher={canOpenUrl:async()=>({value:true})};
   const a=installed.init();await a.tara();assert.equal(offer(a),'');
+  const modern=device('ios');
+  modern.document.currentScript.dataset.premium='tintema,gulbaha,terstavla,../../bad';
+  modern.init('gulbaha',false,true,false);
+  assert.deepEqual(modern.document.head.nodes.map(n=>new URL(n.src).pathname.split('/').pop()),
+    ['oynanabilir.js','oynanabilir-katalog.js','premium-webgl.js','premium-terstavla.js']);
   const late=device(),lateAG=late.init('gulbaha',false,true,false);
   assert.equal(late.document.head.nodes.length,2);
   assert(late.document.head.nodes.every(n=>n.src.startsWith('capacitor://localhost/kit/oynanabilir')&&n.src.endsWith('?v=3')));
@@ -217,4 +236,5 @@ async function test(){
   tap(true);assert(!d.document.body.lastChild);
   console.log('Oynanabilir · izin, eski kurulum, kapanış, günlük sınır, depolama ve mağaza akışları geçti.');
 }
-test().catch(e=>{console.error(e.stack.split('\n').map(l=>l.slice(0,250)).join('\n'));process.exitCode=1;});
+if(require.main===module)test().catch(e=>{console.error(e.stack.split('\n').map(l=>l.slice(0,250)).join('\n'));process.exitCode=1;});
+module.exports={preview,device,finish};

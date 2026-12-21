@@ -16,6 +16,10 @@
   {
    "kaynak": "oynanabilir-katalog.js",
    "hedef": "{kit}/oynanabilir-katalog.js"
+  },
+  {
+   "kaynak": "premium-webgl.js",
+   "hedef": "{kit}/premium-webgl.js"
   }
  ],
  "sonra": [

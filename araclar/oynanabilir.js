@@ -12,11 +12,16 @@ const sandbox={window:{}};
 vm.runInNewContext(read('alpaybora-network.js'),sandbox,{timeout:1000});
 const network=sandbox.window.AlpayboraNetwork.OYUNLAR;
 // Amblemler yalnız üretilen dosyalara gömülür. Oyuna başka oyunların büyük PNG'leri taşınmaz.
+let assets=null,graphics='';
 const badges=new Map();
 const art=require('../varliklar/tavla/katalog.json').logolar;
 function brand(o){
   if(badges.has(o.id))return badges.get(o.id);
   const b={color:o.renk,icon:o.ikon};
+  if(assets){
+    b.model3d=JSON.parse(fs.readFileSync(path.join(assets,o.id+'.json'),'utf8'));
+    if(b.model3d.id!==o.id||!b.model3d.board.parts.length||!b.model3d.piece.parts.length)throw Error('Model eksik '+o.id);
+  }
   if(art[o.id]){
     const file=path.resolve(__dirname,'../varliklar/tavla',art[o.id].png);
     if(!fs.existsSync(file))throw Error('Eksik amblem: '+o.id);
@@ -98,7 +103,7 @@ function ad(row,lang,variant,kind,os) {
   // Sabit yerel değişkenler. Metinleri, nesne anahtarlarını ve reklam verisini değiştirme.
   const short=['machine','touched','resize','render','layer','root','parent','host','bootstrap','strings','visible','stage','number','symbol','texts','sizes','panel','board','moves','steps','head','player','focus','draw','mark','action'];
   const keys=new Map(short.map((word,i)=>[word,'_'+i.toString(36)]));
-  const packed=compact.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`|[a-zA-Z_$][\w$]*/g,(v,pos,src)=>
+  const packed=graphics+compact.replace(/'[^'\n]*'|"[^"\n]*"|`[^`]*`|[a-zA-Z_$][\w$]*/g,(v,pos,src)=>
     src[pos-1]!=='.'&&keys.has(v)?keys.get(v):v)+'('+input+','+adapters[kind].toString().replace(/\n\s*/g,' ')+');';
   new vm.Script(packed);
   const script=kind==='google'?'<script src="https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"></script>':'';
@@ -113,7 +118,7 @@ function gallery(items){
   });
   rows.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
   const template=fs.readFileSync(path.join(__dirname,'oynanabilir-galeri.html.in'),'utf8');
-  return template.replace('/*ENGINE*/',()=>engine).replace('/*ITEMS*/',()=>JSON.stringify(rows).replace(/</g,'\\u003c'));
+  return template.replace('/*ENGINE*/',()=>graphics+engine).replace('/*ITEMS*/',()=>JSON.stringify(rows).replace(/</g,'\\u003c'));
 }
 function build(out,items=catalog,options={}) {
   validate(items);
@@ -155,7 +160,13 @@ function build(out,items=catalog,options={}) {
   return manifest;
 }
 if(require.main===module) {
-  const args=process.argv.slice(2),[out,id]=args.filter(x=>x!=='--taslak');
+  const args=process.argv.slice(2),option=args.indexOf('--premium');
+  if(option!==-1){
+    if(!args[option+1])throw Error('Model dizini gerekli');
+    assets=path.resolve(args[option+1]);args.splice(option,2);
+    graphics=read('premium-webgl.js').split('\n').map(s=>s.trim()).join(' ')+';';
+  }
+  const [out,id]=args.filter(x=>x!=='--taslak');
   if(!out||out==='--liste'){
     console.table(registry.map(g=>({id:g.id,aile:g.aile,senaryo:catalog.some(c=>c.id===g.id)?'TR/EN · A/B':'—'})));
   }else{

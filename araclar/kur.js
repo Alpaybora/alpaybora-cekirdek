@@ -147,6 +147,7 @@ function kur(oyunKok, o) {
     if (!i.parca) dosyalar[i.hedef] = { modul: i.modul, ozet: i.oy };
   }
   const g = gonderim(), kilit = o.yalnizLogo ? {...P.K, dosyalar, bekleyen} : { not: 'Bu dosyayı araclar/kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/alpaybora-cekirdek); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
+  if(P.K.premium) kilit.premium=P.K.premium;
   if (g && !o.yalnizLogo) kilit.gonderim = g;
   if (o.yalnizLogo && yazilan) {
     const index = path.join(oyunKok, coz('{web}', P.A), 'index.html');
@@ -195,8 +196,10 @@ function al(oyunKok, yol) {
 function main() {
   const a = process.argv.slice(2), o = { yalnizLogo: a.includes('--yalniz-logo'), fark: a.includes('--fark'), zorla: a.includes('--zorla'), komutsuz: a.includes('--komutsuz') || a.includes('--fark') };
   const deger = b => { const i = a.indexOf(b); return i >= 0 ? a[i + 1] : null; }, hepsi = deger('--hepsi'), alYol = deger('--al');
-  const yer = a.filter((x, i) => !x.startsWith('--') && a[i - 1] !== '--al' && a[i - 1] !== '--hepsi' && a[i - 1] !== '--aile');
-  const bir = kok => (a.includes('--denetle') ? denetle(kok) : alYol ? al(kok, alYol) : kur(kok, o));
+  const bank=deger('--premium');
+  if(a.includes('--premium')&&(!bank||bank.startsWith('--')))throw Error('Model dizini gerekli');
+  const yer = a.filter((x, i) => !x.startsWith('--') && a[i - 1] !== '--premium' && a[i - 1] !== '--al' && a[i - 1] !== '--hepsi' && a[i - 1] !== '--aile');
+  const bir = kok => bank ? require('./premium-kur')(kok,plan(kok),path.resolve(bank),o.fark||a.includes('--denetle')) : (a.includes('--denetle') ? denetle(kok) : alYol ? al(kok, alYol) : kur(kok, o));
   if (hepsi) {
     const R = json(path.join(KOK, 'oyunlar.json')), aile = deger('--aile'); let kod = 0, n = 0;
     for (const g of R.oyunlar) {

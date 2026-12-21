@@ -1,0 +1,420 @@
+{
+  "gulbaha": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahtalar-3b/tahta_gulbaha.glb",
+    "piece": "iznik-a",
+    "type": "oyun-tahtasi",
+    "finish": 1,
+    "inlay": true
+  },
+  "hapis": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahtalar-3b/tahta_hapis.glb",
+    "piece": "kintsugi-a",
+    "type": "oyun-tahtasi",
+    "finish": 2,
+    "inlay": true
+  },
+  "terstavla": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_terstavla.glb",
+    "piece": "gokyuzu-a",
+    "type": "oyun-tahtasi",
+    "finish": 3
+  },
+  "limuzin": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_limuzin.glb",
+    "piece": "malahit-a",
+    "type": "oyun-tahtasi",
+    "finish": 4
+  },
+  "brade": {
+    "layout": "grid",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_brade.glb",
+    "piece": "nordik-a",
+    "type": "oyun-tahtasi",
+    "finish": 0
+  },
+  "trictrac": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_trictrac.glb",
+    "piece": "mughal-a",
+    "type": "oyun-tahtasi",
+    "finish": 1
+  },
+  "jacquet": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_jacquet.glb",
+    "piece": "suzani-a",
+    "type": "oyun-tahtasi",
+    "finish": 2
+  },
+  "tabula": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_tabula.glb",
+    "piece": "iran-a",
+    "type": "oyun-tahtasi",
+    "finish": 3
+  },
+  "kovalama": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_kovalama.glb",
+    "piece": "titanium-a",
+    "type": "oyun-tahtasi",
+    "finish": 4
+  },
+  "ikibir": {
+    "layout": "row",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_ikibir.glb",
+    "piece": "ocean-a",
+    "type": "oyun-tahtasi",
+    "finish": 0
+  },
+  "rustavlasi": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_rustavlasi.glb",
+    "piece": "anka-a",
+    "type": "oyun-tahtasi",
+    "finish": 1
+  },
+  "hypergammon": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_hypergammon.glb",
+    "piece": "quantum-a",
+    "type": "oyun-tahtasi",
+    "finish": 2
+  },
+  "nackgammon": {
+    "layout": "grid",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_nackgammon.glb",
+    "piece": "yesim-a",
+    "type": "oyun-tahtasi",
+    "finish": 3
+  },
+  "alpgammon": {
+    "layout": "tavla",
+    "board": "!alpgammon.glb",
+    "piece": "opal-a",
+    "type": "oyun-tahtasi",
+    "finish": 4
+  },
+  "zarve2121": {
+    "layout": "triangle",
+    "board": "!zarve2121.webp",
+    "piece": "neon-a",
+    "type": "oyun-dokusu",
+    "finish": 0
+  },
+  "hollanda": {
+    "layout": "grid",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_hollanda.glb",
+    "piece": "talavera-a",
+    "type": "oyun-tahtasi",
+    "finish": 1
+  },
+  "uzunnardi": {
+    "layout": "tavla",
+    "board": "varliklar/tavla/tahta-tasarim/13/tahta_uzunnardi.glb",
+    "piece": "kehribar-a",
+    "type": "oyun-tahtasi",
+    "finish": 2
+  },
+  "tintema": {
+    "layout": "tile",
+    "prop": "tintema.glb",
+    "piece": "lotus-a",
+    "type": "oyun-nesnesi",
+    "finish": 3
+  },
+  "izkapan": {
+    "layout": "triangle",
+    "board": "!izkapan.glb",
+    "piece": "iznik-a",
+    "type": "oyun-tahtasi",
+    "finish": 4,
+    "pockets": [
+      0.262,
+      0.227,
+      -0.681
+    ]
+  },
+  "bizingo": {
+    "layout": "bizingo",
+    "prop": "bizingo.glb",
+    "piece": "maya-a",
+    "type": "oyun-nesnesi",
+    "finish": 0,
+    "pattern": 8
+  },
+  "komikan": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/komikan.a.glb",
+    "piece": "and-a",
+    "type": "oyun-tahtasi",
+    "finish": 1,
+    "spacing": [
+      0.28,
+      0.28,
+      0.28,
+      0
+    ]
+  },
+  "adugo": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/adugo.a.glb",
+    "piece": "kente-a",
+    "type": "oyun-tahtasi",
+    "finish": 2,
+    "spacing": [
+      0.28,
+      0.28,
+      0.28,
+      0
+    ]
+  },
+  "mingmang": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/mingmang8.a.glb",
+    "piece": "najeon-a",
+    "type": "oyun-tahtasi",
+    "finish": 3,
+    "spacing": [
+      0.224,
+      0.224,
+      -0.112,
+      -0.112
+    ]
+  },
+  "pretwa": {
+    "layout": "ring",
+    "piece": "batik-a",
+    "type": "ortak-pul",
+    "finish": 4
+  },
+  "yote": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/yote-m.a.glb",
+    "piece": "bead-a",
+    "type": "oyun-tahtasi",
+    "finish": 0,
+    "spacing": [
+      0.231,
+      0.231,
+      0.115,
+      0
+    ]
+  },
+  "surakarta": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/surakarta.a.glb",
+    "piece": "murano-a",
+    "type": "oyun-tahtasi",
+    "finish": 1,
+    "spacing": [
+      0.179,
+      0.179,
+      -0.089,
+      -0.089
+    ]
+  },
+  "hex": {
+    "layout": "hex",
+    "piece": "lapis-a",
+    "type": "ortak-pul",
+    "finish": 2,
+    "pattern": 10
+  },
+  "alquerque": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/alquerque.a.glb",
+    "piece": "andalus-a",
+    "type": "oyun-tahtasi",
+    "finish": 3,
+    "spacing": [
+      0.38,
+      0.38,
+      0,
+      0
+    ]
+  },
+  "fanorona": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/fanorona.a.glb",
+    "piece": "celtic-a",
+    "type": "oyun-tahtasi",
+    "finish": 4,
+    "spacing": [
+      0.212,
+      0.212,
+      0,
+      0
+    ]
+  },
+  "ayhalkasi": {
+    "layout": "ring",
+    "piece": "opal-a",
+    "type": "ortak-pul",
+    "finish": 0
+  },
+  "buzizi": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/buzizi.a.glb",
+    "piece": "opal-a",
+    "type": "oyun-tahtasi",
+    "finish": 1,
+    "spacing": [
+      0.296,
+      0.296,
+      -0.148,
+      -0.148
+    ]
+  },
+  "feneragi": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/feneragi.a.glb",
+    "piece": "benjarong-a",
+    "type": "oyun-tahtasi",
+    "finish": 2,
+    "spacing": [
+      0.257,
+      0.257,
+      0,
+      0
+    ]
+  },
+  "ikiziz": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/ikiziz.a.glb",
+    "piece": "zellige-a",
+    "type": "oyun-tahtasi",
+    "finish": 3,
+    "spacing": [
+      0.3,
+      0.3,
+      -0.15,
+      -0.15
+    ]
+  },
+  "gelgit": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/gelgit.a.glb",
+    "piece": "akan-a",
+    "type": "oyun-tahtasi",
+    "finish": 4,
+    "spacing": [
+      0.27,
+      0.27,
+      0,
+      0
+    ]
+  },
+  "yildizdokusu": {
+    "layout": "grid",
+    "piece": "nebula-a",
+    "type": "ortak-pul",
+    "finish": 0,
+    "pattern": 1
+  },
+  "bizanssatranci": {
+    "layout": "grid",
+    "piece": "cloisonne-a",
+    "type": "ortak-pul",
+    "finish": 1,
+    "pattern": 2
+  },
+  "toguzkorgool": {
+    "layout": "row",
+    "piece": "kizil-a",
+    "type": "ortak-pul",
+    "finish": 2,
+    "pattern": 3
+  },
+  "tilkikaz": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/tilkikaz.a.glb",
+    "piece": "inci-a",
+    "type": "oyun-tahtasi",
+    "finish": 3,
+    "spacing": [
+      0.303,
+      0.303,
+      0,
+      0
+    ]
+  },
+  "hasamishogi": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/hasamishogi.a.glb",
+    "piece": "yakut-a",
+    "type": "oyun-tahtasi",
+    "finish": 4,
+    "spacing": [
+      0.209,
+      0.209,
+      0,
+      0
+    ]
+  },
+  "dortmuhur": {
+    "layout": "tile",
+    "piece": "yesim-a",
+    "type": "ortak-pul",
+    "finish": 0
+  },
+  "konane": {
+    "layout": "grid",
+    "board": "varliklar/secim/glb/tahta/konane.a.glb",
+    "piece": "kintsugi-a",
+    "type": "oyun-tahtasi",
+    "finish": 1,
+    "spacing": [
+      0.259,
+      0.259,
+      0.129,
+      -0.129
+    ]
+  },
+  "senet": {
+    "layout": "grid",
+    "piece": "maya-a",
+    "type": "ortak-pul",
+    "finish": 2,
+    "pattern": 4
+  },
+  "mutorere": {
+    "layout": "ring",
+    "piece": "opal-a",
+    "type": "ortak-pul",
+    "finish": 3
+  },
+  "ur": {
+    "layout": "grid",
+    "piece": "suzani-a",
+    "type": "ortak-pul",
+    "finish": 4,
+    "pattern": 5
+  },
+  "temas": {
+    "layout": "grid",
+    "piece": "malahit-a",
+    "type": "ortak-pul",
+    "finish": 0,
+    "pattern": 6
+  },
+  "ucyol": {
+    "layout": "grid",
+    "piece": "opal-a",
+    "type": "ortak-pul",
+    "finish": 1,
+    "pattern": 7
+  },
+  "zincirleme": {
+    "layout": "machine",
+    "prop": "zincirleme.glb",
+    "piece": "titanium-a",
+    "type": "oyun-nesnesi",
+    "finish": 2,
+    "pattern": 9
+  }
+}

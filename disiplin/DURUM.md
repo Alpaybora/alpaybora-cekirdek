@@ -3,6 +3,7 @@
 Son güncelleme: 21 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
+- SURUM 74 (21 Aralık 2026) · 47 oynanabilir tanıtımda yerel 3B görünüm. 12 sahnede oyuna özel kaynak eksik. Kurulum, kapsam ve sınamalar `REKLAM.md` içinde. Mağaza dağıtımı yapılmadı.
 - SURUM 73 (21 Aralık 2026) · 47 oyun için oynanabilir tanıtımlar ve marka görünümü. `npm run oynanabilir -- ../tanitim-73 --taslak` komutu önizlemeleri, uygun ağ çıktılarını ve ayrı Google taslaklarını üretir. Canlı dağıtım, özel kabuk bağlantıları ve cihaz onayı bekliyor.
 - SURUM 68 (21 Aralık 2026) · Oynanabilir reklamlar, 46 oyun için kısa senaryo, Kit maç sonu bağlantısı ve ağ çıktıları. Ayrıntılar `REKLAM.md` içinde. Oyun depolarının sürüm geçişi ve fiziksel cihaz testleri bekliyor. Tintema ve Zincirleme Makine kendi sonuç ekranlarından izin ve gösterim çağrısı yapmalı.
 - SURUM 65 (20 Aralık): ALPGAMMON kaydı. Kullanıcı onayıyla gönderildi ve on altı tavla oyununa kuruldu (20 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).

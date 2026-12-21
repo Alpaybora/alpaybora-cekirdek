@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 74 (21 Aralık 2026) · 47 oynanabilir tanıtım için WebGL
+
+- GLB köşelerini, malzemeleri ve dokuları yerel model paketine dönüştüren üretici, gömülü WebGL görünümü, iki kamera ve bağlam kaybında 2B görünüm.
+- 31 oyun tahtası, 3 oyuna ait nesne, bir oyun dokusu ve 12 ortak pul sahnesi. Kaynak türleri `araclar/premium-sahneler.json` içinde. Özel modeller depoya eklenmez.
+- `kur.js --premium` yalnız Oyun Ağı ve sonuç ekranı dosyalarını yeniler. Kurulum oyunun kendi tanıtımını dışarıda tutar. Çalışma anında platformun mağaza kaydı aranır.
+- Türkçe ve İngilizce görevler, kamera, görünürlük, ağ seçimi, kurulum tekrarı ve 2B yedek görünüm için sınamalar.
+
 ## 73 (21 Aralık 2026) · Her oyun için ayrı oynanabilir tanıtım
 
 - 17 tavla ve 30 masa oyunu için ayrı görev çiftleri ve sonuç metinleri. Türkçe ve İngilizce, iki başlangıç sırası. Uygun tahtalarda sarı piyon hedefe sürüklenebilir. Dokunarak seçim korunur.

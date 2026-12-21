@@ -106,3 +106,30 @@ if (ag.deneKapat()) return;
 ```
 
 Örnekteki reklamUygun ve olcumIzni işlevleri oyunun gerçek üyelik, reklamsız satın alma, yaş ve izin durumlarına bağlanır. Üç durum bayrağı oyundan gelmelidir. data-oyun betik niteliği yoksa init ayarlarına oyun kimliği eklenir. Kit dışındaki kabukta kurulumdan sonra geri tuşunu ve kayıt bütünlüğünü doğrulayın. Ortak dosyalar yalnız çekirdekten güncellenir.
+
+## Oynanabilir tanıtımlar için 3B görünüm · çekirdek 74
+
+Ortak üretici 47 kayıt için iki görev, iki sıra ve iki dil kullanır. WebGL yoksa veya bağlam kaybolursa aynı görev 2B denetimlerle sürer. Mağazaya geçiş ancak görev bitince ve indirme düğmesine basılınca yapılır. Kampanyalar burada başlatılmaz.
+
+### Üretim ve kurulum
+
+Özel dosyalar ve derlenmiş model bankası herkese açık depoya eklenmez. Hazır `modeller` diziniyle doğrudan ikinci komuttan başlanır. İlk komut için çekirdekteki GLB dosyaları, plan içinde ünlem ile gösterilen özel kaynaklar, nesne dosyaları, Node.js ve ImageMagick gereklidir. Reklam üretimi için Python 3 de kullanılır.
+
+```sh
+node --no-warnings araclar/premium-model.mjs ../ozel ../modeller
+node araclar/test/premium-test.js ../modeller
+node araclar/oynanabilir.js ../tanitim-74 --taslak --premium ../modeller
+node araclar/kur.js --hepsi ../oyunlar --premium ../modeller
+node araclar/kur.js --hepsi ../oyunlar --premium ../modeller --denetle
+npm test
+```
+
+Tek oyun için `--hepsi ../oyunlar` yerine oyun klasörünü yazın. Toplu kurulum yalnız bulunan ve ayarı olan klasörleri işler. Çıktıdaki atlanan oyunları kontrol edin. Kurulumda yerel değişiklik varsa işlem durur. Kısmi kurulum diğer modüllerin sürümünü yükseltmez. Kilitteki `premium` alanı model özetlerini ve tanıtım sürümünü taşır. Kit dışındaki kabuklarda init, sonuç, kapatma ve reklamsız kullanım koşulları oyun koduna ayrıca bağlanmalıdır. Özel kabuklara genel Kit kopyalanmaz.
+
+Kurulum, etkin mağaza hedeflerinin dosyalarını ekler. Yükleyici sadece geçerli platformun tanıtımlarını çağırır. Yayın kaydı veya kaynak modeli değişirse üretim ve kurulum yenilenir. Önceki hedef artık kapalıysa yüklenmez. Eski paket dosyaları silinmez. Taslakların mağaza adresi yoktur. Gerçek ağ ve cihaz kontrolünden önce gönderilmez.
+
+### Kaynak ve doğrulama
+
+- 31 GLB tahta, 3 özel nesne ve 1 özel yüzey dokusu kullanıldı. 12 oyunda yalnız ortak GLB pul ile yeni sahne vardır. `araclar/premium-sahneler.json` dosyasında bunlar `ortak-pul` olarak ayrılır. Kısa konumlar oyunun sadeleştirilmiş bir bölümüdür.
+- Yeni model geldiğinde planın tahta ya da nesne yolunu değiştirin ve kamera yakınlığını, taş konumlarını ve dokuyu denetleyin. `kaynak.json` özgün dosyaların SHA-256 özetini içerir. Üretilen yüzeylerde özet geometriye aittir.
+- Otomatik denetimler gerçek iPhone, Android, reklam ağı önizlemesi ve mağaza incelemesi yerine geçmez.
