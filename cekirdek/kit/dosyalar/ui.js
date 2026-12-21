@@ -228,6 +228,8 @@
   // Geri: sahneyi geçer, pencereyi kapatır, oyunun kendi geri işlemini (seçimi bırak) dener, o da yoksa uygulamayı arka plana alır.
   Kit.onBack = null;
   function goBack(minimize) {
+    const ag = window.AlpayboraNetwork;
+    if (ag && ag.deneKapat && ag.deneKapat()) return;
     if (Kit.cineOn) { Kit.skipCine(); return; }
     if (!ov.hidden) { if (!Kit.dlg.sticky) Kit.backDlg(); return; }
     if (Kit.onBack && Kit.onBack()) return;

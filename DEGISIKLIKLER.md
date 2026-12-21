@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 68 (21 Aralık 2026) · Ortak oynanabilir reklamlar
+
+- Oyun Ağı modülü artık yerel oynatıcı ve senaryo kataloğu kurar. Kayıtlı 46 oyunda iki kısa konum, Türkçe ve İngilizce metinler, A/B sıralaması ve çevrimdışı galeri var. Aynı hamleyi kullanan oyunlar şablon paylaşır.
+- Kit sonuç penceresi uygun maçlarda isteğe bağlı bir deneme sunar. Çapraz ödül yok. Hedef seçimi mağaza ve kurulum durumuna göre yapılır. Gulbaha ve Ters Tavla için iOS kimlikleri eklendi.
+- `npm run oynanabilir -- <boş-dizin>` ile galeri, önizlemeler, Google ZIP ve Unity HTML dosyaları üretilir. Kayıt ve yayın koşulları için `disiplin/REKLAM.md` dosyasına bakın.
+- `npm test` kurulum örneklerini, izinleri, gösterim sınırını, etkileşimleri, duraklatmayı, geri dönüşü ve iki reklam arayüzünü de sınar. Mağaza yayını ve kampanya kurulumu bu değişikliğin dışında kalır.
+
 ## 67 (20 Aralık 2026) · Yılbaşı takımı: görselli dönem öğeleri ve 7 günlük açılış hediyesi
 Kullanıcı (19 Aralık 2026): "tüm tavlaların açılış hediye tavla takımı yılbaşı olsun" (7 günlük hediye paketi; takım yeni çizildi). Görseller 20 Aralık'ta geldi (ChatGPT; `Tum_GLB_ve_Gorseller` arşivi, `02_Yilbasi_Ayna_2026_12_19`).
 - **Dönem motoru (`aileler/tavla/gorunum/dosyalar/donem.js`):** dönem öğeleri artık gerçek görselli olabilir: tahta `{ img, kucuk, geo? }` (katman `foto`, 250 inci; yerleşim `GBV.CGEO`), pul `{ img: [açık, koyu] }`, zar `{ img: 'game/img/zar/<ad>_' }`. Kodla çizilen dönem öğeleri değişmedi.

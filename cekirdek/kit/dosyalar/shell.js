@@ -317,9 +317,11 @@
   Kit.on('t-inci', () => { E.earn('inci', 20); setTimeout(showShop, 80); });
 
   // ---------- Oyun sonu ----------
+  let denemeMac = null;
   function showResult() {
     const G = S.G; if (!G || !GAME.over(G)) return;
-    if (AG && !G.agSay && G.mode !== 'online') { G.agSay = 1; AG.maSonrasi(); }   // ağ: maç sayacı ve hatırlatma (bir maçta bir kez)
+    if (AG && !G.agSay && G.mode !== 'online') { G.agSay = 1; denemeMac = G;
+      AG.maSonrasi({sonuc:true,egitim:!G.k || !!G.puz,cevrimici:G.mode==='online',odullu:!!(G.reward && (G.reward.adOffer || G.reward.adDone))}); }   // ağ: maç sayacı ve hatırlatma (bir maçta bir kez)
     const res = GAME.result(G), ai = G.mode === 'ai', train = !G.k, w = G.reward || {}, staked = ai && G.fee > 0 && !G.cd, won = res.winner === 0, tie = res.winner == null;
     const nu = w.unlocked || 0, go = nu || (train ? Math.min(S.opts.k || 1, E.p.kmax) : 0), again = !train && ai ? feeOf(G.k) : 0, gap = G.players[1].score - G.players[0].score;
     const title = tie ? tx('Oyun berabere bitti') : ai ? (won ? tx('Oyunu kazandın') : tx('Oyunu rakip kazandı')) : tx('{0} oyunu kazandı', esc(G.players[res.winner].name));
@@ -348,6 +350,7 @@
     h += '<div class="foot"><button class="btn" data-act="ayarlar" type="button">' + tx('Ayarlar') + '</button>' + (GAME.share ? '<button class="btn" data-act="paylas" type="button">' + tx('Paylaş') + '</button>' : '')
       + (go ? '<button class="btn" data-act="yine" type="button">' + (train ? (G.puz ? tx('Yeni oyun') : tx('Yine alıştırma')) : tx('Yeni oyun{0}', again ? coin('akce', fmt(again)) : '')) + '</button><button class="btn pri" data-act="seviye" data-val="' + go + '" type="button" data-focus>' + tx('Seviye {0}{1} oyna{2}', go, suf('acc', go), GAME.stages[go].fee ? coin('akce', fmt(GAME.stages[go].fee)) : '') + '</button>'
         : '<button class="btn pri" data-act="yine" type="button" data-focus>' + tx('Yeni oyun{0}', again ? coin('akce', fmt(again)) : '') + '</button>') + '</div>';
+    if (AG && AG.deneHtml && denemeMac === G && G.mode !== 'online' && G.k && !G.puz && !w.adOffer && !w.adDone) h += AG.deneHtml();
     Kit.openDlg(h, 'sonuc', { sticky: true });
   }
   Kit.on('ayarlar', () => { S.opts.lig = 0; showNew(); });
@@ -631,7 +634,11 @@
   const AG = window.KitVitrin ? null : window.AlpayboraNetwork;
   function agBaslat() {
     if (!AG || agBaslat.ok) return; agBaslat.ok = true;
-    AG.init({ inciEkle: n => E.earn('inci', n), olc: (a, v) => { if (Kit.olc) Kit.olc(a, v); },
+    AG.init({ oynanabilir: {
+        uygun: () => !!E.p && !E.p.full && !E.p.noAds && !(Kit.vip && Kit.vip.on()) &&
+          !CFG.NO_AG && !CFG.NO_ADS && !CFG.CHILD_DIRECTED && CFG.OYNANABILIR !== false,
+        olcum: () => Kit.settings && Kit.settings.olc === true
+      }, inciEkle: n => E.earn('inci', n), olc: (a, v) => { if (Kit.olc) Kit.olc(a, v); },
       yenile: () => { if (Kit.dlg.kind === 'carsi') showShop(); },
       kesfetAc: () => { S.shopCat = 'ag'; showShop(null, true); } });
   }

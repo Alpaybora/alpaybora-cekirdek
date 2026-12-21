@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpaybora · Oynanabilir</title>
+<style>
+*{box-sizing:border-box}
+body{height:100vh;height:100dvh;margin:0;display:flex;flex-direction:column;background:#051b1a;color:#fcf0d1;font:15px system-ui,sans-serif}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 3vw}
+nav{background:#092a27;border-bottom:1px solid #846e43}
+.brand{font:22px Georgia,serif;display:flex;gap:12px;align-items:center;letter-spacing:1px}
+.brand b{color:#dcb574;font-size:31px}
+.controls,.switch{display:flex;align-items:center;gap:6px}
+select,button{font:600 15px system-ui,sans-serif;background:#103732;border:1px solid #476962;border-radius:10px;color:#fff5de;min-width:42px;min-height:44px;cursor:pointer;padding:0 10px}
+option{background:#113531}
+select{width:min(240px,28vw)}
+button[aria-pressed=true]{color:#182921;background:#edc783;border-color:#fdd798}
+button:hover,select:hover{border-color:#edc783}
+.switch{gap:3px;margin-left:9px}
+main{flex:1;min-height:0;position:relative}
+main>div{position:absolute;inset:0}
+footer{color:#b8cec7;border-top:1px solid #26413e;font-size:13px}
+#count{color:#efce90;font-variant-numeric:tabular-nums}
+@media(max-width:840px){nav{justify-content:center}.brand{display:none}select{width:min(245px,38vw)}}
+@media(max-width:570px){nav{padding:10px 14px}.controls{flex-wrap:wrap;justify-content:center;width:100%}select{width:calc(100% - 98px)}.switch{margin:0 6px}footer{padding:10px 14px;font-size:12px}}
+@media(max-height:490px){nav{padding:4px}.brand,footer{display:none}.controls{flex-wrap:nowrap;margin:auto;width:min(100%,640px)}select{flex:1;min-width:72px}.switch{margin:0}select,button{min-height:38px;min-width:34px;padding:0 6px;font-size:14px}}
+</style></head>
+<body>
+<nav aria-label="Alpaybora"><div class="brand"><b>❖</b> Alpaybora</div>
+<div class="controls">
+<button id="prev" aria-label="Önceki oyun">←</button>
+<select id="game" aria-label="Oyun"></select>
+<button id="next" aria-label="Sonraki oyun">→</button>
+<div class="switch"><button id="tr" lang="tr">TR</button><button id="en" lang="en">EN</button></div>
+<div class="switch"><button id="A">A</button><button id="B">B</button></div>
+<button id="reset" aria-label="Baştan oyna">↺</button>
+</div></nav>
+<main id="stage"></main>
+<footer><span id="status"></span><span id="count"></span></footer>
+<script>
+/*ENGINE*/
+(function(list){
+  const $=id=>document.getElementById(id);
+  let lang='tr',variant='A',active;
+  for(const entry of list){
+    const opt=document.createElement('option');
+    opt.value=entry.data.id;opt.textContent=entry.name;$('game').appendChild(opt);
+  }
+  $('game').selectedIndex=0;
+  function show(){
+    if(active)active.destroy();
+    const en=lang==='en', i=$('game').selectedIndex;
+    const row=list[i],host=document.createElement('div');
+    $('stage').appendChild(host);
+    active=window.AlpayboraPlayable.mount(host,row.data,{lang,variant,name:row.name});
+    document.documentElement.lang=lang;
+    $('count').textContent=(i+1)+' / '+list.length;
+    $('status').textContent=en?'Offline preview · No store links':'Çevrimdışı önizleme · Mağaza bağlantıları kapalı';
+    for(const id of ['tr','en','A','B'])$(id).setAttribute('aria-pressed',String(id===lang||id===variant));
+    for(const [id,t] of Object.entries(en?{game:'Game',next:'Next game',prev:'Previous game',reset:'Restart'}:
+      {game:'Oyun',next:'Sonraki oyun',prev:'Önceki oyun',reset:'Baştan oyna'}))$(id).setAttribute('aria-label',t);
+  }
+  const move=n=>{$('game').selectedIndex=($('game').selectedIndex+n+list.length)%list.length;show();};
+  $('game').onchange=show;
+  $('reset').onclick=show;
+  $('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+  for(const l of ['tr','en'])$(l).onclick=()=>{lang=l;show();};
+  for(const v of ['A','B'])$(v).onclick=()=>{variant=v;show();};
+  document.addEventListener('visibilitychange',()=>active.pause(document.hidden));
+  show();
+})(/*ITEMS*/);
+</script></body></html>

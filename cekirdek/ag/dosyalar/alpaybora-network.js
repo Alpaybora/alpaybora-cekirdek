@@ -33,8 +33,8 @@
   const OYUNLAR = [
     { id: 'tintema', ad: 'Tintema', paket: 'com.cintemani.cintemani', ikon: '◭', renk: '#c9a227', yayin: { android: true, ios: false }, ios: null },
     { id: 'izkapan', ad: 'İzkapan', paket: 'com.izkapan.izkapan', ikon: '◉', renk: '#e8b931', yayin: { android: false, ios: false }, ios: null },
-    { id: 'gulbaha', ad: 'Gulbaha', paket: 'com.alpaybora.gulbaha', ikon: '❀', renk: '#c0504d', yayin: { android: false, ios: false }, ios: null },
-    { id: 'terstavla', ad: 'Ters Tavla', paket: 'com.alpaybora.terstavla', ikon: '⇆', renk: '#4f81bd', yayin: { android: false, ios: false }, ios: null },
+    { id: 'gulbaha', ad: 'Gulbaha', paket: 'com.alpaybora.gulbaha', ikon: '❀', renk: '#c0504d', yayin: { android: false, ios: true }, ios: '6838369920' },
+    { id: 'terstavla', ad: 'Ters Tavla', paket: 'com.alpaybora.terstavla', ikon: '⇆', renk: '#4f81bd', yayin: { android: false, ios: true }, ios: '6848521835' },
     { id: 'hapis', ad: 'Hapis', paket: 'com.alpaybora.hapis', ikon: '⛓', renk: '#7a3550', yayin: { android: false, ios: false }, ios: null },
     // gizli: oyun kataloğa kayıtlıdır (kendi kopyası çalışsın diye) ama öteki oyunların listesinde ve yerel sorgularında görünmez. Paket kimliği kesinleşip oyun yayına yaklaşınca kaldırılır.
     { id: 'bizingo', ad: 'Bizingo', paket: 'com.alpaybora.bizingo', ikon: '▲', renk: '#140e09', yayin: { android: false, ios: false }, ios: null, gizli: true },
@@ -437,9 +437,107 @@
     }, BILGI_OKU_MS);
   }
 
+  // Yalnız yerel paket. Betik gecikir veya eksikse sonuç ekranı beklemez.
+  const kaynak = typeof document !== 'undefined' && document.currentScript && document.currentScript.src;
+  const hazir = () => typeof window !== 'undefined' && window.AlpayboraPlayable && Array.isArray(window.AlpayboraSenaryolar);
+  let deneme = null, acik = null, siraNo = 0, yuklendi = false;
+  function denemeYukle() {
+    if (yuklendi || !kaynak || hazir() || !yerli() || !['ios','android'].includes(platform())) return;
+    if (!C.oynanabilir || typeof C.oynanabilir.uygun !== 'function') return;
+    try {
+      const src = new URL(kaynak);
+      if (src.origin !== window.location.origin || src.protocol !== window.location.protocol || src.host !== window.location.host) return;
+      for (const dosya of ['oynanabilir.js','oynanabilir-katalog.js']) {
+        const betik = document.createElement('script'), yol = new URL(dosya,src);
+        yol.search = src.search; betik.src = yol.href; betik.async = false;
+        document.head.appendChild(betik);
+      }
+      yuklendi = true;
+    } catch (_) {} // Özel kabuklar iki betiği doğrudan da yükleyebilir.
+  }
+  function izin(ctx) {
+    const a = C.oynanabilir, cfg = window.GAMECFG || {};
+    return ctx && ctx.sonuc === true && !ctx.egitim && !ctx.cevrimici && !ctx.odullu &&
+      !cfg.NO_AG && !cfg.NO_ADS && !cfg.CHILD_DIRECTED && cfg.OYNANABILIR !== false &&
+      !window.KitVitrin && a && typeof a.uygun === 'function' && a.uygun() === true;
+  }
+  function hedefUygun(o) {
+    return o && !o.gizli && o.id !== C.oyun && !kurulu[o.id] && yerli() &&
+      ['ios','android'].includes(platform()) && satista(o) &&
+      (platform()==='ios' ? /^[0-9]+$/.test(o.ios) : /^[a-zA-Z0-9_]+(\.[a-zA-Z0-9_]+)+$/.test(o.paket));
+  }
+  function say(event, meta) {
+    try {
+      if (C.oynanabilir.olcum && C.oynanabilir.olcum() === true) olc('ag_dene_'+event,meta);
+    } catch (_) {}
+  }
+  function teklif(ctx, toplam) {
+    try {
+      if (!hazir() || !izin(ctx) || acik || bKart || hBox || toplam < 2 || document.hidden) return false;
+      const key = C.oyun, gun = bugun();
+      const kayit = K.denemeler || (K.denemeler = {});
+      const kay = kayit[key] || {sira:0,grup:{}};
+      if (kay.gun === gun) return false;
+      const aday = digerleri().filter(hedefUygun).map(o=>({o,icerik:window.AlpayboraSenaryolar.find(i=>i.id===o.id)})).filter(a=>a.icerik);
+      if (!aday.length) return false;
+      const {o,icerik} = aday[kay.sira % aday.length];
+      window.AlpayboraPlayable.check(icerik);
+      const varyant = kay.grup[o.id] || (Math.random()<0.5?'A':'B');
+      kay.grup[o.id]=varyant; kay.gun=gun; kay.sira++; kayit[key]=kay; yaz();
+      deneme = {o,icerik,varyant,ctx,sira:++siraNo};
+      say('teklif',{hedef:o.id,varyant});
+      return true;
+    } catch (_) { return false; }
+  }
+  function deneHtml() {
+    try {
+      if (!deneme || !izin(deneme.ctx) || !hedefUygun(deneme.o)) return '';
+      const ad = esc(deneme.o.ad);
+      return '<button class="btn" type="button" data-ag="dene" data-sira="'+deneme.sira+'">'+
+        (dil()==='tr'?'Tanıtım · Dene · '+ad:'Preview · Try '+ad)+'</button>';
+    } catch (_) { return ''; }
+  }
+  function deneKapat() {
+    if (!acik) return false;
+    const eski=acik; acik=null;
+    document.removeEventListener('visibilitychange',eski.gorunum);
+    document.removeEventListener('keydown',eski.tus,true);
+    eski.oyun.destroy();
+    if (eski.btn.isConnected) eski.btn.focus({preventScroll:true});
+    return true;
+  }
+  function deneAc(btn) {
+    const d=deneme;
+    if (!d || acik || !btn.isConnected || String(d.sira)!==btn.dataset.sira || document.hidden || !deneHtml()) return;
+    const el=document.createElement('div');
+    try {
+      el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',d.o.ad);
+      el.style.cssText='position:fixed;inset:0;z-index:2147483000;display:block;width:100%;height:100%;background:#062522';
+      document.body.appendChild(el);
+      const oyun=window.AlpayboraPlayable.mount(el,d.icerik,{
+        name:d.o.ad,lang:dil(),variant:d.varyant,event:say,close:deneKapat,
+        exit:()=>{ if(acik && !document.hidden && izin(d.ctx) && hedefUygun(d.o)) adresAc(magazaAdresi(d.o)); }
+      });
+      const gorunum=()=>oyun.pause(!!document.hidden);
+      const tus=e=>{
+        e.stopImmediatePropagation();
+        if(e.key==='Escape'){e.preventDefault();deneKapat();}
+        if(e.key==='Tab'){
+          const r=el.shadowRoot,list=Array.from(r.querySelectorAll('button:not(:disabled)'));
+          const i=list.indexOf(r.activeElement);
+          if(list.length){ e.preventDefault();list[(i+(e.shiftKey?-1:1)+list.length)%list.length].focus(); }
+        }
+      };
+      acik={oyun,btn,gorunum,tus};
+      document.addEventListener('visibilitychange',gorunum);
+      document.addEventListener('keydown',tus,true);
+    } catch (_) { el.remove(); acik=null; deneme=null;btn.hidden=true; }
+  }
+
   async function tikla(e) {
     const el = e.target.closest && e.target.closest('[data-ag]'); if (!el) return;
     const ne = el.dataset.ag, o = OYUNLAR.find(x => x.id === el.dataset.id);
+    if (ne === 'dene') { if (e.isTrusted) deneAc(el); return; }
     if (ne === 'kapat') { if (hBox) { hBox.remove(); hBox = null; } return; }
     if (ne === 'bilgi-kapat') { bilgiKapat(); return; }
     if (ne === 'bilgi') { bilgiAc(o, el.dataset.kaynak); return; }
@@ -464,10 +562,12 @@
     surum: SURUM, OYUNLAR, t,
     // ayar: { oyun, inciEkle(n, neden), yenile(), kesfetAc(), olc(ad, veri) }
     init(ayar) {
+      deneKapat(); deneme=null; C.oynanabilir=null;
       Object.assign(C, typeof ayar === 'string' ? { oyun: ayar } : ayar || {});
       if (!C.oyun) C.oyun = BETIK;
       if (!OYUNLAR.some(o => o.id === C.oyun)) return API;
       K = oku(); duzelt(); yaz();
+      denemeYukle();
       if (typeof document !== 'undefined' && !API._dinle) { API._dinle = true; document.addEventListener('click', tikla); }
       const A = eklenti('App');
       if (A && yerli()) {
@@ -479,7 +579,9 @@
       return API;
     },
     // Her maç bitiminde bir kez. Hatırlatmayı gösterir (3., 10., 30. maç; günde en çok bir).
-    maSonrasi() {
+    deneHtml, deneKapat,
+    maSonrasi(ctx) {
+      deneKapat(); deneme=null;
       const g = bugun(), o = K.oyna[C.oyun] = K.oyna[C.oyun] || { toplam: 0, gun: 0, gunluk: 0 };
       o.toplam++; if (o.gun !== g) { o.gun = g; o.gunluk = 0; } o.gunluk++; yaz();
       // Büyük görev dönüşü: bugün ağdan gelindiyse, buradaki İLK biten maçta kaynak oyuna imzalı dönüş teklif edilir (günde bir kez).
@@ -502,7 +604,7 @@
       }
       const kalan = CAPRAZ_ODUL ? digerleri().some(x => !K.kesif[x.id] && (satista(x) || kurulu[x.id])) : digerleri().some(x => !kurulu[x.id] && satista(x));
       if (HATIR.includes(o.toplam) && K.hatirGun !== g && kalan) { dolu = true; K.hatirGun = g; K.hatirSay++; yaz(); setTimeout(() => bildir(t(CAPRAZ_ODUL ? 'hatir' : 'hatirSade'), !!C.kesfetAc), 1200); }
-      if (!dolu) bilgiDene(o.toplam);
+      if (!dolu && !teklif(ctx,o.toplam)) bilgiDene(o.toplam);
       return o.toplam;
     },
     caprazGorev() { const g = bugun(); return { tamam: K.gorevGun === g, buyukTamam: K.buyukGun === g, acti: Object.keys(K.acti).filter(k => K.acti[k] === g), geldi: Object.keys(K.geldi).filter(k => K.geldi[k] === g), odul: GUNLUK, buyukOdul: OYNA }; },

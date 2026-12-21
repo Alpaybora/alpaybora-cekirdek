@@ -8,11 +8,19 @@
   {
    "kaynak": "ag_yerel.py",
    "hedef": "{araclar}/ag_yerel.py"
+  },
+  {
+   "kaynak": "oynanabilir.js",
+   "hedef": "{kit}/oynanabilir.js"
+  },
+  {
+   "kaynak": "oynanabilir-katalog.js",
+   "hedef": "{kit}/oynanabilir-katalog.js"
   }
  ],
  "sonra": [
   "python3 {araclar}/ag_yerel.py {id} {kok}"
  ],
- "oyunda": "index.html: <script src=\"…/alpaybora-network.js\" data-oyun=\"<id>\">; maç sonunda AlpayboraNetwork.maSonrasi(); mağazada Keşfet bölümü (kesifHtml).",
+ "oyunda": "index.html: <script src=\"…/alpaybora-network.js\" data-oyun=\"<id>\">; maç sonunda AlpayboraNetwork.maSonrasi(); mağazada Keşfet bölümü (kesifHtml). İsteğe bağlı oynanabilir deneme bağlantısı için disiplin/REKLAM.md.",
  "ad": "ag"
 }

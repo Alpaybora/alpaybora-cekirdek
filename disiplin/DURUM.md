@@ -1,8 +1,9 @@
 # Durum özeti (yeni oturumda önce bunu oku)
 
-Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
+Son güncelleme: 21 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
+- SURUM 68 (21 Aralık 2026) · Oynanabilir reklamlar, 46 oyun için kısa senaryo, Kit maç sonu bağlantısı ve ağ çıktıları. Ayrıntılar `REKLAM.md` içinde. Oyun depolarının sürüm geçişi ve fiziksel cihaz testleri bekliyor. Tintema ve Zincirleme Makine kendi sonuç ekranlarından izin ve gösterim çağrısı yapmalı.
 - SURUM 65 (20 Aralık): ALPGAMMON kaydı. Kullanıcı onayıyla gönderildi ve on altı tavla oyununa kuruldu (20 Aralık). Denetim: `node araclar/kur.js <oyun> --denetle`. Masa oyunları ayrı (`OYUNLAR.md`).
 - SURUM 66 (20 Aralık): Zincirleme Makine (kendi kodlu fizik bulmacası, `kurulum: kendi`) için seçili modüller `uyum`, `ortak-ses`; Oyun Ağı'na gizli kayıt, açılış müziği tarifi, `SESLI:false` denetimi. Kullanıcı onayıyla gönderildi. Oyunun GitHub deposu henüz yok (Alpaybora/zincirleme açılınca proje oraya gider).
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
@@ -35,7 +36,7 @@ Son güncelleme: 19 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - Sahip erişimi: TestFlight (`KARARLAR.md`); kod işi yok.
 - Basit eşyaların kaldırılması: tahta, zar ve zemin için karar bekliyor (paketler; `KARARLAR.md`).
 - 512 dosya sınırı: engel değil (kullanıcı, 19 Aralık). Tavla oyunları 449-510 dosyada; geçen oyunda web önizlemesi yapılmaz, mağaza derlemesi etkilenmez.
-- Kardeş oyun görevleri: yayında iki oyun var, başlanabilir (`ILK-GENEL-GUNCELLEME.md`); Oyun Ağı kataloğu için Gulbaha ve Ters Tavla'nın App Store numarası gerekli.
+- Kardeş oyun görevleri: yayında iki oyun var, başlanabilir (`ILK-GENEL-GUNCELLEME.md`); Gulbaha ve Ters Tavla'nın App Store numaraları sürüm 68 ile Oyun Ağı kataloğuna eklendi.
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
 
 ## Çalışma kuralları (kısa)

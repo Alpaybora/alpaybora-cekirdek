@@ -45,3 +45,55 @@ Araç `oyun/config.js` STORE.ads, `Info.plist` ve `AndroidManifest.xml`'i yazar,
 - Hedef kitle 13 yaş altını içermez (içerirse Google Aile politikası ve sertifikalı reklam ağı gerekir).
 
 Her oyunun kendi ayrıntısı: oyun deposunda `docs/MAGAZA.md`, "Reklam kuşağı: yayından önce".
+
+## Oynanabilir reklam ve oyun içi deneme · çekirdek 68
+
+`ag` modülü, `alpaybora-network.js` yanına `oynanabilir.js` ve `oynanabilir-katalog.js` kurar. Kit kullanan oyunlarda sonuç penceresi bağlantısı ortaktır. Oyunun kayıtlarına, ekonomisine veya hamle üreticisine erişmeden iki kısa görev oynatılır. Oyunların bazıları aynı şablonu kullanır. Çizimler ve hamleler sadeleştirilmiştir. Her oyunda kendi kurallarıyla karşılaştırıp onaylamadan kampanya açmayın.
+
+### Kurulum ve üretim
+
+```sh
+npm test
+node araclar/kur.js --hepsi ..
+node araclar/kur.js --hepsi .. --denetle
+npm run oynanabilir -- --liste
+npm run oynanabilir -- ../tanitim-68
+npm run oynanabilir -- ../tek-oyun-68 gulbaha
+```
+
+Üretici Node.js ve Python 3 kullanır. Python komutu farklıysa PYTHON ortam değişkeniyle belirtin. Çıktı dizini boş veya yeni olmalıdır. Üretim ve denetim kampanya açmaz.
+
+- `index.html` çevrimdışı galeridir. `preview/` her oyun için TR/EN ve A/B dosyalarını içerir. Yanlış hamlede ipucu gösterilir. A ve B aynı iki konumu farklı sırada sunar.
+- `manifest.json` dil, varyant, hedef platform, mağaza adresi ve dosya yollarını eşler. Yalnız Oyun Ağı'nda görünür, satışta ve doğru platform kimliğine sahip oyunlara reklam çıktısı verilir. Yeni bir oyun için `oyunlar.json`, ağ kaydı ve senaryo kimliği eşleşmelidir.
+- `google/` altındaki her ZIP bir reklamdır. Uygulama kampanyasında aynı oyunu ve işletim sistemini seçin. Mağazayı son düğmedeki ExitApi.exit çağrısı açar. [Google teknik özellikleri](https://support.google.com/google-ads/answer/9981650?hl=en)
+- `unity/` altındaki her index.html dosyasını yalnız ilgili işletim sisteminde kullanın. MRAID hazır olana ve reklam görünene kadar oyun bekler. Mağaza son düğmedeki mraid.open ile açılır. Normal tarayıcıda denemek için preview dosyasını kullanın. [Unity teknik özellikleri](https://docs.unity.com/en-us/user-acquisition/creatives/specifications/playable)
+- Önizlemede mağazaya geçiş ve ölçüm kapalıdır. Harici reklam çıktıları ayrıca izleme kodu çalıştırmaz. Gerçek reklam ağı önizlemesinde yön değişimi, güvenli alan, ses, mağazaya geçiş ve geri dönüş test edilmelidir. Platform kabulü ayrı bir aşamadır.
+
+### Uygulama içi gösterim
+
+Oyun Ağı yerel iOS veya Android paketinde ikinci maçtan itibaren uygun sonuç ekranında, uygulama başına yerel takvim gününde en çok bir teklif verir. Teklif tıklanana kadar deneme başlamaz. Açık sonuç ekranına geri dönülebilir. Bir maçta tek ağ önerisi görünür. Kurulu olduğu tespit edilen oyun, aynı oyun, gizli kayıt ve o platformda yayımlanmayan oyun seçilmez. Mağaza geçişi için görevlerin bitmesi ve oyuncunun son düğmeye basması gerekir. Denemek, indirmek veya geri dönmek ödül vermez.
+
+Kit tarafında `GAMECFG.OYNANABILIR = false` özelliği kapatır. Reklamsız, tam sürüm, VIP, çocuklara yönelik, eğitim, bulmaca, çevrim içi ve ödüllü reklam teklifi olan akışlar kapsam dışıdır. Yerel dosyalar yüklenemezse eski sonuç ekranı çalışmayı sürdürür. Kullanıcı ölçüme izin verdiyse mevcut ölçüm işlevi `ag_dene_` önekiyle teklif, başlatma, ilk hamle, doğru/yanlış seçim, bitirme, yenileme, mağaza tıklaması ve kapatma olaylarını alır. Mağaza tıklaması indirme sayılmaz. Hedef başına A/B seçimi ve son teklif günü yerel ağ kaydında kalır.
+
+### Kendi arayüzünü kullanan oyunlar
+
+Tintema ve Zincirleme Makine gibi özel kabuklarda varsayılan durum kapalıdır. Mevcut init ayarlarına aşağıdaki alanları ekleyin. Eski maSonrasi çağrısını değiştirmek yeterlidir. Aynı maç için iki çağrı yapmayın.
+
+```js
+const ag = window.AlpayboraNetwork;
+ag.init({
+  ...mevcutAgAyarlari,
+  oynanabilir: {
+    uygun: () => reklamUygun() === true,
+    olcum: () => olcumIzni() === true
+  }
+});
+// Sonuç kesinleştiğinde, oyun başına bir kez
+ag.maSonrasi({sonuc:true, egitim, cevrimici, odullu});
+// Sonuç ekranını her çizdiğinizde
+sonucHtml += ag.deneHtml();
+// Geri tuşu işleyicisinin başında
+if (ag.deneKapat()) return;
+```
+
+Örnekteki reklamUygun ve olcumIzni işlevleri oyunun gerçek üyelik, reklamsız satın alma, yaş ve izin durumlarına bağlanır. Üç durum bayrağı oyundan gelmelidir. data-oyun betik niteliği yoksa init ayarlarına oyun kimliği eklenir. Kit dışındaki kabukta kurulumdan sonra geri tuşunu ve kayıt bütünlüğünü doğrulayın. Ortak dosyalar yalnız çekirdekten güncellenir.
