@@ -41,6 +41,22 @@ const OYUNLAR = {
   tabula: tavla('tabula'), kovalama: tavla('kovalama'), ikibir: tavla('ikibir'), rustavlasi: tavla('rustavlasi'), hypergammon: tavla('hypergammon'),
   nackgammon: tavla('nackgammon'), hollanda: tavla('hollanda'), uzunnardi: tavla('uzunnardi')
 };
+// 21 Aralık 2026 (kullanıcı: "multipalyer online, arkadaşla oyna ... yap"): Bezik, ilk kart oyunu. Gizli bilgi: rakibin eli ve deste
+// sırası sunucuda kalır (gorunum), zar yoktur (oyna). Adım { f, t }: f 0 kart oyna (t kart no 0–63), f 1 açma (t sıra), f 2 açma yapma.
+// Çevrimiçi maç Orta lig kurallarıyla (700 puan). Kural dosyası oyunun game/logic.js'idir (oyunlar.json "kural").
+OYUNLAR.bezik = {
+  kural: () => require(yol.join(__dirname, 'kurallar', 'bezik.js')),
+  yeni: R => R.create({ mode: 'online', stage: R.STAGES.find(s => s && s.lig === 2) }),
+  sure: 40,
+  ara: () => false,
+  ilerlet: () => null,
+  legal: function (G, x) { const R = this.R, m = R.cevir(G, x); return !!m && R.isLegal(G, m); },
+  oyna: function (G, x) { const R = this.R, m = R.cevir(G, x); return m && R.isLegal(G, m) ? R.play(G, m) : null; },
+  hamleler: function (G) { const R = this.R; return R.moves(G).map(m => R.kodla(G, m)); },
+  gorunum: function (G, i) { return this.R.gorunum(G, i); },
+  bitti: function (G) { if (!G.done) return null; const r = this.R.result(G); return { winner: r.winner, score: [G.players[0].score, G.players[1].score] }; },
+  gizli: true
+};
 const TAKMA = { gulbahar: 'gulbaha' };   // cihazdaki kimlik (config.js id) -> kayıt kimliği (oyunlar.json "kayit")
 const yuklu = {};
 function oyun(id) {
@@ -49,4 +65,5 @@ function oyun(id) {
   if (!yuklu[id]) { const R = o.kural(); yuklu[id] = Object.assign({ id, R }, o); }
   return yuklu[id];
 }
-module.exports = { oyun, OYUN_IDLERI: Object.keys(OYUNLAR), istemciUygula };
+// TAVLA_IDLERI: zarlı, açık bilgili oyunlar (ortak sınamalar bunlarda koşar); gizli bilgili oyunların kendi sınaması vardır (test/bezik.test.js).
+module.exports = { oyun, OYUN_IDLERI: Object.keys(OYUNLAR), TAVLA_IDLERI: Object.keys(OYUNLAR).filter(id => !OYUNLAR[id].gizli), istemciUygula };

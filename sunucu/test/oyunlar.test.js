@@ -6,7 +6,7 @@ const test = require('node:test'), assert = require('node:assert');
 const fs = require('fs'), path = require('path');
 const { Ag } = require('../ag');
 const { Depo } = require('../depo');
-const { oyun: oyunBul, OYUN_IDLERI, istemciUygula } = require('../oyunlar');
+const { oyun: oyunBul, OYUN_IDLERI, TAVLA_IDLERI, istemciUygula } = require('../oyunlar');
 
 const KAYIT = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'oyunlar.json'), 'utf8')).oyunlar;
 const AYAR = { oyunlar: Object.fromEntries(OYUN_IDLERI.map(id => [id, { paket: 'com.alpaybora.' + id }])), ayrilmisAdlar: [], adIzinleri: {} };
@@ -58,7 +58,7 @@ function macOyna(id, sec, o = {}) {
   return { M, adim, zarli, acilis, E, B, GC, R, A };
 }
 
-for (const id of OYUN_IDLERI) {
+for (const id of TAVLA_IDLERI) {
   test(id + ': kural dosyası oyun deposundakiyle aynı', t => {
     const o = KAYIT.find(x => x.id === id), oyunda = path.join(__dirname, '..', '..', '..', o.klasor || id, 'oyun', 'game', 'logic.js');
     if (!fs.existsSync(oyunda)) return t.skip('oyun deposu yanda değil');

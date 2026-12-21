@@ -121,6 +121,8 @@ class Mac {
   ad(pid) { const o = this.ag.oyuncu(pid); return (o && o.ad) || 'Oyuncu'; }
   puan(pid, oyun) { const o = this.ag.oyuncu(pid); return (o && o.puan && o.puan[oyun]) || ELO_ILK; }
   gorunum(G) { const g = JSON.parse(JSON.stringify(G)); g.seed = 0; return g; }   // tohum gizli: gelecek zarlar istemciden bilinemez
+  // Gizli bilgili oyunlarda (kart: Bezik) uyarlayıcı her koltuğa ayrı görünüm verir (A.gorunum): rakibin eli ve deste sırası gitmez.
+  gorunumu(M, i) { return M.A.gorunum ? M.A.gorunum(M.G, i) : this.gorunum(M.G); }
   baslat(oyun, pids, oda, oncekiKoltuk) {
     const A = oyunBul(oyun);
     if (!oncekiKoltuk && this.rnd() < 0.5) pids = [pids[1], pids[0]];
@@ -136,7 +138,7 @@ class Mac {
   kalan(M) { return Math.max(1000, M.sure * 1000 - (this.simdi() - M.son)); }
   baslangicYolla(M, i) {
     const k = this.katman(M.pid[i]);
-    this.yolla(M.pid[i], { t: 'start', game: { seat: i, G: this.gorunum(M.G), names: [M.G.players[0].name, M.G.players[1].name], sure: M.sure, left: this.kalan(M), rated: M.rated,
+    this.yolla(M.pid[i], { t: 'start', game: { seat: i, G: this.gorunumu(M, i), names: [M.G.players[0].name, M.G.players[1].name], sure: M.sure, left: this.kalan(M), rated: M.rated,
       oda: M.oda, sohbet: Object.assign({ katman: k }, izin(k, M.oda)) } });
   }
   koltuk(M, pid) { return M.pid.indexOf(pid); }
@@ -146,7 +148,7 @@ class Mac {
     const i = this.koltuk(M, b.pid), mm = m.m;
     if (!mm || !Number.isInteger(mm.f) || !Number.isInteger(mm.t)) return;
     const G = M.G, x = { f: mm.f, t: mm.t };
-    if (M.A.R.seat(G) !== i || !M.A.R.legal(G, x)) return this.durumYolla(M, null, -1, false, b.pid);   // yanlış ya da geç hamle: oyuncu sunucudaki duruma döner
+    if (M.A.R.seat(G) !== i || !(M.A.legal ? M.A.legal(G, x) : M.A.R.legal(G, x))) return this.durumYolla(M, null, -1, false, b.pid);   // yanlış ya da geç hamle: oyuncu sunucudaki duruma döner
     M.asim[i] = 0;
     this.uygula(M, x, i, false);
   }
@@ -155,13 +157,18 @@ class Mac {
   // Yeni oyunun açılış zarını kural kendi çeker (setup): sonucu x.z (açılış zarı) ve x.r (başlayan oyuncu) ile gider.
   zarCek(G) { const z = []; for (let i = 0; i < 3; i++) z.push(1 + Math.floor(kar32(((G.seed ^ 0x9e3779b9) >>> 0) + (G.rolls + i) * 2654435761) * 6)); return z; }
   uygula(M, x, by, sureDoldu) {
-    const G = M.G, A = M.A, R = A.R, z = this.zarCek(G), r0 = G.rolls;
-    let info = null, kullanildi = false;
-    R.cheat = z.slice();
-    try { info = R.play(G, x); } finally { kullanildi = R.cheat === null; R.cheat = null; }
+    const G = M.G, A = M.A, R = A.R;
+    let info = null;
+    if (A.oyna) info = A.oyna(G, x);   // zarsız oyun (kart): uyarlayıcı adımı kendi kuralına çevirip uygular
+    else {
+      const z = this.zarCek(G), r0 = G.rolls; let kullanildi = false;
+      R.cheat = z.slice();
+      try { info = R.play(G, x); } finally { kullanildi = R.cheat === null; R.cheat = null; }
+      if (!info) return false;
+      if (kullanildi) x.z = z.slice(0, Math.max(2, Math.min(3, G.rolls - r0)));
+      if (x.f === -3) { x.z = G.open ? G.open.slice() : undefined; x.r = G.roller; }
+    }
     if (!info) return false;
-    if (kullanildi) x.z = z.slice(0, Math.max(2, Math.min(3, G.rolls - r0)));
-    if (x.f === -3) { x.z = G.open ? G.open.slice() : undefined; x.r = G.roller; }
     M.son = this.simdi();
     this.durumYolla(M, x, by, sureDoldu);
     const s = A.bitti(G);
@@ -170,10 +177,11 @@ class Mac {
     return true;
   }
   durumYolla(M, x, by, sureDoldu, yalniz) {
-    const m = { t: 'state', ply: M.G.ply, m: x, by, G: this.gorunum(M.G), left: this.kalan(M) };
+    const m = { t: 'state', ply: M.G.ply, m: x, by, G: null, left: this.kalan(M) };
     if (sureDoldu) m.timeout = true;
-    if (yalniz) return this.yolla(yalniz, m);
-    for (const p of M.pid) this.yolla(p, m);
+    const gonder = p => this.yolla(p, Object.assign({}, m, { G: this.gorunumu(M, M.pid.indexOf(p)) }));
+    if (yalniz) return gonder(yalniz);
+    for (const p of M.pid) gonder(p);
   }
   // Hamle süresi: dolunca sıradaki oyuncunun turu kendiliğinden oynanır (rastgele yasal hamle); üçüncüde maçı kaybeder.
   saat(M) {
@@ -188,7 +196,7 @@ class Mac {
     if (M.A.ara(G)) { this.uygula(M, M.A.ilerlet(G), i, false); return; }
     if (++M.asim[i] >= SURE_HAKKI) return this.bitir(M, 1 - i, 'sure');
     for (let n = 0; n < 60 && !M.bitti && R.seat(G) === i && !M.A.ara(G); n++) {
-      const L = R.moves(G), oyna = L.filter(x => x.f >= 0), sec = oyna.length ? oyna : L;
+      const L = M.A.hamleler ? M.A.hamleler(G) : R.moves(G), oyna = L.filter(x => x.f >= 0), sec = oyna.length ? oyna : L;
       if (!sec.length) break;
       const x = sec[Math.floor(this.rnd() * sec.length)];
       this.uygula(M, { f: x.f, t: x.t }, i, true);

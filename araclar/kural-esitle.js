@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Çevrimiçi maçın hakemi sunucudur: sunucu/kurallar/<oyun>.js, oyunun oyun/game/logic.js dosyasının birebir kopyasıdır.
+// Çevrimiçi maçın hakemi sunucudur: sunucu/kurallar/<oyun>.js, oyunun oyun/game/logic.js dosyasının (oyunlar.json "kural" verilmişse o yolun) birebir kopyasıdır.
 // Bu araç yandaki oyun depolarından kural dosyalarını sunucuya kopyalar; --denetle yalnız farkı söyler (fark varsa 1 ile çıkar).
 // Kullanım: node araclar/kural-esitle.js [--denetle] [üst klasör, varsayılan ..]
 'use strict';
@@ -9,7 +9,7 @@ const { OYUN_IDLERI } = require(path.join(KOK, 'sunucu', 'oyunlar.js'));
 const kayit = JSON.parse(fs.readFileSync(path.join(KOK, 'oyunlar.json'), 'utf8')).oyunlar;
 let fark = 0, yok = 0;
 for (const id of OYUN_IDLERI) {
-  const o = kayit.find(x => x.id === id), kaynak = o && path.join(ust, o.klasor || id, 'oyun', 'game', 'logic.js'), hedef = path.join(KOK, 'sunucu', 'kurallar', id + '.js');
+  const o = kayit.find(x => x.id === id), kaynak = o && path.join(ust, o.klasor || id, o.kural || path.join('oyun', 'game', 'logic.js')), hedef = path.join(KOK, 'sunucu', 'kurallar', id + '.js');
   if (!kaynak || !fs.existsSync(kaynak)) { console.log('yok     ' + id + ' (oyun deposu yanda değil)'); yok++; continue; }
   const k = fs.readFileSync(kaynak, 'utf8'), h = fs.existsSync(hedef) ? fs.readFileSync(hedef, 'utf8') : null;
   if (k === h) { console.log('aynı    ' + id); continue; }

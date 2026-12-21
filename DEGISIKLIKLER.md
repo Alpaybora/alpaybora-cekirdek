@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 75 (21 Aralık 2026) · Bezik ve gizli bilgili çevrimiçi maç
+
+- Bezik, masa ailesinin ilk kart oyunu. Kimliği `bezik`, deposu Alpaybora/bezik, önerilen paket `com.alpaybora.bezik`, kural dosyası `game/logic.js` (oyunlar.json `kural`).
+- Oyun Ağı kaydı (mağaza yayınına kadar gizli), Türkçe ve İngilizce mini bulmaca.
+- Sunucu gizli bilgili oyunları taşır: uyarlayıcı her koltuğa ayrı görünüm verir (`gorunum`), zarsız adımı kendisi uygular (`oyna`, `legal`, `hamleler`). Bezik'te rakibin eli, deste sırası ve tohum istemciye gitmez. Sınama: `sunucu/test/bezik.test.js`.
+- Kabuk: `GAME.netTam` olan oyunda sunucunun oyuncuya özel görünümü her adımda benimsenir; oyun `GAME.netMove(G, adım, benim mi, eski)` ile yalnız yazı ve ses üretir.
+- `araclar/kural-esitle.js`, `oyunlar.json` içindeki `kural` yolunu izler. Ortak tavla sınamaları yalnız açık bilgili oyunlarda koşar (`TAVLA_IDLERI`).
+
 ## 74 (21 Aralık 2026) · 47 oynanabilir tanıtım için WebGL
 
 - GLB köşelerini, malzemeleri ve dokuları yerel model paketine dönüştüren üretici, gömülü WebGL görünümü, iki kamera ve bağlam kaybında 2B görünüm.

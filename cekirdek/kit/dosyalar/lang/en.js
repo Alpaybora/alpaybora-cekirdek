@@ -211,6 +211,7 @@ addLang("en", {
  "Rövanş isteği gönderildi; rakip kabul ederse maç başlar.": "Rematch request sent; the match starts if your opponent accepts.",
  "Rakibin: {0}.": "Your opponent: {0}.",
  "Süren doldu: rastgele bir taşın oynadı.": "Time ran out: one of your pieces moved at random.",
+ "Süren doldu: rastgele oynandı.": "Time ran out: a random move was played.",
  "Rakibin süresi doldu.": "Your opponent ran out of time.",
  "Rakip geri döndü.": "Your opponent is back.",
  "Rakibin bağlantısı koptu; {0} sn beklenecek.": "Your opponent lost connection; waiting {0} s.",

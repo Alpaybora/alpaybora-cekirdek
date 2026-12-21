@@ -787,6 +787,18 @@
    "ayar": "oyun.json",
    "kurulum": "kendi",
    "oyun_turu": "fizik bulmacası"
+  },
+  {
+   "id": "bezik",
+   "ad": "Bezik",
+   "oyun_turu": "iki kişilik kart oyunu (64 kart, hedef puan lige göre)",
+   "aile": "masa",
+   "durum": "geliştirmede",
+   "ayar": "oyun.json",
+   "kurulum": "cekirdek",
+   "depo": "github.com/Alpaybora/bezik",
+   "klasor": "bezik",
+   "kural": "game/logic.js"
   }
  ]
 }

@@ -416,5 +416,12 @@
     "type": "oyun-nesnesi",
     "finish": 2,
     "pattern": 9
+  },
+  "bezik": {
+    "layout": "grid",
+    "piece": "opal-a",
+    "type": "ortak-pul",
+    "finish": 1,
+    "pattern": 3
   }
 }

@@ -613,7 +613,11 @@
     N.on('start', m => { Kit.gen++; T.stop(); netAdopt(m); if (Kit.cineOn) Kit.skipCine(); S.say(tx('Rakibin: {0}.', esc(S.G.oppName))); Kit.sfx('intro'); S.render(); });
     N.on('state', m => {
       const G = S.G; if (!G || G.mode !== 'online') return;
-      if (m.ply === G.ply + 1 && m.m && GAME.netMove) {   // rakibin hamlesi ya da süre dolunca sunucunun benim yerime oynadığı hamle
+      if (GAME.netTam && m.G && m.ply !== G.ply) {   // gizli bilgili oyun (kart): sunucunun oyuncuya özel görünümü her adımda benimsenir, oyun yalnız yazı ve sesi üretir
+        const eski = G; netAdopt({ seat: G.me, G: m.G, names: G.me === 0 ? ['', G.oppName] : [G.oppName, ''], sure: G.sure, left: m.left, rated: G.rated });
+        const r = m.m && GAME.netMove ? GAME.netMove(S.G, m.m, m.by === S.G.me, eski) || {} : {};
+        S.say(m.timeout ? (m.by === S.G.me ? tx('Süren doldu: rastgele oynandı.') : tx('Rakibin süresi doldu.')) : r.note || ''); if (r.sfx || m.timeout) Kit.sfx(m.timeout && m.by === S.G.me ? 'bad' : r.sfx);
+      } else if (m.ply === G.ply + 1 && m.m && GAME.netMove) {   // rakibin hamlesi ya da süre dolunca sunucunun benim yerime oynadığı hamle
         const r = GAME.netMove(G, m.m, m.by === G.me) || {};
         S.say(m.timeout ? (m.by === G.me ? tx('Süren doldu: rastgele bir taşın oynadı.') : tx('Rakibin süresi doldu.')) : r.note || ''); Kit.sfx(m.timeout && m.by === G.me ? 'bad' : r.sfx || 'opp');
       } else if (m.ply !== G.ply) { netAdopt({ seat: G.me, G: m.G, names: G.me === 0 ? ['', G.oppName] : [G.oppName, ''], sure: G.sure, left: m.left, rated: G.rated }); S.say(''); }   // uyuşmazlık: sunucudaki durum geçerlidir
