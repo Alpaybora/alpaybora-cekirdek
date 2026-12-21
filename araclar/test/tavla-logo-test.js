@@ -16,6 +16,7 @@ try {
    if (!adlar[o.id]) continue;
    const kok = path.join(T,o.klasor);
    fs.mkdirSync(kok);
+   if(o.id==='zarve2121'){fs.mkdirSync(path.join(kok,'oyun'));fs.writeFileSync(path.join(kok,'oyun/index.html'),'<title>ZARVE 2121</title>');}
    const eski = o.ayar === 'tavla-ortak.json';
    const ayar = {oyun:o.id,aile:'tavla',yollar:{kit:'oyun/kit',oyun:'oyun/game',web:'oyun',araclar:'tools'},moduller:{tavla:true,'tavla-varlik':true}};
    fs.writeFileSync(path.join(kok,eski?'tavla-ortak.json':'oyun.json'),JSON.stringify(ayar));
@@ -36,7 +37,7 @@ try {
    const v=doc.bufferViews[doc.images[0].bufferView], start=j+8+(v.byteOffset||0);
    assert.ok(png.equals(glb.subarray(start,start+v.byteLength)));
    if(['gulbaha','jacquet','zarve2121'].includes(o.id)){
-     assert.equal(kur(kok,{komutsuz:true}),0);
+     assert.equal(kur(kok,{komutsuz:o.id!=='zarve2121'}),0);
      assert.equal(denetle(kok),0);
      assert.ok(plan(kok).is.every(i=>i.durum==='ayni'));
    }

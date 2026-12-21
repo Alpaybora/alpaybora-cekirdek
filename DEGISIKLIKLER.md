@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 71 (21 Aralık 2026) · ZARVE 2121 kurulum denetimi
+
+- Yerel Oyun Ağı kaydı Android ve iOS hazırlığında `zarve2121` kimliğini tanır. Mağazaya çıkmadan kardeş oyunlara önerilmez.
+- ZARVE 2121 logo sınaması kurulum sonrası komutları da çalıştırır.
+
 ## 70 (21 Aralık 2026) · ZARVE 2121
 
 - ZARVE 2121, tavla ailesinin 17. oyunu. Oyun kimliği `zarve2121`. Özel deposu Alpaybora/ZARVE2121.
