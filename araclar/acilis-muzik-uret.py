@@ -604,6 +604,12 @@ TARIF = {
         ostinato=[("kalin_bas", [0, _, 0, 7, _, 0, 1, _, 0, _, 0, 7, _, 4, 1, _], 0.6, -1),
                   ("klavsen", [0, 4, 7, 4, 1, 4, 7, 4, 0, 4, 7, 4, 3, 4, 1, 0], 0.3, 1)],
         ezgi=("bakir", [(0, 2), (1, 1), (4, 1), (7, 2), (5, 2), (4, 4), (7, 4)], 0.5, 0, 1), akor=[0, 4, 7]),
+    # ZARVE 2121 "Piramit": gece indigosu, lokriyen dizi, sentez arpej ve taiko; motif 3-2-1 (üç vuruş, iki vuruş, tek uzun nota: tepe).
+    "zarve2121": dict(sure=9.0, bpm=150, kok=53, dizi="lokr", giris=1.6, ortam=[],
+        dron=("yayli_yavas", 0.3), cagri=[(0.5, 0, 0.2, "synth", 0.6), (0.62, 0, 0.2, "synth", 0.6), (0.74, 0, 0.2, "synth", 0.6), (1.0, 2, 0.25, "synth", 0.65), (1.14, 2, 0.25, "synth", 0.65), (1.45, 4, 0.9, "synth", 0.75)],
+        ritim={"j": ("x.....x.....x...", 0.9), "k": ("x...x...x...x.x.", 0.7), "s": ("....x.......x..x", 0.6), "h": ("xxx.xx.xxxx.xx.x", 0.3)},
+        ostinato=[("synth", [0, 2, 4, 7, 4, 2, 0, 2, 0, 2, 4, 9, 7, 4, 2, 4], 0.32, 1), ("kalin_bas", [0, _, 0, _, 0, _, 1, _, 0, _, 0, _, -2, _, -1, _], 0.65, -1)],
+        ezgi=("bakir", [(0, 3), (0, 1), (2, 2), (2, 2), (4, 8)], 0.55, 0, 1), akor=[0, 3, 6]),
     # Hollanda "Yel değirmeni": dönen arpej (kanat), pizzikato, glokenşpil, armonik minör.
     "hollanda": dict(sure=8.0, bpm=144, kok=57, dizi="cift_hicaz", giris=1.5, ortam=["ruzgar"],
         dron=None, cagri=[(0.1, 0, 0.9, "glok", 0.6), (0.3, 4, 0.9, "glok", 0.6), (0.5, 7, 0.9, "glok", 0.6), (0.7, 11, 0.9, "glok", 0.6)],

@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 72 (21 Aralık 2026) · ZARVE 2121 açılış müziği
+
+- `araclar/acilis-muzik-uret.py`: `zarve2121` tarifi ("Piramit"): lokriyen, 150 bpm, sentez arpej, taiko ve 3-2-1 çağrı motifi (üç vuruş, iki vuruş, tek uzun nota), 9 sn. Üretilen dosya oyunun `game/ses/acilis.mp3`'ünde. Kullanıcı onayıyla gönderildi ("github gönder").
+- `disiplin/OYUNLAR.md`: ZARVE 2121'in durumu: ilk oynanabilir sürüm (klasik motor + piramit kuralı, rakip Mimar, altı ders, 3B açılış).
+
 ## 71 (21 Aralık 2026) · ZARVE 2121 kurulum denetimi
 
 - Yerel Oyun Ağı kaydı Android ve iOS hazırlığında `zarve2121` kimliğini tanır. Mağazaya çıkmadan kardeş oyunlara önerilmez.
