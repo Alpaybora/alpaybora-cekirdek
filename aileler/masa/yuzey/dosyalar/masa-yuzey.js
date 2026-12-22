@@ -8,18 +8,26 @@
 // Katman dokunuşu yakalamaz. canli false ise ya da telefonda "hareketi azalt" açıksa yalnız görsel kalır.
 (function () {
   const YOL = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '') + 'img/masa/';
-  // gorsel: açık temadaki görsel adı (yoksa id); koyuda: koyu temadaki görsel adı, '' ise oyunun kendi rengi kalır ve yalnız hareket çizilir.
+  // gorsel: açık temadaki görsel adı (yazılmazsa id, '' ise görseli henüz yok: zemini ve hareketi oyun çizer, buradan yalnız çerçeve gelir); koyuda: koyu temadaki görsel adı, '' ise oyunun kendi rengi kalır ve yalnız hareket çizilir.
   // cerceve: CERCEVE'deki süslü kenar; taşların altında, hareketin üstünde durur. Köşeleri bozulmaz, kenarları desenini tekrar ederek uzar.
   const MASA = {
     cini: { gorsel: 'cini_acik', koyuda: '', cerceve: 'cini', fx: ['sir', 'isilti'] },
     zumrut: { cerceve: 'altin', fx: ['suzme', 'toz', 'isilti'] },
     bordo: { cerceve: 'altin', fx: ['mum', 'suzme', 'isilti'] },
-    erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] }
+    erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] },
+    cayir: { gorsel: '', cerceve: 'bahce', fx: [] },
+    gecemasa: { gorsel: '', cerceve: 'sedef', fx: [] },
+    m_kapadokya: { gorsel: '', cerceve: 'sedef', fx: [] },
+    m_bogaz: { gorsel: '', cerceve: 'sedef', fx: [] },
+    m_lale: { gorsel: '', cerceve: 'bahce', fx: [] },
+    m_kervan: { gorsel: '', cerceve: 'sedef', fx: [] }
   };
   // kose: görseldeki köşe karesinin kenarı (px); boy: ekrandaki köşe boyu.
   const CERCEVE = {
     altin: { kose: 476, boy: 'clamp(72px,26vmin,176px)' },
-    cini: { kose: 284, boy: 'clamp(54px,19vmin,132px)' }
+    cini: { kose: 284, boy: 'clamp(54px,19vmin,132px)' },
+    sedef: { kose: 314, boy: 'clamp(50px,16vmin,112px)' },
+    bahce: { kose: 362, boy: 'clamp(80px,29vmin,190px)' }
   };
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
     + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
@@ -61,7 +69,7 @@
   };
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : !!(mq && mq.matches); };
-  const gorsel = (id, m) => koyu() && m.koyuda != null ? m.koyuda : m.gorsel || id;
+  const gorsel = (id, m) => koyu() && m.koyuda != null ? m.koyuda : m.gorsel != null ? m.gorsel : id;
   const kendi = id => Object.prototype.hasOwnProperty.call(MASA, id) ? MASA[id] : null;
   const katman = (el, ad) => Array.from(el.children).find(c => c.classList.contains(ad)) || null;
   function css() {
@@ -83,7 +91,7 @@
       c.style.setProperty('--src', 'url("' + YOL + 'cerceve_' + m.cerceve + '.webp")'); c.style.setProperty('--dil', CERCEVE[m.cerceve].kose); c.style.setProperty('--k', CERCEVE[m.cerceve].boy); el.insertBefore(c, el.firstChild);
     }
     if (c && !canli !== !c.querySelector('b')) { if (canli) c.appendChild(document.createElement('b')); else c.querySelector('b').remove(); }
-    if (!canli) { if (k) k.remove(); return true; }
+    if (!canli || !m.fx.length) { if (k) k.remove(); return true; }
     if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = m.fx.map(f => FX[f]()).join(''); el.insertBefore(k, el.firstChild); }
     return true;
   }

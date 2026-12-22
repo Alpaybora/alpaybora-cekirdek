@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 82 (22 Aralık 2026) · Sedef ve bahçe çerçeveleri
+
+- `masa-yuzey`: `sedef` (ceviz üstüne sedef kakma; yıldızlı, Kapadokya, Boğaz, kervan) ve `bahce` (oyma ahşap, mine lale ve çınar yaprağı; çınar gölgesi, lale). Yeni zemin görselleri gelene kadar bu masaların zeminini ve hareketini oyun çizer (`gorsel: ''`), çerçeve şimdiden takılır.
+
 ## 81 (22 Aralık 2026) · Çini çerçeve
 
 - `masa-yuzey`: ikinci süslü çerçeve `cini` (İznik lale ve karanfil köşeler); çini masası açık ve koyu temada kullanır. Çerçevenin köşe boyu artık çerçeveye göre ayarlanır.
