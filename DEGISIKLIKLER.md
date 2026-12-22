@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 79 (22 Aralık 2026) · Açık çini masası
+
+- `masa-yuzey`: `cini` masası açık temada açık çini görselini alır, sırın üstünden parlama geçer. Koyu temada oyunun koyu rengi kalır, yalnız hareket çizilir; koyu çini görseli gelince `koyuda` alanına yazılır. Telefon temaya geçince masa kendiliğinden yenilenir.
+
 ## 78 (22 Aralık 2026) · Görselli ve hareketli masa yüzeyleri
 
 - Kullanıcı: "bu artalanların bazılarını daha havalı yapamaz mıyız, kenarlarında desenler falan olan. hatta hareketlileri yapalım." Yeni modül `masa-yuzey` (`aileler/masa/yuzey`, `window.MasaYuzey`): masanın görseli ve üstünde oyunun çizdiği hareket.

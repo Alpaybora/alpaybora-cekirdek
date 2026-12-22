@@ -8,7 +8,9 @@
 // Katman dokunuşu yakalamaz. canli false ise ya da telefonda "hareketi azalt" açıksa yalnız görsel kalır.
 (function () {
   const YOL = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '') + 'img/masa/';
+  // gorsel: açık temadaki görsel adı (yoksa id); koyuda: koyu temadaki görsel adı, '' ise oyunun kendi rengi kalır ve yalnız hareket çizilir.
   const MASA = {
+    cini: { gorsel: 'cini_acik', koyuda: '', fx: ['sir', 'isilti'] },
     zumrut: { fx: ['suzme', 'toz', 'isilti'] },
     bordo: { fx: ['mum', 'suzme', 'isilti'] },
     erguvan: { fx: ['suzme', 'yaprak', 'isilti'] }
@@ -17,6 +19,9 @@
     // kumaşın üstünden geçen geniş ışık
     + '.myz .suzme{inset:-20% -60%;background:linear-gradient(112deg,transparent 40%,rgba(255,244,214,.05) 45%,rgba(255,244,214,.2) 50%,rgba(255,244,214,.05) 55%,transparent 60%);animation:myzSuz 11s ease-in-out infinite}'
     + '@keyframes myzSuz{0%{transform:translateX(-45%)}70%,100%{transform:translateX(45%)}}'
+    // çini sırının üstünden geçen keskin parlama
+    + '.myz .sir{inset:-20% -60%;background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,.18) 46%,rgba(255,255,255,.8) 48.5%,rgba(255,255,255,.3) 50%,transparent 51%,transparent 52.5%,rgba(255,255,255,.5) 53.5%,transparent 55%);animation:myzSuz 8s ease-in-out infinite}'
+    + '.myz .sir.koyu{opacity:.22}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -37,26 +42,37 @@
   const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
   const FX = {
+    sir: () => '<i class="sir' + (koyu() ? ' koyu' : '') + '"></i>',
     suzme: () => '<i class="suzme"></i>',
     mum: () => '<i class="mum a"></i><i class="mum b"></i>',
     isilti: () => coklu(9, i => '<i class="isilti" style="left:' + s1(6 + 88 * dag(i, 0.618)) + '%;top:' + s1(5 + 90 * dag(i, 0.271)) + '%;animation-duration:' + s1(4.6 + 3 * dag(i, 0.45)) + 's;animation-delay:-' + s1(7 * dag(i, 0.73)) + 's"></i>'),
     toz: () => coklu(16, i => yol('<b class="toz" style="animation-delay:-' + s1(8 * dag(i, 0.47)) + 's"></b>', ' yuk', i, 15 + 12 * dag(i, 0.29))),
     yaprak: () => coklu(10, i => yol('<b class="yaprak" style="animation-delay:-' + s1(9 * dag(i, 0.47)) + 's"></b>', '', i, 11 + 8 * dag(i, 0.29)))
   };
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : !!(mq && mq.matches); };
+  const gorsel = (id, m) => koyu() && m.koyuda != null ? m.koyuda : m.gorsel || id;
   const kendi = id => Object.prototype.hasOwnProperty.call(MASA, id) ? MASA[id] : null;
   const katman = el => Array.from(el.children).find(c => c.classList.contains('myz')) || null;
   function css() {
     if (document.getElementById('myzCss')) return;
     const s = document.createElement('style'); s.id = 'myzCss'; s.textContent = CSS; document.head.appendChild(s);
   }
+  const son = new Map();   // tema değişince yeniden çizmek için: kutu → [id, canli]
   function uygula(el, id, canli) {
     const m = kendi(id); let k = katman(el);
-    if (!m) { if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); return false; }
-    css();
-    if (el.dataset.myz !== id) { el.style.background = 'url("' + YOL + 'masa_' + id + '.webp") center/cover no-repeat'; el.dataset.myz = id; if (k) { k.remove(); k = null; } }
+    if (!m) { son.delete(el); if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); return false; }
+    css(); son.set(el, [id, canli]);
+    const g = gorsel(id, m), anahtar = id + '|' + g + '|' + koyu();
+    if (el.dataset.myz !== anahtar) {
+      if (g) el.style.background = 'url("' + YOL + 'masa_' + g + '.webp") center/cover no-repeat'; else el.style.removeProperty('background');
+      el.dataset.myz = anahtar; if (k) { k.remove(); k = null; }
+    }
     if (!canli) { if (k) k.remove(); return true; }
     if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = m.fx.map(f => FX[f]()).join(''); el.insertBefore(k, el.firstChild); }
     return true;
   }
-  window.MasaYuzey = { MASA, uygula, onizle: id => kendi(id) ? 'url("' + YOL + 'masa_' + id + '_k.webp") center/cover no-repeat' : '', var: id => !!kendi(id) };
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => son.forEach((v, el) => uygula(el, v[0], v[1])));
+  const onizle = id => { const m = kendi(id), g = m && gorsel(id, m); return g ? 'url("' + YOL + 'masa_' + g + '_k.webp") center/cover no-repeat' : ''; };
+  window.MasaYuzey = { MASA, uygula, onizle, var: id => !!kendi(id) };
 })();
