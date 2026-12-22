@@ -17,7 +17,7 @@
     erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] },
     gol: { cerceve: 'deniz', fx: ['su', 'halka'] },
     cayir: { cerceve: 'bahce', fx: ['golge', 'cinar'] },
-    gecemasa: { gorsel: '', cerceve: 'sedef', fx: [] },
+    gecemasa: { cerceve: 'sedef', fx: ['yildiz', 'kayan'] },
     m_kapadokya: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_bogaz: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_kar: { gorsel: '', cerceve: 'buz', fx: [] },
@@ -63,6 +63,10 @@
     + '@keyframes myzGol{0%{transform:translate(-50px,-22px) rotate(-1.5deg)}40%{transform:translate(10px,14px) rotate(1deg)}65%{transform:translate(-8px,28px) rotate(0)}100%{transform:translate(52px,34px) rotate(2deg)}}'
     + '.myz .cinar{width:30px;height:33px;margin-left:-15px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4));animation:myzCin 5.5s ease-in-out infinite alternate}'
     + '@keyframes myzCin{from{transform:translateX(-46px) rotate(-70deg) rotateX(20deg)}to{transform:translateX(46px) rotate(110deg) rotateX(50deg)}}'
+    // gece göğü: göz kırpan yıldızlar ve arada bir kayan yıldız
+    + '.myz .yildiz{border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(190,215,255,.65) 34%,transparent 70%);animation:myzYil 3s ease-in-out infinite alternate}@keyframes myzYil{from{opacity:.08;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}'
+    + '.myz .kayan{width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(190,215,255,.55) 60%,#fff);filter:drop-shadow(0 0 4px rgba(200,225,255,.9));opacity:0;animation:myzKay 11s ease-in infinite}'
+    + '@keyframes myzKay{0%{opacity:0;transform:rotate(28deg) translateX(-40px)}2%{opacity:1}9%{opacity:0;transform:rotate(28deg) translateX(300px)}100%{opacity:0;transform:rotate(28deg) translateX(300px)}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -84,6 +88,8 @@
   const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
   const CINARLAR = [CINAR('#f2c94a', '#d9822b'), CINAR('#cfd04a', '#7f9a2c'), CINAR('#e79a3a', '#a9461f')];
   const FX = {
+    yildiz: () => coklu(34, i => { const b = 3 + 5 * dag(i, 0.37); return '<i class="yildiz" style="left:' + s1(5 + 90 * dag(i, 0.618)) + '%;top:' + s1(4 + 92 * dag(i, 0.271)) + '%;width:' + s1(b) + 'px;height:' + s1(b) + 'px;animation-duration:' + s1(1.4 + 2.6 * dag(i, 0.45)) + 's;animation-delay:-' + s1(6 * dag(i, 0.73)) + 's"></i>'; }),
+    kayan: () => [[4, 12, 0], [34, 6, 4.1], [10, 46, 7.6]].map(k => '<i class="kayan" style="left:' + k[0] + '%;top:' + k[1] + '%;animation-delay:' + (k[2] - 10.6).toFixed(1) + 's"></i>').join(''),
     golge: () => '<i class="golge"></i><i class="golge b"></i>',
     cinar: () => coklu(5, i => yol('<b class="cinar" style="background:' + CINARLAR[i % 3].replace(/"/g, '&quot;') + ';animation-delay:-' + s1(9 * dag(i, 0.47)) + 's"></b>', '', i, 14 + 9 * dag(i, 0.29))),
     su: () => '<i class="su"></i><i class="su b"></i>',

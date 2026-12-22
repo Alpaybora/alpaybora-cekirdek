@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 86 (22 Aralık 2026) · Yıldızlı masa
+
+- `masa-yuzey`: yıldızlı masa görselli; yıldızlar göz kırpar (`yildiz`), arada yıldız kayar (`kayan`).
+
 ## 85 (22 Aralık 2026) · Çayır masası
 
 - `masa-yuzey`: çınar gölgesi masası görselli; yaprak gölgesi kıpırdar (`golge`, `fx_golge.webp`), çınar yaprağı düşer (`cinar`). Taşlar okunsun diye görselin ortası yumuşatılıp koyultuldu.
