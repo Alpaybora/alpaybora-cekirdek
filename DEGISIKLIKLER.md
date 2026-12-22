@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 83 (22 Aralık 2026) · Deniz ve buz çerçeveleri
+
+- `masa-yuzey`: `deniz` (mine dalga, inci, mercan); göl ve Ege masası. `buz` (gümüş, kristal, safir); karlı dağ masası. İkisinin köşeleri düz kenarın dışına taştığı için aradaki boşluk koyu lacivertle doldurulur.
+
 ## 82 (22 Aralık 2026) · Sedef ve bahçe çerçeveleri
 
 - `masa-yuzey`: `sedef` (ceviz üstüne sedef kakma; yıldızlı, Kapadokya, Boğaz, kervan) ve `bahce` (oyma ahşap, mine lale ve çınar yaprağı; çınar gölgesi, lale). Yeni zemin görselleri gelene kadar bu masaların zeminini ve hareketini oyun çizer (`gorsel: ''`), çerçeve şimdiden takılır.

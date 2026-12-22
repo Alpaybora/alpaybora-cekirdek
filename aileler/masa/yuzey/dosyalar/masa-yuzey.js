@@ -15,11 +15,14 @@
     zumrut: { cerceve: 'altin', fx: ['suzme', 'toz', 'isilti'] },
     bordo: { cerceve: 'altin', fx: ['mum', 'suzme', 'isilti'] },
     erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] },
+    gol: { gorsel: '', cerceve: 'deniz', fx: [] },
     cayir: { gorsel: '', cerceve: 'bahce', fx: [] },
     gecemasa: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_kapadokya: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_bogaz: { gorsel: '', cerceve: 'sedef', fx: [] },
+    m_kar: { gorsel: '', cerceve: 'buz', fx: [] },
     m_lale: { gorsel: '', cerceve: 'bahce', fx: [] },
+    m_ege: { gorsel: '', cerceve: 'deniz', fx: [] },
     m_kervan: { gorsel: '', cerceve: 'sedef', fx: [] }
   };
   // kose: görseldeki köşe karesinin kenarı (px); boy: ekrandaki köşe boyu.
@@ -27,7 +30,9 @@
     altin: { kose: 476, boy: 'clamp(72px,26vmin,176px)' },
     cini: { kose: 284, boy: 'clamp(54px,19vmin,132px)' },
     sedef: { kose: 314, boy: 'clamp(50px,16vmin,112px)' },
-    bahce: { kose: 362, boy: 'clamp(80px,29vmin,190px)' }
+    bahce: { kose: 362, boy: 'clamp(80px,29vmin,190px)' },
+    deniz: { kose: 278, boy: 'clamp(52px,16.5vmin,116px)' },
+    buz: { kose: 354, boy: 'clamp(68px,24vmin,160px)' }
   };
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
     + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
