@@ -1,8 +1,10 @@
 # Durum özeti (yeni oturumda önce bunu oku)
 
-Son güncelleme: 21 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
+Son güncelleme: 22 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
+- SURUM 95 (22 Aralık 2026) · Kullanıcı onayıyla gönderildi. Canlı masalar ve canlı zeminler 27 masa oyununda; kardeş oyun görevleri bütün kit oyunlarında; ALPGAMMON çevrimiçi özel zar (sunucu denetimli, `SERVER` boş); Bezik 3B açılış ve müzik. Gerçek telefonda ve iki kurulu uygulama arasında denenmedi. Mağazalara gönderim yapılmadı (kullanıcı: şimdi değil).
+- Mağaza uyarısı: App Store'daki Gülbaha 1.0.7 çevrimiçi oyunla görünüyor, depodaki `main` ise çevrimiçi kapalı; mağaza derlemesinin kaynağı depoda bulunamadı. Yeni sürüm göndermeden önce bu kaynak bulunmalı.
 - SURUM 74 (21 Aralık 2026) · 47 oynanabilir tanıtımda yerel 3B görünüm. 12 sahnede oyuna özel kaynak eksik. Kurulum, kapsam ve sınamalar `REKLAM.md` içinde. Mağaza dağıtımı yapılmadı.
 - SURUM 73 (21 Aralık 2026) · 47 oyun için oynanabilir tanıtımlar ve marka görünümü. `npm run oynanabilir -- ../tanitim-73 --taslak` komutu önizlemeleri, uygun ağ çıktılarını ve ayrı Google taslaklarını üretir. Canlı dağıtım, özel kabuk bağlantıları ve cihaz onayı bekliyor.
 - SURUM 68 (21 Aralık 2026) · Oynanabilir reklamlar, 46 oyun için kısa senaryo, Kit maç sonu bağlantısı ve ağ çıktıları. Ayrıntılar `REKLAM.md` içinde. Oyun depolarının sürüm geçişi ve fiziksel cihaz testleri bekliyor. Tintema ve Zincirleme Makine kendi sonuç ekranlarından izin ve gösterim çağrısı yapmalı.
@@ -38,7 +40,7 @@ Son güncelleme: 21 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - Sahip erişimi: TestFlight (`KARARLAR.md`); kod işi yok.
 - Basit eşyaların kaldırılması: tahta, zar ve zemin için karar bekliyor (paketler; `KARARLAR.md`).
 - 512 dosya sınırı: engel değil (kullanıcı, 19 Aralık). Tavla oyunları 449-510 dosyada; geçen oyunda web önizlemesi yapılmaz, mağaza derlemesi etkilenmez.
-- Kardeş oyun görevleri: yayında iki oyun var, başlanabilir (`ILK-GENEL-GUNCELLEME.md`); Gulbaha ve Ters Tavla'nın App Store numaraları sürüm 68 ile Oyun Ağı kataloğuna eklendi.
+- Kardeş oyun görevleri: kod hazır ve kurulu (çekirdek 94-95); gerçek cihazda iki uygulama arasında deneme bekliyor (`ILK-GENEL-GUNCELLEME.md`); Gulbaha ve Ters Tavla'nın App Store numaraları sürüm 68 ile Oyun Ağı kataloğuna eklendi.
 - Gulbaha tanıtım seti ve Play öne çıkan görseli (Play'e çıkacaksa).
 
 ## Çalışma kuralları (kısa)

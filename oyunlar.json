@@ -829,7 +829,7 @@
    "ad": "Zincirleme Makine",
    "aile": "masa",
    "durum": "mağaza hazırlığı (19 Aralık 2026, sürüm 1.0.0)",
-   "depo": "(henüz yok; proje paketi zincirleme-makine)",
+   "depo": "github.com/Alpaybora/zincirlememakine",
    "klasor": "zincirleme-makine",
    "cekirdek": "kendi kodu (js/, Matter.js fizik); kit kullanmaz",
    "moduller": [

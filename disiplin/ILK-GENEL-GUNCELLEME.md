@@ -42,4 +42,4 @@ Kullanıcı (15 Aralık 2026): "fırsat bölümünde kardeş oyunlardan görevle
 
 | Sıra | İş | Durum |
 |---|---|---|
-| 1 | Fırsat bölümünde kardeş oyun görevleri | Kod hazır (çekirdek 94); tavla oyunlarına kurulum ve gerçek cihaz denemesi bekliyor |
+| 1 | Fırsat bölümünde kardeş oyun görevleri | Kod hazır, bütün kit oyunlarına kuruldu (çekirdek 95); gerçek cihaz denemesi bekliyor |

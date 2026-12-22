@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 95 (22 Aralık 2026) · Kardeş oyun görevleri bütün tavlalarda
+
+- Oyun Ağı: on dört tavla oyununun kendi günlük görevleri görev havuzuna eklendi (`GOREV_OZEL`); metinler oyunların `ek.gorevler` listesiyle aynıdır. Gizli ya da yayında olmayan oyun yine görünmez.
+- Zincirleme Makine'nin deposu kayda yazıldı (`Alpaybora/zincirlememakine`). `DURUM.md` ve `OYUNLAR.md` güncellendi.
+
 ## 94 (22 Aralık 2026) · Canlı masalar 27 masa oyununda, kardeş oyun görevleri, ALPGAMMON'da çevrimiçi özel zar, Bezik açılış müziği
 
 - `masa-zemin`: `masa-yuzey.js` yüklüyse Çarşı > Arka zemin'e "Canlı masalar" rafı gelir (13 masa, 60 inci; "Masasız" bedava ve varsayılan). Masa, `#stage`'in arkasındaki `#masaYz` kutusudur; tahtanın kutusunu izler, oyunun çizimine dokunmaz. Kayıt `rec.zem`: `masa`, `own` içinde `masa:<id>`. `zemin-canli.js` yüklüyse beş manzara zemini görselli ve hareketli sahneyle çizilir. İki dosya yoksa davranış değişmez.
