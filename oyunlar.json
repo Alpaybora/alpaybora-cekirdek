@@ -194,10 +194,11 @@
    "cekirdek": "kendi kodu (www/js/app.js); kit kullanmaz",
    "moduller": [
     "ag",
-    "tintema-gorsel"
+    "tintema-gorsel",
+    "masa-yuzey"
    ],
    "aile": "masa",
-   "ayar": "masalar.json (ag ve tintema-gorsel)",
+   "ayar": "masalar.json (ag, tintema-gorsel, masa-yuzey)",
    "kurulum": "kendi",
    "durum": "yayında (Google Play)"
   },

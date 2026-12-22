@@ -1,0 +1,62 @@
+'use strict';
+// Masa oyunları · masa yüzeyi: tahtanın ve taşların altındaki görsel, üstünde oyunun çizdiği hareket.
+// Çekirdek modülü masa-yuzey (aileler/masa/yuzey, çekirdek 78). Oyunun içinde elle düzenlenmez: kur.js kurar.
+// Oyuna özgü hiçbir şeye bağlı değildir. Görseller bu dosyanın yanındaki img/masa/ klasöründedir; kendi CSS'ini kendisi ekler.
+//   MasaYuzey.uygula(el, id, canli)  yüzeyi el'in zeminine koyar, hareket katmanını el'in ilk çocuğu yapar. Tanımadığı id'de temizler ve false döner.
+//   MasaYuzey.onizle(id)             mağaza karesi için CSS background değeri (küçük görsel); yoksa ''.
+//   MasaYuzey.var(id)                bu masanın yüzey görseli var mı.
+// Katman dokunuşu yakalamaz. canli false ise ya da telefonda "hareketi azalt" açıksa yalnız görsel kalır.
+(function () {
+  const YOL = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '') + 'img/masa/';
+  const MASA = {
+    zumrut: { fx: ['suzme', 'toz', 'isilti'] },
+    bordo: { fx: ['mum', 'suzme', 'isilti'] },
+    erguvan: { fx: ['suzme', 'yaprak', 'isilti'] }
+  };
+  const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
+    // kumaşın üstünden geçen geniş ışık
+    + '.myz .suzme{inset:-20% -60%;background:linear-gradient(112deg,transparent 40%,rgba(255,244,214,.05) 45%,rgba(255,244,214,.2) 50%,rgba(255,244,214,.05) 55%,transparent 60%);animation:myzSuz 11s ease-in-out infinite}'
+    + '@keyframes myzSuz{0%{transform:translateX(-45%)}70%,100%{transform:translateX(45%)}}'
+    // iki köşede titreşen mum
+    + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
+    + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
+    + '@keyframes myzMum{0%,100%{opacity:.62;transform:scale(1)}18%{opacity:.9}31%{opacity:.7;transform:scale(1.04)}52%{opacity:1;transform:scale(1.07)}66%{opacity:.74}81%{opacity:.94;transform:scale(1.02)}}'
+    // dört uçlu altın parıltı
+    + '.myz .isilti{width:22px;height:22px;margin:-11px;opacity:0;background:radial-gradient(circle,#fff6d8 0 7%,rgba(255,214,120,.55) 14%,transparent 42%),linear-gradient(90deg,transparent,rgba(255,226,150,.95) 50%,transparent) center/100% 1.5px no-repeat,linear-gradient(transparent,rgba(255,226,150,.95) 50%,transparent) center/1.5px 100% no-repeat;animation:myzIsi 5s ease-in-out infinite}'
+    + '@keyframes myzIsi{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}80%{opacity:1;transform:scale(1) rotate(40deg)}}'
+    // boydan boya giden taşıyıcı: toz yükselir, yaprak düşer
+    + '.myz .yol{top:0;height:100%;width:0;animation:myzIn linear infinite}.myz .yol.yuk{animation-name:myzYuk}'
+    + '@keyframes myzIn{from{transform:translateY(-6%)}to{transform:translateY(106%)}}@keyframes myzYuk{from{transform:translateY(104%)}to{transform:translateY(-6%)}}'
+    + '.myz .toz{width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#fff0c0,rgba(255,205,105,.75) 45%,transparent 72%);animation:myzToz 4s ease-in-out infinite alternate}'
+    + '@keyframes myzToz{from{transform:translateX(-14px);opacity:.25}to{transform:translateX(14px);opacity:1}}'
+    + '.myz .yaprak{width:13px;height:9px;border-radius:90% 10% 80% 20%;background:linear-gradient(135deg,#ffc3e6,#e277bb 55%,#a93c86);box-shadow:0 3px 4px rgba(0,0,0,.35);animation:myzYap 4.5s ease-in-out infinite alternate}'
+    + '@keyframes myzYap{from{transform:translateX(-24px) rotate(-50deg) rotateX(15deg)}to{transform:translateX(24px) rotate(130deg) rotateX(60deg)}}'
+    + '@media (prefers-reduced-motion:reduce){.myz{display:none}}';
+  // Yerler sabit bir dağılımdan gelir: her açılışta aynı, düzgün yayılmış, rastgele görünür.
+  const dag = (i, k) => (i * k + 0.13) % 1, s1 = n => n.toFixed(1);
+  const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
+  const FX = {
+    suzme: () => '<i class="suzme"></i>',
+    mum: () => '<i class="mum a"></i><i class="mum b"></i>',
+    isilti: () => coklu(9, i => '<i class="isilti" style="left:' + s1(6 + 88 * dag(i, 0.618)) + '%;top:' + s1(5 + 90 * dag(i, 0.271)) + '%;animation-duration:' + s1(4.6 + 3 * dag(i, 0.45)) + 's;animation-delay:-' + s1(7 * dag(i, 0.73)) + 's"></i>'),
+    toz: () => coklu(16, i => yol('<b class="toz" style="animation-delay:-' + s1(8 * dag(i, 0.47)) + 's"></b>', ' yuk', i, 15 + 12 * dag(i, 0.29))),
+    yaprak: () => coklu(10, i => yol('<b class="yaprak" style="animation-delay:-' + s1(9 * dag(i, 0.47)) + 's"></b>', '', i, 11 + 8 * dag(i, 0.29)))
+  };
+  const kendi = id => Object.prototype.hasOwnProperty.call(MASA, id) ? MASA[id] : null;
+  const katman = el => Array.from(el.children).find(c => c.classList.contains('myz')) || null;
+  function css() {
+    if (document.getElementById('myzCss')) return;
+    const s = document.createElement('style'); s.id = 'myzCss'; s.textContent = CSS; document.head.appendChild(s);
+  }
+  function uygula(el, id, canli) {
+    const m = kendi(id); let k = katman(el);
+    if (!m) { if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); return false; }
+    css();
+    if (el.dataset.myz !== id) { el.style.background = 'url("' + YOL + 'masa_' + id + '.webp") center/cover no-repeat'; el.dataset.myz = id; if (k) { k.remove(); k = null; } }
+    if (!canli) { if (k) k.remove(); return true; }
+    if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = m.fx.map(f => FX[f]()).join(''); el.insertBefore(k, el.firstChild); }
+    return true;
+  }
+  window.MasaYuzey = { MASA, uygula, onizle: id => kendi(id) ? 'url("' + YOL + 'masa_' + id + '_k.webp") center/cover no-repeat' : '', var: id => !!kendi(id) };
+})();

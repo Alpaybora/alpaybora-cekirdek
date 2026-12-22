@@ -1,0 +1,10 @@
+{
+ "aciklama": "Masa yüzeyi (çekirdek 78, 22 Aralık 2026): tahtanın ve taşların altındaki görsel ve oyunun çizdiği hareket (kumaştan geçen ışık, mum, altın tozu, parıltı, yaprak). Yeşil çuha, bordo çuha ve erguvan ile başlar; yeni masalar ve süslü çerçeveler geldikçe buraya eklenir. masa-yuzey.js (window.MasaYuzey) oyuna özgü hiçbir şeye bağlı değildir ve kendi CSS'ini ekler. Görsellerin tek kaynağı varliklar/masa/yuzey: img/ kurulur, kaynak/ tam boydur ve kurulmaz.",
+ "ad": "masa-yuzey",
+ "aile": "masa",
+ "dosyalar": [
+  {"kaynak": "masa-yuzey.js", "hedef": "{oyun}/masa-yuzey.js"},
+  {"kaynak": "../../../../varliklar/masa/yuzey/img/", "hedef": "{oyun}/img/masa/"}
+ ],
+ "oyunda": "index.html: oyun betiğinden önce masa-yuzey.js. Masa değişince ve canlı efekt ayarı değişince MasaYuzey.uygula(tahtaKutusu, masaId, canliMi); kutu position:relative ve overflow:hidden olmalı, tahta katmanı ondan sonra gelmeli. Mağaza karesinde style=\"background:' + MasaYuzey.onizle(id) + '\" (tırnaklar kaçışlı yazılır)."
+}

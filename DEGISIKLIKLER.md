@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 78 (22 Aralık 2026) · Görselli ve hareketli masa yüzeyleri
+
+- Kullanıcı: "bu artalanların bazılarını daha havalı yapamaz mıyız, kenarlarında desenler falan olan. hatta hareketlileri yapalım." Yeni modül `masa-yuzey` (`aileler/masa/yuzey`, `window.MasaYuzey`): masanın görseli ve üstünde oyunun çizdiği hareket.
+- İlk üç masa: yeşil çuha (altın tozu, parıltı), bordo çuha (mum ışığı, parıltı), erguvan (süzülen yaprak, parıltı). "Hareketi azalt" ve canlı efekt ayarına uyar.
+- Görseller `varliklar/masa/yuzey`: `img/` kurulur, `kaynak/` tam boydur. Süslü çerçeveler ayrı görsel olarak gelecek. Şimdilik yalnız Tintema'da; denendikten sonra öteki oyunlara.
+
 ## 77 (22 Aralık 2026) · Oyuna özel eşya görselleri çekirdekte
 
 - Kullanıcı: "her oyuna özel eşyaların görsellerini üretip o oyunun reposuna güncelleme olarak atalım. çekirdekte depolayalım." Yer: `varliklar/oyuna-ozel/<oyun>/`, kural `varliklar/oyuna-ozel/OKU.md`.
