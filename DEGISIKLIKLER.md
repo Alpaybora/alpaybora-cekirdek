@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 93 (22 Aralık 2026) · Canlı zeminler
+
+- Yeni modül `zemin-canli`: Kapadokya, Boğaz, Karlı dağ, Lale ve Ege zeminleri görselli ve hareketli (balon, fener, yakamoz, vapur, kar, duman, kelebek, yaprak, güneş yolu, yelkenli, martı). Hareketin yeri görselin yüzdesiyle yazılır.
+
 ## 92 (22 Aralık 2026) · Kervan masası
 
 - `masa-yuzey`: Kervan masası görselli; kervansarayın ışıkları titrer (`han`), kum savrulur (`kum`). Masa zeminlerinin hepsi tamam.

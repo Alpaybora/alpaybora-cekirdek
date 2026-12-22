@@ -1,0 +1,10 @@
+{
+ "aciklama": "Canlı zeminler (çekirdek 93, 22 Aralık 2026): masanın arkasındaki manzara, görsel ve oyunun çizdiği hareket birlikte. Kapadokya (yükselen balonlar, fener), Boğaz (yakamoz, vapur, köprü ışıkları), Karlı dağ (kar, ocak ışığı, duman), Lale (yaprak, kelebek, ışık), Ege (güneş yolu, yelkenli, martı). Hareketin yeri görselin yüzdesiyle yazılır, ekran oranı değişince kaymaz. zemin-canli.js (window.ZeminCanli) oyuna özgü hiçbir şeye bağlı değildir ve kendi CSS'ini ekler. Görsellerin tek kaynağı varliklar/masa/zemin-canli: img/ kurulur, kaynak/ tam boydur ve kurulmaz.",
+ "ad": "zemin-canli",
+ "aile": "masa",
+ "dosyalar": [
+  {"kaynak": "zemin-canli.js", "hedef": "{oyun}/zemin-canli.js"},
+  {"kaynak": "../../../../varliklar/masa/zemin-canli/img/", "hedef": "{oyun}/img/zemin/"}
+ ],
+ "oyunda": "index.html: oyun betiğinden önce zemin-canli.js. Zemin katmanı (#zemFx: position fixed, inset 0) kurulurken ZeminCanli.var(id) doğruysa içine ZeminCanli.html(id, canliMi) yazılır; başka katman eklenmez. Mağaza karesinde style=\"background:' + ZeminCanli.onizle(id) + '\" (tırnaklar kaçışlı yazılır)."
+}
