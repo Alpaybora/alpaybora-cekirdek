@@ -17,7 +17,7 @@
     // Sohbet ve sesli görüşme (sunucu/sohbet.js)
     uye: tx('Kulüp üyeliğin sunucuda doğrulanamadı. Satın alımları geri yükleyip tekrar dene.'), engel: tx('Bu kişiye şu an mesaj gönderilemiyor. İkinizin de birbirini arkadaş listesine eklemiş olması gerekir.'),
     icerik: tx('Mesaj gönderilmedi: bağlantı, telefon numarası, e-posta ve uygunsuz söz paylaşılamaz.'), hiz: tx('Çok hızlı yazıyorsun. Biraz bekleyip tekrar dene.'),
-    susturuldu: tx('Sohbetin şikayetler incelenene kadar kapatıldı.'), katman: tx('Maç sohbeti aboneliğin bu maçta yazışmaya ya da sesli görüşmeye yetmiyor.'), kapali: tx('Bu oyunda çevrimiçi maç henüz açık değil.'), onay: tx('Rastgele eşleşmede yazışma, iki taraf da kabul edince açılır.'), davetyok: tx('Arkadaşın şu an bu oyunda çevrimiçi değil.'), davetmesgul: tx('Arkadaşın şu an başka bir maçta.'), aliciuye: tx('Arkadaşının Kulüp üyeliği şu an sürmüyor; mesaj iletilemedi.'), ad: tx('Bu ad kullanılamıyor. Başka bir ad seç.'), yasak: tx('Kurallar çiğnendiği için sohbetin kapatıldı.'), kapali: tx('Çevrimiçi maç bu sürümde kapalı.') };
+    susturuldu: tx('Sohbetin şikayetler incelenene kadar kapatıldı.'), katman: tx('Maç sohbeti aboneliğin bu maçta yazışmaya ya da sesli görüşmeye yetmiyor.'), secim: tx('Seçimin kurallara uymuyor; varsayılanla oynayacaksın.'), kapali: tx('Bu oyunda çevrimiçi maç henüz açık değil.'), onay: tx('Rastgele eşleşmede yazışma, iki taraf da kabul edince açılır.'), davetyok: tx('Arkadaşın şu an bu oyunda çevrimiçi değil.'), davetmesgul: tx('Arkadaşın şu an başka bir maçta.'), aliciuye: tx('Arkadaşının Kulüp üyeliği şu an sürmüyor; mesaj iletilemedi.'), ad: tx('Bu ad kullanılamıyor. Başka bir ad seç.'), yasak: tx('Kurallar çiğnendiği için sohbetin kapatıldı.'), kapali: tx('Çevrimiçi maç bu sürümde kapalı.') };
   const uuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16));
   // Kimlik cihazda üretilir; sunucunun verdiği anahtarı bilmeyen başkasının kimliğini kullanamaz.
   (function () { const v = Kit.store.get('ag', null); if (v && typeof v.pid === 'string') { N.pid = v.pid; N.token = v.token || ''; N.name = v.name || ''; } if (!N.pid) N.pid = uuid(); })();
@@ -70,7 +70,7 @@
   function msg(m) {
     switch (m.t) {
       case 'welcome': if (m.name && Kit.adAyrik && Kit.adAyrik(m.name)) Kit.store.set('ad-izni', m.name);   // ayrılmış adı sunucu yalnız sahibine verir
-        N.ready = true; N.tries = 0; N.token = m.token; N.rating = m.rating; N.name = m.name; save(); if (N.after) { const f = N.after; N.after = null; f(); } return;
+        N.ready = true; N.tries = 0; N.token = m.token; N.rating = m.rating; N.name = m.name; save(); N.secimYolla(); if (N.after) { const f = N.after; N.after = null; f(); } return;
       case 'queued': return wait(tx('Rakip aranıyor…'), '');
       case 'room': return wait(tx('Arkadaşın bu kodla katılınca maç başlar.'), m.code);
       case 'ice': { const ice = Array.isArray(m.ice) && m.ice.length ? m.ice : null;
@@ -90,6 +90,8 @@
       default: return emit(m.t, m);   // oyunun kendi iletileri (Gulbaha: 'emote'); sunucunun bunları rakibe iletmesi gerekir
     }
   }
+  // Maç öncesi seçim (çekirdek 94; ALPGAMMON'da oyuncunun kurduğu zar): GAME.netSecim() değerini döner. Bağlanınca eşleşmeden önce, sonra değiştikçe gönderilir.
+  N.secimYolla = function () { const g = window.GAME; if (N.ready && g && g.netSecim) N.send({ t: 'secim', v: g.netSecim() }); };
   // kind: 'hizli' (puanlı eşleşme), 'oda' (kod üret; opts oda ayarlarıdır), 'katil' (opts.code ile katıl)
   N.go = function (kind, opts) {
     if (!URL) { Kit.toast(tx('Çevrimiçi oyun kapalı: sunucu adresi tanımlı değil.'), 4500); return; }

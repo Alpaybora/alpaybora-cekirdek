@@ -6,10 +6,13 @@
 // Katman sırası: body'nin zemini en altta; #zemFx (position:fixed, z-index 0, pointer-events:none) onun üstünde; .app (z-index 1) ve
 // pencereler, bildirimler (.ov, .toast, Kit.yuva) en üstte. Zemin hiçbir dokunuşu yakalamaz. "Hareketi azalt" açıksa ya da oyuncu
 // canlı efektleri kapattıysa hareketli katman çizilmez (3B derinlik durağan kalır).
+// Çekirdek 94: zemin-canli.js (window.ZeminCanli) yüklüyse beş manzara görselli ve hareketli sahneyle çizilir. masa-yuzey.js (window.MasaYuzey)
+// yüklüyse rafa "Canlı masalar" eklenir: tahtanın altına serilen süslü masa. Masa, #stage'in arkasındaki #masaYz kutusudur; oyunun tahtasına dokunmaz.
+// Seçili masa aynı kayıtta durur: masa (seçili), own içinde 'masa:<id>'. İki dosya yoksa modül eskisi gibi çalışır.
 // Fiyatlar inci; "Açık ekran" bedava ve varsayılan; vip: true olanlar yalnız VIP görünüm açıkken (Kulüp üyeliği) kullanılır, satılmaz.
 (function () {
   const YOL = 'game/img/zemin/';
-  const ZEM_PRICE = 40, MANZARA_PRICE = 60;
+  const ZEM_PRICE = 40, MANZARA_PRICE = 60, MASA_PRICE = 60;
   const SIL = u => 'url("' + u + '") center bottom/100% 40% no-repeat';
   const ZG = (a, b, ek) => (ek ? ek + ',' : '') + 'radial-gradient(120% 90% at 50% 38%,' + a + ' 0%,' + b + ' 80%)';
   const ZEM = {
@@ -52,6 +55,9 @@ body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .mzvip{color:#e8b85a;font-weight:700}
 #zemFx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .zfx{position:absolute;inset:0;pointer-events:none}
+#masaYz{position:absolute;pointer-events:none;overflow:hidden;border-radius:16px;z-index:0;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+body.masayz .app{position:relative}
+body.masayz .app>#stage{z-index:1}
 .zprev{position:relative;overflow:hidden;display:block;width:72px;height:50px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.2);margin:2px 0 4px}
 .zhar{position:absolute;left:3px;bottom:3px;font-size:8px;line-height:1;padding:2px 4px;white-space:nowrap;border-radius:6px;background:rgba(0,0,0,.55);color:#f5d27a;font-weight:700;letter-spacing:.02em;font-style:normal}
 .zfx.parilti{inset:0 -200% 0 -100%;background:linear-gradient(105deg,transparent 42%,rgba(255,236,196,.09) 48%,rgba(255,246,220,.16) 50%,rgba(255,236,196,.09) 52%,transparent 58%);animation:zSweep 11s linear infinite}
@@ -102,6 +108,8 @@ body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
 @keyframes zNefes{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){ #masaIsik::before,.z3d>i,.z3d::before{animation:none !important} }
 `;
+  const MASALAR = { cini: 'Çini masası', bordo: 'Bordo çuha', zumrut: 'Zümrüt çuha', erguvan: 'Erguvan', gol: 'Göl masası', cayir: 'Çınar gölgesi', gecemasa: 'Yıldızlı masa',
+    m_kapadokya: 'Kapadokya masası', m_bogaz: 'Boğaz masası', m_kar: 'Karlı dağ masası', m_lale: 'Lale masası', m_ege: 'Ege masası', m_kervan: 'Kervan masası' };
   const M = window.MasaZemin = {};
   let O = { kayit: () => ({}), kaydet() {}, ode: () => false, hepsi: () => false, vip: () => false, vipGoster() {}, img: p => p, sonra() {}, olc() {} };
   const tr = s => (typeof tx === 'function' ? tx(s) : s);
@@ -119,18 +127,19 @@ body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
   M.canli = () => !K().fxOff && !calm();
   const yolu = z => O.img(z.img);
   const fxHTML = (fx, cls) => (fx || []).map(f => { const o = typeof f === 'string' ? { t: f, img: FX_IMG[f] } : f; return '<i class="zfx ' + o.t + (cls ? ' ' + cls : '') + '"' + (o.img ? ' style="background-image:url(&quot;' + o.img.replace(/"/g, '%22') + '&quot;)"' : '') + '></i>'; }).join('');
+  const canliSahne = id => (window.ZeminCanli && ZeminCanli.var(id) ? id : '');
   function cssKur() {
     if (document.getElementById('masaZeminCss')) return;
     const s = document.createElement('style'); s.id = 'masaZeminCss'; s.textContent = CSS; document.head.appendChild(s);
   }
   // Hareketli katman: zeminin üstünde, arayüzün altında; dokunuşları geçirir.
-  function fxKatman(z) {
+  function fxKatman(z, id) {
     let d = document.getElementById('zemFx');
     if (!d) { d = document.createElement('div'); d.id = 'zemFx'; d.setAttribute('aria-hidden', 'true'); document.body.insertBefore(d, document.body.firstChild); }
     const has = !!(z && (z.bg || z.img)), canli = !!(z && z.fx && M.canli()), key = has ? (z.ad + '|' + (canli ? JSON.stringify(z.fx) : '-')) : '';
     if (d.dataset.k === key) return; d.dataset.k = key;
     // 3B derinlik katmanı her zeminde vardır; canlı efekt açıksa ve zemin ücretli/VIP ise akar, değilse durur
-    d.innerHTML = has ? '<i class="z3d' + (canli ? ' akar' : '') + '"><i></i></i>' + (canli ? fxHTML(z.fx.filter(f => f !== 'derin')) : '') : '';
+    d.innerHTML = has && canliSahne(id) ? ZeminCanli.html(id, canli) : has ? '<i class="z3d' + (canli ? ' akar' : '') + '"><i></i></i>' + (canli ? fxHTML(z.fx.filter(f => f !== 'derin')) : '') : '';
     d.hidden = !has;
   }
   M.uygula = function () {
@@ -143,10 +152,45 @@ body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
       b.style.setProperty('--zem-bg', z.img ? 'linear-gradient(rgba(8,6,10,.55), rgba(8,6,10,.28) 22%, rgba(8,6,10,.12) 60%, rgba(8,6,10,.45)), url("' + new URL(yolu(z), document.baseURI).href + '") center/cover no-repeat' : z.bg);
       b.style.setProperty('--zem-a', z.a); b.style.setProperty('--zem-b', z.b);
     } else { b.removeAttribute('data-zem'); ['--zem-bg', '--zem-a', '--zem-b'].forEach(v => b.style.removeProperty(v)); }
-    fxKatman(on ? z : null);
+    fxKatman(on ? z : null, id);
+    M.masaUygula();
     return on;
   };
-  M.onizleme = id => { const z = ZEM[id]; return '<i class="zprev" style="background:' + esc(z.img ? 'url(' + yolu(z) + ') center/cover' : z.bg || 'linear-gradient(#eef1f7,#dbe3f0)') + '">' + (z.fx && !calm() ? fxHTML(z.fx, 'mini') : '') + (z.fx ? '<b class="zhar">' + tr('Canlı') + '</b>' : '') + '</i>'; };
+  // ---------- Canlı masalar (tahtanın altı) ----------
+  M.masaVar = () => !!window.MasaYuzey;
+  M.MASALAR = MASALAR; M.MASA_PRICE = MASA_PRICE;
+  M.masaSahip = id => !!MASALAR[id] && (!!O.hepsi() || K().own.indexOf('masa:' + id) >= 0);
+  M.masaSimdi = () => { const id = K().masa; return M.masaVar() && id && M.masaSahip(id) ? id : ''; };
+  let gozcu = null;
+  function masaYer() {   // masa kutusu tahtanın kutusunu izler; tahta yeniden çizilse de yerinde kalır
+    const d = document.getElementById('masaYz'), s = document.getElementById('stage'); if (!d || !s) return;
+    const a = d.offsetParent, x = s.getBoundingClientRect(), y = a ? a.getBoundingClientRect() : { left: 0, top: 0 };
+    d.style.left = (x.left - y.left + (a ? a.scrollLeft : 0)) + 'px'; d.style.top = (x.top - y.top + (a ? a.scrollTop : 0)) + 'px'; d.style.width = x.width + 'px'; d.style.height = x.height + 'px';
+  }
+  M.masaUygula = function () {
+    const id = M.masaSimdi(), s = document.getElementById('stage'), app = s && s.closest('.app'); let d = document.getElementById('masaYz');
+    document.body.classList.toggle('masayz', !!(id && app));
+    if (!id || !app) { if (d) d.remove(); if (gozcu) { gozcu.disconnect(); gozcu = null; } return false; }
+    if (!d) { d = document.createElement('div'); d.id = 'masaYz'; d.setAttribute('aria-hidden', 'true'); app.insertBefore(d, app.firstChild); }
+    if (!gozcu && window.ResizeObserver) { gozcu = new ResizeObserver(masaYer); gozcu.observe(s); gozcu.observe(app); }
+    masaYer(); MasaYuzey.uygula(d, id, M.canli()); return true;
+  };
+  M.masaSec = function (id) {
+    if (id && !MASALAR[id]) return false;
+    if (id && !M.masaSahip(id)) { if (!O.ode(MASA_PRICE)) return false; K().own.push('masa:' + id); O.olc('urun_al', { tur: 'masa', id, inci: MASA_PRICE }); }
+    if (id) K().masa = id; else delete K().masa;
+    O.kaydet(); M.masaUygula(); O.sonra(id); return true;
+  };
+  function masaRaf(sadeceSahip) {
+    if (!M.masaVar()) return '';
+    const ids = Object.keys(MASALAR).filter(id => !sadeceSahip || M.masaSahip(id)), simdi = M.masaSimdi(); if (!ids.length) return '';
+    const dg = (id, y, sinif) => '<button class="btn sm' + (sinif || '') + '" data-act="mz-masa" data-val="' + id + '" type="button">' + y + '</button>', secili = '<button class="btn sm" type="button" disabled>' + tr('Kullanılıyor') + '</button>';
+    const kart = id => '<div class="it"><i class="zprev" style="background:' + esc(MasaYuzey.onizle(id)) + '"><b class="zhar">' + tr('Canlı') + '</b></i><div class="tx"><b>' + esc(tr(MASALAR[id])) + '</b></div>'
+      + (simdi === id ? secili : M.masaSahip(id) ? dg(id, tr('Kullan'), ' pri') : dg(id, tr('Al') + ' <span class="cost"><i class="inci"></i> ' + ip(MASA_PRICE) + '</span>')) + '</div>';
+    return '<div class="fld mzraf"><span>' + tr('Canlı masalar') + ' <small class="cnt">' + ids.filter(M.masaSahip).length + ' / ' + ids.length + '</small></span><div class="shop grid">'
+      + '<div class="it"><i class="zprev" style="background:linear-gradient(#eef1f7,#dbe3f0)"></i><div class="tx"><b>' + tr('Masasız') + '</b></div>' + (simdi ? dg('', tr('Kullan'), ' pri') : secili) + '</div>' + ids.map(kart).join('') + '</div></div>';
+  }
+  M.onizleme = id => { const z = ZEM[id]; return '<i class="zprev" style="background:' + esc(canliSahne(id) ? ZeminCanli.onizle(id) : z.img ? 'url(' + yolu(z) + ') center/cover' : z.bg || 'linear-gradient(#eef1f7,#dbe3f0)') + '">' + (z.fx && !canliSahne(id) && !calm() ? fxHTML(z.fx, 'mini') : '') + (z.fx ? '<b class="zhar">' + tr('Canlı') + '</b>' : '') + '</i>'; };
   const dugme = id => {
     const z = ZEM[id];
     if (M.simdi() === id) return '<button class="btn sm" type="button" disabled>' + tr('Kullanılıyor') + '</button>';
@@ -158,7 +202,7 @@ body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
   // Çarşı rafı. sadeceSahip: yalnız sahip olunanlar (Eşyalarım). Düğmeler data-act="mz-zem" ile Kit.on'a bağlıdır.
   M.raf = function (sadeceSahip) {
     const kart = id => '<div class="it">' + M.onizleme(id) + '<div class="tx"><b>' + esc(M.ad(id)) + '</b>' + (ZEM[id].vip ? '<small class="vipt mzvip">' + tr('Kulüp üyelerine') + '</small>' : '') + '</div>' + dugme(id) + '</div>';
-    const govde = RAFLAR.map(([t, ad]) => {
+    const govde = masaRaf(sadeceSahip) + RAFLAR.map(([t, ad]) => {
       const ids = Object.keys(ZEM).filter(id => M.tur(id) === t && (!sadeceSahip || M.sahip(id))); if (!ids.length) return '';
       return '<div class="fld mzraf"><span>' + tr(ad) + ' <small class="cnt">' + ids.filter(M.sahip).length + ' / ' + ids.length + '</small></span><div class="shop grid">' + ids.map(kart).join('') + '</div></div>';
     }).join('');
@@ -180,7 +224,7 @@ body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
   M.fxDegistir = function () { const k = K(); if (k.fxOff) delete k.fxOff; else k.fxOff = 1; O.kaydet(); M.uygula(); O.sonra(); };
   M.kur = function (o) {
     O = Object.assign(O, o || {});
-    const k = K0(); if (k && k.on && !M._bagli) { M._bagli = 1; k.on('mz-zem', b => M.sec(b.dataset.val)); k.on('mz-fx', () => M.fxDegistir()); }
+    const k = K0(); if (k && k.on && !M._bagli) { M._bagli = 1; k.on('mz-zem', b => M.sec(b.dataset.val)); k.on('mz-masa', b => M.masaSec(b.dataset.val)); k.on('mz-fx', () => M.fxDegistir()); }
     if (window.matchMedia && !M._hz) { M._hz = 1; const q = window.matchMedia('(prefers-reduced-motion: reduce)'); const f = () => { const d = document.getElementById('zemFx'); if (d) d.dataset.k = '-'; M.uygula(); }; if (q && q.addEventListener) q.addEventListener('change', f); }
     M.uygula();
   };

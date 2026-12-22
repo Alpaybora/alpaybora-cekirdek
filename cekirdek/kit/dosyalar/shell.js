@@ -434,6 +434,7 @@
     // Çapraz ödül kapalıyken (Apple 3.2.2(vi), 6 Aralık 2026) vitrin ödülsüz bir tanıtımdır: başlık, kısa açıklama, "Oyunlara bak".
     if (f.odul === false) return '<div class="agvit" role="region" aria-label="' + tx('Kardeş oyunlarımız') + '"><div class="agv-ust"><b>' + tx('Kardeş oyunlarımız') + '</b></div>'
       + '<p class="agv-not">' + tx('Her biri ayrı bir oyun: tavlanın başka türleri ve masa oyunları.') + '</p>'
+      + (AG.gorevHtml ? AG.gorevHtml(3) : '')   // kardeş oyunlarda bugünün görevleri (çekirdek 94): ödülsüz satırlar, görev ve ödülü kendi oyununda
       + (cat === 'ag' ? '' : '<button class="btn pri agv-btn" data-act="eksik-ag" type="button">' + tx('Oyunlara bak') + '</button>') + '</div>';
     const cg = AG.caprazGorev ? AG.caprazGorev() : {}, ok = '<i class="ok">✓</i>';
     const satir = (bitti, metin) => '<li class="' + (bitti ? 'bitti' : '') + '">' + (bitti ? ok : '<i class="inci"></i>') + '<span>' + metin + '</span></li>';
@@ -585,6 +586,7 @@
   function showNet(msg) {
     Kit.openDlg('<h2 id="dlgT">' + tx('Çevrimiçi') + '</h2>' + (msg ? '<p class="note">' + msg + '</p>' : '')
       + '<div class="fld"><label for="nName">' + tx('Takma adın') + '</label><input id="nName" class="sel" maxlength="16" autocomplete="nickname" value="' + esc(N.name) + '"></div>'
+      + (GAME.netLobi ? GAME.netLobi() : '')   // oyunun maç öncesi seçimi (çekirdek 94; ALPGAMMON: zarın)
       + '<div class="fld"><button class="btn pri" data-act="net-hizli" type="button" data-focus>' + tx('Hızlı eşleşme') + '</button></div>'
       + '<div class="fld"><button class="btn" data-act="net-oda" type="button">' + tx('Arkadaşınla oyna: oda kur') + '</button></div>'
       + (Kit.ek && Kit.ek.davetHtml ? Kit.ek.davetHtml() : '')   // arkadaş listesinden davet (ek.js)
@@ -602,7 +604,7 @@
       + '<div class="rows">' + rows.map(r => '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>').join('') + '</div>'
       + '<div class="foot"><button class="btn" data-act="ayarlar" type="button">' + tx('Yeni oyun') + '</button><button class="btn pri" data-act="net-rovans" type="button" data-focus>' + tx('Rövanş') + '</button></div>', 'sonuc');
   }
-  Kit.on('net-lobi', () => showNet());
+  Kit.on('net-lobi', () => showNet()); S.netLobi = showNet;
   Kit.on('net-hizli', () => { netName(); N.go('hizli'); });
   Kit.on('net-oda', () => { netName(); N.go('oda'); });
   Kit.on('net-katil', () => { const c = ($('#nCode').value || '').trim().toUpperCase(); if (c.length !== 5) { showNet(tx('Oda kodu beş karakterdir.')); return; } netName(); N.go('katil', { code: c }); });

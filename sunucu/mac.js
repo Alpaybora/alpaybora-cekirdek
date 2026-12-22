@@ -2,7 +2,7 @@
 // Çevrimiçi maç (15 Aralık 2026; kullanıcı: "multiplayer da konuşma ve mesajlaşma olsun. bu hizmet mağazada ücretli olsun", "ok .yap").
 // Sunucu hakemdir: kuralı oyunun kendi logic.js dosyası işletir (oyunlar.js), zarı sunucu atar, tohum istemciye gitmez.
 // Protokol kit/net.js ve kit/shell.js ile aynıdır:
-//   istemci -> queue, create, join, cancel, move{m}, leave, rematch, emote{e}, mchat{x}, mrtc{k,d}, mreport{last}
+//   istemci -> secim{v} (maç öncesi seçim, ALPGAMMON'un zarı; bağlanınca ve değişince), queue, create, join, cancel, move{m}, leave, rematch, emote{e}, mchat{x}, mrtc{k,d}, mreport{last}
 //   sunucu  -> queued, room{code}, start{game}, state{ply,m,by,G,left,timeout}, over{winner,score,why,rating}, opp{on,wait},
 //              rematch{gone}, emote{e}, mchat{x}, mrtc{k,d}, error{code}
 // Zar ve yeni oyunun açılış zarı state.m.z ile gelir; istemci aynı sayıları uygular (GAME.netMove).
@@ -37,7 +37,7 @@ const SURE_HAKKI = 3;        // süresi bu kadar dolan oyuncu maçı kaybeder
 const ODA_OMRU = 30 * 60e3;  // kullanılmayan oda kodu (ms)
 const METIN = 200, KANIT = 20, ELO_K = 24, ELO_ILK = 1200;
 const RTC_K = ['ring', 'accept', 'offer', 'answer', 'ice', 'bye', 'busy'];
-const ISLER = ['ceza-ok', 'queue', 'create', 'join', 'cancel', 'move', 'leave', 'rematch', 'emote', 'mchat', 'mrtc', 'mreport', 'mistek', 'davet', 'davet-yanit', 'davet-iptal'];
+const ISLER = ['secim', 'ceza-ok', 'queue', 'create', 'join', 'cancel', 'move', 'leave', 'rematch', 'emote', 'mchat', 'mrtc', 'mreport', 'mistek', 'davet', 'davet-yanit', 'davet-iptal'];
 const DAVET_SURE = 60e3;
 
 // Kademe ve maç türüne göre izin
@@ -52,6 +52,7 @@ class Mac {
     this.kuyruk = new Map();   // oyun -> pid (hızlı eşleşmede bekleyen)
     this.odalar = new Map();   // kod -> { pid, oyun, t }
     this.maclar = new Map();   // pid -> maç
+    this.secimler = new Map(); // pid + '|' + oyun -> maç öncesi seçim (oyunlar.js secim); bellekte durur, istemci her bağlanışta yeniden yollar
     this.davetler = new Map(); // davet edilen pid -> { from, oyun, t }
   }
   get V() { return this.ag.V; }
@@ -62,6 +63,7 @@ class Mac {
     if (ISLER.indexOf(m.t) < 0) return false;
     switch (m.t) {
       case 'ceza-ok': this.cezaOk(b, m); break;
+      case 'secim': this.secimYaz(b, m); break;
       case 'queue': this.sira(b); break;
       case 'create': this.odaKur(b); break;
       case 'join': this.katil(b, m); break;
@@ -81,6 +83,13 @@ class Mac {
     return true;
   }
 
+  // Maç öncesi seçim: oyun denetler; geçersizse eskisi silinir (varsayılanla oynanır) ve oyuncuya bildirilir.
+  secimYaz(b, m) {
+    const A = oyunBul(b.oyun); if (!b.pid || !A || !A.secim) return;
+    const k = b.pid + '|' + A.id, v = A.secim(m.v);
+    this.secimler.delete(k); if (!v) return this.hata(b, 'secim');
+    this.secimler.set(k, v); if (this.secimler.size > 20000) this.secimler.delete(this.secimler.keys().next().value);
+  }
   // ---------- Eşleşme ----------
   hazirlik(b) {
     if (!oyunBul(b.oyun)) { this.hata(b, 'kapali'); return false; }
@@ -126,7 +135,7 @@ class Mac {
   baslat(oyun, pids, oda, oncekiKoltuk) {
     const A = oyunBul(oyun);
     if (!oncekiKoltuk && this.rnd() < 0.5) pids = [pids[1], pids[0]];
-    const G = A.yeni(A.R);
+    const G = A.yeni(A.R, pids.map(p => this.secimler.get(p + '|' + A.id) || null));
     const M = { id: crypto.randomBytes(6).toString('hex'), oyun, A, G, pid: pids, oda, rated: !oda, sure: A.sure, asim: [0, 0], kopuk: [null, null],
       zaman: null, bitti: false, sonuc: null, rovans: new Set(), kanit: [[], []], son: this.simdi(), onay: new Set(), ret: new Set(), istek: {} };   // istek: pid -> yanıt bekleyen istek (rovans, yazi, ses)
     pids.forEach((p, i) => { G.players[i].name = this.ad(p); this.maclar.set(p, M); });
@@ -161,7 +170,7 @@ class Mac {
     let info = null;
     if (A.oyna) info = A.oyna(G, x);   // zarsız oyun (kart): uyarlayıcı adımı kendi kuralına çevirip uygular
     else {
-      const z = this.zarCek(G), r0 = G.rolls; let kullanildi = false;
+      const z = A.zarla ? A.zarla(G, this.zarCek(G)) : this.zarCek(G), r0 = G.rolls; let kullanildi = false;
       R.cheat = z.slice();
       try { info = R.play(G, x); } finally { kullanildi = R.cheat === null; R.cheat = null; }
       if (!info) return false;

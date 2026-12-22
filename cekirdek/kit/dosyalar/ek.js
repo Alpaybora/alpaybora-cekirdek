@@ -111,7 +111,7 @@
   // Oyun, sayılacak olayları bildirir (yalnız yapay zekaya karşı seviyeli maçta çağrılmalıdır).
   X.olay = function (id, n) {
     const g = gor(), t = gorevler().find(x => x.id === id), was = g.p[id] || 0; g.p[id] = was + (n || 1);
-    if (t && was < t.n && g.p[id] >= t.n) Kit.toast(tx('Görev tamam: {0}. Ödülün Profil\'de.', t.ad), 3500);
+    if (t && was < t.n && g.p[id] >= t.n) { Kit.toast(tx('Görev tamam: {0}. Ödülün Profil\'de.', t.ad), 3500); const AG = window.AlpayboraNetwork; if (AG && AG.gorevTamam) AG.gorevTamam(id); }
     E.save();
   };
   // Seviyeli maç bitti: görev sayaçları, kumbara ve sezon puanı.

@@ -334,6 +334,7 @@
       if (C.olc) try { C.olc('ag_geldi', { kaynak: k }); } catch (e) {}
       // Büyük görev dönüşü: gittiğin oyunda maç bittiyse imzalı ödül adresiyle dönersin.
       const q = {}; for (const [, a, v] of u.matchAll(/[?&]([a-z]+)=([^&]*)/gi)) q[a.toLowerCase()] = decodeURIComponent(v);
+      gorevGelen(k, q);
       if (q.oynadi === '1' && q.gun && q.n && q.im) {
         const g = bugun();
         if (String(g) !== q.gun || K.buyukGun === g || K.nonce.includes(q.n)) return;
@@ -357,7 +358,7 @@
       + '.agk .agt{flex:1;min-width:0}.agk .agt b{display:block}.agk .agt small{display:block;opacity:.8;font-size:.82em}'
       + '.agk .agt em{display:block;font-style:normal;font-size:.8em;color:#d9a520;margin-top:2px}'
       + '.agk .agb{flex:0 0 auto;min-height:40px;min-width:76px;padding:0 14px;border-radius:10px;border:0;font:inherit;font-weight:600;cursor:pointer;background:#d9a520;color:#1b1400}'
-      + '.agk .agb[disabled]{background:rgba(127,127,127,.3);color:inherit;cursor:default}'
+      + '.agk .agok{flex:0 0 auto;min-width:76px;text-align:center;font-size:22px;font-weight:700;color:#3fae6b}.aggv{margin:10px 0 0}.agk.aggv .agt small{color:inherit;opacity:.88}.agk .agb[disabled]{background:rgba(127,127,127,.3);color:inherit;cursor:default}'
       + '.agk .agg{margin-top:10px;padding:8px 10px;border-radius:10px;border:1px dashed rgba(217,165,32,.7);font-size:.88em}'
       + '.agh{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);display:flex;gap:10px;align-items:center;'
       + 'padding:10px 12px;border-radius:14px;background:#141a2e;color:#f4efe2;box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:14px}'
@@ -555,6 +556,11 @@
     if (ne === 'don') { const u = el.dataset.url; if (hBox) { hBox.remove(); hBox = null; } if (u) adresAc(u); return; }
     if (ne === 'kesfet') { if (hBox) { hBox.remove(); hBox = null; } if (C.kesfetAc) C.kesfetAc(); return; }
     if (!o) return;
+    if (ne === 'gorev') {
+      if (!/^\w{1,24}$/.test(el.dataset.gorev || '')) return;
+      K.acti[o.id] = bugun(); yaz(); olc('ag_gorev_ac', { oyun: o.id, gorev: el.dataset.gorev });
+      adresAc(sema(o.id) + '://ag?kaynak=' + C.oyun + '&gorev=' + el.dataset.gorev); return;
+    }
     if (ne === 'ac') {
       K.acti[o.id] = bugun(); yaz(); gunlukKontrol();
       if (C.olc) try { C.olc('ag_ac', { hedef: o.id }); } catch (err) {}
@@ -566,6 +572,86 @@
       if (C.olc) try { C.olc('ag_indir', { hedef: o.id }); } catch (err) {}
       adresAc(u);
     }
+  }
+
+  // ---- Kardeş oyun görevleri (çekirdek 94, 22 Aralık 2026; ILK-GENEL-GUNCELLEME.md madde 1) ----
+  // Fırsat alanı, kardeş oyunlarda o gün açık olan günlük görevleri gösterir. Görev ve ödülü o oyunun KENDİ günlük görevidir (Kit.ek gorevler);
+  // herkese açıktır, buradan gelene ayrıcalık yoktur. Bu oyunda ödül VERİLMEZ ve ödülden söz edilmez (Apple 3.2.2(vi)); biten görev yalnız ✓ alır.
+  // İlk iki görev bütün Kit oyunlarında ortaktır (oyna, kazan). Üçüncüsü oyuna özeldir: [kimlik, adet, tr, en], oyunun game.js'indeki sırayla;
+  // hangisinin o gün açık olduğu Kit.ek ile aynı hesapla bulunur. Oyuna özel satırı olmayan oyunda yalnız ortak ikisi görünür. Tintema Kit kullanmaz, görevi yoktur.
+  const GOREVSIZ = ['tintema', 'zincirleme', 'izkapan'];
+  const GOREV_OZEL = {
+    gulbaha: [["cift", 3, "3 kez çift at", "Roll doubles 3 times"], ["mars", 1, "Bir oyunu mars yap", "Win a game with a mars"]],
+    terstavla: [["cift", 3, "3 kez çift at", "Roll doubles 3 times"], ["kirik", 3, "3 pulunu kırdır", "Get 3 of your checkers hit"], ["mars", 1, "Bir oyunu marsla kazan", "Win a game with a mars"]],
+    alpgammon: [["cift", 3, "3 kez çift at", "Roll doubles 3 times"], ["kirik", 3, "Rakibin 3 pulunu kır", "Hit 3 opponent checkers"], ["mars", 1, "Bir oyunu marsla kazan", "Win a game with a mars"]],
+    bizingo: [["cift", 1, "Tek hamlede 2 piyon al", "Take 2 pawns in one move"], ["kaptan", 1, "Rakibin kaptanını al", "Capture an enemy captain"]],
+    komikan: [["zincir", 1, "Puma ile tek hamlede 2 köpek yakala", "Catch 2 dogs in one move as the puma"], ["kistir", 1, "Köpeklerle pumayı kıstır", "Trap the puma with the dogs"]],
+    adugo: [["zincir", 1, "Jaguar ile tek hamlede 2 köpek yakala", "Catch 2 dogs in one move as the jaguar"], ["kistir", 1, "Köpeklerle jaguarı kıstır", "Trap the jaguar with the dogs"]],
+    mingmang: [["dizi", 1, "Tek hamlede 3 taş çevir", "Turn 3 pieces in one move"], ["cift", 1, "İki yönden birden sar", "Enclose from two sides at once"]],
+    pretwa: [["zincir", 1, "Tek turda 2 taş al", "Capture 2 pieces in one turn"], ["merkez", 1, "Merkezin üstünden atlayarak taş al", "Capture a piece by jumping across the centre"]],
+    yote: [["cifte", 1, "Çifte bedelle seni tehdit eden taşı kaldır", "Use the double price to remove a piece threatening you"], ["koru", 1, "Elden taş koyarak bir tehdidi kes", "Block a threat by placing from your hand"]],
+    surakarta: [["halka2", 1, "İki halkadan geçerek taş al", "Capture through two loops"]],
+    hex: [["yildirim", 1, "Tahta boyunun en çok üç fazlası kadar taşla kazan", "Win with at most three stones more than the board size"]],
+    alquerque: [["zincir", 1, "Seviyeli bir oyunda bir turda iki taş al", "Capture two stones in one turn in a levelled game"]],
+    fanorona: [["zincir", 1, "Seviyeli bir oyunda bir turda üç taş al", "Take three stones in one turn in a levelled game"]],
+    ayhalkasi: [["tamdilim", 1, "Bir dilimi üç taşla al", "Sweep a sector with three stones"]],
+    buzizi: [["uckristal", 1, "Üç kristalli bir kareye kay", "Slide onto a three-crystal tile"]],
+    feneragi: [["ikifener", 1, "Bir zincirle iki fenere ulaş", "Reach two beacons with one chain"]],
+    ikiziz: [["cifte", 1, "Tek taşla iki baklava kapat", "Close two diamonds with one stone"]],
+    gelgit: [["it", 5, "Rakibin 5 taşını tahtadan it", "Push 5 rival stones off the board"]],
+    yildizdokusu: [["dort", 1, "Tek taşla 4 puan al", "Score 4 points with one stone"]],
+    bizanssatranci: [["sah", 5, "Seviyeli oyunda 5 kez şah çek", "Give check 5 times in levelled games"]],
+    toguzkorgool: [["tuz", 2, "Seviyeli oyunda 2 tuz kur", "Claim 2 tuz in levelled games"]],
+    tilkikaz: [["kaz", 8, "Seviyeli oyunda tilkiyle 8 kaz yakala", "Catch 8 geese as the fox in levelled games"]],
+    hasamishogi: [["kose", 1, "Köşedeki bir taşı al", "Take a corner piece"]],
+    dortmuhur: [["uclu", 1, "Üç kenarı birden eşleştir", "Match all three edges at once"]],
+    konane: [["zincir2", 1, "Tek sıçramada iki taş al", "Take two stones in a single jump"]],
+    senet: [["takas", 1, "Rakiple yer değiştir", "Swap places with the opponent"]],
+    mutorere: [["kistir", 1, "Seviyeli oyunda rakibini kıstır", "Block your opponent in a level game"]],
+    ur: [["vur", 3, "Seviyeli oyunda üç rakip taşı vur", "Hit three opponent pieces in level games"]],
+    temas: [["kiskac", 1, "Kıskaçla karo çevir", "Turn tiles with a pincer"]],
+    ucyol: [["kesen", 1, "Ayrılışı yaparak kazan", "Win by making the cut"]],
+    bezik: [["cift", 1, "Çift bezik aç", "Meld double bezique"]]
+  };
+  const GOREV_ORTAK = [['oyna', 2, '2 seviyeli maç oyna', 'Play 2 level matches'], ['kazan', 1, '1 seviyeli maç kazan', 'Win 1 level match']];
+  const GM = { tr: ['Bugün kardeş oyunlarda', 'Oyna', '{0}: günlük görev', 'Görev tamam. {0} oyununa dönebilirsin.', 'Dön', 'Bitti'], en: ['Today in our sister games', 'Play', '{0}: daily task', 'Task done. You can go back to {0}.', 'Back', 'Done'] };
+  const gm = (i, a) => (GM[dil()] || GM.en)[i].replace('{0}', a == null ? '' : a);
+  function gorevHavuz(id) {
+    if (GOREVSIZ.includes(id)) return [];
+    const oz = GOREV_OZEL[id] || [], L = GOREV_ORTAK.slice(), simdi = typeof Kit !== 'undefined' && Kit.now ? Kit.now() : Date.now();
+    if (oz.length) L.push(oz[Math.floor(simdi / 864e5) % oz.length]);
+    return L.map(g => ({ oyun: id, gorev: g[0], n: g[1], metin: g[dil() === 'tr' ? 2 : 3] }));
+  }
+  const gorevBitti = (oyun, gorev) => !!(K.gBitti && K.gBitti[oyun + ':' + gorev] === bugun());
+  // En çok üç satır; her satır ayrı oyundan başlar, gün değişince oyunların ve görevlerin sırası döner. Yalnız satışta ya da kurulu, gizli olmayan oyunlar.
+  function gorevSec(en) {
+    const O = digerleri().filter(o => (satista(o) || kurulu[o.id]) && gorevHavuz(o.id).length); if (!O.length) return [];
+    O.sort((a, b) => (kurulu[b.id] ? 1 : 0) - (kurulu[a.id] ? 1 : 0));
+    const g = gunNo(), var_ = O.filter(o => kurulu[o.id]).length, bas = var_ || O.length, sira = O.slice(0, bas).map((_, i) => O[(i + g) % bas]).concat(O.slice(bas)), L = [];
+    for (let k = 0; k < 3 && L.length < (en || 3); k++) for (const o of sira) { const H = gorevHavuz(o.id), x = H[(k + g) % H.length]; if (k < H.length && L.length < (en || 3)) L.push(Object.assign({ ad: o.ad, ikon: o.ikon, renk: o.renk, kurulu: !!kurulu[o.id], bitti: gorevBitti(o.id, x.gorev) }, x)); }
+    return L;
+  }
+  function gorevHtml(en) {
+    const L = gorevSec(en); if (!L.length) return ''; stilEkle();
+    const g = bugun(); if (K.gGor !== g) { K.gGor = g; yaz(); olc('ag_gorev_goster', { oyun: L.map(x => x.oyun).join(','), gorev: L.map(x => x.gorev).join(',') }); }
+    return '<div class="agk aggv"><p>' + esc(gm(0)) + '</p><div class="agl">' + L.map(x => '<div class="ago" data-aggorev="' + x.oyun + ':' + x.gorev + '"><span class="agi" style="background:' + x.renk + '">' + x.ikon + '</span><span class="agt"><b>' + esc(x.ad) + '</b><small>' + esc(x.metin) + '</small></span>'
+      + (x.bitti ? '<span class="agok" role="img" aria-label="' + esc(gm(5)) + '">✓</span>' : '<button class="agb" type="button" data-ag="' + (x.kurulu ? 'gorev' : 'indir') + '" data-id="' + x.oyun + '" data-gorev="' + x.gorev + '">' + esc(x.kurulu ? gm(1) : t('indir')) + '</button>') + '</div>').join('') + '</div></div>';
+  }
+  // Görevin yapıldığı oyunda Kit.ek çağırır. Oyuncu bugün o görev için kardeş oyundan geldiyse ödülsüz bir dönüş düğmesi gösterilir; dönüş yalnız ✓ taşır.
+  function gorevTamam(gorev) {
+    const i = K.gIstek; if (!i || i.gun !== bugun() || i.gorev !== gorev) return false;
+    const o = OYUNLAR.find(x => x.id === i.kaynak); delete K.gIstek; yaz(); if (!o) return false;
+    olc('ag_gorev_bitti', { oyun: C.oyun, gorev });
+    const u = sema(o.id) + '://ag?kaynak=' + C.oyun + '&gorev=' + gorev + '&bitti=' + bugun();
+    setTimeout(() => { bildir(gm(3, o.ad), true); if (hBox) hBox.innerHTML = '<span>' + esc(gm(3, o.ad)) + '</span><button class="agb" type="button" data-ag="don" data-url="' + esc(u) + '">' + esc(gm(4)) + '</button><button class="agx" type="button" data-ag="kapat" aria-label="' + esc(t('kapat')) + '">✕</button>'; }, 4200);
+    return true;
+  }
+  function gorevGelen(k, q) {   // gelenAdres'ten: başka oyundan görevle gelindi ya da görev bitirilip dönüldü
+    if (!q.gorev || !/^\w{1,24}$/.test(q.gorev)) return;
+    if (q.bitti) { if (q.bitti !== String(bugun()) || !gorevHavuz(k).some(x => x.gorev === q.gorev)) return; K.gBitti = K.gBitti || {}; Object.keys(K.gBitti).forEach(a => { if (K.gBitti[a] !== bugun()) delete K.gBitti[a]; }); K.gBitti[k + ':' + q.gorev] = bugun(); yaz(); if (C.yenile) try { C.yenile(); } catch (e) {} return; }
+    const x = gorevHavuz(C.oyun).find(y => y.gorev === q.gorev); if (!x) return;
+    K.gIstek = { kaynak: k, gorev: q.gorev, gun: bugun() }; yaz();
+    setTimeout(() => bildir(gm(2, x.metin)), 1500);
   }
 
   // ---- API ----
@@ -621,6 +707,7 @@
     caprazGorev() { const g = bugun(); return { tamam: K.gorevGun === g, buyukTamam: K.buyukGun === g, acti: Object.keys(K.acti).filter(k => K.acti[k] === g), geldi: Object.keys(K.geldi).filter(k => K.geldi[k] === g), odul: GUNLUK, buyukOdul: OYNA }; },
     // İnci yetmeyince gösterilecek ağ fırsatı: ödülü alınmamış (mağazada ya da kurulu) oyun sayısı ve ödüller.
     firsat() { const g = bugun(); return { odul: CAPRAZ_ODUL, kalan: digerleri().filter(x => !K.kesif[x.id] && (satista(x) || kurulu[x.id])).length, kesif: KESIF, gunluk: GUNLUK, oyna: OYNA, buyukTamam: K.buyukGun === g }; },
+    gorevler: gorevSec, gorevHtml, gorevTamam, gorevHavuz,
     kesifHtml, tara, baslik: () => t('baslik'), sekme: () => t('kesfet'),
     // Kardeş oyun bilgisi: kartı elle açar (id), maç sonrası denemesini çağırır (sınamalar için).
     bilgiAc: id => bilgiAc(OYUNLAR.find(x => x.id === id), 'el'), _bilgiDene: bilgiDene,

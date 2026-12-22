@@ -7,6 +7,8 @@
 //   ara(G)       maç içinde iki oyun arası mı (sunucu kısa bir beklemeden sonra ilerlet(G) adımını kendisi uygular)
 //   (zar)        zarı sunucu çeker ve Rules.cheat ile kurala verir (mac.js uygula); aynı sayılar istemciye m.z ile gider, tohum gönderilmez
 //   bitti(G)     maç bittiyse { winner, score }
+//   secim(v)     (isteğe bağlı) oyuncunun maç öncesi seçimi ({ t: 'secim', v }); geçerliyse saklanacak değeri, değilse null döner. yeni(R, [s0, s1]) koltuk sırasıyla alır
+//   zarla(G, z)  (isteğe bağlı) sunucunun çektiği düz sayılardan (1-6) o oyunun zar yüzleri (ALPGAMMON: özel zar, 0 = boş yüz)
 // Yeni bir oyun eklemek: buraya kaydını yaz, `node araclar/kural-esitle.js` ile kural dosyasını kopyala, istemcide netMove'u istemciUygula gibi yaz,
 // `npm test` (test/oyunlar.test.js her oyunda bütün maçı oynatır).
 const yol = require('path');
@@ -57,6 +59,18 @@ OYUNLAR.bezik = {
   bitti: function (G) { if (!G.done) return null; const r = this.R.result(G); return { winner: r.winner, score: [G.players[0].score, G.players[1].score] }; },
   gizli: true
 };
+// 22 Aralık 2026: ALPGAMMON, özel zar. Oyuncu zarını maçtan önce kurar ve { t: 'secim', v: [[çift, çift], [a, b], [c, d]] } ile gönderir; sunucu kural
+// dosyasıyla denetler (zarGecerli, Kalfalık bütçesi 24) ve maçı iki setle kurar. Seçim göndermeyen ya da geçersiz gönderen varsayılan zarla oynar.
+// Atışı yine sunucu çeker; yüzleri kuralın kendi zarYuz işlevi verir (boş yüz 0). Yeni seçim süren maçı değil, sonraki maçı ve rövanşı etkiler.
+OYUNLAR.alpgammon = tavla('alpgammon', {
+  yeni: (R, s) => R.create({ mode: 'online', stage: { target: hedefBul(R), lig: 2 }, zar: s || [] }),
+  secim: function (v) {
+    const R = this.R, sayi = x => Number.isInteger(x);
+    if (!Array.isArray(v) || v.length !== 3 || !v.every(x => Array.isArray(x) && x.length === 2 && x.every(sayi)) || !R.zarGecerli(v, R.LIGS[2].butce)) return null;
+    return v.map(x => x.slice());
+  },
+  zarla: function (G, z) { return this.R.zarYuz(G, z[0], z[1]); }
+});
 const TAKMA = { gulbahar: 'gulbaha' };   // cihazdaki kimlik (config.js id) -> kayıt kimliği (oyunlar.json "kayit")
 const yuklu = {};
 function oyun(id) {

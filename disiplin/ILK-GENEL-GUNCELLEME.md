@@ -32,10 +32,14 @@ Kullanıcı (15 Aralık 2026): "fırsat bölümünde kardeş oyunlardan görevle
 6. **Sınama:** çekirdek `npm test` (havuz şeması, her tavla oyununda en az üç görev, metinlerin İngilizcesi, yayında olmayan oyunun görevinin hiçbir yerde görünmemesi). Tarayıcıda: bir oyunda Fırsat'ta görev satırı görünür, kardeş oyunda görev biter, ödül orada verilir, ilk oyunda ✓ olur ve ödül verilmez.
 7. **Kurulum:** `kur.js --hepsi ..`, bütün oyunlarda sınamalar ve yayın denetimi; yayındaki oyunlar için mağaza sürüm notu ("Kardeş oyunlarda görevler"). Sonraki her yayında yukarıdaki "Her yeni yayında" adımı.
 
-**Durum:** Sırada. Yayında en az iki oyun olunca başlanabilir.
+**Durum:** Kod hazır (çekirdek 94, 22 Aralık 2026). Yukarıdaki plandan ayrılan yerler:
+- Havuz ayrı JSON değil, `alpaybora-network.js` içindeki `GOREV_OZEL` tablosudur: `--yalniz-ag` kurulumu yeterli olur, dosyadan açılan sayfada da çalışır.
+- Görevler oyunun zaten var olan günlük görevleridir (`Kit.ek`); ayrı sayaç ve ayrı ödül açılmadı.
+- `agKart` (inci yetmeyince açılan pencere) görev göstermez: 6 Aralık 2026 kararıyla o pencerede kardeş oyun önerilmez.
+- Oyuna özel satırı olmayan oyunda yalnız ortak iki görev görünür. **Her yeni yayında** oyunun `game.js`'indeki `gorevler` listesi aynı sırayla `GOREV_OZEL`'e yazılır (`gorev-test.js` karşılaştırır).
 
 ## Durum özeti
 
 | Sıra | İş | Durum |
 |---|---|---|
-| 1 | Fırsat bölümünde kardeş oyun görevleri | Sırada; yayındaki oyunlarla başlar, her yeni yayında genişler |
+| 1 | Fırsat bölümünde kardeş oyun görevleri | Kod hazır (çekirdek 94); tavla oyunlarına kurulum ve gerçek cihaz denemesi bekliyor |

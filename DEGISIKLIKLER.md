@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 94 (22 Aralık 2026) · Canlı masalar 27 masa oyununda, kardeş oyun görevleri, ALPGAMMON'da çevrimiçi özel zar, Bezik açılış müziği
+
+- `masa-zemin`: `masa-yuzey.js` yüklüyse Çarşı > Arka zemin'e "Canlı masalar" rafı gelir (13 masa, 60 inci; "Masasız" bedava ve varsayılan). Masa, `#stage`'in arkasındaki `#masaYz` kutusudur; tahtanın kutusunu izler, oyunun çizimine dokunmaz. Kayıt `rec.zem`: `masa`, `own` içinde `masa:<id>`. `zemin-canli.js` yüklüyse beş manzara zemini görselli ve hareketli sahneyle çizilir. İki dosya yoksa davranış değişmez.
+- 27 masa oyununa `masa-yuzey` ve `zemin-canli` eklendi; Bezik yalnız `zemin-canli` alır (kendi masa örtüleri var). İzkapan (kendi zemin sistemi) ve Zincirleme Makine bu işin dışında.
+- Oyun Ağı: kardeş oyun görevleri (`ILK-GENEL-GUNCELLEME.md` madde 1). Fırsat alanındaki vitrin, kardeş oyunlarda o gün açık olan günlük görevleri ödülsüz satırlarla gösterir; görev ve ödülü o oyunun kendi günlük görevidir (`Kit.ek`). Gidiş ve dönüş oyunlar arası adresle (`gorev`, `bitti`); dönüş yalnız ✓ taşır. Sınama: `araclar/test/gorev-test.js`.
+- Sunucu: oyuncunun maç öncesi seçimi (`{ t: 'secim', v }`, uyarlayıcıda `secim` ve `zarla`). ALPGAMMON artık çevrimiçi: zarı oyuncu lobide kurar (Kalfalık bütçesi 24), sunucu denetler, atışı sunucu çeker. Sınama: `sunucu/test/alpgammon.test.js`. Kit: `Kit.net.secimYolla`, `GAME.netSecim`, `GAME.netLobi`.
+- Açılış müziği tarifi: `bezik` (nihavent, 164 bpm, 3/4, klavsen).
+
 ## 93 (22 Aralık 2026) · Canlı zeminler
 
 - Yeni modül `zemin-canli`: Kapadokya, Boğaz, Karlı dağ, Lale ve Ege zeminleri görselli ve hareketli (balon, fener, yakamoz, vapur, kar, duman, kelebek, yaprak, güneş yolu, yelkenli, martı). Hareketin yeri görselin yüzdesiyle yazılır.

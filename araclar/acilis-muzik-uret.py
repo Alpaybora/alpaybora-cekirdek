@@ -682,6 +682,13 @@ TARIF = {
         ritim={"k": ("x...x.x...x.x...", 0.9), "c": ("....x.......x..x", 0.55), "h": ("x.x.x.x.x.x.x.x.", 0.3), "t": ("..........x.x.xx", 0.45)},
         ostinato=[("synth", [0, 4, 7, 4, 1, 4, 7, 9, 0, 4, 7, 4, 2, 4, 8, 7], 0.35, 0), ("kalin_bas", [0, _, 0, _, _, _, 1, _, 0, _, 0, _, _, _, -1, _], 0.6, -1)],
         ezgi=("synth", [(4, 1), (5, 1), (7, 2), (9, 2), (8, 1), (7, 1), (5, 2), (4, 2), (1, 4), (7, 4)], 0.5, 1, 1), akor=[0, 3, 6], son=[("synth", 0.55, 1), ("bakir", 0.45, 0)]),
+    # Bezik "Maça Kızı ile Karo Valesi": mum ışığında salon düellosu; 3/4 hızlı vals, klavsen öncü, yaylılar meydan okur, nihavent.
+    "bezik": dict(sure=7.6, bpm=164, kok=62, dizi="nihavent", adim=12, giris=1.45,
+        dron=("yayli_yavas", 0.26), cagri=[(0.1, 0, 0.3, "klavsen", 0.55), (0.28, 2, 0.3, "klavsen", 0.55), (0.46, 4, 0.3, "klavsen", 0.6), (0.64, 6, 0.3, "klavsen", 0.6), (0.82, 7, 0.9, "klavsen", 0.7)],
+        ritim={"j": ("x...........", 0.6), "c": ("....x...x...", 0.4), "h": ("x.x.x.x.x.x.", 0.2), "b": ("........x.x.", 0.3)},
+        ostinato=[("klavsen", [0, 4, 7, 4, 2, 4, 0, 5, 7, 5, 3, 5], 0.36, 0), ("kalin_bas", [0, _, _, _, 4, _, -3, _, _, _, 0, _], 0.6, -1), ("pizz", [_, _, 2, _, 4, _, _, _, 3, _, 5, _], 0.4, 0)],
+        ezgi=("yayli", [(7, 4), (9, 2), (8, 2), (7, 2), (6, 2), (7, 4), (4, 2), (5, 2), (4, 2), (2, 2), (4, 6), (6, 6), (7, 12)], 0.62, 0, 1), akor=[0, 2, 4, 7],
+        son=[("klavsen", 0.6, 1), ("yayli", 0.5, 0), ("bakir", 0.4, 0)]),
     # Alquerque "Avluda üçlü atlayış": Endülüs avlusu, çift hicaz, ud öncü, 12'lik el çırpma (3+3+2+2+2), darbuka; ezgi Endülüs inişiyle düşer.
     "alquerque": dict(sure=7.4, bpm=128, kok=60, dizi="cift_hicaz", adim=12, giris=1.3,
         dron=("yayli_yavas", 0.3), cagri=[(0.1, 7, 0.4, "ud", 0.65), (0.3, 6, 0.4, "ud", 0.6), (0.5, 5, 0.4, "ud", 0.6), (0.7, 4, 0.9, "ud", 0.7)],
