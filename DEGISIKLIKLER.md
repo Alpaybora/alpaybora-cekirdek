@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 87 (22 Aralık 2026) · Kapadokya masası
+
+- `masa-yuzey`: Kapadokya masası görselli; vadide sis süzülür (`sis`), balonlar yükselir (`balon`).
+
 ## 86 (22 Aralık 2026) · Yıldızlı masa
 
 - `masa-yuzey`: yıldızlı masa görselli; yıldızlar göz kırpar (`yildiz`), arada yıldız kayar (`kayan`).

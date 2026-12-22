@@ -18,7 +18,7 @@
     gol: { cerceve: 'deniz', fx: ['su', 'halka'] },
     cayir: { cerceve: 'bahce', fx: ['golge', 'cinar'] },
     gecemasa: { cerceve: 'sedef', fx: ['yildiz', 'kayan'] },
-    m_kapadokya: { gorsel: '', cerceve: 'sedef', fx: [] },
+    m_kapadokya: { cerceve: 'sedef', fx: ['sis', 'balon'] },
     m_bogaz: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_kar: { gorsel: '', cerceve: 'buz', fx: [] },
     m_lale: { gorsel: '', cerceve: 'bahce', fx: [] },
@@ -37,6 +37,7 @@
   // Hareketli küçük çizimler; kamera tam tepeden baktığı için hepsi üstten görünüştür.
   const SVG = (en, boy, ic) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + en + ' ' + boy + '">' + ic + '</svg>') + '") center/contain no-repeat';
   const CINAR = (a, b) => SVG(40, 44, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><path d="M20 1l4 9 5-3-1 8 11-3-5 8 5 4-9 3 2 6-9-3-3 4-3-4-9 3 2-6-9-3 5-4-5-8 11 3-1-8 5 3z" fill="url(#g)" stroke="#6b4a12" stroke-width=".7"/><path d="M20 5v38M20 32L6 16M20 32l14-16M20 33L9 31M20 33l11-2" stroke="#6b4a12" stroke-width="1" fill="none" opacity=".7"/>');
+  const BALON = (a, b) => SVG(40, 56, '<defs><radialGradient id="g" cx=".36" cy=".28" r=".85"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f2a" stop-opacity=".5"/></radialGradient><clipPath id="c"><path d="M20 1c11 0 18 8 18 18 0 9-8 15-12 23H14C10 34 2 28 2 19 2 9 9 1 20 1z"/></clipPath></defs><g clip-path="url(#c)"><path fill="' + a + '" d="M0 0h40v44H0z"/><path fill="' + b + '" d="M20 0C11 6 9 28 15 44h10C31 28 29 6 20 0zM4 2C-2 14 2 32 12 44H0V0zM36 2c6 12 2 30-8 42h12V0z"/><path fill="url(#g)" d="M0 0h40v44H0z"/></g><path d="M15 43l2 6M25 43l-2 6" stroke="#4a2c18" stroke-width=".8"/><rect x="16" y="48" width="8" height="6" rx="1.4" fill="#7a4a24"/><path d="M16 50h8" stroke="#c08a4e"/>');
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
     + '.myn{position:absolute;inset:calc(var(--k)*.17);pointer-events:none}'
     // çerçeve
@@ -67,6 +68,9 @@
     + '.myz .yildiz{border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(190,215,255,.65) 34%,transparent 70%);animation:myzYil 3s ease-in-out infinite alternate}@keyframes myzYil{from{opacity:.08;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}'
     + '.myz .kayan{width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(190,215,255,.55) 60%,#fff);filter:drop-shadow(0 0 4px rgba(200,225,255,.9));opacity:0;animation:myzKay 11s ease-in infinite}'
     + '@keyframes myzKay{0%{opacity:0;transform:rotate(28deg) translateX(-40px)}2%{opacity:1}9%{opacity:0;transform:rotate(28deg) translateX(300px)}100%{opacity:0;transform:rotate(28deg) translateX(300px)}}'
+    // şafak vadisi: süzülen sis ve yükselen balonlar
+    + '.myz .sis{left:-60%;width:130%;height:34%;background:radial-gradient(closest-side,rgba(255,236,232,.5),rgba(255,226,226,.2) 55%,transparent);animation:myzSis 34s linear infinite}@keyframes myzSis{from{transform:translateX(-45%)}to{transform:translateX(130%)}}'
+    + '.myz .balon{width:var(--b);height:calc(var(--b)*1.4);margin-left:calc(var(--b)/-2);filter:drop-shadow(5px 12px 5px rgba(70,30,50,.35));animation:myzBal 7s ease-in-out infinite alternate}@keyframes myzBal{from{transform:translateX(-12px) rotate(-2.5deg)}to{transform:translateX(12px) rotate(2.5deg)}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -87,7 +91,10 @@
   const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
   const CINARLAR = [CINAR('#f2c94a', '#d9822b'), CINAR('#cfd04a', '#7f9a2c'), CINAR('#e79a3a', '#a9461f')];
+  const BALONLAR = [BALON('#d8433a', '#f6c65b'), BALON('#2f7fb5', '#f3efe2'), BALON('#7b3f9c', '#f0a14a'), BALON('#1f9a86', '#f7dc7a')];
   const FX = {
+    sis: () => [[2, 0], [36, -13], [66, -23]].map(k => '<i class="sis" style="top:' + k[0] + '%;animation-delay:' + k[1] + 's"></i>').join(''),
+    balon: () => [[17, 0, 46], [80, .3, 38], [52, .55, 30], [33, .75, 34], [68, .88, 26]].map((k, i) => '<i class="yol yuk" style="left:' + k[0] + '%;animation-duration:' + (30 + i * 4) + 's;animation-delay:-' + s1((30 + i * 4) * k[1] + 6) + 's"><b class="balon" style="--b:' + k[2] + 'px;background:' + BALONLAR[i % 4].replace(/"/g, '&quot;') + ';animation-delay:-' + i * 2 + 's"></b></i>').join(''),
     yildiz: () => coklu(34, i => { const b = 3 + 5 * dag(i, 0.37); return '<i class="yildiz" style="left:' + s1(5 + 90 * dag(i, 0.618)) + '%;top:' + s1(4 + 92 * dag(i, 0.271)) + '%;width:' + s1(b) + 'px;height:' + s1(b) + 'px;animation-duration:' + s1(1.4 + 2.6 * dag(i, 0.45)) + 's;animation-delay:-' + s1(6 * dag(i, 0.73)) + 's"></i>'; }),
     kayan: () => [[4, 12, 0], [34, 6, 4.1], [10, 46, 7.6]].map(k => '<i class="kayan" style="left:' + k[0] + '%;top:' + k[1] + '%;animation-delay:' + (k[2] - 10.6).toFixed(1) + 's"></i>').join(''),
     golge: () => '<i class="golge"></i><i class="golge b"></i>',
