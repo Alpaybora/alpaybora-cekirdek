@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 80 (22 Aralık 2026) · Süslü masa çerçeveleri: altın
+
+- `masa-yuzey`: `cerceve` alanı. Çerçeve ayrı saydam görseldir ve dokuz parçaya bölünür: köşe süsleri her ekranda aynı kalır, kenardaki burgu tekrar ederek uzar. Taşların altında durur, üstünde ışık gezer. İlk çerçeve altın; yeşil çuha, bordo çuha ve erguvan kullanır.
+
 ## 79 (22 Aralık 2026) · Açık çini masası
 
 - `masa-yuzey`: `cini` masası açık temada açık çini görselini alır, sırın üstünden parlama geçer. Koyu temada oyunun koyu rengi kalır, yalnız hareket çizilir; koyu çini görseli gelince `koyuda` alanına yazılır. Telefon temaya geçince masa kendiliğinden yenilenir.

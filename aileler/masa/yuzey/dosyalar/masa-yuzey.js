@@ -9,13 +9,19 @@
 (function () {
   const YOL = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '') + 'img/masa/';
   // gorsel: açık temadaki görsel adı (yoksa id); koyuda: koyu temadaki görsel adı, '' ise oyunun kendi rengi kalır ve yalnız hareket çizilir.
+  // cerceve: CERCEVE'deki süslü kenar; taşların altında, hareketin üstünde durur. Köşeleri bozulmaz, kenarları desenini tekrar ederek uzar.
   const MASA = {
     cini: { gorsel: 'cini_acik', koyuda: '', fx: ['sir', 'isilti'] },
-    zumrut: { fx: ['suzme', 'toz', 'isilti'] },
-    bordo: { fx: ['mum', 'suzme', 'isilti'] },
-    erguvan: { fx: ['suzme', 'yaprak', 'isilti'] }
+    zumrut: { cerceve: 'altin', fx: ['suzme', 'toz', 'isilti'] },
+    bordo: { cerceve: 'altin', fx: ['mum', 'suzme', 'isilti'] },
+    erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] }
   };
+  const CERCEVE = { altin: 476 };   // görseldeki köşe karesinin kenarı (px)
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
+    + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden;--k:clamp(72px,26vmin,176px)}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
+    // çerçevenin üstünde gezen ışık: aynı dokuz parça maske olur
+    + '.myc>b{position:absolute;inset:0;display:block;overflow:hidden;-webkit-mask-box-image:var(--src) var(--dil) fill/var(--k) round}.myc>b::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 42%,rgba(255,246,205,.12) 46%,rgba(255,248,215,.5) 50%,rgba(255,246,205,.12) 54%,transparent 58%);animation:myzSuz 7s ease-in-out infinite}'
+    + '@supports not (-webkit-mask-box-image:none){.myc>b{display:none}}'
     // kumaşın üstünden geçen geniş ışık
     + '.myz .suzme{inset:-20% -60%;background:linear-gradient(112deg,transparent 40%,rgba(255,244,214,.05) 45%,rgba(255,244,214,.2) 50%,rgba(255,244,214,.05) 55%,transparent 60%);animation:myzSuz 11s ease-in-out infinite}'
     + '@keyframes myzSuz{0%{transform:translateX(-45%)}70%,100%{transform:translateX(45%)}}'
@@ -36,7 +42,7 @@
     + '@keyframes myzToz{from{transform:translateX(-14px);opacity:.25}to{transform:translateX(14px);opacity:1}}'
     + '.myz .yaprak{width:13px;height:9px;border-radius:90% 10% 80% 20%;background:linear-gradient(135deg,#ffc3e6,#e277bb 55%,#a93c86);box-shadow:0 3px 4px rgba(0,0,0,.35);animation:myzYap 4.5s ease-in-out infinite alternate}'
     + '@keyframes myzYap{from{transform:translateX(-24px) rotate(-50deg) rotateX(15deg)}to{transform:translateX(24px) rotate(130deg) rotateX(60deg)}}'
-    + '@media (prefers-reduced-motion:reduce){.myz{display:none}}';
+    + '@media (prefers-reduced-motion:reduce){.myz,.myc>b{display:none}}';
   // Yerler sabit bir dağılımdan gelir: her açılışta aynı, düzgün yayılmış, rastgele görünür.
   const dag = (i, k) => (i * k + 0.13) % 1, s1 = n => n.toFixed(1);
   const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -53,21 +59,26 @@
   const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : !!(mq && mq.matches); };
   const gorsel = (id, m) => koyu() && m.koyuda != null ? m.koyuda : m.gorsel || id;
   const kendi = id => Object.prototype.hasOwnProperty.call(MASA, id) ? MASA[id] : null;
-  const katman = el => Array.from(el.children).find(c => c.classList.contains('myz')) || null;
+  const katman = (el, ad) => Array.from(el.children).find(c => c.classList.contains(ad)) || null;
   function css() {
     if (document.getElementById('myzCss')) return;
     const s = document.createElement('style'); s.id = 'myzCss'; s.textContent = CSS; document.head.appendChild(s);
   }
   const son = new Map();   // tema değişince yeniden çizmek için: kutu → [id, canli]
   function uygula(el, id, canli) {
-    const m = kendi(id); let k = katman(el);
-    if (!m) { son.delete(el); if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); return false; }
+    const m = kendi(id); let k = katman(el, 'myz'), c = katman(el, 'myc');
+    if (!m) { son.delete(el); if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); if (c) c.remove(); return false; }
     css(); son.set(el, [id, canli]);
     const g = gorsel(id, m), anahtar = id + '|' + g + '|' + koyu();
     if (el.dataset.myz !== anahtar) {
       if (g) el.style.background = 'url("' + YOL + 'masa_' + g + '.webp") center/cover no-repeat'; else el.style.removeProperty('background');
-      el.dataset.myz = anahtar; if (k) { k.remove(); k = null; }
+      el.dataset.myz = anahtar; if (k) { k.remove(); k = null; } if (c) { c.remove(); c = null; }
     }
+    if (m.cerceve && !c) {
+      c = document.createElement('div'); c.className = 'myc'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<i></i>';
+      c.style.setProperty('--src', 'url("' + YOL + 'cerceve_' + m.cerceve + '.webp")'); c.style.setProperty('--dil', CERCEVE[m.cerceve]); el.insertBefore(c, el.firstChild);
+    }
+    if (c && !canli !== !c.querySelector('b')) { if (canli) c.appendChild(document.createElement('b')); else c.querySelector('b').remove(); }
     if (!canli) { if (k) k.remove(); return true; }
     if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = m.fx.map(f => FX[f]()).join(''); el.insertBefore(k, el.firstChild); }
     return true;
