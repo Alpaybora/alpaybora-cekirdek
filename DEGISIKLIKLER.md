@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 89 (22 Aralık 2026) · Karlı dağ masası
+
+- `masa-yuzey`: karlı dağ masası görselli; kar yağar (`kar`), kulübenin penceresi titrer ve bacası tüter (`ocak`). Kulübe çerçevenin köşe süsünün altında kalmasın diye görselde içeri alındı, orta koyultuldu.
+
 ## 88 (22 Aralık 2026) · Boğaz masası
 
 - `masa-yuzey`: Boğaz masası görselli; suda ışık titreşir (`yakamoz`), şehir hatları vapuru geçer (`vapur`). Yatay ekranda zemin görselinin üst ve alt süsü birlikte görünür (`.myn::after`).

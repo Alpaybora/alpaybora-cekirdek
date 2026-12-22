@@ -20,7 +20,7 @@
     gecemasa: { cerceve: 'sedef', fx: ['yildiz', 'kayan'] },
     m_kapadokya: { cerceve: 'sedef', fx: ['sis', 'balon'] },
     m_bogaz: { cerceve: 'sedef', fx: ['yakamoz', 'vapur'] },
-    m_kar: { gorsel: '', cerceve: 'buz', fx: [] },
+    m_kar: { cerceve: 'buz', fx: ['ocak', 'kar'] },
     m_lale: { gorsel: '', cerceve: 'bahce', fx: [] },
     m_ege: { gorsel: '', cerceve: 'deniz', fx: [] },
     m_kervan: { gorsel: '', cerceve: 'sedef', fx: [] }
@@ -79,6 +79,12 @@
     + '.myz .sefer{left:0;top:38%;width:100%;height:0;animation:myzSef 46s linear infinite}@keyframes myzSef{0%{transform:translateX(-32%)}78%,100%{transform:translateX(104%)}}'
     + '.myz .vapur{width:92px;height:35px;filter:drop-shadow(0 5px 3px rgba(0,8,20,.55)) drop-shadow(0 0 7px rgba(255,205,110,.4));animation:myzVap 3.4s ease-in-out infinite alternate}@keyframes myzVap{from{transform:translateY(-1px) rotate(-.8deg)}to{transform:translateY(2px) rotate(.8deg)}}'
     + '.myz .iz{left:-74px;top:26px;width:104px;height:9px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(215,235,255,.6));filter:blur(1.5px)}'
+    // zemin görselinin üst yarısına çakılı katman: içindeki yüzde değerleri görselin kendi yüzdeleridir
+    + '.myz .yer{inset:calc(var(--k)*.17);container-type:size}.myz .resim{top:0;left:50%;width:max(100cqw,75cqh);aspect-ratio:3/4;transform:translateX(-50%)}'
+    // kış: kulübenin penceresinde titreyen ocak ışığı, bacadan duman, yağan kar
+    + '.myz .ocak{width:26%;aspect-ratio:1.5;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,176,70,.75),rgba(255,140,50,.25) 45%,transparent);mix-blend-mode:screen;animation:myzOca 2.9s ease-in-out infinite}@keyframes myzOca{0%,100%{opacity:.5}17%{opacity:.95}29%{opacity:.62}48%{opacity:1}63%{opacity:.7}82%{opacity:.9}}'
+    + '.myz .duman{width:7%;aspect-ratio:1;margin:-3.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(245,247,252,.95),rgba(230,236,248,.55) 55%,transparent);opacity:0;animation:myzDum 7s linear infinite}@keyframes myzDum{0%{opacity:0;transform:scale(.5)}14%{opacity:.85}100%{opacity:0;transform:translate(150%,-190%) scale(3.4)}}'
+    + '.myz .kar{border-radius:50%;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,.75) 55%,transparent 72%);animation:myzKar 4s ease-in-out infinite alternate}@keyframes myzKar{from{transform:translateX(-18px)}to{transform:translateX(18px)}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -97,10 +103,12 @@
   // Yerler sabit bir dağılımdan gelir: her açılışta aynı, düzgün yayılmış, rastgele görünür.
   const dag = (i, k) => (i * k + 0.13) % 1, s1 = n => n.toFixed(1);
   const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
+  const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.7549)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.5698)) + 's">' + ic + '</i>';
   const CINARLAR = [CINAR('#f2c94a', '#d9822b'), CINAR('#cfd04a', '#7f9a2c'), CINAR('#e79a3a', '#a9461f')];
   const BALONLAR = [BALON('#d8433a', '#f6c65b'), BALON('#2f7fb5', '#f3efe2'), BALON('#7b3f9c', '#f0a14a'), BALON('#1f9a86', '#f7dc7a')];
   const FX = {
+    ocak: () => '<i class="yer"><b class="resim"><b class="ocak" style="left:56%;top:20%"></b><b class="ocak" style="left:67%;top:18.2%;width:13%;animation-delay:-1.3s"></b>' + coklu(5, i => '<b class="duman" style="left:66.6%;top:9.6%;animation-delay:-' + s1(i * 1.4) + 's"></b>') + '</b></i>',
+    kar: () => coklu(38, i => { const b = 3 + 5.5 * dag(i, 0.37); return yol('<b class="kar" style="width:' + s1(b) + 'px;height:' + s1(b) + 'px;opacity:' + s1(.55 + .45 * dag(i, 0.53)) + ';animation-delay:-' + s1(8 * dag(i, 0.47)) + 's"></b>', '', i, 19 - 1.4 * b + 4 * dag(i, 0.29)); }),
     yakamoz: () => coklu(30, i => '<i class="yakamoz" style="left:' + s1(5 + 84 * dag(i, 0.618)) + '%;top:' + s1(24 + 48 * dag(i, 0.271)) + '%;width:' + s1(9 + 20 * dag(i, 0.37)) + 'px;--r:' + (i % 3 ? 'rgba(190,220,255,.8)' : 'rgba(255,205,115,.95)') + ';animation-duration:' + s1(1.3 + 2.2 * dag(i, 0.45)) + 's;animation-delay:-' + s1(6 * dag(i, 0.73)) + 's"></i>'),
     vapur: () => '<i class="sefer" style="animation-delay:-14s"><b class="iz"></b><b class="vapur" style="background:' + VAPUR.replace(/"/g, '&quot;') + '"></b></i>',
     sis: () => [[2, 0], [36, -13], [66, -23]].map(k => '<i class="sis" style="top:' + k[0] + '%;animation-delay:' + k[1] + 's"></i>').join(''),
@@ -150,7 +158,7 @@
     if (n && !n.parentNode) el.insertBefore(n, el.firstChild);
     const fx = koyu() && m.fxKoyu || m.fx;
     if (!canli || !fx.length) { if (k) k.remove(); return true; }
-    if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = fx.map(f => FX[f]()).join(''); el.insertBefore(k, n ? n.nextSibling : el.firstChild); }
+    if (!k) { k = document.createElement('div'); k.className = 'myz'; if (m.cerceve) k.style.setProperty('--k', CERCEVE[m.cerceve].boy); k.setAttribute('aria-hidden', 'true'); k.innerHTML = fx.map(f => FX[f]()).join(''); el.insertBefore(k, n ? n.nextSibling : el.firstChild); }
     return true;
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', () => son.forEach((v, el) => uygula(el, v[0], v[1])));
