@@ -8,14 +8,14 @@
 // Katman dokunuşu yakalamaz. canli false ise ya da telefonda "hareketi azalt" açıksa yalnız görsel kalır.
 (function () {
   const YOL = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '') + 'img/masa/';
-  // gorsel: açık temadaki görsel adı (yazılmazsa id, '' ise görseli henüz yok: zemini ve hareketi oyun çizer, buradan yalnız çerçeve gelir); koyuda: koyu temadaki görsel adı, '' ise oyunun kendi rengi kalır ve yalnız hareket çizilir.
+  // gorsel: açık temadaki görsel adı (yazılmazsa id, '' ise görseli henüz yok: zemini ve hareketi oyun çizer, buradan yalnız çerçeve gelir); koyuda, fxKoyu: koyu temadaki görsel adı ve hareketi (yoksa açık temadaki).
   // cerceve: CERCEVE'deki süslü kenar; taşların altında, hareketin üstünde durur. Köşeleri bozulmaz, kenarları desenini tekrar ederek uzar.
   const MASA = {
-    cini: { gorsel: 'cini_acik', koyuda: '', cerceve: 'cini', fx: ['sir', 'isilti'] },
+    cini: { gorsel: 'cini_acik', koyuda: 'cini_koyu', cerceve: 'cini', fx: ['sir', 'isilti'], fxKoyu: ['cicek', 'sir', 'isilti'] },
     zumrut: { cerceve: 'altin', fx: ['suzme', 'toz', 'isilti'] },
     bordo: { cerceve: 'altin', fx: ['mum', 'suzme', 'isilti'] },
     erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] },
-    gol: { gorsel: '', cerceve: 'deniz', fx: [] },
+    gol: { cerceve: 'deniz', fx: ['su', 'halka'] },
     cayir: { gorsel: '', cerceve: 'bahce', fx: [] },
     gecemasa: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_kapadokya: { gorsel: '', cerceve: 'sedef', fx: [] },
@@ -35,6 +35,8 @@
     buz: { kose: 354, boy: 'clamp(68px,24vmin,160px)' }
   };
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
+    + '.myn{position:absolute;inset:calc(var(--k)*.17);pointer-events:none}'
+    // çerçeve
     + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
     // çerçevenin üstünde gezen ışık: aynı dokuz parça maske olur
     + '.myc>b{position:absolute;inset:0;display:block;overflow:hidden;-webkit-mask-box-image:var(--src) var(--dil) fill/var(--k) round}.myc>b::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 42%,rgba(255,246,205,.12) 46%,rgba(255,248,215,.5) 50%,rgba(255,246,205,.12) 54%,transparent 58%);animation:myzSuz 7s ease-in-out infinite}'
@@ -45,6 +47,14 @@
     // çini sırının üstünden geçen keskin parlama
     + '.myz .sir{inset:-20% -60%;background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,.18) 46%,rgba(255,255,255,.8) 48.5%,rgba(255,255,255,.3) 50%,transparent 51%,transparent 52.5%,rgba(255,255,255,.5) 53.5%,transparent 55%);animation:myzSuz 8s ease-in-out infinite}'
     + '.myz .sir.koyu{opacity:.22}'
+    // desenin üstünde sırayla yanan turkuaz ışık: karışım, yalnız açık renkli çizgileri parlatır
+    + '.myz .cicek{width:56%;aspect-ratio:1;margin:-28%;border-radius:50%;opacity:0;mix-blend-mode:color-dodge;background:radial-gradient(closest-side,rgba(70,225,235,.62),rgba(40,150,200,.22) 55%,transparent);animation:myzCic 12s ease-in-out infinite}'
+    + '@keyframes myzCic{0%,34%,100%{opacity:0;transform:scale(.7)}17%{opacity:1;transform:scale(1.05)}}'
+    // suyun dibinde oynayan ışık ağı (fx_su.webp döşenir) ve yüzeyde yayılan halkalar
+    + '.myz .su{inset:-170px;background:url("' + YOL + 'fx_su.webp") 0 0/300px;mix-blend-mode:soft-light;opacity:.62;animation:myzSu 17s linear infinite}.myz .su.b{background-size:420px;opacity:.5;animation:myzSu2 26s linear infinite}'
+    + '@keyframes myzSu{0%,100%{transform:translate(0,0)}50%{transform:translate(110px,-80px)}}@keyframes myzSu2{0%,100%{transform:translate(60px,0)}50%{transform:translate(-90px,110px)}}'
+    + '.myz .halka{width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid rgba(235,255,255,.6);box-shadow:0 0 6px rgba(235,255,255,.35),inset 0 0 10px rgba(235,255,255,.3);opacity:0;animation:myzHal 9s ease-out infinite}'
+    + '@keyframes myzHal{0%{opacity:0;transform:scale(.04)}6%{opacity:.8}45%,100%{opacity:0;transform:scale(1)}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -65,6 +75,9 @@
   const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
   const FX = {
+    su: () => '<i class="su"></i><i class="su b"></i>',
+    halka: () => [[24, 30], [71, 62], [44, 82], [80, 22]].map((k, i) => [0, .45].map(g => '<i class="halka" style="left:' + k[0] + '%;top:' + k[1] + '%;animation-delay:' + (i * 2.2 + g - 9).toFixed(2) + 's"></i>').join('')).join(''),
+    cicek: () => [[8, 20], [92, 34], [14, 84], [86, 92], [50, 4], [4, 52]].map((k, i) => '<i class="cicek" style="left:' + k[0] + '%;top:' + k[1] + '%;animation-delay:' + (i * 2 - 12) + 's"></i>').join(''),
     sir: () => '<i class="sir' + (koyu() ? ' koyu' : '') + '"></i>',
     suzme: () => '<i class="suzme"></i>',
     mum: () => '<i class="mum a"></i><i class="mum b"></i>',
@@ -83,21 +96,27 @@
   }
   const son = new Map();   // tema değişince yeniden çizmek için: kutu → [id, canli]
   function uygula(el, id, canli) {
-    const m = kendi(id); let k = katman(el, 'myz'), c = katman(el, 'myc');
-    if (!m) { son.delete(el); if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); if (c) c.remove(); return false; }
+    const m = kendi(id); let k = katman(el, 'myz'), c = katman(el, 'myc'), n = katman(el, 'myn');
+    if (!m) { son.delete(el); if (el.dataset.myz) { el.style.removeProperty('background'); delete el.dataset.myz; } if (k) k.remove(); if (c) c.remove(); if (n) n.remove(); return false; }
     css(); son.set(el, [id, canli]);
     const g = gorsel(id, m), anahtar = id + '|' + g + '|' + koyu();
     if (el.dataset.myz !== anahtar) {
       if (g) el.style.background = 'url("' + YOL + 'masa_' + g + '.webp") center/cover no-repeat'; else el.style.removeProperty('background');
-      el.dataset.myz = anahtar; if (k) { k.remove(); k = null; } if (c) { c.remove(); c = null; }
+      el.dataset.myz = anahtar; if (k) { k.remove(); k = null; } if (c) { c.remove(); c = null; } if (n) { n.remove(); n = null; }
     }
     if (m.cerceve && !c) {
       c = document.createElement('div'); c.className = 'myc'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<i></i>';
       c.style.setProperty('--src', 'url("' + YOL + 'cerceve_' + m.cerceve + '.webp")'); c.style.setProperty('--dil', CERCEVE[m.cerceve].kose); c.style.setProperty('--k', CERCEVE[m.cerceve].boy); el.insertBefore(c, el.firstChild);
     }
+    if (g && m.cerceve && !n) {   // zemin çerçevenin içine sığar: kenar süsü çerçevenin altında kaybolmaz
+      n = document.createElement('div'); n.className = 'myn'; n.setAttribute('aria-hidden', 'true');
+      n.style.setProperty('--k', CERCEVE[m.cerceve].boy); n.style.background = el.style.background;
+    }
     if (c && !canli !== !c.querySelector('b')) { if (canli) c.appendChild(document.createElement('b')); else c.querySelector('b').remove(); }
-    if (!canli || !m.fx.length) { if (k) k.remove(); return true; }
-    if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = m.fx.map(f => FX[f]()).join(''); el.insertBefore(k, el.firstChild); }
+    if (n && !n.parentNode) el.insertBefore(n, el.firstChild);
+    const fx = koyu() && m.fxKoyu || m.fx;
+    if (!canli || !fx.length) { if (k) k.remove(); return true; }
+    if (!k) { k = document.createElement('div'); k.className = 'myz'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = fx.map(f => FX[f]()).join(''); el.insertBefore(k, n ? n.nextSibling : el.firstChild); }
     return true;
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', () => son.forEach((v, el) => uygula(el, v[0], v[1])));

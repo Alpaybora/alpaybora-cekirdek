@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 84 (22 Aralık 2026) · Koyu çini ve göl
+
+- `masa-yuzey`: çini masası koyu temada koyu çini görselini alır; kenardaki çiçekler sırayla turkuaz parlar (`cicek`, `fxKoyu`).
+- Göl masası görselli: dipte ışık ağı (`su`, `fx_su.webp`), yüzeyde halkalar (`halka`). Zemin artık çerçevenin içine sığar (`.myn`), kenar süsü çerçevenin altında kalmaz.
+
 ## 83 (22 Aralık 2026) · Deniz ve buz çerçeveleri
 
 - `masa-yuzey`: `deniz` (mine dalga, inci, mercan); göl ve Ege masası. `buz` (gümüş, kristal, safir); karlı dağ masası. İkisinin köşeleri düz kenarın dışına taştığı için aradaki boşluk koyu lacivertle doldurulur.
