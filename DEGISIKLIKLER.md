@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 92 (22 Aralık 2026) · Kervan masası
+
+- `masa-yuzey`: Kervan masası görselli; kervansarayın ışıkları titrer (`han`), kum savrulur (`kum`). Masa zeminlerinin hepsi tamam.
+
 ## 91 (22 Aralık 2026) · Ege masası
 
 - `masa-yuzey`: Ege masası görselli; suda ışık oynar, kıyıya köpük vurur (`koy`, yalnız deniz maskesinin içinde), martılar geçer (`marti`).

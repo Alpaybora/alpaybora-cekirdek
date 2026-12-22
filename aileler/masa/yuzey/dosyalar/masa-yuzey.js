@@ -23,7 +23,7 @@
     m_kar: { cerceve: 'buz', fx: ['ocak', 'kar'] },
     m_lale: { cerceve: 'altin', fx: ['suzme', 'lale'] },
     m_ege: { cerceve: 'deniz', fx: ['koy', 'marti'] },
-    m_kervan: { gorsel: '', cerceve: 'sedef', fx: [] }
+    m_kervan: { cerceve: 'sedef', fx: ['han', 'kum'] }
   };
   // kose: görseldeki köşe karesinin kenarı (px); boy: ekrandaki köşe boyu.
   const CERCEVE = {
@@ -97,6 +97,8 @@
     // üstten görünen martılar: kanat çırpar, gölgesi suya düşer
     + '.myz .ucus{left:0;top:var(--y);width:100%;height:0;animation:myzUcu linear infinite}@keyframes myzUcu{0%{transform:translate(-14%,60px)}62%,100%{transform:translate(112%,-150px)}}'
     + '.myz .marti{width:var(--b);height:calc(var(--b)*.47);filter:drop-shadow(-7px 20px 2px rgba(0,45,60,.32));transform:rotate(68deg)}.myz .marti b{inset:0;animation:myzMar .9s ease-in-out infinite alternate}@keyframes myzMar{from{transform:scaleX(1)}to{transform:scaleX(.72)}}'
+    // çöl: kumun üstünde sürünen ince kum, ara sıra güçlenen rüzgâr
+    + '.myz .kum{inset:-30%;transform:rotate(-9deg)}.myz .kum b{inset:0;background:url("' + YOL + 'fx_kum.webp") 0 0/460px 230px;animation:myzKum 9s linear infinite,myzRuz 13s ease-in-out infinite}.myz .kum b+b{background-size:300px 150px;animation-duration:4.6s,8.300s;animation-delay:0s,-5s}@keyframes myzKum{to{background-position:460px 0}}@keyframes myzRuz{0%,100%{opacity:.2}45%{opacity:.7}60%{opacity:.4}75%{opacity:.75}}.myz .kum b+b{animation-name:myzKum2,myzRuz}@keyframes myzKum2{to{background-position:300px 0}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -120,6 +122,8 @@
   const BALONLAR = [BALON('#d8433a', '#f6c65b'), BALON('#2f7fb5', '#f3efe2'), BALON('#7b3f9c', '#f0a14a'), BALON('#1f9a86', '#f7dc7a')];
   const LALE = ['--a:#ff8a72;--c:#dc1f22;--d:#8e0d14', '--a:#fff0a0;--c:#f6c921;--d:#c48a0a', '--a:#c98be0;--c:#7d2a9c;--d:#451158', '--a:#ffc2d6;--c:#e8638f;--d:#a83260'];
   const FX = {
+    kum: () => '<i class="kum"><b></b><b></b></i>',
+    han: () => '<i class="yer"><b class="resim">' + [[26, 17.5, 22], [18, 7.5, 24], [11, 17, 10], [36, 13, 9]].map((k, i) => '<b class="ocak" style="left:' + k[0] + '%;top:' + k[1] + '%;width:' + k[2] + '%;animation-delay:-' + i * .9 + 's"></b>').join('') + '</b></i>',
     koy: () => ['ust', 'alt'].map(y => '<i class="yer ' + y + '"><b class="resim"><b class="deniz"><b class="su"></b><b class="su b"></b><b class="kopuk"></b><b class="kopuk" style="animation-delay:-3.5s"></b></b></b></i>').join(''),
     marti: () => [[42, 0, 44, 21], [58, 7, 34, 24], [78, 15, 38, 27]].map((k, i) => '<i class="ucus" style="--y:' + k[0] + '%;animation-duration:' + k[3] + 's;animation-delay:-' + (k[1] + 4) + 's"><b class="marti" style="--b:' + k[2] + 'px"><b style="background:' + MARTI.replace(/"/g, '&quot;') + ';animation-delay:-' + i * .4 + 's"></b></b></i>').join(''),
     lale: () => coklu(13, i => yol('<b class="lale" style="' + LALE[i % 4] + ';animation-delay:-' + s1(9 * dag(i, 0.47)) + 's"></b>', '', i, 11 + 8 * dag(i, 0.29))),
