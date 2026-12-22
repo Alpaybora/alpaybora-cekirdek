@@ -16,7 +16,7 @@
     bordo: { cerceve: 'altin', fx: ['mum', 'suzme', 'isilti'] },
     erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] },
     gol: { cerceve: 'deniz', fx: ['su', 'halka'] },
-    cayir: { gorsel: '', cerceve: 'bahce', fx: [] },
+    cayir: { cerceve: 'bahce', fx: ['golge', 'cinar'] },
     gecemasa: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_kapadokya: { gorsel: '', cerceve: 'sedef', fx: [] },
     m_bogaz: { gorsel: '', cerceve: 'sedef', fx: [] },
@@ -34,6 +34,9 @@
     deniz: { kose: 278, boy: 'clamp(52px,16.5vmin,116px)' },
     buz: { kose: 354, boy: 'clamp(68px,24vmin,160px)' }
   };
+  // Hareketli küçük çizimler; kamera tam tepeden baktığı için hepsi üstten görünüştür.
+  const SVG = (en, boy, ic) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + en + ' ' + boy + '">' + ic + '</svg>') + '") center/contain no-repeat';
+  const CINAR = (a, b) => SVG(40, 44, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><path d="M20 1l4 9 5-3-1 8 11-3-5 8 5 4-9 3 2 6-9-3-3 4-3-4-9 3 2-6-9-3 5-4-5-8 11 3-1-8 5 3z" fill="url(#g)" stroke="#6b4a12" stroke-width=".7"/><path d="M20 5v38M20 32L6 16M20 32l14-16M20 33L9 31M20 33l11-2" stroke="#6b4a12" stroke-width="1" fill="none" opacity=".7"/>');
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
     + '.myn{position:absolute;inset:calc(var(--k)*.17);pointer-events:none}'
     // çerçeve
@@ -55,6 +58,11 @@
     + '@keyframes myzSu{0%,100%{transform:translate(0,0)}50%{transform:translate(110px,-80px)}}@keyframes myzSu2{0%,100%{transform:translate(60px,0)}50%{transform:translate(-90px,110px)}}'
     + '.myz .halka{width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid rgba(235,255,255,.6);box-shadow:0 0 6px rgba(235,255,255,.35),inset 0 0 10px rgba(235,255,255,.3);opacity:0;animation:myzHal 9s ease-out infinite}'
     + '@keyframes myzHal{0%{opacity:0;transform:scale(.04)}6%{opacity:.8}45%,100%{opacity:0;transform:scale(1)}}'
+    // ağaç altı: kıpırdayan yaprak gölgesi (fx_golge.webp döşenir) ve dönerek düşen çınar yaprağı
+    + '.myz .golge{inset:-120px;background:url("' + YOL + 'fx_golge.webp") 0 0/360px;opacity:.38;animation:myzGol 13s ease-in-out infinite alternate}.myz .golge.b{background-size:520px;opacity:.26;animation-duration:19s;animation-direction:alternate-reverse}'
+    + '@keyframes myzGol{0%{transform:translate(-50px,-22px) rotate(-1.5deg)}40%{transform:translate(10px,14px) rotate(1deg)}65%{transform:translate(-8px,28px) rotate(0)}100%{transform:translate(52px,34px) rotate(2deg)}}'
+    + '.myz .cinar{width:30px;height:33px;margin-left:-15px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4));animation:myzCin 5.5s ease-in-out infinite alternate}'
+    + '@keyframes myzCin{from{transform:translateX(-46px) rotate(-70deg) rotateX(20deg)}to{transform:translateX(46px) rotate(110deg) rotateX(50deg)}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -74,7 +82,10 @@
   const dag = (i, k) => (i * k + 0.13) % 1, s1 = n => n.toFixed(1);
   const coklu = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.618)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.382)) + 's">' + ic + '</i>';
+  const CINARLAR = [CINAR('#f2c94a', '#d9822b'), CINAR('#cfd04a', '#7f9a2c'), CINAR('#e79a3a', '#a9461f')];
   const FX = {
+    golge: () => '<i class="golge"></i><i class="golge b"></i>',
+    cinar: () => coklu(5, i => yol('<b class="cinar" style="background:' + CINARLAR[i % 3].replace(/"/g, '&quot;') + ';animation-delay:-' + s1(9 * dag(i, 0.47)) + 's"></b>', '', i, 14 + 9 * dag(i, 0.29))),
     su: () => '<i class="su"></i><i class="su b"></i>',
     halka: () => [[24, 30], [71, 62], [44, 82], [80, 22]].map((k, i) => [0, .45].map(g => '<i class="halka" style="left:' + k[0] + '%;top:' + k[1] + '%;animation-delay:' + (i * 2.2 + g - 9).toFixed(2) + 's"></i>').join('')).join(''),
     cicek: () => [[8, 20], [92, 34], [14, 84], [86, 92], [50, 4], [4, 52]].map((k, i) => '<i class="cicek" style="left:' + k[0] + '%;top:' + k[1] + '%;animation-delay:' + (i * 2 - 12) + 's"></i>').join(''),

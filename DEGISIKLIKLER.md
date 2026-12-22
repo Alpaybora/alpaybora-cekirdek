@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 85 (22 Aralık 2026) · Çayır masası
+
+- `masa-yuzey`: çınar gölgesi masası görselli; yaprak gölgesi kıpırdar (`golge`, `fx_golge.webp`), çınar yaprağı düşer (`cinar`). Taşlar okunsun diye görselin ortası yumuşatılıp koyultuldu.
+
 ## 84 (22 Aralık 2026) · Koyu çini ve göl
 
 - `masa-yuzey`: çini masası koyu temada koyu çini görselini alır; kenardaki çiçekler sırayla turkuaz parlar (`cicek`, `fxKoyu`).
