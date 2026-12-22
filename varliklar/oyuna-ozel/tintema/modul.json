@@ -1,0 +1,9 @@
+{
+ "aciklama": "Yalnız Tintema'nın eşya görselleri (22 Aralık 2026). Oyuna giden boyutlar dosyalar/ içinde, tam boyutlu asılları kaynak/ içindedir (kurulmaz). Başka oyuna kurulmaz: yalniz.",
+ "ad": "tintema-gorsel",
+ "aile": "masa",
+ "yalniz": "tintema",
+ "dosyalar": [
+  {"kaynak": "tas/", "hedef": "www/img/tas/"}
+ ]
+}

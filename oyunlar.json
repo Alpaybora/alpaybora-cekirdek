@@ -193,10 +193,11 @@
    "klasor": "tintema",
    "cekirdek": "kendi kodu (www/js/app.js); kit kullanmaz",
    "moduller": [
-    "ag"
+    "ag",
+    "tintema-gorsel"
    ],
    "aile": "masa",
-   "ayar": "masalar.json (yalnız ag)",
+   "ayar": "masalar.json (ag ve tintema-gorsel)",
    "kurulum": "kendi",
    "durum": "yayında (Google Play)"
   },

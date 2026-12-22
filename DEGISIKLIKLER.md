@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 77 (22 Aralık 2026) · Oyuna özel eşya görselleri çekirdekte
+
+- Kullanıcı: "her oyuna özel eşyaların görsellerini üretip o oyunun reposuna güncelleme olarak atalım. çekirdekte depolayalım." Yer: `varliklar/oyuna-ozel/<oyun>/`, kural `varliklar/oyuna-ozel/OKU.md`.
+- Modülde `yalniz: "<oyun>"`: modül yalnız o oyuna kurulur, başka oyunun ayarında görülürse kurulum durur.
+- İlk içerik `tintema-gorsel`: Yılbaşı takımının altıgen (çam ağacı) ve dikdörtgen (kardan adam) taşı, oyun ve mağaza görselleri.
+
 ## 76 (21 Aralık 2026) · Kardeş oyunlar bütün oyunlarda güncel
 
 - Kullanıcı: Gulbaha ve Ters Tavla App Store'da yayında; bütün oyunların kardeş oyunlarına eklensin. Katalogda ikisi zaten yayında kayıtlıydı; eski çekirdekle kurulmuş oyunlara ulaşmamıştı.

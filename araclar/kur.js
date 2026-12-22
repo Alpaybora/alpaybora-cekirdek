@@ -96,6 +96,7 @@ function plan(oyunKok) {
   }
   for (const ad of Object.keys(A.moduller || {})) {
     const a = A.moduller[ad]; if (!a) continue; const m = modul(ad), bek = (a && a.beklet) || {};
+    if (m.yalniz && m.yalniz !== A.oyun) throw new Error(ad + ' yalnız ' + m.yalniz + ' oyununa kurulur');   // oyuna özel görseller paylaşılmaz
     for (const d0 of m.dosyalar) for (const d of ac(m, d0, A)) {
       const hedef = coz(d.hedef, A).replace(/\\/g, '/'), kay = path.join(m.klasor, d.kaynak), tam = path.join(oyunKok, hedef), ad2 = path.basename(hedef);
       const paket = A.moduller.babur && ad === 'tavla-varlik' && d.kaynak === 'game/glb/s3.json';

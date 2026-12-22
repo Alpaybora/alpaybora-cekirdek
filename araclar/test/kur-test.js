@@ -27,6 +27,12 @@ yaz(path.join(eski, 'masalar.kilit.json'), JSON.stringify({ dosyalar: {} }));
 r = calis('"' + eski + '" --komutsuz');
 bak(r.kod === 0 && fs.existsSync(path.join(eski, 'cekirdek.kilit.json')) && !fs.existsSync(path.join(eski, 'masalar.kilit.json')), 'masalar.kilit.json → cekirdek.kilit.json', r.cikti);
 
+// 2b) Oyuna özel görseller yalnız kendi oyununa kurulur
+yaz(path.join(eski, 'masalar.json'), JSON.stringify({ oyun: 'tintema', yollar: { kit: 'www/js', araclar: 'tools' }, moduller: { ag: true, 'tintema-gorsel': true } }));
+r = calis('"' + eski + '" --komutsuz'); bak(r.kod === 0 && fs.existsSync(path.join(eski, 'www/img/tas/yb_rect.webp')) && !fs.existsSync(path.join(eski, 'www/img/kaynak')), 'oyuna özel görsel kendi oyununa kurulur', r.cikti);
+const baska = path.join(T, 'baska'); yaz(path.join(baska, 'masalar.json'), JSON.stringify({ oyun: 'bizingo', yollar: {}, moduller: { 'tintema-gorsel': true } }));
+r = calis('"' + baska + '" --komutsuz'); bak(r.kod !== 0 && !fs.existsSync(path.join(baska, 'www/img/tas')), 'oyuna özel görsel başka oyuna kurulmaz', r.cikti);
+
 // 3) Tavla oyunu (tavla-ortak.json): bütün tavla modülleri, haric → bekliyor, vitrin.js 2. satırı korunur
 const tav = path.join(T, 'tavla');
 yaz(path.join(tav, 'tavla-ortak.json'), JSON.stringify({ oyun: 'hapis', ek: ['tintema-avatarlari'], haric: ['kit/ui.js'], not: 'sınama' }));
