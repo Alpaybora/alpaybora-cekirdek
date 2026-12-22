@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 91 (22 Aralık 2026) · Ege masası
+
+- `masa-yuzey`: Ege masası görselli; suda ışık oynar, kıyıya köpük vurur (`koy`, yalnız deniz maskesinin içinde), martılar geçer (`marti`).
+
 ## 90 (22 Aralık 2026) · Lale masası
 
 - `masa-yuzey`: lale masası görselli; lale yaprakları savrulur (`lale`). Çim, çayır masasından ayrılsın diye zümrüt tona çekildi.
