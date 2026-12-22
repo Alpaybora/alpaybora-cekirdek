@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 90 (22 Aralık 2026) · Lale masası
+
+- `masa-yuzey`: lale masası görselli; lale yaprakları savrulur (`lale`). Çim, çayır masasından ayrılsın diye zümrüt tona çekildi.
+
 ## 89 (22 Aralık 2026) · Karlı dağ masası
 
 - `masa-yuzey`: karlı dağ masası görselli; kar yağar (`kar`), kulübenin penceresi titrer ve bacası tüter (`ocak`). Kulübe çerçevenin köşe süsünün altında kalmasın diye görselde içeri alındı, orta koyultuldu.

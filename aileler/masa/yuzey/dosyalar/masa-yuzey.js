@@ -21,7 +21,7 @@
     m_kapadokya: { cerceve: 'sedef', fx: ['sis', 'balon'] },
     m_bogaz: { cerceve: 'sedef', fx: ['yakamoz', 'vapur'] },
     m_kar: { cerceve: 'buz', fx: ['ocak', 'kar'] },
-    m_lale: { gorsel: '', cerceve: 'bahce', fx: [] },
+    m_lale: { cerceve: 'altin', fx: ['suzme', 'lale'] },
     m_ege: { gorsel: '', cerceve: 'deniz', fx: [] },
     m_kervan: { gorsel: '', cerceve: 'sedef', fx: [] }
   };
@@ -85,6 +85,8 @@
     + '.myz .ocak{width:26%;aspect-ratio:1.5;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,176,70,.75),rgba(255,140,50,.25) 45%,transparent);mix-blend-mode:screen;animation:myzOca 2.9s ease-in-out infinite}@keyframes myzOca{0%,100%{opacity:.5}17%{opacity:.95}29%{opacity:.62}48%{opacity:1}63%{opacity:.7}82%{opacity:.9}}'
     + '.myz .duman{width:7%;aspect-ratio:1;margin:-3.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(245,247,252,.95),rgba(230,236,248,.55) 55%,transparent);opacity:0;animation:myzDum 7s linear infinite}@keyframes myzDum{0%{opacity:0;transform:scale(.5)}14%{opacity:.85}100%{opacity:0;transform:translate(150%,-190%) scale(3.4)}}'
     + '.myz .kar{border-radius:50%;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,.75) 55%,transparent 72%);animation:myzKar 4s ease-in-out infinite alternate}@keyframes myzKar{from{transform:translateX(-18px)}to{transform:translateX(18px)}}'
+    // lale bahçesi: rüzgârla savrulan renkli lale yaprakları
+    + '.myz .lale{width:20px;height:17px;margin-left:-9px;border-radius:70% 6% 80% 45%;background:linear-gradient(135deg,var(--a),var(--c) 55%,var(--d));box-shadow:0 5px 5px rgba(0,0,0,.38),inset 1px 1px 2px rgba(255,255,255,.45);animation:myzLal 4.6s ease-in-out infinite alternate}@keyframes myzLal{from{transform:translateX(-38px) rotate(-60deg) rotateX(10deg)}to{transform:translateX(38px) rotate(150deg) rotateX(35deg)}}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -106,7 +108,9 @@
   const yol = (ic, sin, i, sure) => '<i class="yol' + sin + '" style="left:' + s1(4 + 92 * dag(i, 0.7549)) + '%;animation-duration:' + s1(sure) + 's;animation-delay:-' + s1(sure * dag(i, 0.5698)) + 's">' + ic + '</i>';
   const CINARLAR = [CINAR('#f2c94a', '#d9822b'), CINAR('#cfd04a', '#7f9a2c'), CINAR('#e79a3a', '#a9461f')];
   const BALONLAR = [BALON('#d8433a', '#f6c65b'), BALON('#2f7fb5', '#f3efe2'), BALON('#7b3f9c', '#f0a14a'), BALON('#1f9a86', '#f7dc7a')];
+  const LALE = ['--a:#ff8a72;--c:#dc1f22;--d:#8e0d14', '--a:#fff0a0;--c:#f6c921;--d:#c48a0a', '--a:#c98be0;--c:#7d2a9c;--d:#451158', '--a:#ffc2d6;--c:#e8638f;--d:#a83260'];
   const FX = {
+    lale: () => coklu(13, i => yol('<b class="lale" style="' + LALE[i % 4] + ';animation-delay:-' + s1(9 * dag(i, 0.47)) + 's"></b>', '', i, 11 + 8 * dag(i, 0.29))),
     ocak: () => '<i class="yer"><b class="resim"><b class="ocak" style="left:56%;top:20%"></b><b class="ocak" style="left:67%;top:18.2%;width:13%;animation-delay:-1.3s"></b>' + coklu(5, i => '<b class="duman" style="left:66.6%;top:9.6%;animation-delay:-' + s1(i * 1.4) + 's"></b>') + '</b></i>',
     kar: () => coklu(38, i => { const b = 3 + 5.5 * dag(i, 0.37); return yol('<b class="kar" style="width:' + s1(b) + 'px;height:' + s1(b) + 'px;opacity:' + s1(.55 + .45 * dag(i, 0.53)) + ';animation-delay:-' + s1(8 * dag(i, 0.47)) + 's"></b>', '', i, 19 - 1.4 * b + 4 * dag(i, 0.29)); }),
     yakamoz: () => coklu(30, i => '<i class="yakamoz" style="left:' + s1(5 + 84 * dag(i, 0.618)) + '%;top:' + s1(24 + 48 * dag(i, 0.271)) + '%;width:' + s1(9 + 20 * dag(i, 0.37)) + 'px;--r:' + (i % 3 ? 'rgba(190,220,255,.8)' : 'rgba(255,205,115,.95)') + ';animation-duration:' + s1(1.3 + 2.2 * dag(i, 0.45)) + 's;animation-delay:-' + s1(6 * dag(i, 0.73)) + 's"></i>'),
