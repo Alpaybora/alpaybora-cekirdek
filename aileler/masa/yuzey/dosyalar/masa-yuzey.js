@@ -11,14 +11,18 @@
   // gorsel: açık temadaki görsel adı (yoksa id); koyuda: koyu temadaki görsel adı, '' ise oyunun kendi rengi kalır ve yalnız hareket çizilir.
   // cerceve: CERCEVE'deki süslü kenar; taşların altında, hareketin üstünde durur. Köşeleri bozulmaz, kenarları desenini tekrar ederek uzar.
   const MASA = {
-    cini: { gorsel: 'cini_acik', koyuda: '', fx: ['sir', 'isilti'] },
+    cini: { gorsel: 'cini_acik', koyuda: '', cerceve: 'cini', fx: ['sir', 'isilti'] },
     zumrut: { cerceve: 'altin', fx: ['suzme', 'toz', 'isilti'] },
     bordo: { cerceve: 'altin', fx: ['mum', 'suzme', 'isilti'] },
     erguvan: { cerceve: 'altin', fx: ['suzme', 'yaprak', 'isilti'] }
   };
-  const CERCEVE = { altin: 476 };   // görseldeki köşe karesinin kenarı (px)
+  // kose: görseldeki köşe karesinin kenarı (px); boy: ekrandaki köşe boyu.
+  const CERCEVE = {
+    altin: { kose: 476, boy: 'clamp(72px,26vmin,176px)' },
+    cini: { kose: 284, boy: 'clamp(54px,19vmin,132px)' }
+  };
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
-    + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden;--k:clamp(72px,26vmin,176px)}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
+    + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
     // çerçevenin üstünde gezen ışık: aynı dokuz parça maske olur
     + '.myc>b{position:absolute;inset:0;display:block;overflow:hidden;-webkit-mask-box-image:var(--src) var(--dil) fill/var(--k) round}.myc>b::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 42%,rgba(255,246,205,.12) 46%,rgba(255,248,215,.5) 50%,rgba(255,246,205,.12) 54%,transparent 58%);animation:myzSuz 7s ease-in-out infinite}'
     + '@supports not (-webkit-mask-box-image:none){.myc>b{display:none}}'
@@ -76,7 +80,7 @@
     }
     if (m.cerceve && !c) {
       c = document.createElement('div'); c.className = 'myc'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<i></i>';
-      c.style.setProperty('--src', 'url("' + YOL + 'cerceve_' + m.cerceve + '.webp")'); c.style.setProperty('--dil', CERCEVE[m.cerceve]); el.insertBefore(c, el.firstChild);
+      c.style.setProperty('--src', 'url("' + YOL + 'cerceve_' + m.cerceve + '.webp")'); c.style.setProperty('--dil', CERCEVE[m.cerceve].kose); c.style.setProperty('--k', CERCEVE[m.cerceve].boy); el.insertBefore(c, el.firstChild);
     }
     if (c && !canli !== !c.querySelector('b')) { if (canli) c.appendChild(document.createElement('b')); else c.querySelector('b').remove(); }
     if (!canli) { if (k) k.remove(); return true; }

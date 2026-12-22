@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 81 (22 Aralık 2026) · Çini çerçeve
+
+- `masa-yuzey`: ikinci süslü çerçeve `cini` (İznik lale ve karanfil köşeler); çini masası açık ve koyu temada kullanır. Çerçevenin köşe boyu artık çerçeveye göre ayarlanır.
+
 ## 80 (22 Aralık 2026) · Süslü masa çerçeveleri: altın
 
 - `masa-yuzey`: `cerceve` alanı. Çerçeve ayrı saydam görseldir ve dokuz parçaya bölünür: köşe süsleri her ekranda aynı kalır, kenardaki burgu tekrar ederek uzar. Taşların altında durur, üstünde ışık gezer. İlk çerçeve altın; yeşil çuha, bordo çuha ve erguvan kullanır.
