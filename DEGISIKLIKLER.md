@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 88 (22 Aralık 2026) · Boğaz masası
+
+- `masa-yuzey`: Boğaz masası görselli; suda ışık titreşir (`yakamoz`), şehir hatları vapuru geçer (`vapur`). Yatay ekranda zemin görselinin üst ve alt süsü birlikte görünür (`.myn::after`).
+
 ## 87 (22 Aralık 2026) · Kapadokya masası
 
 - `masa-yuzey`: Kapadokya masası görselli; vadide sis süzülür (`sis`), balonlar yükselir (`balon`).

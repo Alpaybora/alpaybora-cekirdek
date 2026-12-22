@@ -19,7 +19,7 @@
     cayir: { cerceve: 'bahce', fx: ['golge', 'cinar'] },
     gecemasa: { cerceve: 'sedef', fx: ['yildiz', 'kayan'] },
     m_kapadokya: { cerceve: 'sedef', fx: ['sis', 'balon'] },
-    m_bogaz: { gorsel: '', cerceve: 'sedef', fx: [] },
+    m_bogaz: { cerceve: 'sedef', fx: ['yakamoz', 'vapur'] },
     m_kar: { gorsel: '', cerceve: 'buz', fx: [] },
     m_lale: { gorsel: '', cerceve: 'bahce', fx: [] },
     m_ege: { gorsel: '', cerceve: 'deniz', fx: [] },
@@ -38,8 +38,11 @@
   const SVG = (en, boy, ic) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + en + ' ' + boy + '">' + ic + '</svg>') + '") center/contain no-repeat';
   const CINAR = (a, b) => SVG(40, 44, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><path d="M20 1l4 9 5-3-1 8 11-3-5 8 5 4-9 3 2 6-9-3-3 4-3-4-9 3 2-6-9-3 5-4-5-8 11 3-1-8 5 3z" fill="url(#g)" stroke="#6b4a12" stroke-width=".7"/><path d="M20 5v38M20 32L6 16M20 32l14-16M20 33L9 31M20 33l11-2" stroke="#6b4a12" stroke-width="1" fill="none" opacity=".7"/>');
   const BALON = (a, b) => SVG(40, 56, '<defs><radialGradient id="g" cx=".36" cy=".28" r=".85"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f2a" stop-opacity=".5"/></radialGradient><clipPath id="c"><path d="M20 1c11 0 18 8 18 18 0 9-8 15-12 23H14C10 34 2 28 2 19 2 9 9 1 20 1z"/></clipPath></defs><g clip-path="url(#c)"><path fill="' + a + '" d="M0 0h40v44H0z"/><path fill="' + b + '" d="M20 0C11 6 9 28 15 44h10C31 28 29 6 20 0zM4 2C-2 14 2 32 12 44H0V0zM36 2c6 12 2 30-8 42h12V0z"/><path fill="url(#g)" d="M0 0h40v44H0z"/></g><path d="M15 43l2 6M25 43l-2 6" stroke="#4a2c18" stroke-width=".8"/><rect x="16" y="48" width="8" height="6" rx="1.4" fill="#7a4a24"/><path d="M16 50h8" stroke="#c08a4e"/>');
+  const VAPUR = SVG(120, 46, '<path d="M4 30h108l-7 10H12z" fill="#16202c"/><path d="M4 30h108l-2 3H5z" fill="#c23b2e"/><path d="M12 21h90l6 9H9z" fill="#f4f1e8"/><path d="M22 13h66l5 8H19z" fill="#e6e1d3"/><path d="M30 10h50v3H30z" fill="#8a6a45"/><path d="M50 1h9v10h-9z" fill="#e9b32c"/><path d="M50 1h9v3h-9z" fill="#1b1b1b"/><path d="M84 6h8v7h-8z" fill="#f4f1e8"/><g fill="#ffd77a"><path d="M17 23.500h5v3.500h-5zM26 23.500h5v3.500h-5zM35 23.500h5v3.500h-5zM44 23.500h5v3.500h-5zM53 23.500h5v3.500h-5zM62 23.500h5v3.500h-5zM71 23.500h5v3.500h-5zM80 23.500h5v3.500h-5zM89 23.500h5v3.500h-5z"/><path d="M26 15.500h5v3h-5zM35 15.500h5v3h-5zM44 15.500h5v3h-5zM53 15.500h5v3h-5zM62 15.500h5v3h-5zM71 15.500h5v3h-5zM85 8h5v2.500h-5z"/></g>');
   const CSS = '.myz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.myz *{position:absolute;display:block;pointer-events:none}'
-    + '.myn{position:absolute;inset:calc(var(--k)*.17);pointer-events:none}'
+    + '.myn{position:absolute;inset:calc(var(--k)*.17);pointer-events:none;background:var(--zem) top/cover no-repeat}'
+    // yatay ekranda üst ve alt kenarın süsü birlikte kalsın: üst yarı görselin üstünden, alt yarı altından; ortada birbirine karışır
+    + '.myn::after{content:"";position:absolute;inset:0;background:var(--zem) bottom/cover no-repeat;-webkit-mask-image:linear-gradient(transparent 38%,#000 62%);mask-image:linear-gradient(transparent 38%,#000 62%)}'
     // çerçeve
     + '.myc{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}.myc>i{position:absolute;inset:0;display:block;border:0 solid transparent;border-image:var(--src) var(--dil) fill/var(--k) round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'
     // çerçevenin üstünde gezen ışık: aynı dokuz parça maske olur
@@ -71,6 +74,11 @@
     // şafak vadisi: süzülen sis ve yükselen balonlar
     + '.myz .sis{left:-60%;width:130%;height:34%;background:radial-gradient(closest-side,rgba(255,236,232,.5),rgba(255,226,226,.2) 55%,transparent);animation:myzSis 34s linear infinite}@keyframes myzSis{from{transform:translateX(-45%)}to{transform:translateX(130%)}}'
     + '.myz .balon{width:var(--b);height:calc(var(--b)*1.4);margin-left:calc(var(--b)/-2);filter:drop-shadow(5px 12px 5px rgba(70,30,50,.35));animation:myzBal 7s ease-in-out infinite alternate}@keyframes myzBal{from{transform:translateX(-12px) rotate(-2.5deg)}to{transform:translateX(12px) rotate(2.5deg)}}'
+    // gece denizi: suda titreşen ışıklar ve geçen şehir hatları vapuru
+    + '.myz .yakamoz{height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--r),transparent);animation:myzYak 2.6s ease-in-out infinite alternate}@keyframes myzYak{0%{opacity:.05;transform:scaleX(.3)}60%{opacity:.35;transform:scaleX(.7)}100%{opacity:.95;transform:scaleX(1.1) translateX(5px)}}'
+    + '.myz .sefer{left:0;top:38%;width:100%;height:0;animation:myzSef 46s linear infinite}@keyframes myzSef{0%{transform:translateX(-32%)}78%,100%{transform:translateX(104%)}}'
+    + '.myz .vapur{width:92px;height:35px;filter:drop-shadow(0 5px 3px rgba(0,8,20,.55)) drop-shadow(0 0 7px rgba(255,205,110,.4));animation:myzVap 3.4s ease-in-out infinite alternate}@keyframes myzVap{from{transform:translateY(-1px) rotate(-.8deg)}to{transform:translateY(2px) rotate(.8deg)}}'
+    + '.myz .iz{left:-74px;top:26px;width:104px;height:9px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(215,235,255,.6));filter:blur(1.5px)}'
     // iki köşede titreşen mum
     + '.myz .mum{width:90%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,140,60,.14) 55%,transparent);animation:myzMum 3.7s ease-in-out infinite}'
     + '.myz .mum.a{left:-35%;top:-25%}.myz .mum.b{right:-35%;bottom:-25%;animation-duration:4.9s;animation-delay:-2s}'
@@ -93,6 +101,8 @@
   const CINARLAR = [CINAR('#f2c94a', '#d9822b'), CINAR('#cfd04a', '#7f9a2c'), CINAR('#e79a3a', '#a9461f')];
   const BALONLAR = [BALON('#d8433a', '#f6c65b'), BALON('#2f7fb5', '#f3efe2'), BALON('#7b3f9c', '#f0a14a'), BALON('#1f9a86', '#f7dc7a')];
   const FX = {
+    yakamoz: () => coklu(30, i => '<i class="yakamoz" style="left:' + s1(5 + 84 * dag(i, 0.618)) + '%;top:' + s1(24 + 48 * dag(i, 0.271)) + '%;width:' + s1(9 + 20 * dag(i, 0.37)) + 'px;--r:' + (i % 3 ? 'rgba(190,220,255,.8)' : 'rgba(255,205,115,.95)') + ';animation-duration:' + s1(1.3 + 2.2 * dag(i, 0.45)) + 's;animation-delay:-' + s1(6 * dag(i, 0.73)) + 's"></i>'),
+    vapur: () => '<i class="sefer" style="animation-delay:-14s"><b class="iz"></b><b class="vapur" style="background:' + VAPUR.replace(/"/g, '&quot;') + '"></b></i>',
     sis: () => [[2, 0], [36, -13], [66, -23]].map(k => '<i class="sis" style="top:' + k[0] + '%;animation-delay:' + k[1] + 's"></i>').join(''),
     balon: () => [[17, 0, 46], [80, .3, 38], [52, .55, 30], [33, .75, 34], [68, .88, 26]].map((k, i) => '<i class="yol yuk" style="left:' + k[0] + '%;animation-duration:' + (30 + i * 4) + 's;animation-delay:-' + s1((30 + i * 4) * k[1] + 6) + 's"><b class="balon" style="--b:' + k[2] + 'px;background:' + BALONLAR[i % 4].replace(/"/g, '&quot;') + ';animation-delay:-' + i * 2 + 's"></b></i>').join(''),
     yildiz: () => coklu(34, i => { const b = 3 + 5 * dag(i, 0.37); return '<i class="yildiz" style="left:' + s1(5 + 90 * dag(i, 0.618)) + '%;top:' + s1(4 + 92 * dag(i, 0.271)) + '%;width:' + s1(b) + 'px;height:' + s1(b) + 'px;animation-duration:' + s1(1.4 + 2.6 * dag(i, 0.45)) + 's;animation-delay:-' + s1(6 * dag(i, 0.73)) + 's"></i>'; }),
@@ -134,7 +144,7 @@
     }
     if (g && m.cerceve && !n) {   // zemin çerçevenin içine sığar: kenar süsü çerçevenin altında kaybolmaz
       n = document.createElement('div'); n.className = 'myn'; n.setAttribute('aria-hidden', 'true');
-      n.style.setProperty('--k', CERCEVE[m.cerceve].boy); n.style.background = el.style.background;
+      n.style.setProperty('--k', CERCEVE[m.cerceve].boy); n.style.setProperty('--zem', 'url("' + YOL + 'masa_' + g + '.webp")');
     }
     if (c && !canli !== !c.querySelector('b')) { if (canli) c.appendChild(document.createElement('b')); else c.querySelector('b').remove(); }
     if (n && !n.parentNode) el.insertBefore(n, el.firstChild);
