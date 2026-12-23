@@ -11,14 +11,14 @@ const gun = (d, n) => { const x = new Date(d.getTime() + n * 864e5); return x.to
 const BUGUN = new Date('2026-12-20T12:00:00Z');
 
 // Motoru, verilen veri ve kayıtla bir sanal sayfada çalıştırır; game.js'in ZEM birleştirmesini ve bagla()'yı da yapar.
-function calistir({ veri, kayit = {}, dev = false, simdi = BUGUN, zemMevcut = {} }) {
+function calistir({ veri, kayit = {}, dev = false, takma = false, simdi = BUGUN, zemMevcut = {} }) {
   const stil = [], kuyruk = [];
   const ZEM = Object.assign({ ceviz: { name: 'Ceviz masa', price: 0, a: '#5a3a24', b: '#1e120a', bg: 'x' } }, zemMevcut);
   const soz = [], eco = { p: Object.assign({ inci: 0, sets: [], set: 'lig', rec: { aks: {} } }, kayit), owns: id => false, ip: n => n, kayitN: 0, save: () => { eco.kayitN++; } };
   const ctx = {
     window: {}, console, Date, setTimeout: f => kuyruk.push(f), I18N: { lang: 'tr' },
     document: { readyState: 'complete', head: { appendChild: e => stil.push(e.textContent) }, createElement: () => ({}) },
-    Kit: { cfg: { DEV_TOOLS: dev }, toast: m => soz.push(m), now: () => simdi.getTime(), dayStr: d => d.toISOString().slice(0, 10), store: { get: () => kayit }, eco }
+    Kit: { cfg: { DEV_TOOLS: dev, HEDIYE_TAKMA: takma }, toast: m => soz.push(m), now: () => simdi.getTime(), dayStr: d => d.toISOString().slice(0, 10), store: { get: () => kayit }, eco }
   };
   ctx.window = ctx; vm.createContext(ctx);
   ctx.GBV = ctx.window.GBV = { SETS: {}, PUL: {}, ZAR: {}, AV: {}, vars: o => ({ '--frame': o.frame }) };
@@ -91,6 +91,14 @@ bak(P.set === 'dn_h_t' && A.pul.on === 'dn_h_p' && !r.soz.length && !r.eco.kayit
 { const y = hk(); let q = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: y }); delete q.eco.p.rec.dnH.h.gor;   // bildirim görülmeden oyun kapandı
   q = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: q.eco.p, simdi: new Date(BUGUN.getTime() + 864e5) });
   bak(q.soz.length === 1 && q.soz[0] === 'verildi', 'bildirim görülmediyse sonraki açılışta yeniden gösterilir'); }
+{ const v = hv(gun(BUGUN, -2), gun(BUGUN, 18)); let q = calistir({ veri: v, kayit: hk(), takma: true }), p = q.eco.p;
+  bak(p.set === 'lig' && p.rec.aks.zem.on === 'ceviz' && p.sets.indexOf('dn_h_t') >= 0 && p.rec.aks.zem.own.indexOf('dn_h_m') >= 0, 'HEDIYE_TAKMA: hediye verilir, oyunun kendi sahnesi takılı kalır');
+  q = calistir({ veri: v, kayit: hk() }); q = calistir({ veri: v, kayit: q.eco.p, takma: true }); p = q.eco.p;
+  bak(p.set === 'lig' && p.rec.aks.zem.on === 'ceviz' && p.rec.aks.zem.own.indexOf('dn_h_m') >= 0, 'HEDIYE_TAKMA: önce takılmış hediye çıkarılır, oyuncuda kalır');
+  p.rec.aks.zem.on = 'dn_h_m'; q = calistir({ veri: v, kayit: p, takma: true });
+  bak(q.eco.p.rec.aks.zem.on === 'dn_h_m', 'HEDIYE_TAKMA: oyuncunun sonradan taktığı hediye çıkarılmaz');
+  q = calistir({ veri: v, kayit: q.eco.p, takma: true, simdi: new Date(BUGUN.getTime() + 8 * 864e5) });
+  bak(q.eco.p.rec.aks.zem.on === 'ceviz' && q.eco.p.sets.indexOf('dn_h_t') < 0, 'HEDIYE_TAKMA: süre bitince hediye geri alınır, önceki sahne döner'); }
 P.set = 'lig';   // oyuncu tahtayı kendi değiştirdi
 r = calistir({ veri: hv(gun(BUGUN, -2), gun(BUGUN, 18)), kayit: P, simdi: new Date(BUGUN.getTime() + 7 * 864e5 + 1000) }); P = r.eco.p; A = P.rec.aks;
 bak(P.sets.indexOf('dn_h_t') < 0 && A.pul.own.indexOf('dn_h_p') < 0 && A.zar.own.indexOf('dn_h_z') < 0 && A.zem.own.indexOf('dn_h_m') < 0, '7 gün doldu: hediye öğeleri geri alındı');

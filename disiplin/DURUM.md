@@ -3,6 +3,7 @@
 Son güncelleme: 23 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
+- SURUM 99 (23 Aralık 2026) · `HEDIYE_TAKMA` (Limuzin'in ilk sahnesi yat). Limuzin, Gulbaha ve Ters Tavla'ya kuruldu; ötekilerde görünür fark olmadığından sonraki dağıtımla gider.
 - SURUM 98 (23 Aralık 2026) · Bütün cihaz boyları ve eski sürümler: iOS 15'te görünmeyen tavla tahtası düzeldi, `cihaz-sina.py` eklendi. 48 oyun Chromium 103, 106 ve güncel Chrome'da 19 boyda sınandı; gerçek eski cihaz denemesi bekliyor.
 - SURUM 97 (23 Aralık 2026) · Düşen 3B çizici geri gelir (`Kit.dus3B`); İzkapan hep 3B. Kullanıcı isteğiyle gönderildi ve oyunlara kuruldu; gerçek telefonda arka plan denemesi bekliyor.
 - SURUM 96 (23 Aralık 2026) · İzkapan'ın özgün kuralı Oyun Ağı anlatımına girdi; kullanıcı onayıyla gönderildi ve oyunlara kuruldu.

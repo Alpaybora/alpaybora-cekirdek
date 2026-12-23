@@ -162,7 +162,8 @@
   // Dönem açıkken oyunu açan her oyuncuya öğeler bir kez, `gun` günlüğüne verilir ve takılır; oyuncunun önceki seçimi saklanır.
   // Süre bitince yalnız hediye olarak verilenler geri alınır (oyuncunun zaten sahip olduğu kalır) ve önceki seçim geri gelir.
   // Kayıt: p.rec.dnH[<dönem>] = { bit, ver: { tur: kimlik }, once: { tur: kimlik }, son }. Saat Kit.now (tek yönlü): saati geri almak süreyi uzatmaz.
-  const HTUR = ['tahta', 'pul', 'zar', 'zem'];
+  // Oyun config.js'te HEDIYE_TAKMA: true derse hediye oyuncuya verilir ama takılmaz; oyunun kendi ilk sahnesi kalır (Limuzin'in yatı; kullanıcı, 23 Aralık 2026: "yat").
+  const HTUR = ['tahta', 'pul', 'zar', 'zem'], TAKMA = !!(Kit.cfg && Kit.cfg.HEDIYE_TAKMA);
   function hediye() {
     const e = E(), p = e && e.p, G = window.GAME;
     if (!p || !G || !G.aks || !p.sets) return false;
@@ -173,6 +174,7 @@
     const sahipMi = (tur, id) => tur === 'tahta' ? p.sets.indexOf(id) >= 0 : a[tur].own.indexOf(id) >= 0;
     const takili = tur => tur === 'tahta' ? p.set : a[tur].on;
     const tak = (tur, id) => { if (tur === 'tahta') p.set = id; else a[tur].on = id; };
+    const onceki = (tur, id, o) => o && o !== id && var_(tur, o) && sahipMi(tur, o) ? o : (tur === 'tahta' ? p.sets : a[tur].own).filter(x => x !== id)[0];
     let degisti = false;
     LISTE.forEach(d => {
       if (!d || !d.id || !d.hediye) return;
@@ -184,20 +186,24 @@
           const id = hd.oge && hd.oge[tur] && kimlik(d, hd.oge[tur]);
           if (!id || !var_(tur, id)) return;
           if (!sahipMi(tur, id)) { if (tur === 'tahta') p.sets.push(id); else a[tur].own.push(id); k.ver[tur] = id; }
-          k.once[tur] = takili(tur); tak(tur, id);
+          k.once[tur] = takili(tur); if (!TAKMA) tak(tur, id);
         });
+        if (TAKMA) k.takma = 1;
         degisti = true;
-      } else if (!h.son && now >= h.bit) {
+      } else if (TAKMA && !h.son && !h.takma) {                 // önceki yapıda kendiliğinden takılmıştı: oyunun kendi takımı geri gelir
+        HTUR.forEach(tur => { const id = h.ver && h.ver[tur], o = h.once && h.once[tur]; if (id && takili(tur) === id) tak(tur, onceki(tur, id, o)); });
+        h.takma = 1; degisti = true;
+      } if (h && !h.son && now >= h.bit) {
         HTUR.forEach(tur => {
           const id = h.ver && h.ver[tur];
           if (!id) return;                                      // hediye olarak verilmedi (oyuncunun kendi malı): dokunulmaz
           if (tur === 'tahta') p.sets = p.sets.filter(x => x !== id); else a[tur].own = a[tur].own.filter(x => x !== id);
-          if (takili(tur) === id) { const o = h.once && h.once[tur]; tak(tur, o && o !== id && var_(tur, o) && sahipMi(tur, o) ? o : (tur === 'tahta' ? p.sets[0] : a[tur].own[0])); }
+          if (takili(tur) === id) { tak(tur, onceki(tur, id, h.once && h.once[tur])); }
         });
         h.son = 1; degisti = true; if (hd.bitti) soz.push([yaz(hd.bitti), null]);
       }
       const k = H[d.id];
-      if (k && !k.son && !k.gor && hd.mesaj) soz.push([yaz(hd.mesaj), k]);   // veriliş bildirimi görülene kadar her açılışta sırada bekler
+      if (k && !k.son && !k.gor && hd.mesaj) soz.push([yaz((TAKMA && hd.mesajTakma) || hd.mesaj), k]);   // veriliş bildirimi görülene kadar her açılışta sırada bekler
     });
     if (degisti) { try { e.save(); if (e.applySet) e.applySet(); } catch (err) {} }
     // Bildirim oyun alanının dışında (ortak bildirim şeridi) ve oyuncu meşgul değilken görünür: açılış, eğitim (rec.okul) ve açık pencere bitene kadar bekler.

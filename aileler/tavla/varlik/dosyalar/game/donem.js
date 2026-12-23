@@ -57,6 +57,7 @@ window.GB_DONEM = [
     hediye: {
       gun: 7, oge: { tahta: 'takim', pul: 'takim', zar: 'takim', zem: 'yilbasi' },
       mesaj: { tr: 'Yılbaşı hediyen: Yılbaşı takımı 7 gün senin. Tahta, pullar, zarlar ve masa takıldı; Çarşı\'dan değiştirebilirsin.', en: 'Your New Year gift: the New Year set is yours for 7 days. Board, checkers, dice and table are on; change them in the Bazaar.' },
+      mesajTakma: { tr: 'Yılbaşı hediyen: Yılbaşı takımı 7 gün senin. Denemek için Çarşı\'ya bak.', en: 'Your New Year gift: the New Year set is yours for 7 days. Try it from the Bazaar.' },
       bitti: { tr: 'Yılbaşı takımının hediye süresi doldu; önceki takımın geri geldi.', en: 'Your New Year set gift has ended; your previous set is back.' }
     },
     // Yılbaşı takımı (ChatGPT, 19 Aralık 2026; istem: varliklar/tavla/istemler/Yilbasi_Takimi_ve_Ayna_Pullari_Toplu_Istem.md). Görseller araclar/yilbasi-hazirla.py ile hazırlandı.

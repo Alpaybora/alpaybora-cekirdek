@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 99 (23 Aralık 2026) · Dönem hediyesi takılmadan verilebilir
+
+- `config.js` → `HEDIYE_TAKMA: true`: dönem hediyesi oyuncuya verilir ama takılmaz; oyunun kendi ilk sahnesi kalır. Yalnız Limuzin kullanır (kullanıcı: ilk sahne hep yat). Öteki tavlalarda davranış değişmedi.
+
 ## 98 (23 Aralık 2026) · Bütün cihaz boyları ve eski sürümler
 
 Kullanıcı: "oyunlarımızı ios ve androidde tüm cihazlara ve versiyonlara uygun hale getirelim ve çekirdeğe yazıp güncelleme gönderelim."
