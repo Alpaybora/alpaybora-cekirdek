@@ -150,14 +150,14 @@
   // Kardeş oyun bilgisi (bilgi, oku, okuOdul, bilgiNot, okundu, b_<oyun>): yalnız tr ve en; öteki diller İngilizceye düşer.
   T.tr.push('Kardeş oyunumuz {0}', 'Oku', 'Oku +{0}', 'Okuyana bugün +{0} inci.', 'Okudun: +{0} inci',
     'Üçgen taşları masadaki taşlarla eşleştirip dizersin. Kare, altıgen ve dikdörtgen taş takımları da var; her biri ayrı bir bulmaca.',
-    'İki oyuncu tek bir piyonu sırayla oynatır; piyonu götürdüğün yere kendi taşını bırakırsın. Piyon kıstırılınca çevresinde taşı çok olan kazanır.',
+    'İki oyuncu tek bir piyonu sırayla yürütür; taşın, piyonun ayrıldığı yere düşer. Komşu üç taş bir kapandır ve iki taşı olanındır. Piyon gidemeyince kapanı çok olan kazanır.',
     'Tavlanın kırmasız türü. Rakibin pulu kırılmaz; tek pul bile haneyi kapatır, oyun yol kesmeye dayanır.',
     'Bildiğin tavla, ters yüz: taşlar ters yönde yarışır. Alıştığın hamleleri yeniden düşünmen gerekir.',
     'Hapsetmeli tavla. Rakibin tek pulunun üstüne konarak onu hapsedersin; sen kalkana kadar o pul oynayamaz.',
     'Üçgen hücreli tahtada strateji oyunu. Rakibin taşını üç yanından sararak alırsın.');
   T.en.push('Our sister game {0}', 'Read', 'Read +{0}', 'Read it for +{0} pearl today.', 'Read: +{0} pearl',
     'Match triangle tiles to the ones on the table. There are square, hexagon and rectangle tile sets too, each a puzzle of its own.',
-    'Two players take turns moving one shared pawn; you leave a stone of your colour where you take it. When the pawn is trapped, whoever has more stones around it wins.',
+    'Two players take turns walking one shared pawn; your stone falls where the pawn leaves. Three touching stones make a trap, owned by whoever has two. When the pawn cannot move, more traps wins.',
     'Backgammon without hitting. Checkers are never hit; a single checker blocks a point, so the game is about cutting off paths.',
     'The backgammon you know, turned around: the checkers race the other way. You will have to rethink your usual moves.',
     'Backgammon with pinning. Land on a lone enemy checker to pin it; it cannot move until you leave.',

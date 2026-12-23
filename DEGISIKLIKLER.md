@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 96 (23 Aralık 2026) · İzkapan'ın özgün kuralı Oyun Ağı'nda
+
+- Oyun Ağı'ndaki İzkapan anlatımı (`b_izkapan`, TR ve EN) oyunun yeni, özgün kurallarına göre yazıldı.
+- `OYUNLAR.md` ve `DURUM.md`: İzkapan artık Trike türevi değil; kural kökeni kararı kapandı.
+
 ## 95 (22 Aralık 2026) · Kardeş oyun görevleri bütün tavlalarda
 
 - Oyun Ağı: on dört tavla oyununun kendi günlük görevleri görev havuzuna eklendi (`GOREV_OZEL`); metinler oyunların `ek.gorevler` listesiyle aynıdır. Gizli ya da yayında olmayan oyun yine görünmez.
