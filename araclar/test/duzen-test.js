@@ -13,7 +13,7 @@ bak((css.match(/\{/g) || []).length === (css.match(/\}/g) || []).length, 'süsl�
 const g = path.join(K, 'aileler', 'tavla', 'gorunum', 'dosyalar', 'gorunum.css');
 if (fs.existsSync(g)) {
   const t = fs.readFileSync(g, 'utf8'), bol = n => { const i = t.indexOf('/* ---------- ' + n + '.'); if (i < 0) return null; const j = t.indexOf('/* ---------- ', i + 10); return t.slice(i, j < 0 ? t.length : j); };
-  const say = s => s.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('/*') && !/^\.actions|^@media not all and \(min-aspect-ratio:4\/3\) and \(min-width:540px\)\{$|^\}$/.test(l));
+  const say = s => s.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('/*') && !/^\.actions|^@media not all and \(min-aspect-ratio:11\/10\) and \(min-width:540px\)\{$|^\}$/.test(l));
   const var_ = new Set(css.split('\n').map(l => l.trim()));
   for (const n of [0, 1, 2, 3, 5, 7]) { const b = bol(n); if (!b) { bak(false, 'tavlalar bölüm ' + n + ' bulunamadı'); continue; } const eksik = say(b).filter(l => !var_.has(l)); bak(!eksik.length, 'tavlalar bölüm ' + n + ' ortak düzende aynen var', eksik.slice(0, 3).join(' | ').slice(0, 200)); }
 } else console.log('atlandı  tavlalar deposu yanında değil; bölüm karşılaştırması yapılmadı');
