@@ -423,5 +423,12 @@
     "type": "ortak-pul",
     "finish": 1,
     "pattern": 3
+  },
+  "kuraldisi": {
+    "layout": "grid",
+    "piece": "opal-a",
+    "type": "ortak-pul",
+    "finish": 1,
+    "pattern": 5
   }
 }

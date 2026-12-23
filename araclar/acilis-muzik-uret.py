@@ -846,6 +846,15 @@ TARIF = {
                   ("kalin_bas", [0, _, 0, _, 0, _, 0, 0, 1, _, 1, _, -1, _, -1, -1], 0.6, -1)],
         ezgi=("korno", [(4, 2), (5, 1), (6, 1), (7, 2), (4, 2), (6, 1), (7, 1), (8, 2), (9, 2), (7, 4)], 0.62, 0, 1), akor=[0, 2, 4],
         son=[("bakir", 0.55, 0), ("glok", 0.4, 1)], gecis="m"),
+    # Kural Dışı "Ters Yerçekimi": deney odası döner, yerçekimi yön değiştirir. Çift hicaz (başka oyunda yok), 142 bpm (başka oyunda yok);
+    # synth arpejleri bir aşağı bir yukarı akar (yerçekimi dönüyor), taiko vuruşları dönüşleri işaretler, bakır meydan okur, gong kanunu kırar.
+    "kuraldisi": dict(sure=7.6, bpm=142, kok=57, dizi="cift_hicaz", giris=1.3, hizlan=0.2, ortam=["gong"],
+        dron=("yayli_yavas", 0.3), cagri=[(0.1, 0, 0.25, "synth", 0.6), (0.3, 4, 0.25, "synth", 0.62), (0.5, 7, 0.25, "synth", 0.64), (0.78, 11, 0.7, "bakir", 0.6)],
+        ritim={"j": ("x.......x...x...", 1.0), "k": ("x..x..x...x..x..", 0.8), "s": ("....x.......x..x", 0.55), "h": ("x.x.x.x.x.x.x.x.", 0.3), "T": ("..............xx", 0.6)},
+        ostinato=[("synth", [7, 6, 5, 4, 3, 2, 1, 0, 0, 1, 2, 3, 4, 5, 6, 7], 0.42, 1),
+                  ("kalin_bas", [0, _, 0, _, _, 0, _, 0, -1, _, -1, _, _, -2, _, -3], 0.62, -1)],
+        ezgi=("bakir", [(4, 2), (5, 1), (4, 1), (7, 2), (8, 2), (7, 1), (5, 1), (4, 2), (1, 2), (0, 4)], 0.6, 0, 1), akor=[0, 2, 4],
+        son=[("bakir", 0.6, 0), ("synth", 0.4, 1)], gecis="T"),
 }
 
 

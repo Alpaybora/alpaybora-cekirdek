@@ -1,5 +1,12 @@
 {
  "surum": "1.0.0",
- "not": { "tr": ["İlk sürüm: 214 bölüm, 21 grup, her yeni parça önce bir eğitimle öğretilir."], "en": ["First release: 214 levels in 21 groups, every new part taught first."] },
+ "not": {
+  "tr": [
+   "İlk sürüm: 180 bölüm, 21 grup; her yeni parça ilk çıktığı bölümde anlatılır."
+  ],
+  "en": [
+   "First release: 180 levels in 21 groups; every new part is explained where it first appears."
+  ]
+ },
  "adres": ""
 }

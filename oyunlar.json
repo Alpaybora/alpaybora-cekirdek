@@ -828,8 +828,8 @@
    "id": "zincirleme",
    "ad": "Zincirleme Makine",
    "aile": "masa",
-   "durum": "mağaza hazırlığı (19 Aralık 2026, sürüm 1.0.0)",
-   "depo": "github.com/Alpaybora/zincirlememakine",
+   "durum": "yayına verildi (23 Aralık 2026, sürüm 1.0.0)",
+   "depo": "Alpaybora/ZincirlemeMakine",
    "klasor": "zincirleme-makine",
    "cekirdek": "kendi kodu (js/, Matter.js fizik); kit kullanmaz",
    "moduller": [
@@ -843,6 +843,24 @@
    "ayar": "oyun.json",
    "kurulum": "kendi",
    "oyun_turu": "fizik bulmacası"
+  },
+  {
+   "id": "kuraldisi",
+   "ad": "Kural Dışı",
+   "aile": "masa",
+   "durum": "mağaza hazırlığı (23 Aralık 2026, sürüm 1.0.0, Yerçekimi kanadı)",
+   "depo": "(henüz yok; proje paketi kural-disi)",
+   "klasor": "kural-disi",
+   "cekirdek": "kendi kodu (game/, Matter.js fizik); kit kullanmaz",
+   "moduller": [
+    "ag",
+    "yayin",
+    "uyum",
+    "ortak-ses",
+    "glb3d"
+   ],
+   "ayar": "oyun.json",
+   "kurulum": "kendi"
   },
   {
    "id": "bezik",

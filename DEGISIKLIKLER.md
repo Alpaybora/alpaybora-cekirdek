@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 100 (23 Aralık 2026) · Kural Dışı (yeni fizik bulmacası) ve Zincirleme Makine katalog metni
+- Yeni oyun **Kural Dışı** (`kuraldisi`, `com.alpaybora.kuraldisi`): Zincirleme Makine'nin kardeşi, kendi kodu (Matter.js); seçili modüller ag, yayin, uyum, ortak-ses, glb3d. Oyun Ağı'nda yayına kadar gizli kayıt (TR/EN tanıtım, `d_kuraldisi`/`b_kuraldisi`), `ag_yerel.py` listeleri, `yayin-sayfalari/surum/kuraldisi.json`, `oyunlar.json` ve `OYUNLAR.md` satırları.
+- Açılış müziği tarifi `kuraldisi` ("Ters Yerçekimi"): çift hicaz ve 142 bpm, ikisi de başka oyunda yok; synth arpejleri bir aşağı bir yukarı akar, taiko dönüşleri işaretler.
+- Zincirleme Makine: katalog cümlesi ve sürüm notu 180 bölüme göre (öteki grupların eğitim bölümleri oyundan çıktı; yeni parça ilk çıktığı bölümde anlatılır). Durum: yayına verildi (23 Aralık 2026). Kayıt gizli olduğu için öteki oyunlarda oyuncu bir fark görmez.
+
 ## 99 (23 Aralık 2026) · Dönem hediyesi takılmadan verilebilir
 
 - `config.js` → `HEDIYE_TAKMA: true`: dönem hediyesi oyuncuya verilir ama takılmaz; oyunun kendi ilk sahnesi kalır. Yalnız Limuzin kullanır (kullanıcı: ilk sahne hep yat). Öteki tavlalarda davranış değişmedi.

@@ -1,0 +1,12 @@
+{
+ "surum": "1.0.0",
+ "not": {
+  "tr": [
+   "İlk sürüm: Yerçekimi kanadı. Odayı çevir, yerçekimini bük."
+  ],
+  "en": [
+   "First release: the Gravity wing. Turn the room, bend gravity."
+  ]
+ },
+ "adres": ""
+}

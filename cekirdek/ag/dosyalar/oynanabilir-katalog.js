@@ -167,6 +167,8 @@
       '.1.../.PB2./.....','.P.../.RB../.....',straight)],
     ['zincirleme',...scene(['Lazeri yıldıza ulaştıracak yolu tamamla.', 'Complete the laser path to the star.'],
       '..2../P─1─★/.....','...../P───★/.....',gap)],
+    ['kuraldisi',...scene(['Odayı doğru yöne çevir: top hedefe yuvarlansın.', 'Turn the room the right way: roll the ball to the goal.'],
+      '..2../P.1.★/.....','...../....P/.....',['Top, yerçekiminin gösterdiği yöne gider.', 'The ball goes where gravity points.'])],
     ['bezik',...scene(['Bezik kur: ◆ Karo Valeyi mor Maça Kızın hemen yanına koy.', 'Make bezique: put the ◆ Jack of Diamonds right beside the purple Queen of Spades.'],
       '..2../.P1../.....','...../.P◆../.....',['Vale, Kızın yanındaki boşluğa.', 'The Jack goes in the gap beside the Queen.'])]
   ];
@@ -243,7 +245,8 @@
     temas:["İki temasla rengi değiştirdin.", "Two contacts turned the tile."],
     ucyol:["Ardında kırmızı bir iz bıraktın.", "You left a red trail."],
     zincirleme:["Devre tamam. Işın yıldıza ulaştı.", "Path complete. The beam reached the star."],
-    bezik:["Bezik! Kız ile Vale 40 puan getirdi.", "Bezique! Queen and Jack score 40."]
+    bezik:["Bezik! Kız ile Vale 40 puan getirdi.", "Bezique! Queen and Jack score 40."],
+    kuraldisi:["Kanun büküldü. Top hedefte.", "Law bent. The ball is home."]
   };
   const catalog = list.map(([id,a,b]) => {
     a=finish(a);b=finish(b);
