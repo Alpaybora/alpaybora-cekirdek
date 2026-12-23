@@ -20,12 +20,14 @@
 (function (root) {
   const HOME = 18, ALL = 15, OFF = 24, BAR = 25, HEAD = 99, START = [];   // tahta boş başlar; pullar elde
   const X = t => t;   // iki oyuncu aynı yolu kullanır: aynı hanenin rakibin yolundaki sırası kendisidir
-  // Ligler. Kurallar her ligde aynıdır; ligler yardımla, süreyle, maç uzunluğuyla ve rakibin gücüyle ayrılır.
+  // Ligler. Ek kural kl alanındadır; ligler ayrıca yardımla, süreyle, maç uzunluğuyla ve rakibin gücüyle ayrılır.
+  // kl: lige özgü ek kural (23 Aralık 2026; kullanıcı: "yap"): her üst lig bir öncekinin kuralını korur, üstüne tek kural ekler. yeni: oyuncuya anlatımı.
+  //   Alıştırma, dersler ve aynı telefonda iki kişilik oyun temel kurallarla oynanır; çevrimiçi maç Orta lig kurallarıyladır.
   const LIGS = [null,
     { name: 'Çırak', cap: 0, desc: '3 puanlık maç. Zar kendiliğinden atılır, oynanabilen pullar işaretlenir; kırılabilecek pulların ve kırabileceğin rakip pullar halkayla gösterilir. Kalan yol tahtanın altında yazar. Süre yok.', auto: true, marks: true, tell: true, aids: true, ghosts: true, vurkac: false, cube: false, pips: true, odds: false, hint: 0 },
-    { name: 'Senatör', cap: 0, desc: '5 puanlık maç. Zarı sen atarsın, işaret yok; kalan yol yazar. Süre başlar, Zenon daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: true, odds: false, hint: 1 },
-    { name: 'Konsül', cap: 0, desc: '7 puanlık maç. Kalan yol yazmaz, süre kısalır, ipucu pahalanır, Zenon daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: false, odds: false, hint: 2 },
-    { name: 'İmparator', cap: 0, desc: '9 puanlık maç. Seçtiğin pulun gidebileceği haneler gösterilmez, süre daha da kısalır; Zenon en az hatayı yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: false, vurkac: false, cube: false, pips: false, odds: false, hint: 3 }];
+    { name: 'Senatör', cap: 0, desc: '5 puanlık maç. Zarı sen atarsın, işaret yok; kalan yol yazar. Süre başlar, Zenon daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: true, odds: false, hint: 1, kl: { id: 2, yari: 1 }, yeni: 'Yeni kural, Roma yolu: elinde pul varken hiçbir pulun yolun ikinci yarısına geçemez.' },
+    { name: 'Konsül', cap: 0, desc: '7 puanlık maç. Kalan yol yazmaz, süre kısalır, ipucu pahalanır, Zenon daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: false, odds: false, hint: 2, kl: { id: 3, yari: 1, bes: 1 }, yeni: 'Yeni kural, beşlik sınırı: bir hanede en çok beş pulun durur. Roma yolu sürer.' },
+    { name: 'İmparator', cap: 0, desc: '9 puanlık maç. Seçtiğin pulun gidebileceği haneler gösterilmez, süre daha da kısalır; Zenon en az hatayı yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: false, vurkac: false, cube: false, pips: false, odds: false, hint: 3, kl: { id: 4, yari: 1, bes: 1, sig: 1 }, yeni: 'Yeni kural, dokunulmazlık: son çeyrekteki tek pul da kapı sayılır, kırılamaz. Önceki kurallar sürer.' }];
   // Seviyeler. fee: giriş ücreti (akçe). ai: rakibin görünen güç sınıfı. sure: bir turu oynamak için süre (sn), 0 ise süre yok.
   // slip: rakibin "dalgın" oynadığı turların oranı. derin: son iki seviyede rakip bir tur ileriye bakar (planTurn2). Gizli zar ayarı yoktur.
   // Ölçüm: node oyun/tools/sim.js <maç> <seviye> (vekil oyuncunun maç kazanma oranı; hedef 1. seviyede %80+, 12. seviyede %30-40). Sonuçlar docs/tabula.md.
@@ -65,9 +67,10 @@
     const G = { seed: Math.floor(rnd() * 4294967296) >>> 0, rolls: 0, game: 0, ply: 0, last: null, mv: [0, 0], mars: [0, 0], kapili: [0, 0], headOut: 0, kum: [0, 0], jok: [0, 0], alti: [0, 0], kirma: [0, 0], cifte: [0, 0], cift: [0, 0], katla: [0, 0], birak: [0, 0], kup4: [0, 0], won: [0, 0],
       uclu: [0, 0], done: false, winner: null,
       target: st ? st.target : 1, look: 2, rule: { auto: L.auto, marks: L.marks, tell: L.tell, manual: false, pass: 0, head: 0, aids: L.aids, ghosts: L.ghosts, vurkac: false, cube: false, pips: L.pips, odds: false,
-        max5: false, kor: false, jok: { re: false, pas: false, kum: false } }, slip: A.slip, mc: null, derin: A.derin || 0,
+        kl: st && L.kl ? L.kl : null, max5: false, kor: false, jok: { re: false, pas: false, kum: false } }, slip: A.slip, mc: null, derin: A.derin || 0,
       players: [{ name: ai ? 'Sen' : '1. Oyuncu', type: 'human', score: 0 }, { name: ai ? 'Zenon' : '2. Oyuncu', type: ai ? 'ai' : 'human', score: 0 }] };
     G.vk = false; G.max5 = false; G.cap0 = 0;
+    G.kl = G.rule.kl;
     setup(G, null);
     return G;
   }
@@ -94,10 +97,10 @@
   // ---------- Hamle üretimi ----------
   // Tek zarla yapılabilecek hamleler. red: toplamada göz kaybı.
   function movesFor(h, P, d) {
-    const out = [], me = h.pts[P], op = h.pts[1 - P];
+    const out = [], me = h.pts[P], op = h.pts[1 - P], K = h.kl || {}, dolu = t => (!!K.bes && me[t] >= 5) || (!!K.sig && t >= HOME && op[t] > 0);   // K.sig: son çeyrekteki tek pul kırılamaz
     if (h.bar[P] > 0) {
       const t = d - 1, c = op[t];
-      if (c < 2) out.push({ from: BAR, to: t, die: d, hit: c === 1, n: c, force: false, red: 0 });
+      if (c < 2 && !dolu(t)) out.push({ from: BAR, to: t, die: d, hit: c === 1, n: c, force: false, red: 0 });
     }
     const low = lowest(h, P), canOff = low >= HOME;
     for (let p = 0; p < 24; p++) {
@@ -105,7 +108,7 @@
       const t = p + d;
       if (t <= 23) {
         const c = op[t];
-        if (c < 2) out.push({ from: p, to: t, die: d, hit: c === 1, n: c, force: false, red: 0 });
+        if (c < 2 && !dolu(t) && !(K.yari && h.bar[P] && p < 12 && t >= 12)) out.push({ from: p, to: t, die: d, hit: c === 1, n: c, force: false, red: 0 });
       } else if (canOff && (t === 24 || p === low)) out.push({ from: p, to: OFF, die: d, hit: false, n: 0, force: false, red: t - 24 });
     }
     return out;
@@ -113,9 +116,9 @@
   const locked = () => false;
   function lite(G) {
     const D = G.dice, d = D ? Object.assign({}, D, { rem: D.rem.slice() }) : null;
-    return { pts: [G.pts[0].slice(), G.pts[1].slice()], bar: G.bar.slice(), off: G.off.slice(), turn: G.turn, roller: G.roller, dice: d, cube: { v: 1, own: -1, offer: null }, rule: G.rule, lk: 0, vk: false, tn: G.tn, cap: 0, max5: false };
+    return { pts: [G.pts[0].slice(), G.pts[1].slice()], bar: G.bar.slice(), off: G.off.slice(), turn: G.turn, roller: G.roller, dice: d, cube: { v: 1, own: -1, offer: null }, rule: G.rule, lk: 0, vk: false, tn: G.tn, cap: 0, max5: false, kl: G.kl || null };
   }
-  const bare = h => ({ pts: [h.pts[0].slice(), h.pts[1].slice()], bar: h.bar.slice(), off: h.off.slice(), tn: h.tn | 0 });
+  const bare = h => ({ pts: [h.pts[0].slice(), h.pts[1].slice()], bar: h.bar.slice(), off: h.off.slice(), tn: h.tn | 0, kl: h.kl || null });
   // Pulu yerinden alıp yerine koyar; rakibin açık pulunu kırar (ele döner). Kırılan pul sayısını döndürür.
   function moveOn(h, P, m) {
     if (m.from === BAR) h.bar[P]--; else h.pts[P][m.from]--;
@@ -129,7 +132,7 @@
   // Son çeyrekte yan yana beş kapı (başarım için; adı aile sözleşmesinden kalma).
   function sixPrime(h, P) { let run = 0; const a = h.pts[P]; for (let p = 12; p < 24; p++) { run = a[p] >= 2 ? run + 1 : 0; if (run === 5) return true; } return false; }
   const capLeft = () => Infinity;
-  const posKey = h => h.pts[0].join('.') + '|' + h.pts[1].join('.') + '|' + h.bar + '|' + h.off;
+  const posKey = h => h.pts[0].join('.') + '|' + h.pts[1].join('.') + '|' + h.bar + '|' + h.off + (h.kl ? 'k' + h.kl.id : '');
   const less = (rem, i) => rem.slice(0, i).concat(rem.slice(i + 1));
   // Bir hamlenin tur puanı: önce oynanan zar sayısı, sonra büyük zar, en son az göz kaybı öne geçer.
   const BIR = 10000, skor = m => BIR + 100 * m.die - m.red;
@@ -200,7 +203,7 @@
   // Oynanamayan pulun ya da hanenin nedeni; arayüz oyuncuya söyler. Dönen: null (oynanabilir) ya da { c: kod, ... }:
   //   'yok' orada pulu yok · 'yon' geriye gidilmez · 'uzak' zarlar oraya götürmez (n: adım) · 'ara' toplamı tutuyor ama ara hane uygun değil
   //   'kapi' rakibin kapısı · 'ev' toplamak için hepsi son çeyrekte, elde pul olmadan · 'geri' büyük zarla yalnız en gerideki pul toplanır
-  //   'kucuk' zar bu pulu toplamaya yetmez · 'zorunlu' öteki zarları oynanamaz bırakır · 'buyuk' hepsi oynanamıyor, büyük zar oynanmalı
+  //   'kucuk' zar bu pulu toplamaya yetmez · 'yari' elde pul varken ikinci yarıya geçilmez · 'sig' son çeyrekteki tek pul kırılamaz · 'bes' beşlik sınırı · 'zorunlu' öteki zarları oynanamaz bırakır · 'buyuk' hepsi oynanamıyor, büyük zar oynanmalı
   function why(G, from, to) {
     const D = G.dice; if (!D || !D.rem.length || G.between || G.done) return null;
     const P = G.turn, h = bare(G), me = h.pts[P], op = h.pts[1 - P], rem = D.rem.filter((d, i, a) => a.indexOf(d) === i), ok = options(G);
@@ -217,7 +220,7 @@
     for (const d of ds) {
       const t = base + d; let c = null;
       if (movesFor(h, P, d).some(m => m.from === from && (to == null || m.to === to))) c = null;
-      else if (t <= 23) c = op[t] >= 2 ? 'kapi' : null;
+      else if (t <= 23) c = op[t] >= 2 ? 'kapi' : h.kl && h.kl.yari && h.bar[P] && from !== BAR && from < 12 && t >= 12 ? 'yari' : h.kl && h.kl.bes && me[t] >= 5 ? 'bes' : h.kl && h.kl.sig && t >= HOME && op[t] ? 'sig' : null;
       else c = low < HOME ? 'ev' : low !== base ? 'geri' : 'kucuk';
       if (!c) return best(h, P, D.rem) < D.rem.length * BIR ? { c: 'buyuk', d: Math.max.apply(null, D.rem) } : { c: 'zorunlu', d: d };
       list.push({ d: d, c: c });
@@ -344,7 +347,7 @@
     }
     v += bestRun * bestRun * W.RUN * 0.5;
     for (let p = 0; p < 24; p++) {
-      if (mine[p] !== 1) continue;
+      if (mine[p] !== 1 || (h.kl && h.kl.sig && p >= HOME)) continue;
       let w = 0;
       for (let r = Math.max(0, p - 18); r < p; r++) if (th[r]) { const d = p - r; w += d <= 6 ? W.NEAR : d <= 12 ? W.MID : W.FAR; }
       if (h.bar[o] > 0 && p <= 17) w += p <= 5 ? W.NEAR : p <= 11 ? W.MID : W.FAR;

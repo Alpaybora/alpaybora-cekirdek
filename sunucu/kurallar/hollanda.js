@@ -26,11 +26,13 @@
   // aids: bir sonraki atışta kırılabilecek kendi pulları (fırsat) ve bu turda kırılabilecek rakip pullar (kaçınılacak) halkayla gösterilir.
   // ghosts: seçilen pulun gidebileceği haneler gösterilir. hint: ipucu bedeli (inci). target: maçın biteceği puan.
   // cap: ligin kum saati (tur). Oyun uzun sürdüğü için (ölçüm: tools/sim.js) maçlar Klasik Tavla'dakinden kısa tutuldu: 3, 4, 5 ve 7 puan.
+  // kl: lige özgü ek kural (23 Aralık 2026; kullanıcı: "yap"): her üst lig bir öncekinin kuralını korur, üstüne tek kural ekler. yeni: oyuncuya anlatımı.
+  //   Alıştırma, dersler ve aynı telefonda iki kişilik oyun temel kurallarla oynanır; çevrimiçi maç Orta lig kurallarıyladır.
   const LIGS = [null,
     { name: 'Polder', cap: 0, desc: '3 puanlık maç. Zar kendiliğinden atılır, oynanabilen pullar işaretlenir; kırılabilecek pulların ve kırabileceğin rakip pullar halkayla gösterilir. Kalan yol tahtanın altında yazar. Süre yok.', auto: true, marks: true, tell: true, aids: true, ghosts: true, vurkac: false, cube: false, pips: true, odds: false, hint: 1 },
-    { name: 'Değirmen', cap: 0, desc: '5 puanlık maç. Zarı sen atarsın, işaret yok; kalan yol yazar. Süre başlar, rakip daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: true, odds: false, hint: 1 },
-    { name: 'Lonca', cap: 0, desc: '7 puanlık maç. Kalan yol yazmaz, süre kısalır, ipucu pahalanır, rakip daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: false, odds: false, hint: 2 },
-    { name: 'Kraliyet', cap: 0, desc: '9 puanlık maç. Seçtiğin pulun gidebileceği haneler gösterilmez, süre daha da kısalır; rakip en az hatayı yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: false, vurkac: false, cube: false, pips: false, odds: false, hint: 3 }];
+    { name: 'Değirmen', cap: 0, desc: '5 puanlık maç. Zarı sen atarsın, işaret yok; kalan yol yazar. Süre başlar, rakip daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: true, odds: false, hint: 1, kl: { id: 2, ev: 2 }, yeni: 'Yeni kural, çifte kilit: kırma kilidi ancak iki pulun kendi iç bölümüne ulaşınca açılır.' },
+    { name: 'Lonca', cap: 0, desc: '7 puanlık maç. Kalan yol yazmaz, süre kısalır, ipucu pahalanır, rakip daha az hata yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: true, vurkac: false, cube: false, pips: false, odds: false, hint: 2, kl: { id: 3, ev: 3 }, yeni: 'Yeni kural, üçlü kilit: kırma kilidi ancak üç pulun kendi iç bölümüne ulaşınca açılır.' },
+    { name: 'Kraliyet', cap: 0, desc: '9 puanlık maç. Seçtiğin pulun gidebileceği haneler gösterilmez, süre daha da kısalır; rakip en az hatayı yapar.', auto: false, marks: false, tell: false, aids: false, ghosts: false, vurkac: true, cube: false, pips: false, odds: false, hint: 3, kl: { id: 4, ev: 3 }, yeni: 'Yeni kural, vur-kaç yasağı: kendi iç bölümünde kırma yapan pul o tur bir daha oynamaz. Üçlü kilit sürer.' }];
   // Vido (katlama küpü) kuralları ve yapay zekâsı bu dosyada hazırdır (rule.cube, wantsDouble, cubeReply, cubeHint; sınaması tools/test.js) ama arayüzü
   // Gulbaha şablonunda henüz yok. Arayüz gelene kadar hiçbir ligde açılmaz (Rules.VIDO = true yalnız sınamada küpü Usta ligde açar); açılınca Usta lig 7 puana döner.
   // Seviye adları tavlanın zar adlarıdır. fee: giriş ücreti (akçe). ai: rakibin görünen güç sınıfı. sure: bir turu oynamak için süre (sn), 0 ise süre yok.
@@ -111,10 +113,11 @@
     const on = n => !!st && k >= UNLOCK[n], jok = n => false;   // joker yok
     const G = { seed: Math.floor(rnd() * 4294967296) >>> 0, rolls: 0, game: 0, ply: 0, last: null, mv: [0, 0], mars: [0, 0], kapili: [0, 0], headOut: 0, kum: [0, 0], jok: [0, 0], alti: [0, 0], kirma: [0, 0], cifte: [0, 0], cift: [0, 0], iki: [0, 0], katla: [0, 0], birak: [0, 0], kup4: [0, 0], won: [0, 0], done: false, winner: null,
       target: st ? st.target : 1, look: 2, rule: { auto: L.auto, marks: L.marks, tell: L.tell, manual: false, pass: 0, head: 0, aids: L.aids, ghosts: L.ghosts, vurkac: !!st && L.vurkac, cube: !!st && (L.cube || (!!Rules.VIDO && st.lig === 4)), pips: L.pips, odds: L.odds,
-        max5: on('max5'), kor: on('kor'), jok: { re: jok('re'), pas: jok('pas'), kum: jok('kum') } }, slip: A.slip, force: A.force, mc: A.mc || null,
+        kl: st && L.kl ? L.kl : null, max5: on('max5'), kor: on('kor'), jok: { re: jok('re'), pas: jok('pas'), kum: jok('kum') } }, slip: A.slip, force: A.force, mc: A.mc || null,
       players: [{ name: ai ? 'Sen' : '1. Oyuncu', type: 'human', score: 0 }, { name: ai ? 'Değirmenci' : '2. Oyuncu', type: ai ? 'ai' : 'human', score: 0 }] };
     G.vk = G.rule.vurkac; G.max5 = G.rule.max5;
     G.cap0 = Rules.CAPX != null ? Rules.CAPX : !st ? Rules.CAP : st.cap != null ? st.cap : L.cap;
+    G.kl = G.rule.kl;
     setup(G, null);
     return G;
   }
@@ -151,9 +154,9 @@
   function lite(G) {
     const D = G.dice, d = D ? Object.assign({}, D, { rem: D.rem.slice() }) : null;
     return { pts: [G.pts[0].slice(), G.pts[1].slice()], bar: G.bar.slice(), kir: (G.kir || [0, 0]).slice(), ev: (G.ev || [1, 1]).slice(), off: G.off.slice(), turn: G.turn, roller: G.roller, dice: d, cube: { v: G.cube.v, own: G.cube.own, offer: G.cube.offer }, rule: G.rule, lk: G.lk | 0, vk: !!G.vk, tn: G.tn,
-      cap: G.cap | 0, max5: !!G.max5 };
+      cap: G.cap | 0, max5: !!G.max5, kl: G.kl || null };
   }
-  const bare = h => ({ pts: [h.pts[0].slice(), h.pts[1].slice()], bar: h.bar.slice(), kir: (h.kir || [0, 0]).slice(), ev: (h.ev || [1, 1]).slice(), off: h.off.slice(), lk: h.lk | 0, vk: !!h.vk, tn: h.tn | 0, cap: h.cap | 0, max5: !!h.max5 });
+  const bare = h => ({ pts: [h.pts[0].slice(), h.pts[1].slice()], bar: h.bar.slice(), kir: (h.kir || [0, 0]).slice(), ev: (h.ev || [1, 1]).slice(), off: h.off.slice(), lk: h.lk | 0, vk: !!h.vk, tn: h.tn | 0, cap: h.cap | 0, max5: !!h.max5, kl: h.kl || null });
   // Pulu yerinden alıp yerine koyar; rakibin tek pulu varsa kırar. Zar hesabına dokunmaz. İç bölümde kırma yapılırsa hane kilitlenir.
   function moveOn(h, P, m) {
     let hit = false;
@@ -163,7 +166,7 @@
       const q = 23 - m.to;
       if (h.pts[1 - P][q] === 1) { h.pts[1 - P][q] = 0; h.bar[1 - P]++; if (h.kir) h.kir[1 - P]++; hit = true; if (h.vk && m.to >= HOME) h.lk |= 1 << (m.to - HOME); }
       h.pts[P][m.to]++;
-      if (m.to >= HOME && h.ev) h.ev[P] = 1;   // ilk pul iç bölüme ulaştı: kırma kilidi açılır (bu hamle kıramaz; yukarıdaki kontrol hamleden önce)
+      if (m.to >= HOME && h.ev && !h.ev[P]) { let n = 0; for (let p = HOME; p < 24; p++) n += h.pts[P][p]; if (n >= (h.kl && h.kl.ev || 1)) h.ev[P] = 1; }   // yeterli pul iç bölüme ulaştı (ilk lig 1, sonra 2 ve 3): kırma kilidi açılır (bu hamle kıramaz; yukarıdaki kontrol hamleden önce)
     }
     return hit;
   }
@@ -180,7 +183,7 @@
     return last;
   }
   const capLeft = G => (G.cap ? Math.max(0, G.cap - G.tn) : Infinity);
-  const posKey = h => h.pts[0].join('.') + '|' + h.pts[1].join('.') + '|' + h.bar + '|' + (h.kir || '') + '|' + (h.ev || '') + '|' + h.off + '|' + (h.lk | 0) + (h.max5 ? 'm' : '');
+  const posKey = h => h.pts[0].join('.') + '|' + h.pts[1].join('.') + '|' + h.bar + '|' + (h.kir || '') + '|' + (h.ev || '') + '|' + h.off + '|' + (h.lk | 0) + (h.max5 ? 'm' : '') + (h.kl ? 'k' + h.kl.id : '');
   const less = (rem, i) => rem.slice(0, i).concat(rem.slice(i + 1));
   // Kalan zarlarla oynanabilecek en iyi tur: her oynanan zar 100 + zarın değeri sayılır. Böylece önce zar sayısı, sonra büyük zar öne geçer.
   const memo = new Map();
@@ -235,7 +238,7 @@
   // Oynanamayan pulun ya da hanenin nedeni; arayüz oyuncuya söyler. from: pulun hanesi (kırık pul için BAR), to: gidilmek istenen
   // hane (yalnız pula dokunulduysa null). Dönen: null (hamle oynanabilir) ya da { c: kod, ... }:
   //   'bar' önce kırık pul girmeli · 'yok' orada pulu yok · 'kilit' vur-kaç kilidi · 'yon' geriye gidilmez · 'uzak' zarlar oraya götürmez (n: adım)
-  //   'ara' toplamı tutuyor ama ara hane kapalı · 'kapi' rakibin kapısı · 'bes' beşlik sınırı · 'ev' toplamak için hepsi içeride olmalı
+  //   'ara' toplamı tutuyor ama ara hane kapalı · 'kapi' rakibin kapısı · 'bes' beşlik sınırı · 'demir' elde pul varken iç bölüme girilmez · 'ev' toplamak için hepsi içeride olmalı
   //   'geri' büyük zarla yalnız en gerideki pul toplanır · 'zorunlu' hamle tek başına olur ama öteki zarı oynanamaz bırakır
   //   'buyuk' zarlardan yalnız biri oynanabiliyor, büyük olan oynanmalı (d: o zar). list: zar zar nedenler [{ d, c }]
   function why(G, from, to) {
