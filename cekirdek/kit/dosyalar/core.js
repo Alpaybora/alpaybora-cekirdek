@@ -114,6 +114,8 @@ Kit.SFX = {
 // Oyuncu çarşıdan başka bir ses (ör. taş sesi paketi) seçtiyse oyun Kit.sesOzel = ad => true döndürür; o ad için oyunun sesi çalar.
 // Yeni oyunlar doğrudan Türkçe adları da kullanabilir: Kit.sfx('zarAt'), Kit.sfx('pulKoy') ... Döngü: const dur = Kit.sesDongu('zarDon'); dur();
 const KIT_YOL = (function () { try { const s = document.currentScript && document.currentScript.src; return s ? s.replace(/[^\/]*$/, '') : 'kit/'; } catch (err) { return 'kit/'; } })();
+// Yeni yıl kutlaması (yilbasi.js): yalnız dönem yakınken yüklenir; dosya gelmezse oyun etkilenmez.
+try { const ay = new Date().getMonth(); if (ay === 11 || ay === 0) { const s = document.createElement('script'); s.src = KIT_YOL + 'yilbasi.js'; document.head.appendChild(s); } } catch (err) {}
 const KIT_SES = { yuklu: {}, istendi: false };
 // ad: [dosya, ses düzeyi, hız]
 Kit.SES_STD = {

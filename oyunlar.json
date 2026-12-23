@@ -195,7 +195,8 @@
    "moduller": [
     "ag",
     "tintema-gorsel",
-    "masa-yuzey"
+    "masa-yuzey",
+    "yilbasi"
    ],
    "aile": "masa",
    "ayar": "masalar.json (ag, tintema-gorsel, masa-yuzey)",
@@ -838,7 +839,8 @@
     "uyum",
     "ortak-ses",
     "glb3d",
-    "masa-zemin"
+    "masa-zemin",
+    "yilbasi"
    ],
    "ayar": "oyun.json",
    "kurulum": "kendi",

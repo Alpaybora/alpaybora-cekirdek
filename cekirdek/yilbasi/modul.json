@@ -1,0 +1,10 @@
+{
+ "ad": "yilbasi",
+ "aciklama": "Yeni yıl kutlaması (23 Aralık 2026, çekirdek 101): kit kullanmayan oyunlar (Tintema, Zincirleme Makine, Kural Dışı) için. Tek kaynak kit/dosyalar/yilbasi.js; sayfaya oyunun betiğinden önce <script src=\"{kit}/yilbasi.js\"> eklenir. Kit kullanan oyunlarda core.js kendisi yükler.",
+ "dosyalar": [
+  {
+   "kaynak": "../../kit/dosyalar/yilbasi.js",
+   "hedef": "{kit}/yilbasi.js"
+  }
+ ]
+}

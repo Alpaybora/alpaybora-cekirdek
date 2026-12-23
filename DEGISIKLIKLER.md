@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 101 (23 Aralık 2026) · Yeni yıl kutlaması
+
+Kullanıcı: "Tüm oyunlara açılışında animasyondan sonra mutlu yıllar mesajı yayınla. Küçük bir güzel görselle kısa bir süre kalsın, kapat."
+
+- `kit/yilbasi.js`: açılış sahnesi kapanınca çam çelengi içinde oyunun simgesi, kar ve "Mutlu Yıllar!" 3,2 saniye görünür; kendiliğinden kapanır, dokununca hemen gider. Her yıl 18 Aralık - 7 Ocak, yıl kendiliğinden hesaplanır. TR/EN. "Hareketi azalt"ta kar ve ışık durur.
+- Kit kullanan oyunlarda `core.js` yükler (oyunda değişiklik gerekmez); Tintema ve Zincirleme Makine `yilbasi` modülüyle alır. Kural Dışı deposu açılınca aynı modülü ve sayfadaki betiği alacak.
+
 ## 100 (23 Aralık 2026) · Kural Dışı (yeni fizik bulmacası) ve Zincirleme Makine katalog metni
 - Yeni oyun **Kural Dışı** (`kuraldisi`, `com.alpaybora.kuraldisi`): Zincirleme Makine'nin kardeşi, kendi kodu (Matter.js); seçili modüller ag, yayin, uyum, ortak-ses, glb3d. Oyun Ağı'nda yayına kadar gizli kayıt (TR/EN tanıtım, `d_kuraldisi`/`b_kuraldisi`), `ag_yerel.py` listeleri, `yayin-sayfalari/surum/kuraldisi.json`, `oyunlar.json` ve `OYUNLAR.md` satırları.
 - Açılış müziği tarifi `kuraldisi` ("Ters Yerçekimi"): çift hicaz ve 142 bpm, ikisi de başka oyunda yok; synth arpejleri bir aşağı bir yukarı akar, taiko dönüşleri işaretler.
