@@ -35,6 +35,17 @@ Kit.sign = function (s) {
   return (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36);
 };
 // Mağaza bağlantısı yokken deneme alımı ve sahte reklam yalnız prototipte (DENEME_ALIM ya da DEV_TOOLS) çalışır; yayında hiçbir şey bedava verilmez.
+// 3B çizici düştü (telefon arka plana atılınca WebGL bağlamı kopar): oyun yedek görünüme döner, burası 3B'yi yeniden açar. ad: sahnenin adı; ac: 3B'yi
+// yeniden kuran işlev. Sayfa görünürken artan aralıkla en çok beş kez denenir; bir dakika sorunsuz çalışınca sayaç sıfırlanır. false: artık denenmez.
+Kit.dus3B = (ad, ac) => {
+  const d = (Kit.dus3B.d = Kit.dus3B.d || {})[ad] = Kit.dus3B.d[ad] || { say: 0, tekrar: 0, iyi: 0 };
+  clearTimeout(d.tekrar); clearTimeout(d.iyi); if (d.say >= 5) return false; d.say++;
+  d.tekrar = setTimeout(function dene() {
+    if (document.hidden) { document.addEventListener('visibilitychange', dene, { once: true }); return; }
+    d.iyi = setTimeout(() => { d.say = 0; }, 60000); ac();
+  }, 400 * d.say);
+  return true;
+};
 Kit.trialOK = () => !!(Kit.cfg.DENEME_ALIM || Kit.cfg.DEV_TOOLS);
 // Reklam var mı (Ters Tavla v51'den): prototipte deneme reklamı; mağaza sürümünde yalnız STORE.ads içinde gerçek AdMob kimliği varsa. Yoksa kuşak, "Reklamsız" ürünü ve reklam izle düğmeleri gizlenir.
 Kit.reklamVar = () => { if (Kit.cfg.NO_ADS) return false; if (Kit.trialOK()) return true; const a = Kit.cfg.STORE && Kit.cfg.STORE.ads, ok = x => !!(x && (x.banner || x.rewarded)); return !!(a && (ok(a.ios) || ok(a.android))); };

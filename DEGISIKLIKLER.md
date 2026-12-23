@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 97 (23 Aralık 2026) · Düşen 3B çizici kendiliğinden geri gelir; İzkapan hep 3B
+
+- `Kit.dus3B(ad, ac)`: telefonda uygulama arka plana atılınca kopan 3B çizimi yeniden kurar (artan aralık, en çok beş deneme). Önceden oyun o oturumda düz görünümde kalıyordu. `sahne3b.js` kullanan on dört tavla oyunu, Limuzin'in mekânları ve İzkapan bunu kullanır.
+- İzkapan'dan (kullanıcı onayı): 2B seçeneği kalktı, oyun hep 3B; 2B yedekte piyonun tabanı yuvanın ortasında.
+- `varliklar/masa/izkapan-basvuru/`: İzkapan'ın 3B dağ sahnesinin kaynağı (başvuru; oyunlara kurulmaz).
+
 ## 96 (23 Aralık 2026) · İzkapan'ın özgün kuralı Oyun Ağı'nda
 
 - Oyun Ağı'ndaki İzkapan anlatımı (`b_izkapan`, TR ve EN) oyunun yeni, özgün kurallarına göre yazıldı.

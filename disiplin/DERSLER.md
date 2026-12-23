@@ -23,6 +23,8 @@ Her ders: ne oldu → neden → kural. Yeni ders en alta.
 - Yükleme koruması: 4 sn'de hazır değilse "Yenile".
 - iPhone'da ses ancak ilk dokunuşla açılır (çekirdekte çözüldü; oyunda yeniden yazılmaz).
 
+- **3B çizici düşebilir (23 Aralık 2026):** telefon uygulamayı arka plana atınca WebGL bağlamı kopar. `webglcontextlost` olayında "bir daha 3B yok" denmez; `Kit.dus3B` ile yeniden kurulur. Sınaması: `WEBGL_lose_context.loseContext()`.
+
 ## Mağaza ve hak
 - **App Store 5.2.1** fikri mülkiyet reddi alındı (Kas 2026): hak sahipliği beyanı hazır tutulur; telifli ad, karakter, marka, kulüp logosu kullanılmaz; "esinlenilen" oyunun adı ve kuralları birebir alınmaz (Triominos → Tintema örneği).
 - Paket kimlikleri tutarsız doğdu (`com.cintemani.cintemani`, `com.izkapan.izkapan`, `com.gulbaha.gulbaha` iOS). Yayından sonra değişmez → yeni oyunda baştan `com.alpaybora.<id>`, tek kayıt `OYUNLAR.md`.
