@@ -83,7 +83,7 @@
     + '.myz .vapur{width:92px;height:35px;filter:drop-shadow(0 5px 3px rgba(0,8,20,.55)) drop-shadow(0 0 7px rgba(255,205,110,.4));animation:myzVap 3.4s ease-in-out infinite alternate}@keyframes myzVap{from{transform:translateY(-1px) rotate(-.8deg)}to{transform:translateY(2px) rotate(.8deg)}}'
     + '.myz .iz{left:-74px;top:26px;width:104px;height:9px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(215,235,255,.6));filter:blur(1.5px)}'
     // zemin görselinin üst yarısına çakılı katman: içindeki yüzde değerleri görselin kendi yüzdeleridir
-    + '.myz .yer{inset:calc(var(--k)*.17);container-type:size}.myz .resim{top:0;left:50%;width:max(100cqw,75cqh);aspect-ratio:3/4;transform:translateX(-50%)}'
+    + '.myz .yer{inset:calc(var(--k)*.17);container-type:size;--uyum-kap:1}.myz .resim{top:0;left:50%;width:max(calc(100 * var(--cqw, 1vw)),calc(75 * var(--cqh, 1vh)));aspect-ratio:3/4;transform:translateX(-50%)}'
     // kış: kulübenin penceresinde titreyen ocak ışığı, bacadan duman, yağan kar
     + '.myz .ocak{width:26%;aspect-ratio:1.5;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,176,70,.75),rgba(255,140,50,.25) 45%,transparent);mix-blend-mode:screen;animation:myzOca 2.9s ease-in-out infinite}@keyframes myzOca{0%,100%{opacity:.5}17%{opacity:.95}29%{opacity:.62}48%{opacity:1}63%{opacity:.7}82%{opacity:.9}}'
     + '.myz .duman{width:7%;aspect-ratio:1;margin:-3.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(245,247,252,.95),rgba(230,236,248,.55) 55%,transparent);opacity:0;animation:myzDum 7s linear infinite}@keyframes myzDum{0%{opacity:0;transform:scale(.5)}14%{opacity:.85}100%{opacity:0;transform:translate(150%,-190%) scale(3.4)}}'

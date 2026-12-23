@@ -7,7 +7,7 @@
   const cevir = (s, a) => (typeof tx === 'function' ? tx(s, a) : String(s).replace('{0}', a));
   // Üst şerit tavlalardaki düzende (kullanıcı, 30 Kasım 2026): dik ekranda üst şerit (oyun adı, Mağaza, Kurallar, Profil, Yeni oyun, Hediye)
   // iki puan kutusunun arasına taşınır (.scores.ust); yan sütunlu yatık düzende eski yerine döner. Tavlalar kit/gorunum.js ile aynı mantık.
-  const MQ = window.matchMedia ? matchMedia('not all and (min-aspect-ratio: 4/3) and (min-width: 540px)') : null;   // kit.css'teki yan sütun eşiği
+  const MQ = window.matchMedia ? matchMedia('not all and (min-aspect-ratio: 11/10) and (min-width: 540px)') : null;   // kit.css'teki yan sütun eşiği
   function ustKur() {
     const sc = document.querySelector('.scores'), top = document.querySelector('.top'), app = document.querySelector('.app');
     if (!sc || !top || !app) return;

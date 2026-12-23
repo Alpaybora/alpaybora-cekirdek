@@ -33,7 +33,10 @@
   var zorla = /[?&]uyum=zorla\b/.test(location.search);
   var var_ = !zorla && window.CSS && CSS.supports && CSS.supports('width', '1cqw');
   window.UYUM = { kapsayici: !var_, zorla: zorla };
-  if (var_) return;
+  if (var_) {   // yeni motor: CSS'teki calc(N * var(--cqw, 1vw)) gerçek kapsayıcı birimine döner (değişken metni kullanıldığı yerde çözülür)
+    var k0 = document.createElement('style'); k0.id = 'uyum-kap'; k0.textContent = ':root{--cqw:1cqw;--cqh:1cqh;--cqi:1cqi;--cqb:1cqb;--cqmin:1cqmin;--cqmax:1cqmax}'; (document.head || document.documentElement).appendChild(k0);
+    return;
+  }
   var stil, sayac = 0, kaplar = new Map(), gozcu;
   function secicileri() {   // --uyum-kap işaretli kurallar (uyum-duzelt.js container-type olan kurala ekler)
     var L = [];

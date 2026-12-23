@@ -1,5 +1,17 @@
 # Değişiklikler
 
+## 98 (23 Aralık 2026) · Bütün cihaz boyları ve eski sürümler
+
+Kullanıcı: "oyunlarımızı ios ve androidde tüm cihazlara ve versiyonlara uygun hale getirelim ve çekirdeğe yazıp güncelleme gönderelim."
+
+- **iOS 15'te görünmeyen tahta:** `var()` içeren bildirimde yeni birimin (cqw, dvh, color-mix) önündeki yedek satır işlemez; eski motor bildirimin tümünü geçersiz sayar. Tavlalarda tahta 0 genişlikte kalıyordu. `uyum-duzelt.js` artık cq birimini yalnız `calc(N * var(--cqw, 1vw))` olarak yazar (yeni motorda `kit/uyum.js` `--cqw:1cqw` koyar), dvh ve color-mix'i `@supports` kuralına taşır. `uyum-denetle.js` eski biçimi kırıcı sayar.
+- **`araclar/cihaz-sina.py`:** oyunu 19 cihaz boyunda (iPhone SE'den iPad 13'e, katlanır telefon, bölünmüş ekran, yatay) açıp taşma, küçük tahta, ulaşılamayan düğme, çentik altı ve yazı-düğme çakışmasını ölçer; eski motorla da çalışır.
+- **Katlanır telefon:** yan sütunlu düzenin eşiği 4/3 yerine 11/10; açık ve yatay katlanırda tahta büyüdü. Dar sütunda düğmeler alt satıra iner.
+- **Küçük ekran:** 360 px ve altında alt düğmeler taşmaz; vitrindeki satın alma düğmeleri kartın dışında kalmaz.
+- **Tavlada eğim:** ekran dönünce ya da katlanınca tahtanın 3B eğimi yeni boya göre yeniden hesaplanır; önceden eski boyda kalıp tahta taşabiliyordu.
+- **Durum yazısı:** tavlada uzun cümle yukarı açılır, düğmeleri örtmez. Yan tutulan telefonda iki satırla sınırlıdır.
+- `yerli-denetle.js`: yalnız uygulama derleyen iş akışları denetlenir (görsel ve önizleme iş akışları yanlış alarm veriyordu).
+
 ## 97 (23 Aralık 2026) · Düşen 3B çizici kendiliğinden geri gelir; İzkapan hep 3B
 
 - `Kit.dus3B(ad, ac)`: telefonda uygulama arka plana atılınca kopan 3B çizimi yeniden kurar (artan aralık, en çok beş deneme). Önceden oyun o oturumda düz görünümde kalıyordu. `sahne3b.js` kullanan on dört tavla oyunu, Limuzin'in mekânları ve İzkapan bunu kullanır.

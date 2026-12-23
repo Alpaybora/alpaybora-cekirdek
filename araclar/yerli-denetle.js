@@ -46,8 +46,8 @@ function oyunDenetle(kok) {
   const wf = varmi(wd) ? fs.readdirSync(wd).filter(f => /\.ya?ml$/.test(f)) : [];
   bak(wf.length > 0, 'iş akışı var', wf.join(', '));
   const metin = {}; wf.forEach(f => { metin[f] = oku(path.join(wd, f)) || ''; });
-  const andF = wf.filter(f => /android/i.test(f) || /\bubuntu-/.test(metin[f]));
-  const iosF = wf.filter(f => /ios/i.test(f) || /xcodebuild/.test(metin[f]));
+  const andF = wf.filter(f => /android/i.test(f) || /gradlew/.test(metin[f]));
+  const iosF = wf.filter(f => /ios/i.test(f) || /xcodebuild -(?:project|workspace|exportArchive) /.test(metin[f]));
 
   // kilit dosyası: npm ci varsa package-lock.json zorunlu
   const ci = wf.some(f => /npm ci\b/.test(metin[f])), kilit = varmi(path.join(kok, 'package-lock.json'));

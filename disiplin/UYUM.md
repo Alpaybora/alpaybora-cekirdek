@@ -27,6 +27,8 @@ iOS'ta oyunun tarayıcısı cihazın Safari'sidir: iOS 15.8 = Safari 15.6. Andro
 
 Yedek her zaman yeni bildirimin **önüne** yazılır ve `/*uyum*/` ile işaretlenir: yeni tarayıcı ikinci (asıl) bildirimi uygular, eski tarayıcı anlamadığını atlayıp yedekte kalır. Görünüm yeni cihazlarda değişmez.
 
+**`var()` kuralı (çekirdek 98):** aynı bildirimde hem yeni özellik hem `var()` varsa (ya da bildirim `--degisken` ise) öndeki yedek İŞLEMEZ. cq birimi yalnız `calc(N * var(--cqw, 1vw))` yazılır; dvh ve color-mix kuralın ardındaki `@supports` bloğuna taşınır. `uyum-duzelt` bunu kendisi yapar. JS içinde yazılan CSS'e araç dokunmaz: orada da aynı biçim elle kullanılır.
+
 ## Araçlar
 
 ```
@@ -44,8 +46,9 @@ node ../alpaybora-cekirdek/araclar/uyum-duzelt.js oyun --benzet /tmp/eski   # iO
 ## Sınama
 
 1. `npm test` içinde `araclar/test/uyum-test.js`.
-2. Benzetim: `--benzet` ile kopyala, kopyayı yerel sunucuda `?uyum=zorla` ile aç; normal sürümle aynı ekran boyutlarında (375×667, 320×568 iPhone SE, 768×1024 iPad) yan yana bak; konsol hatası olmamalı.
-3. **Gerçek cihaz** (yayından önce sahibin işi): iOS 15.8'de bir iPhone 6s/7/SE 1 ya da iPad Air 2; Android 7–8'de bir telefon. Bunlar görülmeden "eski cihazda sınandı" yazılmaz.
+2. Cihaz boyları: `python3 araclar/cihaz-sina.py ../<oyun>` (güncel Chrome) ve `--motor <chromium>` ile eski motor. Eski motor: `npm pack @sparticuz/chromium@103.0.0` (kapsayıcı birimi, `:has()`, `color-mix` yok: iOS 15'e en yakın vekil) ve `@106.0.2` (Android tabanı); `package/bin/*.br` brotli ile açılır. Yeni oyunda ve yerleşim değişikliğinde koşulur, sorun varken gönderilmez.
+3. Benzetim: `--benzet` ile kopyala, kopyayı yerel sunucuda `?uyum=zorla` ile aç; normal sürümle aynı ekran boyutlarında (375×667, 320×568 iPhone SE, 768×1024 iPad) yan yana bak; konsol hatası olmamalı.
+4. **Gerçek cihaz** (yayından önce sahibin işi): iOS 15.8'de bir iPhone 6s/7/SE 1 ya da iPad Air 2; Android 7–8'de bir telefon. Bunlar görülmeden "eski cihazda sınandı" yazılmaz.
 
 ## Yeni kod yazarken
 

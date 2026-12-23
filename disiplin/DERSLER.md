@@ -25,6 +25,8 @@ Her ders: ne oldu → neden → kural. Yeni ders en alta.
 
 - **3B çizici düşebilir (23 Aralık 2026):** telefon uygulamayı arka plana atınca WebGL bağlamı kopar. `webglcontextlost` olayında "bir daha 3B yok" denmez; `Kit.dus3B` ile yeniden kurulur. Sınaması: `WEBGL_lose_context.loseContext()`.
 
+- **`var()` ile yazılan yeni CSS özelliğinin önündeki yedek işlemez (23 Aralık 2026):** tarayıcı bildirimi ayrıştırırken değil hesaplarken geçersiz sayar ve değer sıfırlanır. Yeni satırları silerek yapılan benzetim bunu gizler; eski motorun kendisiyle sınanır (`cihaz-sina.py --motor`).
+
 ## Mağaza ve hak
 - **App Store 5.2.1** fikri mülkiyet reddi alındı (Kas 2026): hak sahipliği beyanı hazır tutulur; telifli ad, karakter, marka, kulüp logosu kullanılmaz; "esinlenilen" oyunun adı ve kuralları birebir alınmaz (Triominos → Tintema örneği).
 - Paket kimlikleri tutarsız doğdu (`com.cintemani.cintemani`, `com.izkapan.izkapan`, `com.gulbaha.gulbaha` iOS). Yayından sonra değişmez → yeni oyunda baştan `com.alpaybora.<id>`, tek kayıt `OYUNLAR.md`.

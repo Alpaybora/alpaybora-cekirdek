@@ -35,7 +35,7 @@
 .scores.ust .top .lnk.tl span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* yazı ekran okuyucuda kalır */
 .scores.ust .top .giftb{min-height:32px;padding:3px 7px}
 .scores.ust .top .giftb span{display:none}
-@media not all and (min-aspect-ratio:4/3) and (min-width:540px){
+@media not all and (min-aspect-ratio:11/10) and (min-width:540px){
   .actions{justify-content:center;gap:6px}
   .actions .btn.tab{flex:0 1 62px;min-width:50px;min-height:48px}
 }
@@ -175,8 +175,8 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   /*uyum*/box-shadow:0 calc(.25 * var(--cqmax, 1vmax)) 0 #150a10,0 calc(.5 * var(--cqmax, 1vmax)) calc(1 * var(--cqmax, 1vmax)) rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);
   box-shadow:0 .25cqmax 0 #150a10,0 .5cqmax 1cqmax rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);text-shadow:0 1px 1px rgba(0,0,0,.6);letter-spacing:.06em}
 .gb .vname.on{color:var(--g3-ink)!important;background:linear-gradient(180deg,var(--g3-gold1),var(--g3-gold2) 55%,var(--g3-gold3));border-color:#fff0bf;
-  /*uyum*/box-shadow:0 calc(.25 * var(--cqmax, 1vmax)) 0 var(--g3-gold4),0 calc(.5 * var(--cqmax, 1vmax)) calc(1.2 * var(--cqmax, 1vmax)) rgba(200,150,30,.55),inset 0 1px 0 rgba(255,255,255,.7);
-  box-shadow:0 .25cqmax 0 var(--g3-gold4),0 .5cqmax 1.2cqmax rgba(200,150,30,.55),inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+  
+  /*uyum*/box-shadow:0 calc(.25 * var(--cqmax, 1vmax)) 0 var(--g3-gold4),0 calc(.5 * var(--cqmax, 1vmax)) calc(1.2 * var(--cqmax, 1vmax)) rgba(200,150,30,.55),inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(255,255,255,.5)}
 /* Seviye satırı olmayan kartta (Ters Tavla) ad ve puan tek satır */
 #chip0:not(:has(.lv:not(:empty))),#chip1:not(:has(.lv:not(:empty))){grid-template-areas:"nm sc"}
 #chip0:not(:has(.lv:not(:empty))) .sc,#chip1:not(:has(.lv:not(:empty))) .sc{align-self:center}
@@ -190,7 +190,7 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 #sheet .vitrin{flex-wrap:wrap;align-content:flex-end;row-gap:8px}
 #sheet .vitrin .vt{flex:1 1 100%}
 /* Yatık ekranda Kurallar, Profil, Yeni oyun yazıyla; Mağaza adı görünür (Hapis'teki gibi; kullanıcı, 28 Kasım 2026: "yazı ile de yazsın") */
-@media (min-aspect-ratio:4/3) and (min-width:540px){
+@media (min-aspect-ratio:11/10) and (min-width:540px){
   .top .lnk.tl,.top.t-ico .lnk.tl{flex-direction:row;padding:6px 10px;min-height:34px;min-width:0}
   .top .lnk.tl svg,.top.t-ico .lnk.tl svg{display:none}
   .top .lnk.tl span,.top.t-ico .lnk.tl span{display:inline!important;font-size:13px;font-weight:700;white-space:nowrap}
@@ -253,7 +253,7 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
    yatıkta düğmeler biraz daralır. */
 .scores.ust .top:has(#bOnline) .giftb{order:1}
 .scores.ust .top #bOnline span{display:block!important;white-space:nowrap;text-overflow:clip;overflow:visible;font-size:9px;letter-spacing:-.03em}
-@media (min-aspect-ratio:4/3) and (min-width:540px){
+@media (min-aspect-ratio:11/10) and (min-width:540px){
   .top:has(#bOnline) .lnk.tl{padding:6px 7px}
   .top:has(#bOnline) .lnk.tl span{font-size:12.5px}
 }
@@ -265,9 +265,9 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
    · Çift göstergesi (.ladder) şeridi (#extra) büyütmez. Tek basamaklı gösterge (çiftin dört kez oynandığı oyunlar) şeridin üstünde, sahnenin alt kenarında yüzer; yer tutmaz.
      Çok basamaklı merdiven (Gulbaha) tek satırda kalır; o oyun şeridin yerini --serit-boy ile hep ayırır (.app{--serit-boy:26px}).
    · Durum satırı sabit boydadır (--durum-boy; oyun kendi satır boyunu bu değişkenle bildirir). Satıra sığmayan cümle satırı büyütmez; gorunum.js ölçer:
-     sıkı yazıyla sığıyorsa satıra .sik koyar (yazı yerinde küçülür), yine sığmıyorsa .uzun koyar; yazı satırın yerinden aşağıya, düğmelerin üstüne açılan tam enli bir bilgi kutusunda
-     görünür (hiçbir sözü kesilmez; tahtayı kapatmaz; dokunuşlar alttaki düğmelere geçer). */
-@media not all and (min-aspect-ratio:4/3) and (min-width:540px){
+     sıkı yazıyla sığıyorsa satıra .sik koyar (yazı yerinde küçülür), yine sığmıyorsa .uzun koyar; yazı satırın yerinden yukarıya, tahta ile satır arasındaki
+     şeride açılan tam enli bir bilgi kutusunda görünür (hiçbir sözü kesilmez; düğmeleri kapatmaz; çekirdek 98: önceden aşağı açılıp İpucu, Geri al düğmelerini örtüyordu). */
+@media not all and (min-aspect-ratio:11/10) and (min-width:540px){
   .app > .timer{display:block}
   .app > .extra,.app > .extra:empty{display:block;position:relative;min-height:var(--serit-boy,0px)}
   .ladder .step{line-height:18px}
@@ -278,13 +278,16 @@ body:not(.tamekran) .scores.ust #chip0:not(:has(.lv:not(:empty))) .sc,body:not(.
   .ladder:has(.step:nth-child(5)) .step b i{width:5px;height:5px}
   .app > .srow{height:var(--durum-boy,40px);min-height:0;position:relative}
   .srow.sik .status{font-size:11.5px;line-height:1.14}
-  .srow.uzun .status{position:absolute;inset:0 0 auto 0;z-index:6;flex:none;padding:9px 12px;border-radius:12px;background:var(--bg,#1b1210);border:1px solid var(--line,rgba(128,128,128,.4));box-shadow:0 8px 22px rgba(0,0,0,.4);pointer-events:none}
+  .srow.uzun .status{position:absolute;inset:auto 0 0 0;z-index:6;flex:none;padding:6px 12px;border-radius:12px;background:var(--bg,#1b1210);border:1px solid var(--line,rgba(128,128,128,.4));box-shadow:0 8px 22px rgba(0,0,0,.4);pointer-events:none}
   .srow.uzun .status + *{margin-inline-start:auto}
 }
+@media (max-width:360px){ .srow.uzun .status{padding:4px 10px;font-size:12px;line-height:1.18} }   /* en küçük ekranda uzun cümle tahtanın çerçevesine değmez */
 @media (max-width:340px){
   .ladder:has(.step:nth-child(6)) .step b i{width:4px;height:4px}
 }
 
+/* Yan tutulan telefonda tavlanın yan sütununda yer vardır: durum yazısı kesilmez (kit.css iki satırla sınırlar) */
+@media (min-aspect-ratio:11/10) and (min-width:540px) and (max-height:440px){ .srow .status{-webkit-line-clamp:4} }
 .agzv b{font:800 20px/1 var(--display,system-ui)}   /* ağız rafı: baş harf (kit/agiz.js, 14 Aralık 2026) */
 /* Zar eli tahta sınırları içinde kalır ve hamleleri engellemez. */
 .zarAtisKat { position:absolute; inset:0; width:100%; height:100%; z-index:501; pointer-events:none }

@@ -12,6 +12,7 @@
 //   overflow: clip               → overflow: hidden
 //   color-mix(in X, A p%, B)     → p ≥ 50 ise A, değilse B; saydama karışım %60 altındaysa transparent (hafif ton eski cihazda görünmez)
 //   backdrop-filter              → -webkit-backdrop-filter (Safari 18 öncesi önek ister)
+//   yukarıdakiler var() ile aynı değerde ise yedek satır işlemez: cq yalnız değişkenle yazılır, dvh ve color-mix @supports'a taşınır
 //   container-type               → aynı kurala --uyum-kap işareti (kit/uyum.js kapsayıcıyı bulur)
 // JS: from 'three' / import('three') → three.module'ün göreli yolu (import map'siz çalışır; iOS 15-16.3).
 // HTML: <head>'in ilk betiği kit/uyum.js olur.
@@ -56,14 +57,48 @@ function karisimYedek(deger) {
   return degisti && !olmaz ? yeni : null;
 }
 
+// var() içeren (ya da kendisi değişken olan) bildirim: eski motor yeni birimi ayrıştırırken ATLAMAZ, hesaplarken bütün bildirimi geçersiz sayar;
+// önündeki yedek işe yaramaz (23 Aralık 2026'da gerçek Chromium 103'te bulundu: tavlada tahta 0 genişlikte kalıyordu). Bu yüzden:
+//   cq birimi          → yalnız calc(N * var(--cqw, 1vw)) yazılır; yeni motorda kit/uyum.js :root'a --cqw:1cqw koyar, sonuç aynıdır
+//   dvh, color-mix     → kuralda yedek kalır; asıl bildirim kuralın hemen ardına @supports ile taşınır
+const cqVar = d => d.replace(CQ, (m, sayi, b) => 'calc(' + sayi + ' * var(--cq' + b + ', 1' + VARS[b] + '))');
+const vhYedek = d => d.replace(VH, (m, sayi, b) => sayi + 'v' + b);
+const var_mi = (re, d) => { re.lastIndex = 0; const r = re.test(d); re.lastIndex = 0; return r; };
+
 function cssDuzelt(css) {
   const P = parcala(css), out = []; let n = 0;
   const kuralIci = (j) => { const L = []; for (let k = j; k < P.length && !(P[k].t === 'ayrac' && P[k].s === '}'); k++) if (P[k].t === 'bildirim') L.push(P[k].s); for (let k = j - 1; k >= 0 && !(P[k].t === 'ayrac' && (P[k].s === '{' || P[k].s === '}')); k--) if (P[k].t === 'bildirim') L.push(P[k].s); return L; };
+  const yigin = []; let on = '', sonra = [];
   for (let j = 0; j < P.length; j++) {
     const x = P[j];
+    if (x.t === 'ayrac') {
+      out.push(x);
+      if (x.s === '{') { yigin.push(on.trim()); sonra = []; }
+      else if (x.s === '}') { const sec = yigin.pop();
+        if (sonra.length && sec && !sec.startsWith('@')) { const kos = [...new Set(sonra.map(b => b[1]))].filter(Boolean).join(' and '); out.push({ t: 'yorum', s: ISARET }, { t: 'bildirim', s: '@supports ' + kos + '{' + sec + '{' + sonra.map(b => b[0]).join(';') + '}}' }); }
+        sonra = []; }
+      on = ''; continue;
+    }
     if (x.t !== 'bildirim') { out.push(x); continue; }
+    on += x.s;
     const d = x.s, oz = ozellik(d);
-    if (!oz) { out.push(x); continue; }
+    if (!oz || (P[j + 1] && P[j + 1].s === '{') || yigin.some(y => /^@supports/.test(y))) { out.push(x); continue; }
+    const deger = d.slice(d.indexOf(':') + 1), cq = var_mi(CQ, d), vh = var_mi(VH, d), mix = /color-mix\(/.test(d);
+    if ((cq || vh || mix) && (/var\(/.test(deger) || oz.startsWith('--'))) {
+      // öndeki işaretli eski yedeği çıkar
+      let k = out.length - 1; while (k >= 0 && out[k].t === 'bildirim' && !out[k].s.trim()) k--;
+      if (k >= 2 && out[k].s === ';' && out[k - 1].t === 'bildirim' && out[k - 2].t === 'yorum' && out[k - 2].s === ISARET && ozellik(out[k - 1].s) === oz) out.splice(k - 2);
+      const asil = cqVar(d); let yedek = vhYedek(asil), olur = true;
+      if (mix) { const r = karisimYedek(yedek); if (r) yedek = r; else olur = false; }
+      if (!olur) { out.push(x); continue; }
+      const bosluk = (/^\s*/.exec(d) || [''])[0], kare = yigin.some(y => /^@(-webkit-)?keyframes/.test(y));
+      out.push({ t: 'bildirim', s: bosluk }, { t: 'yorum', s: ISARET }, { t: 'bildirim', s: yedek.trim() }); n++;
+      if ((vh || mix) && !kare) {   // kısa yazımın (background, border) ardından gelen ayrıntı bildirimleri de taşınır, yoksa sıfırlanırlardı
+        sonra.push([asil.trim(), [mix && '(color:color-mix(in srgb,red,red))', vh && '(height:1dvh)'].filter(Boolean).join(' and ')]);
+        for (let k2 = j + 1; k2 < P.length && !(P[k2].t === 'ayrac' && P[k2].s === '}'); k2++) if (P[k2].t === 'bildirim' && (ozellik(P[k2].s) || '').startsWith(oz + '-') && !/color-mix\(/.test(P[k2].s) && !var_mi(VH, P[k2].s) && P[k2 - 1] && P[k2 - 1].s !== ISARET) sonra.push([cqVar(P[k2].s).trim(), '']);
+      }
+      continue;
+    }
     // önceki yedek bizim eklediğimizse (işaretli) yeniden ekleme
     const ekle = (yedek) => {
       let k = out.length - 1; while (k >= 0 && out[k].t === 'bildirim' && !out[k].s.trim()) k--;
@@ -71,13 +106,10 @@ function cssDuzelt(css) {
       const bosluk = (/^\s*/.exec(d) || [''])[0];
       out.push({ t: 'bildirim', s: bosluk }, { t: 'yorum', s: ISARET }, { t: 'bildirim', s: yedek.trim() }, { t: 'ayrac', s: ';' }); n++;
     };
-    const deger = d.slice(d.indexOf(':') + 1);
     let yedek = null;
-    if (CQ.test(d)) { CQ.lastIndex = 0; yedek = d.replace(CQ, (m, sayi, b) => 'calc(' + sayi + ' * var(--cq' + b + ', 1' + VARS[b] + '))'); }
-    CQ.lastIndex = 0;
-    if (VH.test(d)) { VH.lastIndex = 0; yedek = (yedek || d).replace(VH, (m, sayi, b) => sayi + 'v' + b); }
-    VH.lastIndex = 0;
-    if (/color-mix\(/.test(d)) { const r = karisimYedek(yedek || d); yedek = r; }
+    if (cq) yedek = cqVar(d);
+    if (vh) yedek = vhYedek(yedek || d);
+    if (mix) { const r = karisimYedek(yedek || d); yedek = r; }
     if (oz === 'overflow' || oz === 'overflow-x' || oz === 'overflow-y') { if (/:\s*clip\b/.test(d)) yedek = d.replace(/:\s*clip\b/, ':hidden'); }
     if (yedek && yedek.trim() !== d.trim()) ekle(yedek);
     out.push(x);
@@ -170,7 +202,7 @@ function benzet(kaynak, hedef) {
   let silinen = 0;
   for (const f of webDosyalari(hedef)) {
     if (f.endsWith('.css') || f.endsWith('.html')) {
-      const sil = css => parcala(css).map(x => x.t === 'bildirim' && ozellik(x.s) && YENI.some(r => r.test(x.s)) ? (silinen++, '') : x.s).join('');
+      const sil = css => parcala(css).map((x, j, P) => x.t === 'bildirim' && !(P[j + 1] && P[j + 1].s === '{') && ozellik(x.s) && YENI.some(r => r.test(x.s)) ? (silinen++, '') : x.s).join('');
       let s = fs.readFileSync(f, 'utf8');
       if (f.endsWith('.css')) s = sil(s);
       else s = s.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, ic, z) => a + sil(ic) + z).replace(/<script type="importmap">[\s\S]*?<\/script>/i, '<!-- importmap kaldırıldı (benzetim) -->');

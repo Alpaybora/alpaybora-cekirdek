@@ -99,7 +99,7 @@ bak(/Kit\.openDlg = function[\s\S]{0,300}Kit\.yuva\(toastEl\)/.test(UI), 'pencer
 // 9. Tavla görünüm katmanı: tahtadaki geçici uyarı (#gbPass) ve "Sıra sende" hapı tahtada gösterilmez; uzun durum yazısı aşağı açılır.
 const GCSS = oku('aileler/tavla/gorunum/dosyalar/gorunum.css'), GJS = oku('aileler/tavla/gorunum/dosyalar/gorunum.js');
 bak(/#gbPass,\.passban,#gbTurn\{display:none!important\}/.test(GCSS), 'tavlada tahta üstü uyarı ve sıra hapı gizli');
-bak(/\.srow\.uzun \.status\{position:absolute;inset:0 0 auto 0;/.test(GCSS), 'sığmayan durum yazısı tahtaya doğru değil, düğmelere doğru açılır');
+bak(/\.srow\.uzun \.status\{position:absolute;inset:auto 0 0 0;/.test(GCSS) && /@media \(max-width:360px\)\{ \.srow\.uzun \.status\{/.test(GCSS), 'sığmayan durum yazısı tahta ile satır arasındaki şeride açılır; düğmeleri örtmez, tahtaya değmez (17 tavlada ölçüldü, çekirdek 98)');
 {
   const a = GJS.indexOf('  function uyariKur()'), b = GJS.indexOf('  if (window.Kit) Kit.gorunum', a);
   const pass = { hidden: true, textContent: '' }, gozcu = [], gelen = [], kapanan = [];

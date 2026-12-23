@@ -20,6 +20,13 @@ bak(/-webkit-backdrop-filter:blur\(4px\)/.test(c2), 'css: backdrop-filter için 
 bak(/container-type:size;--uyum-kap:1/.test(c2), 'css: container-type yanına --uyum-kap işareti');
 bak(U.cssDuzelt(c2).n === 0, 'css: önek ve işaret ikinci kez eklenmez');
 
+// var() ile yazılan yeni özellik: önündeki yedek eski motorda işlemez (bildirim hesaplanırken geçersiz olur)
+const c3 = U.cssDuzelt('@media (min-width:1px){.gb,.x{width:min(100cqw,calc(100cqh - var(--m)));--gw:10cqw;background:color-mix(in srgb,var(--a) 70%,#000);background-size:cover;max-height:calc(100dvh - var(--b));color:red}}').css;
+bak(!/\dcq/.test(c3) && /width:min\(calc\(100 \* var\(--cqw, 1vw\)\)/.test(c3) && /--gw:calc\(10 \* var\(--cqw, 1vw\)\)/.test(c3), 'css: var() ile cq birimi yalnız değişkenle yazılır');
+bak(/\/\*uyum\*\/background:var\(--a\);background-size:cover;\/\*uyum\*\/max-height:calc\(100vh - var\(--b\)\);color:red\}\/\*uyum\*\/@supports [^{]*color-mix[^{]*\{\.gb,\.x\{background:color-mix\(in srgb,var\(--a\) 70%,#000\);background-size:cover;max-height:calc\(100dvh - var\(--b\)\)\}\}\}/.test(c3), 'css: var() ile color-mix ve dvh @supports kuralına taşınır, ayrıntı bildirimi sıfırlanmaz');
+bak(U.cssDuzelt(c3).n === 0 && U.cssDuzelt(c3).css === c3, 'css: taşınmış kural ikinci çalıştırmada değişmez');
+bak(U.cssDuzelt('.g{/*uyum*/width:calc(1 * var(--cqw, 1vw) + var(--q));width:calc(1cqw + var(--q))}').css === '.g{/*uyum*/width:calc(calc(1 * var(--cqw, 1vw)) + var(--q))}', 'css: işlemeyen eski yedek çifti onarılır');
+
 // 2. JS ve HTML
 const j = U.jsDuzelt("import * as THREE from 'three';\nconst m = await import('three');", '/o/kit/3b/goster.js', '/o/kit/three.module.min.js');
 bak(j.n === 2 && /from '\.\.\/three\.module\.min\.js'/.test(j.js) && /import\('\.\.\/three\.module\.min\.js'\)/.test(j.js), "js: 'three' göreli yola çevrilir (import map gerekmez)");

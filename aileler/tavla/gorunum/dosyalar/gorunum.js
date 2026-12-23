@@ -4,7 +4,7 @@
 // Görünüm kuralları kit/gorunum.css'te (.scores.ust ...).
 (function () {
   'use strict';
-  const MQ = window.matchMedia ? matchMedia('not all and (min-aspect-ratio: 4/3) and (min-width: 540px)') : null;   // kit.css'teki yan sütun eşiği
+  const MQ = window.matchMedia ? matchMedia('not all and (min-aspect-ratio: 11/10) and (min-width: 540px)') : null;   // kit.css'teki yan sütun eşiği
   function ustKur() {
     const sc = document.querySelector('.scores'), top = document.querySelector('.top'), app = document.querySelector('.app');
     if (!sc || !top || !app) return;
@@ -19,7 +19,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ustKur); else ustKur();
   setTimeout(ustKur, 300);   // oyun üst şeridi kurduktan sonra bir kez daha
   // Durum satırı tek sütunlu düzende sabit boydadır (gorunum.css §10; kullanıcı, 8 Aralık 2026: tahta oynarken büyüyüp küçülmesin).
-  // Satıra sığmayan cümle önce sıkı yazıyla (.sik) yerinde denenir; yine sığmazsa satıra .uzun konur, yazı satırın yerinden aşağıya, düğmelerin üstüne açılan
+  // Satıra sığmayan cümle önce sıkı yazıyla (.sik) yerinde denenir; yine sığmazsa satıra .uzun konur, yazı satırın yerinden yukarıya, şeridin üstüne açılan
   // bilgi kutusuna geçer (tahtayı kapatmaz; 17 Aralık 2026'ya dek yukarı, tahtaya doğru açılıyordu). Satırın boyu değişmez.
   // Ölçüm değişikliğin hemen ardından, çizimden önce yapılır (gözle görülen sıçrama olmaz). Yan sütunlu düzende satır serbest boydadır, .uzun hiç konmaz.
   function durumKur() {

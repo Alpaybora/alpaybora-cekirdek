@@ -3,6 +3,7 @@
 Son güncelleme: 23 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
+- SURUM 98 (23 Aralık 2026) · Bütün cihaz boyları ve eski sürümler: iOS 15'te görünmeyen tavla tahtası düzeldi, `cihaz-sina.py` eklendi. 48 oyun Chromium 103, 106 ve güncel Chrome'da 19 boyda sınandı; gerçek eski cihaz denemesi bekliyor.
 - SURUM 97 (23 Aralık 2026) · Düşen 3B çizici geri gelir (`Kit.dus3B`); İzkapan hep 3B. Kullanıcı isteğiyle gönderildi ve oyunlara kuruldu; gerçek telefonda arka plan denemesi bekliyor.
 - SURUM 96 (23 Aralık 2026) · İzkapan'ın özgün kuralı Oyun Ağı anlatımına girdi; kullanıcı onayıyla gönderildi ve oyunlara kuruldu.
 - SURUM 95 (22 Aralık 2026) · Kullanıcı onayıyla gönderildi. Canlı masalar ve canlı zeminler 27 masa oyununda; kardeş oyun görevleri bütün kit oyunlarında; ALPGAMMON çevrimiçi özel zar (sunucu denetimli, `SERVER` boş); Bezik 3B açılış ve müzik. Gerçek telefonda ve iki kurulu uygulama arasında denenmedi. Mağazalara gönderim yapılmadı (kullanıcı: şimdi değil).

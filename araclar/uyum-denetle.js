@@ -85,12 +85,13 @@ function denetle(kok, hepsi) {
     if (t === 'js' && /(\bfrom\s*|\bimport\s*\(\s*)(['"])three\2/.test(metin)) bareThree = true;
     const cssler = t === 'css' ? [[metin, 0]] : t === 'html' ? [...metin.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => [m[1], m.index]) : [];
     for (const [css, ofs] of cssler) {   // bildirim düzeyinde: yedeği (/*uyum*/) olan "yedekli", olmayan "KIRAR"
-      const P = parcala(css); let konum = 0, sonYorum = false, kuralBas = 0;
+      const P = parcala(css); let konum = 0, sonYorum = false, kuralBas = 0; const yigin = [];
       P.forEach((x, j) => {
         const satir = metin.slice(0, ofs + konum).split('\n').length; konum += x.s.length;
         if (x.t === 'yorum') { sonYorum = x.s === '/*uyum*/'; return; }
-        if (x.t === 'ayrac') { if (x.s !== ';') { kuralBas = j + 1; sonYorum = false; } return; }
-        const d = x.s; if (!d.trim()) return;
+        if (x.t === 'ayrac') { if (x.s === '{') yigin.push(P[j - 1] && P[j - 1].t === 'bildirim' ? P[j - 1].s.trim() : ''); else if (x.s === '}') yigin.pop(); if (x.s !== ';') { kuralBas = j + 1; sonYorum = false; } return; }
+        const d = x.s; if (!d.trim() || /^\s*@supports/.test(d)) return;
+        const desteksor = yigin.some(y => /^@supports/.test(y)), degiskenli = /var\(/.test(d) || /^\s*--/.test(d);   // var() ile yazılan yeni özelliğin önündeki yedek İŞLEMEZ
         const yedekli = sonYorum ? false : (() => { for (let k = j - 1; k >= kuralBas; k--) { if (P[k].t === 'bildirim' && P[k].s.trim()) return P[k - 1] && P[k - 1].t === 'yorum' && P[k - 1].s === '/*uyum*/'; } return false; })();
         const kural_ic = () => { const L = []; for (let k = kuralBas; k < P.length && !(P[k].t === 'ayrac' && P[k].s === '}'); k++) if (P[k].t === 'bildirim') L.push(P[k].s); return L.join(';'); };
         sonYorum = false;
@@ -98,7 +99,8 @@ function denetle(kok, hepsi) {
           if (k[2] !== 'css' || !k[1].test(d) || !disarida(k)) continue;
           let durum = 'KIRAR';
           if (ZARARSIZ.has(k[0])) durum = 'zararsız';
-          else if (yedekli) durum = 'yedekli';
+          else if (desteksor) durum = 'yedekli';
+          else if (yedekli && !degiskenli) durum = 'yedekli';
           else if (k[0].startsWith('backdrop') && /-webkit-backdrop-filter/.test(kural_ic())) durum = 'yedekli';
           else if (k[0].startsWith('@container') && /--uyum-kap/.test(kural_ic())) durum = 'yedekli';
           else if (/uyum:\s*korumal/.test(d)) durum = 'korumalı';
