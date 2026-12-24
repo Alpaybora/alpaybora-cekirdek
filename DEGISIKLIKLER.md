@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 102 (24 Aralık 2026) · Açılış müziği tarayıcıda da duyulur
+
+Kullanıcı: "bazı oyunların giriş introlarından ses gelmiyor. mesela hapis."
+
+- Neden: tarayıcı, sayfaya dokunulmadan ses çalmaya izin vermez; ilk dokunuş ise açılışı kapatıyordu, müzik hiç duyulmuyordu (uygulamada sorun yok).
+- `kit/core.js`: ses kilitliyse sahnenin altında "Ses için dokun" yazar; ilk dokunuş sahneyi kapatmaz, sesi açar ve müzik sahnenin o anından başlar, ikinci dokunuş geçer. 3B sahne kurulurken donan süre artık müzikten düşülmez (yavaş cihazda, ör. Limuzin, müzik hiç başlamıyordu). iOS'ta kesinti ("interrupted") sonrası ses de geri açılır.
+- Tintema ve Zincirleme Makine kendi oynatıcılarında aynı davranışı alır. İzkapan, Tintema ve Zincirleme Makine'nin iOS projesine "playback" ses oturumu eklendi: iPhone'un sessiz düğmesi sesi susturmaz (öteki oyunlarda vardı).
+
 ## 101 (23 Aralık 2026) · Yeni yıl kutlaması
 
 Kullanıcı: "Tüm oyunlara açılışında animasyondan sonra mutlu yıllar mesajı yayınla. Küçük bir güzel görselle kısa bir süre kalsın, kapat."

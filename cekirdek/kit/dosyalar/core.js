@@ -71,7 +71,7 @@ Kit.audio = function () {
   if (!Kit.settings.sound) return null;
   try {
     if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
-    if (actx.state === 'suspended') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
+    if (actx.state === 'suspended' || actx.state === 'interrupted') { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
   } catch (err) { return null; }
   return actx;
 };
@@ -160,10 +160,12 @@ Kit.sesDongu = name => { const src = kitSesCal(name, true); return () => { try {
 // 3B açılış sahnesi (id'si "...Splash" ile biten öğe) sayfaya girince kendiliğinden çalar; oyunun game.js'ine dokunulmaz.
 // Ses kapalıysa (Kit.settings.sound), "hareketi azalt" açıksa ya da sahne durağansa (.sabit) çalmaz.
 // Sahne kapanırken (.out), sayfadan çıkınca ya da uygulama arka plana geçince yumuşakça kısılır.
+// Tarayıcı dokunulmadan ses çalmaya izin vermezse (çekirdek 102) sahnenin altında "Ses için dokun" yazar: ilk dokunuş sahneyi kapatmaz, sesi açar ve
+// müzik sahnenin o anından başlar; ikinci dokunuş sahneyi geçer. Uygulamada ses baştan açık olduğu için bu yazı görünmez.
 // Elle: Kit.acilisMuzigi.cal(oge) / .sus(saniye). Oyunun girisSesi() efektleri bunun üstünde kalır (müzik 0,5 düzeyinde).
 Kit.acilisMuzigi = (function () {
   const YOL = KIT_YOL.replace(/kit\/$/, 'game/') + 'ses/acilis.mp3', DUZEY = 0.5;
-  let istek = null, calan = null, izle = null;
+  let istek = null, calan = null, izle = null, kilit = null;
   const yukle = a => {
     if (!istek) istek = fetch(YOL).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
       .then(b => new Promise((ok, no) => { const p = a.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); }))
@@ -172,7 +174,8 @@ Kit.acilisMuzigi = (function () {
   };
   const sus = (sn) => {
     const c = calan; calan = null; if (izle) { izle.disconnect(); izle = null; }
-    if (!c) return;
+    if (kilit) kilit();
+    if (!c || !c.src) return;
     try {
       const t = c.a.currentTime, d = sn == null ? 0.5 : sn;
       c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0, t + d);
@@ -180,18 +183,38 @@ Kit.acilisMuzigi = (function () {
     } catch (err) {}
   };
   const bitti = el => !el.isConnected || el.classList.contains('out') || el.classList.contains('sabit');
+  // Ses kilitliyse ilk dokunuşu yakala. Dokunmatik ekranda izin parmak kalkınca verilir; o yüzden basış yutulur, ses kalkışta açılır.
+  const kilitKur = (el, kayit, basla) => {
+    const a = kayit.a, acik = () => a.state === 'running';
+    const yazi = document.createElement('div'); yazi.textContent = tx('Ses için dokun');
+    yazi.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom, 0px));z-index:9;text-align:center;pointer-events:none;font:600 15px/1.3 Figtree,system-ui,sans-serif;color:#fff;text-shadow:0 1px 6px #000,0 0 2px #000';
+    el.appendChild(yazi);
+    let basildi = false;
+    const T = ['pointerdown', 'mousedown', 'touchstart'], K = ['pointerup', 'touchend', 'click', 'keydown'];
+    let ilk = 0;   // yalnız ilk dokunuş yutulur: ses yine açılmazsa ikinci dokunuş sahneyi geçer
+    const yut = e => { if (acik() || (ilk && Date.now() - ilk > 600)) return; if (!ilk) ilk = Date.now(); basildi = true; e.stopPropagation(); };
+    const ac = e => { if (e.type !== 'keydown' && basildi) e.stopPropagation(); try { const p = a.resume(); if (p && p.catch) p.catch(() => {}); } catch (err) {} };
+    const degisti = () => { if (acik()) { coz(); if (calan === kayit && !bitti(el)) basla(); } };
+    const coz = () => { kilit = null; T.forEach(t => window.removeEventListener(t, yut, true)); K.forEach(t => window.removeEventListener(t, ac, true)); a.removeEventListener('statechange', degisti); yazi.remove(); };
+    T.forEach(t => window.addEventListener(t, yut, true)); K.forEach(t => window.addEventListener(t, ac, true)); a.addEventListener('statechange', degisti);
+    kilit = coz; degisti();
+  };
   const cal = el => {
     if (calan || !el || !Kit.settings.sound || Kit.calm()) return;
     const a = Kit.audio(); if (!a) return;
-    const t0 = Date.now(), kayit = { a: a, src: null, g: null };
+    // Sahne saati: 3B sahne kurulurken ekran donar; o süre müzikten düşülmez (donma en çok 0,1 sn sayılır), yoksa yavaş cihazda müzik hiç çalmıyordu.
+    let saat = 0, once = performance.now();
+    const kayit = { a: a, src: null, g: null };
     calan = kayit;
+    const say = n => { saat += Math.min(0.1, Math.max(0, (n - once) / 1000)); once = n; if (calan === kayit && !kayit.src) requestAnimationFrame(say); };
+    requestAnimationFrame(say);
     izle = new MutationObserver(() => { if (bitti(el)) sus(0.5); });
     izle.observe(el, { attributes: true, attributeFilter: ['class'] });
     if (el.parentNode) izle.observe(el.parentNode, { childList: true });
-    yukle(a).then(b => {
-      if (calan !== kayit) return;
+    const basla = () => yukle(a).then(b => {
+      if (calan !== kayit || kayit.src) return;
       if (!b || bitti(el) || !Kit.settings.sound) { calan = kayit; sus(0); return; }
-      const bas = (Date.now() - t0) / 1000;                 // sahneyle eş gitsin: geç yüklendiyse aradan başla
+      const bas = saat;                 // sahneyle eş gitsin: geç yüklendiyse aradan başla
       if (bas >= b.duration - 0.3) { sus(0); return; }
       const src = a.createBufferSource(), g = a.createGain(), t = a.currentTime;
       src.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(DUZEY, t + (bas > 0.2 ? 0.25 : 0.05));
@@ -199,6 +222,12 @@ Kit.acilisMuzigi = (function () {
       src.onended = () => { if (calan === kayit) { calan = null; if (izle) { izle.disconnect(); izle = null; } } };
       kayit.src = src; kayit.g = g;
     });
+    if (a.state === 'running') { basla(); return; }
+    yukle(a);
+    setTimeout(() => {   // uygulamada ses birkaç yüz milisaniyede kendiliğinden açılır; açılmadıysa tarayıcı kilidi vardır
+      if (calan !== kayit || bitti(el)) return;
+      if (a.state === 'running') basla(); else kilitKur(el, kayit, basla);
+    }, 350);
   };
   try {
     document.addEventListener('visibilitychange', () => { if (document.hidden) sus(0.2); });

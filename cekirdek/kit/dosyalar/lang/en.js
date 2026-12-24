@@ -220,6 +220,7 @@ addLang("en", {
  "Bağlantı koptu, yeniden bağlanılıyor…": "Connection lost, reconnecting…",
  "Oyun kaldığı yerden devam ediyor.": "The game continues where you left off.",
  "Geçmek için dokun": "Tap to skip",
+ "Ses için dokun": "Tap for sound",
  "<b>Prototip: burada ödüllü reklam oynar</b>": "<b>Prototype: a rewarded ad plays here</b>",
  "Bu kez olmadı. ": "Not this time. ",
  "Kazandın! ": "You won! ",
