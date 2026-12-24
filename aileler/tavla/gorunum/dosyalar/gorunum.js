@@ -59,12 +59,14 @@
   const el = new Image(), hareket = matchMedia('(prefers-reduced-motion: reduce)');
   const adres = new URL('zar-eli.webp', document.currentScript.src);
   let bitir = null;
+  // Varsayılan açık (24 Aralık 2026; kullanıcı: "tavlada el animasyonunu varsayılan açık yapıp güncelle"). Yalnız "Klasik"i kendi seçen oyuncuda kapalıdır (zarEli === false).
+  const acik = () => Kit.settings.zarEli !== false;
   function guncelle() {
-    if (Kit.settings.zarEli && !el.src && !hareket.matches) el.src = adres.href;
+    if (acik() && !el.src && !hareket.matches) el.src = adres.href;
     if (bitir) bitir();
   }
   Kit.zarTercihi = {
-    html: () => Kit.seg('zar-atis', tx('Zar atışı'), [['klasik', tx('Klasik')], ['el', tx('3B el')]], Kit.settings.zarEli ? 'el' : 'klasik'),
+    html: () => Kit.seg('zar-atis', tx('Zar atışı'), [['klasik', tx('Klasik')], ['el', tx('3B el')]], acik() ? 'el' : 'klasik'),
     sec(deger) {
       Kit.settings.zarEli = deger === 'el';
       Kit.saveSettings();
@@ -242,7 +244,7 @@
   }
   document.addEventListener('animationstart', e => {
     if (e.target.id!=='gbDice' || !/^dfrom[01]$/.test(e.animationName)) return;
-    if (Kit.settings.zarEli && !hareket.matches && el.naturalWidth===1728) baslat(e.target,e.animationName==='dfrom1');
+    if (acik() && !hareket.matches && el.naturalWidth===1728) baslat(e.target,e.animationName==='dfrom1');
   });
 })();
 

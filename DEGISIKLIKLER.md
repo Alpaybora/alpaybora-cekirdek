@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 103 (24 Aralık 2026) · Tavlada zarı varsayılan olarak 3B el atar
+
+Kullanıcı: "tavlada el animasyonunu varsayılan açık yapıp güncelle"
+
+- `tavla/gorunum.js`: "Zar atışı" ayarına hiç dokunmamış oyuncuda 3B el açıktır. "Klasik"i kendi seçmiş oyuncunun seçimi korunur. "Hareketi azalt"ta el görünmez. Ayar yeri aynı: Ayarlar > Zar atışı.
+
 ## 102 (24 Aralık 2026) · Açılış müziği tarayıcıda da duyulur
 
 Kullanıcı: "bazı oyunların giriş introlarından ses gelmiyor. mesela hapis."
