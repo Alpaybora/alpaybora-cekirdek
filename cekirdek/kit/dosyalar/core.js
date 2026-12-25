@@ -8,7 +8,8 @@ Kit.NS = 'http://www.w3.org/2000/svg';
 Kit.$ = s => document.querySelector(s);
 Kit.esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 Kit.fmt = n => Number(n).toLocaleString(I18N.locale);
-Kit.calm = () => !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hafif görünümde açılış kararı verilirken de true döner: oyun 3B sahneyi hiç yüklemez, yerine hafifAcilis (aşağıda) sabit görüntüyü koyar.
+Kit.calm = () => (!!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || !!(Kit.goruntu && Kit.goruntu.acilisBekler);
 Kit.native = name => { const C = window.Capacitor; return C && C.Plugins && C.Plugins[name] ? C.Plugins[name] : null; };
 Kit.svgEl = (name, attrs, parent) => { const e = document.createElementNS(Kit.NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 // Gün hesabı: günlük hediye ve seriler için. Cihaz saati geri alınırsa (clockBack) seri işlemez.
@@ -63,6 +64,99 @@ Kit.store = {
 };
 Kit.settings = Object.assign({ sound: true, haptic: true, voice: false, lang: null }, Kit.store.get('ayar', {}));
 Kit.saveSettings = () => Kit.store.set('ayar', Kit.settings);
+
+// ---------- Hafif görünüm (26 Aralık 2026; kullanıcı: "eski telefonlarda oynamak zor") ----------
+// Ayar: Kit.settings.goruntu = 'oto' | 'yuksek' | 'hafif' (Yeni oyun > Diğer ayarlar ve Profil). 'oto'da ağır kalan cihaz kendiliğinden hafife geçer:
+//  - belleği 2 GB ya da altı olan, Android 8 / iOS 14 ve öncesi telefon ilk açılıştan başlayarak;
+//  - ötekilerde ölçülerek: açılış 4,5 sn'den uzun donarsa ya da oyunda 4 saniyelik iki pencere üst üste saniyede 24 karenin altında kalırsa.
+// Hafifken: 3B açılış yerine game/acilis-kare.webp (aynı sahnenin son karesi) ve müziği; bulanıklık, gölge süzgeci ve canlı zemin katmanları kapalı;
+// zarı klasik animasyon atar. Kural, rakip ve kayıt değişmez. Oyunlar Kit.goruntu.hafif() ile sorar, 'kithafif' olayıyla geçişi öğrenir.
+Kit.goruntu = (function () {
+  const oto = { agir: !!Kit.store.get('agir', 0) };
+  const sec = () => { const v = Kit.settings.goruntu; return v === 'yuksek' || v === 'hafif' ? v : 'oto'; };
+  const eski = () => {
+    const u = navigator.userAgent || '', a = /Android (\d+)/.exec(u), i = /(?:iPhone|iPad|iPod).*? OS (\d+)_/.exec(u);
+    return (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) || (!!a && +a[1] <= 8) || (!!i && +i[1] <= 14);
+  };
+  const eskiCihaz = eski();
+  const hafif = () => { const v = sec(); return v === 'hafif' || (v === 'oto' && (oto.agir || eskiCihaz)); };
+  const G = { hafif: hafif, secim: sec, acilisBekler: hafif() };
+  setTimeout(() => { G.acilisBekler = false; }, 30000);
+  // Süzgeçler: stil sayfalarındaki bulanıklık ve gölge süzgeçleri kaldırılır (renk süzgeçleri, ör. soluk düğme, kalır). Geri dönüş sayfa yenilenerek olur.
+  const sade = f => f.replace(/(?:drop-shadow|blur)\((?:[^()]|\([^()]*\))*\)/g, '').trim();
+  function kurallar(L) {
+    for (let i = 0; i < L.length; i++) {
+      const r = L[i], st = r.style;
+      if (st) {
+        if (st.filter && /drop-shadow|blur/.test(st.filter)) st.setProperty('filter', sade(st.filter) || 'none', st.getPropertyPriority('filter'));
+        for (const k of ['backdrop-filter', '-webkit-backdrop-filter']) if (st.getPropertyValue(k)) st.removeProperty(k);
+      }
+      if (r.cssRules && !/^@(-webkit-)?keyframes/.test(r.cssText.slice(0, 20))) { try { kurallar(r.cssRules); } catch (err) {} }
+    }
+  }
+  const bakilan = [];
+  function suz() { for (const s of Array.from(document.styleSheets)) { if (bakilan.indexOf(s) >= 0) continue; try { kurallar(s.cssRules); bakilan.push(s); } catch (err) {} } }
+  function uygula() {
+    document.documentElement.classList.add('hafif');
+    if (!document.getElementById('hafifStil')) {
+      const st = document.createElement('style'); st.id = 'hafifStil';
+      st.textContent = 'html.hafif #zemFx,html.hafif .zfx,html.hafif .mfx,html.hafif #gbAmb>i{display:none!important}html.hafif .hk .hkr{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}'
+        + 'html.hafif .hk:not(.out){opacity:1!important;visibility:visible!important}';
+      document.head.appendChild(st);
+    }
+    suz(); if (document.readyState !== 'complete') window.addEventListener('load', () => { suz(); setTimeout(suz, 1500); }); else setTimeout(suz, 1500);
+  }
+  if (hafif()) uygula();
+  function agirla(neden) {
+    if (sec() !== 'oto' || oto.agir) return; oto.agir = true; Kit.store.set('agir', 1);
+    if (eskiCihaz) return;
+    uygula(); window.dispatchEvent(new Event('kithafif')); if (Kit.olc) Kit.olc('hafif_' + neden);
+    const soyle = n => { if (!n) return; if (!Kit.toast || (Kit.dlg && Kit.dlg.kind) || document.querySelector('[id$="Splash"],#ybKutla')) { setTimeout(() => soyle(n - 1), 1500); return; }
+      Kit.toast(tx('Oyun bu telefonda daha akıcı olsun diye hafif görünüme geçti. Profil > Görüntü ayarından değiştirebilirsin.'), 5200); };
+    soyle(400);
+  }
+  G.sec = v => {
+    const once = hafif(); Kit.settings.goruntu = v; if (v === 'oto') { oto.agir = false; Kit.store.del('agir'); }   // Otomatik seçilince cihaz yeniden ölçülür
+    Kit.saveSettings(); return once !== hafif();
+  };
+  G.html = () => Kit.seg('goruntu', tx('Görüntü'), [['oto', tx('Otomatik')], ['yuksek', tx('Yüksek')], ['hafif', tx('Hafif')]], sec())
+    + '<p class="note">' + (sec() === 'oto' ? (hafif() ? tx('Otomatik: bu telefonda hafif görünüm açık.') : tx('Otomatik: oyun yavaşlarsa hafif görünüme geçer.')) : sec() === 'hafif' ? tx('Hafif: 3B açılış ve süsler kapalı, oyun daha akıcı.') : tx('Yüksek: bütün 3B sahneler ve süsler açık.')) + '</p>';
+  // Ölçüm. kareler: [geçen süre] listesi; donma: 0,1 saniyeyi aşan karelerin toplamı.
+  G.yavasAcilis = L => L.length > 0 && L.reduce((t, d) => t + (d > 100 ? d : 0), 0) > 4500;
+  let olcer = 0, acKare = null, once = 0, pen = { n: 0, t: 0 }, kotu = 0, iyi = 0;
+  function say(n) {
+    const d = n - once; once = n; olcer = requestAnimationFrame(say);
+    if (document.hidden || d > 20000 || d < 0) { pen = { n: 0, t: 0 }; return; }
+    if (acKare) { acKare.push(d); return; }
+    if (document.querySelector('#ybKutla')) return;
+    pen.n++; pen.t += d; if (pen.t < 4000) return;
+    if (pen.n * 1000 / pen.t < 24) kotu++; else { kotu = 0; iyi++; }
+    pen = { n: 0, t: 0 };
+    if (kotu >= 2) { cancelAnimationFrame(olcer); agirla('oyun'); } else if (iyi >= 15) cancelAnimationFrame(olcer);   // bir dakika akıcı: ölçüm biter
+  }
+  const olcum = () => sec() === 'oto' && !hafif() && !(Kit.cfg && Kit.cfg.NO_HAFIF) && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (olcum()) setTimeout(() => { once = performance.now(); olcer = requestAnimationFrame(say); }, 0);
+  document.addEventListener('visibilitychange', () => { once = performance.now(); pen = { n: 0, t: 0 }; });
+  // Açılış öğesi sayfaya eklenince çağrılır (acilisMuzigi). Hafifken oyunun öğesi yerine aynı yazıları taşıyan sabit sahne konur; değilse donma ölçülür.
+  G.acilis = el => {
+    if (!hafif() || el.classList.contains('hk')) {
+      if (olcum() && !acKare) {
+        acKare = []; const bak = setInterval(() => { if (el.isConnected && !el.classList.contains('out') && !el.classList.contains('sabit')) return; clearInterval(bak); const L = acKare; acKare = null; if (G.yavasAcilis(L)) { cancelAnimationFrame(olcer); agirla('acilis'); } }, 250);
+      }
+      G.acilisBekler = false; return el;
+    }
+    G.acilisBekler = false;
+    const y = el.cloneNode(true), sk = y.querySelector('.sk'), im = document.createElement('img');
+    y.classList.add('sabit', 'hk'); if (sk) sk.innerHTML = '';
+    im.className = 'hkr'; im.alt = ''; im.onerror = () => { im.remove(); if (sk) sk.innerHTML = '<img src="icon.svg" alt="">'; };
+    im.src = 'game/acilis-kare.webp'; y.insertBefore(im, y.firstChild);
+    let gitti = false; const git = () => { if (gitti) return; gitti = true; y.classList.add('out'); setTimeout(() => y.remove(), 600); };
+    y.addEventListener('pointerdown', git); setTimeout(git, 4200);
+    if (el.parentNode) el.parentNode.replaceChild(y, el);
+    return y;
+  };
+  return G;
+})();
 
 // ---------- Ses ----------
 // Sesler dosya değil, anında üretilen kısa tonlardır; uygulama boyutunu büyütmez, internetsiz çalışır.
@@ -182,12 +276,13 @@ Kit.acilisMuzigi = (function () {
       setTimeout(() => { try { c.src.stop(); c.g.disconnect(); } catch (err) {} }, d * 1000 + 80);
     } catch (err) {}
   };
-  const bitti = el => !el.isConnected || el.classList.contains('out') || el.classList.contains('sabit');
+  const bitti = el => !el.isConnected || el.classList.contains('out') || (el.classList.contains('sabit') && !el.classList.contains('hk'));
   // Ses kilitliyse ilk dokunuşu yakala. Dokunmatik ekranda izin parmak kalkınca verilir; o yüzden basış yutulur, ses kalkışta açılır.
   const kilitKur = (el, kayit, basla) => {
     const a = kayit.a, acik = () => a.state === 'running';
     const yazi = document.createElement('div'); yazi.textContent = tx('Ses için dokun');
     yazi.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom, 0px));z-index:9;text-align:center;pointer-events:none;font:600 15px/1.3 Figtree,system-ui,sans-serif;color:#fff;text-shadow:0 1px 6px #000,0 0 2px #000';
+    if (el.classList.contains('hk')) { yazi.style.bottom = 'auto'; yazi.style.top = 'calc(28px + env(safe-area-inset-top, 0px))'; }   // sabit karede yazılar daha aşağıda durabilir
     el.appendChild(yazi);
     let basildi = false;
     const T = ['pointerdown', 'mousedown', 'touchstart'], K = ['pointerup', 'touchend', 'click', 'keydown'];
@@ -232,7 +327,7 @@ Kit.acilisMuzigi = (function () {
   try {
     document.addEventListener('visibilitychange', () => { if (document.hidden) sus(0.2); });
     const bul = n => n && n.nodeType === 1 && /Splash$/.test(n.id || '') ? n : null;
-    const gozcu = new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { const el = bul(n); if (el) return cal(el); } });
+    const gozcu = new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { const el = bul(n); if (el) { if (!el.classList.contains('hk')) cal(Kit.goruntu ? Kit.goruntu.acilis(el) : el); return; } } });
     gozcu.observe(document.documentElement, { childList: true, subtree: true });
     setTimeout(() => gozcu.disconnect(), 30000);           // açılış yalnız ilk saniyelerde gelir
   } catch (err) {}

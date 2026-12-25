@@ -271,6 +271,7 @@
       + (Kit.zarTercihi ? Kit.zarTercihi.html() : '')
       + (Kit.anlikNot ? Kit.anlikNot.html() : '')   // anlık notlar (ek.js)
       + (Kit.yon ? Kit.yon.html() : '')   // ekran yönü (Profil'de de var)
+      + Kit.goruntu.html()   // görüntü: otomatik / yüksek / hafif (Profil'de de var)
       + '</details>'
       + '<div class="fld"><label for="dLang">' + tx('Dil') + (I18N.lang === 'en' ? '' : ' · Language') + '</label><select id="dLang" class="sel" data-change="dil">' + LANG_LIST.filter(r => r[0] === 'tr' || LANGS[r[0]]).map(r => '<option value="' + r[0] + '"' + (r[0] === I18N.lang ? ' selected' : '') + '>' + r[1] + '</option>').join('') + '</select></div>'
       + (CFG.DEV_TOOLS ? '<div class="tst"><button class="lnk" data-act="t-ac" type="button">' + tx('Test: tüm seviyeleri aç') + '</button><button class="lnk" data-act="t-akce" type="button">' + tx('Test: 1.000 akçe ekle') + '</button><button class="lnk" data-act="t-sifir" type="button">' + tx('İlerlemeyi sıfırla') + '</button></div>' : '')
@@ -290,6 +291,7 @@
   Kit.on('rakip', b => { S.opts.mode = b.dataset.val; refocus(showNew, b); });
   if (Kit.zarTercihi) Kit.on('zar-atis', b => { Kit.zarTercihi.sec(b.dataset.val); refocus(showNew, b); });
   Kit.on('tercih', b => { const k = b.dataset.val; Kit.settings[k] = !Kit.settings[k]; Kit.saveSettings(); if (Kit.settings[k]) { if (k === 'haptic') Kit.buzz('tap'); else Kit.sfx('take'); } refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b); });
+  Kit.on('goruntu', b => { if (Kit.goruntu.sec(b.dataset.val)) { saveGame(); location.reload(); return; } refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b); });   // değişince sayfa yenilenir; süren oyun kayıtlıdır
   Kit.on('tamekran', b => { Kit.full.toggle(); setTimeout(() => refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b), 120); });   // pencere içinden de açılır: çok dar ekranda üst şeritteki düğme gizlenir
   Kit.on('dil', sel => { Kit.settings.lang = sel.value; Kit.saveSettings(); saveGame(); location.reload(); });   // süren oyun kayıtlıdır, kaldığı yerden gelir
   Kit.on('basla', () => { saveOpts(); startGame(); });
@@ -528,7 +530,7 @@
       + stat(tx('Maç'), p.games) + stat(tx('Galibiyet'), p.wins) + (p.yardimli ? stat(tx('Yardımlı galibiyet'), p.yardimli) : '') + stat(tx('Galibiyet serisi'), p.streak) + stat(tx('En iyi seri'), p.best) + stat(tx('Günlük seri'), p.dayLast === Kit.today() || p.dayLast === Kit.yesterday() ? p.dayRun : 0) + stat(tx('Seviye'), p.kmax + ' / ' + E.max)
       + extra.map(x => stat(x[0], x[1])).join('') + '</dl><ul class="badges">' + badges + '</ul>'
       + '<div class="fld"><span id="sesL">' + tx('Seslendirme') + '</span><div class="seg" role="group" aria-labelledby="sesL"><button type="button" id="pref-voice" data-act="tercih" data-val="voice" aria-pressed="' + !!Kit.settings.voice + '">' + (Kit.settings.voice ? tx('Açık') : tx('Kapalı')) + '</button></div></div>'
-      + (Kit.yon ? Kit.yon.html() : '') + (Kit.hatirlat ? Kit.hatirlat.html() : '') + (Kit.olc && Kit.olc.html ? Kit.olc.html() : '') + (Kit.puan ? Kit.puan.linkHTML() : '')
+      + (Kit.yon ? Kit.yon.html() : '') + Kit.goruntu.html() + (Kit.hatirlat ? Kit.hatirlat.html() : '') + (Kit.olc && Kit.olc.html ? Kit.olc.html() : '') + (Kit.puan ? Kit.puan.linkHTML() : '')
       + cdCard() + (GAME.profileExtra ? GAME.profileExtra() : '')   // oyunun kendi profil bölümü (Gulbaha: arkadaş listesi)
       + '<p class="note">' + tx('İlerleme bu cihazda saklanır. Alıştırma ve iki kişilik oyunlar istatistiğe girmez.') + (Kit.net && Kit.net.enabled ? ' <button class="lnk" data-act="kayit-sil" type="button">' + tx('çevrimiçi kaydımı sil') + '</button>' : '') + '</p>'
       + '<div class="foot"><button class="btn" data-act="profil-paylas" type="button">' + tx('Paylaş') + '</button><button class="btn pri" data-act="kapat" type="button" data-focus>' + tx('Kapat') + '</button></div>', 'profil', { back: backToResult() });

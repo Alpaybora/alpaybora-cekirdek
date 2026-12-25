@@ -60,19 +60,20 @@
   const adres = new URL('zar-eli.webp', document.currentScript.src);
   let bitir = null;
   // Varsayılan açık (24 Aralık 2026; kullanıcı: "tavlada el animasyonunu varsayılan açık yapıp güncelle"). Yalnız "Klasik"i kendi seçen oyuncuda kapalıdır (zarEli === false).
-  const acik = () => Kit.settings.zarEli !== false;
+  const acik = () => Kit.settings.zarEli !== false && !(Kit.goruntu && Kit.goruntu.hafif());
   function guncelle() {
     if (acik() && !el.src && !hareket.matches) el.src = adres.href;
     if (bitir) bitir();
   }
   Kit.zarTercihi = {
-    html: () => Kit.seg('zar-atis', tx('Zar atışı'), [['klasik', tx('Klasik')], ['el', tx('3B el')]], acik() ? 'el' : 'klasik'),
+    html: () => Kit.goruntu && Kit.goruntu.hafif() ? '' : Kit.seg('zar-atis', tx('Zar atışı'), [['klasik', tx('Klasik')], ['el', tx('3B el')]], acik() ? 'el' : 'klasik'),
     sec(deger) {
       Kit.settings.zarEli = deger === 'el';
       Kit.saveSettings();
       guncelle();
     }
   };
+  window.addEventListener('kithafif', guncelle);   // hafif görünümde zarı klasik animasyon atar
   guncelle();
   if (hareket.addEventListener) hareket.addEventListener('change', guncelle);
   const sin = Math.sin, cos = Math.cos, pi = Math.PI;

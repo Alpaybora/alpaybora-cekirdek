@@ -43,6 +43,10 @@ node ../alpaybora-cekirdek/araclar/uyum-duzelt.js oyun --benzet /tmp/eski   # iO
 - `uyum-duzelt` ikinci kez çalıştırılınca değişiklik yapmaz; her yeni CSS yazımından sonra yeniden çalıştırılabilir.
 - Bütün ailelere: `node araclar/toplu.js komut "node ../alpaybora-cekirdek/araclar/uyum-duzelt.js . && node ../alpaybora-cekirdek/araclar/uyum-denetle.js ." --gonder` (`TOPLU.md`).
 
+## Hafif görünüm (çekirdek 104)
+
+Eski telefonda `Kit.goruntu.hafif()` doğrudur: 3B açılış yerine `game/acilis-kare.webp`, süzgeçler ve canlı katmanlar kapalı. Yeni oyunun kapısı: `python3 araclar/acilis-kare.py ../<oyun>` koşulur, kareye gözle bakılır; oyunun sürekli çalışan 3B'si varsa hafifte kurulmaz. Ayrıntı: `DEGISIKLIKLER.md` 104.
+
 ## Sınama
 
 1. `npm test` içinde `araclar/test/uyum-test.js`.

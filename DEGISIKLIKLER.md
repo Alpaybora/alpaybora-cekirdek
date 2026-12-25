@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 104 (26 Aralık 2026) · Eski telefonlar için hafif görünüm
+
+Kullanıcı: "eski telefonlarda oynamak zor . onlar için ne yapaniliriz", "yap hepsini"
+
+- `kit/core.js` `Kit.goruntu`: ayar "Görüntü: Otomatik / Yüksek / Hafif" (Yeni oyun > Diğer ayarlar ve Profil). Otomatikte 2 GB ve altı bellek, Android 8 / iOS 14 ve öncesi baştan hafiftir; öteki telefonlar ölçülür (açılışta 4,5 sn'den uzun donma ya da 8 sn boyunca saniyede 24 karenin altı). Geçince oyuncuya bir kez bildirilir.
+- Hafifken 3B açılış yüklenmez; yerine aynı sahnenin karesi `game/acilis-kare.webp`, oyunun yazıları ve müziği gelir (4,2 sn, dokununca geçer). Kareyi `araclar/acilis-kare.py ../<oyun> [sn]` üretir; **yeni oyunda ve açılış değişince yeniden üretilir**. Dosya yoksa oyunun simgesi görünür.
+- Bulanıklık, stil sayfasındaki gölge süzgeçleri ve canlı zemin katmanları kalkar; zarı klasik animasyon atar; gerçek 3B tahta katmanı (`sahne3b.js`) yerine CSS 3B kullanılır (oyunun `s3Durum` işlevi `Kit.goruntu.hafif()` sorar). Limuzin 3B oda yerine odanın resmini gösterir. Kural, rakip ve kayıt değişmez.
+- Oyunun kendi sürekli 3B'si varsa: `Kit.goruntu.hafif()` doğruysa kurulmaz, `kithafif` olayında kapatılır.
+- `kit.css`: boyu 700'den kısa, dar telefonda durum yazısı, sayaçlar ve düğmeler büyür.
+- Tintema ve Zincirleme Makine (kit kullanmaz) aynı ölçüyü kendi dosyalarında taşır. Sınama: `araclar/test/hafif-test.js`.
+
 ## 103 (24 Aralık 2026) · Tavlada zarı varsayılan olarak 3B el atar
 
 Kullanıcı: "tavlada el animasyonunu varsayılan açık yapıp güncelle"
