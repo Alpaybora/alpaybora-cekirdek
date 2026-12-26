@@ -51,6 +51,10 @@ body.zem .app>:not(#stage){--ink:#f4ece2;--muted:rgba(244,236,226,.78);--panel:r
 body.zem .app .btn,body.zem .chip,body.zem .purse,body.zem .lnk.tl{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 body.zem .mark{color:#f4ece2}
 body.zem .status,body.zem .mid{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+/* Görselli canlı manzara parlak ve ayrıntılıdır: kutusuz yazıların arkasına koyu cam, düğmelere daha koyu zemin */
+body.mnz .app>:not(#stage){--panel:rgba(20,11,22,.62);--muted:rgba(250,242,234,.92)}
+body.mnz .status>span:not(:empty),body.mnz .mid:not(:empty){background:rgba(20,11,22,.62);border-radius:7px;box-shadow:0 0 0 5px rgba(20,11,22,.62);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.mnz .mid:not(:empty){box-shadow:none}
 .mzraf .zprev{width:100%;height:64px;margin:0 0 6px}
 .mzvip{color:#e8b85a;font-weight:700}
 #zemFx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -146,7 +150,7 @@ body.masayz .app>#stage{z-index:1}
     if (typeof document === 'undefined' || !document.body) return false;
     cssKur();
     const id = M.simdi(), z = ZEM[id] || ZEM.acik, b = document.body, on = !!(z.bg || z.img);
-    b.classList.toggle('zem', on);
+    b.classList.toggle('zem', on); b.classList.toggle('mnz', on && !!canliSahne(id));
     if (on) {
       b.setAttribute('data-zem', id);
       b.style.setProperty('--zem-bg', z.img ? 'linear-gradient(rgba(8,6,10,.55), rgba(8,6,10,.28) 22%, rgba(8,6,10,.12) 60%, rgba(8,6,10,.45)), url("' + new URL(yolu(z), document.baseURI).href + '") center/cover no-repeat' : z.bg);

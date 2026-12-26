@@ -56,6 +56,7 @@
     if (inp.dataset.val === 'dAd2') { S.opts.ad2 = v; saveOpts(); } else { E.p.rec = E.p.rec || {}; if (v) E.p.rec.myName = v; else delete E.p.rec.myName; E.save(); }
     const G = S.G; if (G && !GAME.over(G) && G.players && G.mode !== 'online') { const def = G.mode === 'ai' ? tx('Sen') : tx('1. Oyuncu'), def2 = tx('2. Oyuncu'); if (inp.dataset.val === 'dAd2') { if (G.mode === 'local') G.players[1].name = v || def2; } else G.players[0].name = v || def; S.render(); }
   });
+  const EYLEM_SIMGE = { ipucu: 'hint', geri: 'undo' };
   S.render = function () {
     const G = S.G; if (!G) return;
     G.players.forEach((p, k) => { const c = $('#chip' + k); c.querySelector('.nm').textContent = p.name; c.querySelector('.sc').textContent = p.score; c.classList.toggle('turn', !GAME.over(G) && GAME.seat(G) === k); });
@@ -63,6 +64,7 @@
     GAME.render(G, S);
     $('#status span').innerHTML = S.warn ? '<b class="warn">' + S.warn + '</b>' : (S.note ? S.note + ' ' : '') + GAME.status(G, S);
     const acts = G.mode === 'online' ? [] : GAME.actions ? GAME.actions(G, S) : [];
+    acts.forEach(a => { if (!a.icon && EYLEM_SIMGE[a.id]) a.icon = EYLEM_SIMGE[a.id]; });   // simgesi yazılmamış ipucu ve geri al, öteki sekmelerle aynı boyda çizilir; yoksa dar telefonda sekmeler ezilir
     const fotoB = Kit.foto ? '<button class="btn tab" data-act="foto" type="button" title="' + tx('Ekran görüntüsü') + '" aria-label="' + tx('Ekran görüntüsü') + '">' + ICON.cam + '<span>' + tx('Fotoğraf') + '</span></button>' : '';   // ekran görüntüsü her oyunda (kit/foto.js)
     $('#actions').innerHTML = (G.mode === 'online' && !G.netOver ? '<button class="btn" data-act="net-cekil" type="button">' + tx('Çekil') + '</button>' : '') + acts.map(a => '<button class="btn' + (a.pri ? ' pri' : '') + (a.icon ? ' tab' : '') + '" data-game="' + a.id + '" type="button"' + (a.icon ? ' title="' + a.label + '"' : '') + (a.disabled ? ' disabled' : '') + '>' + (a.icon ? (ICON[a.icon] || a.icon) + '<span>' : '') + a.label + (a.cost && !E.p.full ? coin('inci', a.cost) : '') + (a.icon ? '</span>' : '') + '</button>').join('') + fotoB;
     const ab = $('#adband'); if (ab) ab.hidden = !!(E.p.full || E.p.noAds || CFG.NO_ADS || !Kit.reklamVar() || (Kit.vip && Kit.vip.on()));   // VIP üyeye reklam kuşağı yok

@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 105 (26 Aralık 2026) · Canlı manzarada okunur yazı, dar telefonda ezilmeyen düğmeler
+
+- `masa-zemin`: görselli canlı manzara seçiliyken (`body.mnz`) durum yazısı ve orta yazı koyu cam üstünde durur, düğme ve kutuların zemini koyulaşır. Lale ve Ege gibi parlak manzaralarda yazı okunmuyordu.
+- `kit/shell.js`: oyun `ipucu` ve `geri` düğmesine simge vermediyse çekirdek verir. Yazılı düğmeler dar telefonda Eğitim ve Fotoğraf sekmelerini eziyordu (Tilki ve Kazlar).
+- `kit.css`, `ortak-duzen.css`: 430 pikselden dar ekranda düğme sırası bütün eni kullanır, yalnız yazılı düğmeler yazısı kadar yer tutar.
+
 ## 104 (26 Aralık 2026) · Eski telefonlar için hafif görünüm
 
 Kullanıcı: "eski telefonlarda oynamak zor . onlar için ne yapaniliriz", "yap hepsini"
