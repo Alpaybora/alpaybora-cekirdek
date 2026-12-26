@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 111 (26 Aralık 2026) · Sekiz yüzey daha
+
+- `tahta-yuzey`: abanoz, kızıl kaya, lapis, kehribar, dövme bakır, kutup ışığı, kırmızı lake, siyah lake; 14 oyunda 15 tahta. Lakelere cila ışığı ve altın tozu kodla verildi, asılları `kaynak/` içinde.
+- `izkapan-gorsel`: VIP salonuna siyah lake.
+- `tintema-gorsel`: lapis ve kehribar taş dokusu (420).
+
 ## 110 (26 Aralık 2026) · Oyunların tahtalarına gerçek malzeme
 
 - Yeni modül `tahta-yuzey`: renkle çizilen tahtaya gerçek malzeme fotoğrafı (gece laciverdi taş, derin su, yeşim, kızıl kahve ağaç, şafak bulutları, kumtaşı, buz, yıldızlı gök, bal rengi ağaç, çayır, ceviz, beyaz mermer, arduvaz). 21 oyunda 60 tahta. Görsel tahtaya bir kez yayılır, döşenmez. Lig teması, kurallardaki küçük tahta ve mağaza karesi de aynı yüzeyi gösterir.

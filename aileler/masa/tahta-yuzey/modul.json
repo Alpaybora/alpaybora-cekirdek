@@ -1,5 +1,5 @@
 {
- "aciklama": "Tahta yüzeyi (çekirdek 110, 26 Aralık 2026): renkle çizilen tahtaya gerçek malzeme fotoğrafı. Gece laciverdi taş, derin su, yeşim, kızıl kahve ağaç, şafak bulutları, kumtaşı, buz, yıldızlı gök, bal rengi ağaç, çayır, ceviz, beyaz mermer, arduvaz. tahta-yuzey.js (window.TahtaYuzey) hangi sette hangi yüzeyin olduğunu oyunun SETS satırındaki yuzey alanından okur. Her görsel yalnız kullanan oyunlara gider (oyunlar alanı). Görsellerin tek kaynağı varliklar/masa/tahta-yuzey: img/ kurulur, kaynak/ tam boydur ve kurulmaz; cevizin, mermerin ve arduvazın aslı varliklar/oyuna-ozel/izkapan/kaynak içindedir.",
+ "aciklama": "Tahta yüzeyi (çekirdek 110, 26 Aralık 2026): renkle çizilen tahtaya gerçek malzeme fotoğrafı. Gece laciverdi taş, derin su, yeşim, kızıl kahve ağaç, şafak bulutları, kumtaşı, buz, yıldızlı gök, bal rengi ağaç, çayır, ceviz, beyaz mermer, arduvaz; çekirdek 111: abanoz, kızıl kaya, lapis, kehribar, dövme bakır, kutup ışığı, kırmızı ve siyah lake. tahta-yuzey.js (window.TahtaYuzey) hangi sette hangi yüzeyin olduğunu oyunun SETS satırındaki yuzey alanından okur. Her görsel yalnız kullanan oyunlara gider (oyunlar alanı). Görsellerin tek kaynağı varliklar/masa/tahta-yuzey: img/ kurulur, kaynak/ tam boydur ve kurulmaz; cevizin, mermerin ve arduvazın aslı varliklar/oyuna-ozel/izkapan/kaynak içindedir.",
  "ad": "tahta-yuzey",
  "aile": "masa",
  "oyunda": "index.html: game.js'ten sonra, kit/shell.js'ten önce tahta-yuzey.js. SETS satırına yuzey, GAME nesnesine yuzey: { hedef, lig } yazılır; ayrıntı betiğin başında.",
@@ -17,6 +17,14 @@
   {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/mermer.webp", "hedef": "{oyun}/img/yuzey/mermer.webp", "oyunlar": ["bizanssatranci", "dortmuhur", "ikiziz", "temas"]},
   {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/safak.webp", "hedef": "{oyun}/img/yuzey/safak.webp", "oyunlar": ["ayhalkasi", "buzizi", "feneragi", "gelgit", "yildizdokusu"]},
   {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/su.webp", "hedef": "{oyun}/img/yuzey/su.webp", "oyunlar": ["buzizi", "feneragi", "gelgit", "konane", "toguzkorgool"]},
-  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/yesim.webp", "hedef": "{oyun}/img/yuzey/yesim.webp", "oyunlar": ["alquerque", "ayhalkasi", "dortmuhur", "hex", "ikiziz", "mutorere", "ucyol"]}
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/yesim.webp", "hedef": "{oyun}/img/yuzey/yesim.webp", "oyunlar": ["alquerque", "ayhalkasi", "dortmuhur", "hex", "ikiziz", "mutorere", "ucyol"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/abanoz.webp", "hedef": "{oyun}/img/yuzey/abanoz.webp", "oyunlar": ["senet", "surakarta"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/bakir.webp", "hedef": "{oyun}/img/yuzey/bakir.webp", "oyunlar": ["ayhalkasi", "temas"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/kehribar.webp", "hedef": "{oyun}/img/yuzey/kehribar.webp", "oyunlar": ["hex", "ikiziz"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/kirmizilake.webp", "hedef": "{oyun}/img/yuzey/kirmizilake.webp", "oyunlar": ["bizanssatranci", "mutorere"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/kizilkaya.webp", "hedef": "{oyun}/img/yuzey/kizilkaya.webp", "oyunlar": ["fanorona", "ucyol"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/kutupisigi.webp", "hedef": "{oyun}/img/yuzey/kutupisigi.webp", "oyunlar": ["buzizi", "yildizdokusu"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/lapis.webp", "hedef": "{oyun}/img/yuzey/lapis.webp", "oyunlar": ["senet", "ur"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/siyahlake.webp", "hedef": "{oyun}/img/yuzey/siyahlake.webp", "oyunlar": ["hasamishogi"]}
  ]
 }
