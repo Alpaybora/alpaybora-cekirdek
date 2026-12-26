@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 108 (26 Aralık 2026) · İzkapan: beş gerçek tahta yüzeyi, Tintema: ceviz taş dokusu
+
+- Yeni modül `izkapan-gorsel` (yalnız İzkapan): ceviz balıksırtı parke, gümüş izli arduvaz, laleli bordo kadife, çam dallı yeşil ahşap, altın baklavalı mermer. Asılları `kaynak/` içinde.
+- `tintema-gorsel`: `cevizp` (kare taş dokusu, 420).
+
 ## 107 (26 Aralık 2026) · Yeni Kapadokya ve Boğaz manzaraları
 
 - `zemin-canli`: `zemin_kapadokya` ve `zemin_bogaz` kullanıcının yeni görselleriyle değişti; balon, sis, fener ışığı, ay, şehir ve köprü ışıkları, yakamoz ve vapur yeni resme göre yerleştirildi. Balon görseli (`fx_balon`) de yenilendi.

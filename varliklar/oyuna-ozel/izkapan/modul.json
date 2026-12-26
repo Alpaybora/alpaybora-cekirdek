@@ -1,0 +1,9 @@
+{
+ "aciklama": "Yalnız İzkapan'ın eşya görselleri (26 Aralık 2026). Tahta yüzeyleri döşenebilir dokudur; tekrar boyu oyunun game/game.js dosyasında, SETS içindeki doku alanındadır. Tam boyutlu asılları kaynak/ içindedir (kurulmaz). Başka oyuna kurulmaz: yalniz.",
+ "ad": "izkapan-gorsel",
+ "aile": "masa",
+ "yalniz": "izkapan",
+ "dosyalar": [
+  {"kaynak": "tahta/", "hedef": "game/img/tahta/"}
+ ]
+}
