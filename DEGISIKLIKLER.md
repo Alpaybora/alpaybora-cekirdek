@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 107 (26 Aralık 2026) · Yeni Kapadokya ve Boğaz manzaraları
+
+- `zemin-canli`: `zemin_kapadokya` ve `zemin_bogaz` kullanıcının yeni görselleriyle değişti; balon, sis, fener ışığı, ay, şehir ve köprü ışıkları, yakamoz ve vapur yeni resme göre yerleştirildi. Balon görseli (`fx_balon`) de yenilendi.
+- Görsellerin boyu 941×2038'e uzatıldı: uzun telefonda fener ve ay kenardan kesilmesin. Önceki görseller `varliklar/masa/zemin-canli/kaynak/onceki/` içinde.
+
 ## 106 (26 Aralık 2026) · Tintema: DJ kristal portresi, mermer ve sedef taş dokusu
 
 - `tintema-gorsel`: `kp_rect01` (12:7 taş yüzü ve mağaza görseli), `mermer`, `sedef` (kare taş dokusu, 420). Yalnız Tintema'ya kurulur. Kristal dikdörtgenlerin eski, yarısı bulanık kopyaları geldikçe değişir.
