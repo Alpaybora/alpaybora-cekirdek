@@ -9,7 +9,7 @@ Apple ölçüleri (App Store Connect Help, "App preview specifications"): 15–3
 ```
 Görev: Alpaybora'nın 15 tavla oyunu için App Store önizleme videolarını gerçek oynanıştan üreten bir düzenek kur ve ilk olarak Gulbaha'da çalıştır.
 
-Depolar: Alpaybora/alpaybora-cekirdek (ortak çekirdek) ve oyun depoları: gulbaha, hapis, terstavla, limuzin, brade, trictrac, jacquet, tabula, hypergammon, nackgammon, uzun-nardi, ikibir, hollanda-tavlasi, rus-tavlasi, hornaskella. Önce çekirdekte disiplin/00-OKU-BENI.md ve disiplin/TANITIM.md'yi oku; kurallar orada. Ortak kod önce çekirdekte yazılır, oyunlara `node araclar/kur.js <oyun>` ile kurulur; oyun içinde ortak dosya elle değiştirilmez. Gönderim iletileri "[skip ci]" taşır; derleme yalnız iletide "[derle]" varsa çalışır. Yeni metinler yalnız Türkçe ve İngilizce.
+Depolar: Alpaybora/alpaybora-cekirdek (ortak çekirdek) ve oyun depoları: gulbaha, hapis, terstavla, limuzin, brade, trictrac, jacquet, tabula, hypergammon, nackgammon, kaf-yolu, ikibir, hollanda-tavlasi, rus-tavlasi, hornaskella. Önce çekirdekte disiplin/00-OKU-BENI.md ve disiplin/TANITIM.md'yi oku; kurallar orada. Ortak kod önce çekirdekte yazılır, oyunlara `node araclar/kur.js <oyun>` ile kurulur; oyun içinde ortak dosya elle değiştirilmez. Gönderim iletileri "[skip ci]" taşır; derleme yalnız iletide "[derle]" varsa çalışır. Yeni metinler yalnız Türkçe ve İngilizce.
 
 KESİN KURAL (Apple): Videodaki her kare oyunun kendi ekranından gelmeli. Yapay zekâyla üretilmiş görüntü, oyunda olmayan ekran, cihaz çerçevesi, el, insan yok. Kaydın üstüne kısa yazı eklenebilir; oyunda olmayan bir özellik gösterilmez, yazılmaz. Reklam kuşağı, geliştirici araçları ve deneme ayarları görünmez.
 
