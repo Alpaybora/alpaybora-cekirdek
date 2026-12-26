@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 113 (26 Aralık 2026) · Kural Dışı kaydı güncellendi (hâlâ gizli)
+- Oyun Ağı'ndaki Kural Dışı tanıtımı (TR/EN) yedi kanada ve 192 deneye göre yenilendi; kayıt yayına kadar gizli kalır, kardeş oyunlarda görünmez. Yayın günü: `alpaybora-network.js` satırında `gizli` kalkar, `yayin` ve `ios` dolar; `ag_yerel.py` GIZLI kümesinden çıkar; sonra bütün oyunlara kurulur.
+- `oyunlar.json` ve `disiplin/OYUNLAR.md`: depo `Alpaybora/KuralDisi`, durum güncel. `yayin-sayfalari/surum/kuraldisi.json`: ilk sürüm notu yedi kanat.
+- Görünür değişiklik yok; öteki oyunlara ayrıca kurmak gerekmez, bir sonraki kurulumda gelir.
+
 ## 112 (26 Aralık 2026) · Tek oyuna özel yüzeyler
 
 - `tahta-yuzey`: muz yaprağı, batik, zellij, tsingy, gümüş ay, fırtına, mercan resifi, tutulma, porfir, mozaik, keçe, otağ, güz, kiraz, akik; 11 oyunda 15 tahta. Kalabalık desenlerin kontrastı taşlar seçilsin diye kısıldı, asılları `kaynak/` içinde.

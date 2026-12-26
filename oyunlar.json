@@ -872,8 +872,8 @@
    "id": "kuraldisi",
    "ad": "Kural Dışı",
    "aile": "masa",
-   "durum": "mağaza hazırlığı (23 Aralık 2026, sürüm 1.0.0, Yerçekimi kanadı)",
-   "depo": "(henüz yok; proje paketi kural-disi)",
+   "durum": "mağaza hazırlığı (26 Aralık 2026, sürüm 1.0.0: yedi kanat, 192 deney)",
+   "depo": "Alpaybora/KuralDisi",
    "klasor": "kural-disi",
    "cekirdek": "kendi kodu (game/, Matter.js fizik); kit kullanmaz",
    "moduller": [

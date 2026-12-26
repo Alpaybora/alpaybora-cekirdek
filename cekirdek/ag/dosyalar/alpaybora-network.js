@@ -79,7 +79,7 @@
     { id: 'temas', ad: 'Temas', paket: 'com.alpaybora.temas', ikon: '◭', renk: '#1d2633', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 19 Aralık 2026: yeni özgün oyun; yayına yaklaşınca gizli kalkar
     { id: 'ucyol', ad: 'Üçyol', paket: 'com.alpaybora.ucyol', ikon: '⟁', renk: '#22183a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 19 Aralık 2026: özgün oyun (Trike deposu); yayına yaklaşınca gizli kalkar
     { id: 'zincirleme', ad: 'Zincirleme Makine', paket: 'com.alpaybora.zincirlememakine', ikon: '⚙', renk: '#1f5f8b', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 19 Aralık 2026: fizik bulmacası, ilk sürüm hazırlığı (kendi kodu, çekirdekten ag/yayin/uyum); yayına girince gizli kalkar
-    { id: 'kuraldisi', ad: 'Kural Dışı', paket: 'com.alpaybora.kuraldisi', ikon: '⟳', renk: '#0b6f9a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 23 Aralık 2026: fizik bulmacası (Zincirleme Makine'nin kardeşi), yayına kadar gizli
+    { id: 'kuraldisi', ad: 'Kural Dışı', paket: 'com.alpaybora.kuraldisi', ikon: '⟳', renk: '#0b6f9a', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 23 Aralık 2026: fizik bulmacası (Zincirleme Makine'nin kardeşi), yayına kadar gizli. 26 Aralık 2026: tanıtım yedi kanada göre güncellendi; yayın günü yapılacak tek iş gizli'yi kaldırmak, yayin ve ios alanlarını doldurmak (ag_yerel.py GIZLI ile birlikte)
     { id: 'bezik', ad: 'Bezik', paket: 'com.alpaybora.bezik', ikon: '♠', renk: '#0f4a35', yayin: { android: false, ios: false }, ios: null, gizli: true },   // 21 Aralık 2026: masa ailesinin ilk kart oyunu; yayına yaklaşınca gizli kalkar
   ];
   const sema = id => 'alpaybora-' + id;
@@ -251,8 +251,8 @@
   T.tr.push('Bezik · el al, aç, kozla vur', "İki kişilik kadim kart oyunu. Elleri al, Bezik ve evlilikleri aç, son elde kozu doğru yerde kullan; hedef puana ilk ulaşan kazanır.");
   T.en.push('Bezique · win tricks, meld, strike with trumps', "The classic two-player card game. Win tricks, meld bezique and marriages, time your trumps in the endgame; first to the goal wins.");
   // 23 Aralık 2026: Kural Dışı (d_/b_); yalnız tr ve en.
-  T.tr.push('Kural Dışı · odayı çevir, yerçekimini bük', "Parça koymazsın: bütün deney odasını çevirirsin, yerçekimi de onunla döner. Ters bölgeler, dikenler, kapılar; en az dönüşle çöz.");
-  T.en.push('Kural Dışı · turn the room, bend gravity', "You don't place parts: you turn the whole test chamber and gravity turns with it. Reverse zones, spikes, gates; solve it in the fewest turns.");
+  T.tr.push('Kural Dışı · odayı çevir, fiziği bük', "Parça koymazsın: bütün deney odasını çevirirsin, yerçekimi de onunla döner. Yedi kanat, yedi kanun: ışık, ses, zaman, geçitler, karşıt ikizler. 192 deney; en az dönüşle çöz.");
+  T.en.push('Kural Dışı · turn the room, bend physics', "You don't place parts: you turn the whole test chamber and gravity turns with it. Seven wings, seven laws: light, sound, time, gateways, opposite twins. 192 experiments; solve each in the fewest turns.");
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
