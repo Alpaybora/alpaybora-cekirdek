@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 110 (26 Aralık 2026) · Oyunların tahtalarına gerçek malzeme
+
+- Yeni modül `tahta-yuzey`: renkle çizilen tahtaya gerçek malzeme fotoğrafı (gece laciverdi taş, derin su, yeşim, kızıl kahve ağaç, şafak bulutları, kumtaşı, buz, yıldızlı gök, bal rengi ağaç, çayır, ceviz, beyaz mermer, arduvaz). 21 oyunda 60 tahta. Görsel tahtaya bir kez yayılır, döşenmez. Lig teması, kurallardaki küçük tahta ve mağaza karesi de aynı yüzeyi gösterir.
+- `kur.js`: modül dosyasında `oyunlar` alanı. Görsel yalnız kullanan oyuna kopyalanır.
+- `izkapan-gorsel`: dört tahta daha (Lacivert, Göl masası, Çınar gölgesi, Yıldızlı masa).
+
 ## 109 (26 Aralık 2026) · Tintema: yüzücü kristal portresi
 
 - `tintema-gorsel`: `kp_rect02` (12:7 taş yüzü ve mağaza görseli).

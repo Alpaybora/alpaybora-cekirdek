@@ -1,0 +1,22 @@
+{
+ "aciklama": "Tahta yüzeyi (çekirdek 110, 26 Aralık 2026): renkle çizilen tahtaya gerçek malzeme fotoğrafı. Gece laciverdi taş, derin su, yeşim, kızıl kahve ağaç, şafak bulutları, kumtaşı, buz, yıldızlı gök, bal rengi ağaç, çayır, ceviz, beyaz mermer, arduvaz. tahta-yuzey.js (window.TahtaYuzey) hangi sette hangi yüzeyin olduğunu oyunun SETS satırındaki yuzey alanından okur. Her görsel yalnız kullanan oyunlara gider (oyunlar alanı). Görsellerin tek kaynağı varliklar/masa/tahta-yuzey: img/ kurulur, kaynak/ tam boydur ve kurulmaz; cevizin, mermerin ve arduvazın aslı varliklar/oyuna-ozel/izkapan/kaynak içindedir.",
+ "ad": "tahta-yuzey",
+ "aile": "masa",
+ "oyunda": "index.html: game.js'ten sonra, kit/shell.js'ten önce tahta-yuzey.js. SETS satırına yuzey, GAME nesnesine yuzey: { hedef, lig } yazılır; ayrıntı betiğin başında.",
+ "dosyalar": [
+  {"kaynak": "tahta-yuzey.js", "hedef": "{oyun}/tahta-yuzey.js"},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/acikagac.webp", "hedef": "{oyun}/img/yuzey/acikagac.webp", "oyunlar": ["hasamishogi", "senet"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/arduvaz.webp", "hedef": "{oyun}/img/yuzey/arduvaz.webp", "oyunlar": ["hex", "konane", "temas"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/buz.webp", "hedef": "{oyun}/img/yuzey/buz.webp", "oyunlar": ["buzizi", "gelgit", "hex", "tilkikaz"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/cayir.webp", "hedef": "{oyun}/img/yuzey/cayir.webp", "oyunlar": ["fanorona", "tilkikaz"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/ceviz.webp", "hedef": "{oyun}/img/yuzey/ceviz.webp", "oyunlar": ["alquerque", "dortmuhur", "toguzkorgool"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/gece.webp", "hedef": "{oyun}/img/yuzey/gece.webp", "oyunlar": ["alquerque", "dortmuhur", "fanorona", "hex", "ikiziz", "mutorere", "temas", "tilkikaz", "ucyol", "ur"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/gok.webp", "hedef": "{oyun}/img/yuzey/gok.webp", "oyunlar": ["ayhalkasi", "yildizdokusu"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/kizilagac.webp", "hedef": "{oyun}/img/yuzey/kizilagac.webp", "oyunlar": ["fanorona", "konane", "mutorere", "surakarta", "ur"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/kumtasi.webp", "hedef": "{oyun}/img/yuzey/kumtasi.webp", "oyunlar": ["alquerque", "konane", "senet", "ucyol"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/mermer.webp", "hedef": "{oyun}/img/yuzey/mermer.webp", "oyunlar": ["bizanssatranci", "dortmuhur", "ikiziz", "temas"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/safak.webp", "hedef": "{oyun}/img/yuzey/safak.webp", "oyunlar": ["ayhalkasi", "buzizi", "feneragi", "gelgit", "yildizdokusu"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/su.webp", "hedef": "{oyun}/img/yuzey/su.webp", "oyunlar": ["buzizi", "feneragi", "gelgit", "konane", "toguzkorgool"]},
+  {"kaynak": "../../../../varliklar/masa/tahta-yuzey/img/yesim.webp", "hedef": "{oyun}/img/yuzey/yesim.webp", "oyunlar": ["alquerque", "ayhalkasi", "dortmuhur", "hex", "ikiziz", "mutorere", "ucyol"]}
+ ]
+}

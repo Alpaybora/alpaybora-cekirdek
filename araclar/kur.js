@@ -44,6 +44,7 @@ function moduller() {
 function modul(ad) { const m = moduller()[ad]; if (!m) throw new Error('Böyle bir modül yok: ' + ad + ' (var olanlar: ' + Object.keys(moduller()).join(', ') + ')'); return m; }
 // Klasör kaynağı ("game/") altındaki bütün dosyalar, kaynak ve hedefe göre açılır.
 function ac(m, d, A) {
+  if (d.oyunlar && !d.oyunlar.includes(A.oyun)) return [];   // görseli yalnız kullanan oyun taşır
   // Bir katalogda her oyunun ayrı kaynağı, kurulumda ise sabit bir hedefi vardır.
   if (d.katalog) {
     const p = path.resolve(m.klasor, d.katalog), kayit = json(p)[d.grup];
