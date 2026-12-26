@@ -507,7 +507,7 @@ addLang("kk", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Онлайнда бұл шотыңа тек клуб мүшелігімен аударылады.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Интернет байланысы жоқ: офлайнда тек жаттығу ойналады.",
  "Zeminler": "Беттер",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Барлық құқықтар қорғалған. Бұл ойынды рұқсатсыз пайдалануға, таратуға немесе көшіруге болмайды.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Барлық құқықтар қорғалған. Бұл ойынды рұқсатсыз пайдалануға, таратуға немесе көшіруге болмайды.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Мұны кез келген уақытта Профильде өзгерте аласың.",
  "<b>Günün bulmacası</b>": "<b>Күннің жұмбағы</b>",
  "GÜNÜN BULMACASI": "КҮННІҢ ЖҰМБАҒЫ",

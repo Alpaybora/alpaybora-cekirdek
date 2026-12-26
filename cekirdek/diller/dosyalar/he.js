@@ -507,7 +507,7 @@ addLang("he", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "במצב מקוון זה מועבר לחשבונך רק עם מנוי מועדון.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "אין חיבור לאינטרנט: במצב לא מקוון אפשר לשחק רק אימון.",
  "Zeminler": "משטחים",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. כל הזכויות שמורות. אין להשתמש במשחק זה, לשתף או לשכפל אותו ללא רשות.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. כל הזכויות שמורות. אין להשתמש במשחק זה, לשתף או לשכפל אותו ללא רשות.",
  "Profil'den istediğin zaman değiştirebilirsin.": "אפשר לשנות זאת בכל עת בפרופיל.",
  "<b>Günün bulmacası</b>": "<b>חידת היום</b>",
  "GÜNÜN BULMACASI": "חידת היום",

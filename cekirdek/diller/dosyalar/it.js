@@ -507,7 +507,7 @@ addLang("it", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online, questo viene accreditato sul tuo conto solo con l’abbonamento al club.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Nessuna connessione internet: offline si gioca solo l’allenamento.",
  "Zeminler": "Superfici",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Tutti i diritti riservati. Questo gioco non può essere usato, condiviso o riprodotto senza autorizzazione.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Tutti i diritti riservati. Questo gioco non può essere usato, condiviso o riprodotto senza autorizzazione.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Puoi cambiarlo quando vuoi dal Profilo.",
  "<b>Günün bulmacası</b>": "<b>Rompicapo del giorno</b>",
  "GÜNÜN BULMACASI": "ROMPICAPO DEL GIORNO",

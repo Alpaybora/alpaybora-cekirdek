@@ -507,7 +507,7 @@ addLang("ta", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "ஆன்லைனில் இது கிளப் உறுப்பினர் சேர்க்கை இருந்தால் மட்டுமே உன் கணக்கில் சேரும்.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "இணைய இணைப்பு இல்லை: ஆஃப்லைனில் பயிற்சி மட்டுமே விளையாடலாம்.",
  "Zeminler": "தளங்கள்",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. அனுமதியின்றி இந்த ஆட்டத்தைப் பயன்படுத்தவோ பகிரவோ நகலெடுக்கவோ கூடாது.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. அனுமதியின்றி இந்த ஆட்டத்தைப் பயன்படுத்தவோ பகிரவோ நகலெடுக்கவோ கூடாது.",
  "Profil'den istediğin zaman değiştirebilirsin.": "சுயவிவரத்தில் எப்போது வேண்டுமானாலும் இதை மாற்றலாம்.",
  "<b>Günün bulmacası</b>": "<b>இன்றைய புதிர்</b>",
  "GÜNÜN BULMACASI": "இன்றைய புதிர்",

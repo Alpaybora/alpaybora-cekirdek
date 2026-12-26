@@ -110,7 +110,7 @@ const n = say(path.join(KOK, WEB)); console.log((n <= 512 ? '  tamam    yayın d
 ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));
 bak(varMi('ios/App/App/PrivacyInfo.xcprivacy'), 'iOS gizlilik bildirimi (PrivacyInfo.xcprivacy)');
 bak(varMi('TELIF.md'), 'hak sahipliği belgesi (TELIF.md)');
-bak(varMi('TELIF.md') && /© \d{4} Alpaybora(?![a-z])/.test(oku('TELIF.md')), 'hak sahibi Alpaybora (TELIF.md)');
+bak(varMi('TELIF.md') && /© \d{4} Alpay Bora Altıntaş/.test(oku('TELIF.md')), 'hak sahibi Alpay Bora Altıntaş (TELIF.md)');
 ['docs/yayin.md', 'docs/MAGAZA.md', 'docs/urunler.csv'].forEach(f => bak(varMi(f), 'belge ' + f));
 
 console.log('Mağaza metni (docs/MAGAZA.md)');

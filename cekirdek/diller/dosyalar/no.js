@@ -507,7 +507,7 @@ addLang("no", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online overføres dette til kontoen din bare med klubbmedlemskap.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Ingen internettforbindelse: frakoblet kan du bare spille trening.",
  "Zeminler": "Underlag",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Med enerett. Dette spillet kan ikke brukes, deles eller mangfoldiggjøres uten tillatelse.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Med enerett. Dette spillet kan ikke brukes, deles eller mangfoldiggjøres uten tillatelse.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Du kan endre dette når som helst i profilen.",
  "<b>Günün bulmacası</b>": "<b>Dagens nøtt</b>",
  "GÜNÜN BULMACASI": "DAGENS NØTT",

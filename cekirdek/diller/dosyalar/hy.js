@@ -507,7 +507,7 @@ addLang("hy", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Առցանց սա հաշվիդ է փոխանցվում միայն ակումբի անդամակցությամբ։",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Ինտերնետ կապ չկա․ անցանց կարելի է խաղալ միայն մարզում։",
  "Zeminler": "Մակերեսներ",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora։ Բոլոր իրավունքները պաշտպանված են։ Այս խաղը չի կարելի օգտագործել, տարածել կամ վերարտադրել առանց թույլտվության։",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş։ Բոլոր իրավունքները պաշտպանված են։ Այս խաղը չի կարելի օգտագործել, տարածել կամ վերարտադրել առանց թույլտվության։",
  "Profil'den istediğin zaman değiştirebilirsin.": "Կարող ես ցանկացած պահի փոխել Պրոֆիլում։",
  "<b>Günün bulmacası</b>": "<b>Օրվա հանելուկ</b>",
  "GÜNÜN BULMACASI": "ՕՐՎԱ ՀԱՆԵԼՈՒԿ",

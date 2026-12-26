@@ -507,7 +507,7 @@ addLang("ka", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "ონლაინ ეს ანგარიშზე მხოლოდ კლუბის წევრობით გადადის.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "ინტერნეტ-კავშირი არ არის: ოფლაინ მხოლოდ ვარჯიში თამაშდება.",
  "Zeminler": "ზედაპირები",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. ყველა უფლება დაცულია. ამ თამაშის გამოყენება, გაზიარება ან გამრავლება ნებართვის გარეშე აკრძალულია.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. ყველა უფლება დაცულია. ამ თამაშის გამოყენება, გაზიარება ან გამრავლება ნებართვის გარეშე აკრძალულია.",
  "Profil'den istediğin zaman değiştirebilirsin.": "ამის შეცვლა ნებისმიერ დროს შეგიძლია პროფილში.",
  "<b>Günün bulmacası</b>": "<b>დღის თავსატეხი</b>",
  "GÜNÜN BULMACASI": "ᲓᲦᲘᲡ ᲗᲐᲕᲡᲐᲢᲔᲮᲘ",

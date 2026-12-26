@@ -507,7 +507,7 @@ addLang("ja", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "オンラインでは、クラブメンバーシップがある場合のみアカウントに加算されます。",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "インターネットに接続されていません：オフラインでは練習のみプレイできます。",
  "Zeminler": "背景",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. 無断複製・転載を禁じます。本ゲームを許可なく使用・共有・複製することはできません。",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. 無断複製・転載を禁じます。本ゲームを許可なく使用・共有・複製することはできません。",
  "Profil'den istediğin zaman değiştirebilirsin.": "プロフィールからいつでも変更できます。",
  "<b>Günün bulmacası</b>": "<b>今日のパズル</b>",
  "GÜNÜN BULMACASI": "今日のパズル",

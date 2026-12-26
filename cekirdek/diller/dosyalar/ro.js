@@ -507,7 +507,7 @@ addLang("ro", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online, acestea ajung în contul tău doar cu abonamentul la club.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Fără conexiune la internet: offline se poate juca doar antrenament.",
  "Zeminler": "Fundaluri",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Toate drepturile rezervate. Acest joc nu poate fi folosit, distribuit sau reprodus fără permisiune.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Toate drepturile rezervate. Acest joc nu poate fi folosit, distribuit sau reprodus fără permisiune.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Poți schimba asta oricând din Profil.",
  "<b>Günün bulmacası</b>": "<b>Enigma zilei</b>",
  "GÜNÜN BULMACASI": "ENIGMA ZILEI",

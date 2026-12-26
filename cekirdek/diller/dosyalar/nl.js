@@ -507,7 +507,7 @@ addLang("nl", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online wordt dit alleen met een clublidmaatschap op je account gezet.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Geen internetverbinding: offline kun je alleen oefenen.",
  "Zeminler": "Ondergronden",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Alle rechten voorbehouden. Dit spel mag zonder toestemming niet worden gebruikt, gedeeld of verveelvoudigd.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Alle rechten voorbehouden. Dit spel mag zonder toestemming niet worden gebruikt, gedeeld of verveelvoudigd.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Je kunt dit altijd wijzigen in je profiel.",
  "<b>Günün bulmacası</b>": "<b>Puzzel van de dag</b>",
  "GÜNÜN BULMACASI": "PUZZEL VAN DE DAG",

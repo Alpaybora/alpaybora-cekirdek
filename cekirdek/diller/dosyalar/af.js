@@ -507,7 +507,7 @@ addLang("af", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Aanlyn word dit net met 'n klublidmaatskap by jou rekening gevoeg.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Geen internetverbinding nie: vanlyn kan jy net oefen.",
  "Zeminler": "Oppervlakke",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Alle regte voorbehou. Hierdie spel mag nie sonder toestemming gebruik, gedeel of gereproduseer word nie.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Alle regte voorbehou. Hierdie spel mag nie sonder toestemming gebruik, gedeel of gereproduseer word nie.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Jy kan dit enige tyd in jou profiel verander.",
  "<b>Günün bulmacası</b>": "<b>Raaisel van die dag</b>",
  "GÜNÜN BULMACASI": "RAAISEL VAN DIE DAG",

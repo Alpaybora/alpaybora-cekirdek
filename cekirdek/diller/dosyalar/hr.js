@@ -507,7 +507,7 @@ addLang("hr", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online se ovo prebacuje na tvoj račun samo uz klupsko članstvo.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Nema internetske veze: izvan mreže igra se samo vježba.",
  "Zeminler": "Podloge",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Sva prava pridržana. Ova se igra ne smije koristiti, dijeliti ni umnožavati bez dopuštenja.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Sva prava pridržana. Ova se igra ne smije koristiti, dijeliti ni umnožavati bez dopuštenja.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Možeš to promijeniti bilo kada u Profilu.",
  "<b>Günün bulmacası</b>": "<b>Zagonetka dana</b>",
  "GÜNÜN BULMACASI": "ZAGONETKA DANA",

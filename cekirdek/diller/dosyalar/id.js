@@ -507,7 +507,7 @@ addLang("id", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Saat online, ini hanya masuk ke akunmu dengan keanggotaan klub.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Tidak ada koneksi internet: saat offline hanya latihan yang bisa dimainkan.",
  "Zeminler": "Alas",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Hak cipta dilindungi. Permainan ini tidak boleh digunakan, dibagikan, atau diperbanyak tanpa izin.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Hak cipta dilindungi. Permainan ini tidak boleh digunakan, dibagikan, atau diperbanyak tanpa izin.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Kamu bisa mengubahnya kapan saja di Profil.",
  "<b>Günün bulmacası</b>": "<b>Teka-teki hari ini</b>",
  "GÜNÜN BULMACASI": "TEKA-TEKI HARI INI",

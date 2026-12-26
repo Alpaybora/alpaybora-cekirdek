@@ -529,7 +529,7 @@ addLang("en", {
  "Bedava inci yolları": "Ways to get free pearls",
  "İnci eklendi, alışverişin tamamlandı.": "Pearls added; your purchase is complete.",
  "İnci eklendi. Kaldığın yerden sürdürebilirsin.": "Pearls added. You can carry on where you left off.",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. All rights reserved. This game may not be used, shared or reproduced without permission.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. All rights reserved. This game may not be used, shared or reproduced without permission.",
  "Profil'den istediğin zaman değiştirebilirsin.": "You can change this any time in your Profile.",
  "<b>Günün bulmacası</b>": "<b>Puzzle of the day</b>",
  "GÜNÜN BULMACASI": "PUZZLE OF THE DAY",

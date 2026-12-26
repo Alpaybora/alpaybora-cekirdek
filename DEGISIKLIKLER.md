@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 115 (26 Aralık 2026) · Hak sahibi: Alpay Bora Altıntaş, geliştirici: Alpaybora
+- Kullanıcı: "hak sahibi alpay bora altıntaş geliştirici alpaybora" (114'teki kararın yerine geçer). Oyun içi telif satırı (`kit/shell.js` ve bütün diller), `TELIF.md`, gizlilik sayfası ve belgeler yeniden "© 2026 Alpay Bora Altıntaş". Geliştirici künyesi Alpaybora olarak kalır.
+- Masaüstü paketinin telif alanı da (`hazirla.js`, `Info.plist`) "© Alpay Bora Altıntaş"; yayıncı Alpaybora.
+- `yayin-denetle.js`: `TELIF.md` içinde hak sahibinin Alpay Bora Altıntaş olduğu denetlenir.
+
 ## 114 (26 Aralık 2026) · Hak sahibi: Alpaybora
 - Kullanıcı: "geliştirici ve hak sahibi alpaybora. tüm oyunlarda". Oyun içi telif satırı (`kit/shell.js` ve bütün diller), `TELIF.md`, gizlilik sayfası ve belgeler "© 2026 Alpaybora" oldu. Geliştirici künyesi zaten Alpaybora'ydı.
 - `yayin-denetle.js`: `TELIF.md` içinde hak sahibinin Alpaybora olduğu denetlenir.

@@ -507,7 +507,7 @@ addLang("sq", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Në linjë, kjo kalon në llogarinë tënde vetëm me anëtarësim në klub.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Nuk ka lidhje interneti: jashtë linje luhet vetëm stërvitje.",
  "Zeminler": "Sipërfaqe",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Të gjitha të drejtat të rezervuara. Kjo lojë nuk mund të përdoret, ndahet ose riprodhohet pa leje.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Të gjitha të drejtat të rezervuara. Kjo lojë nuk mund të përdoret, ndahet ose riprodhohet pa leje.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Mund ta ndryshosh kurdo te Profili.",
  "<b>Günün bulmacası</b>": "<b>Gjëegjëza e ditës</b>",
  "GÜNÜN BULMACASI": "GJËEGJËZA E DITËS",

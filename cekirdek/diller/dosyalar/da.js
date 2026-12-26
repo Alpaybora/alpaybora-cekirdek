@@ -507,7 +507,7 @@ addLang("da", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online overføres dette kun til din konto med et klubmedlemskab.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Ingen internetforbindelse: offline kan du kun spille træning.",
  "Zeminler": "Underlag",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Alle rettigheder forbeholdes. Dette spil må ikke bruges, deles eller gengives uden tilladelse.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Alle rettigheder forbeholdes. Dette spil må ikke bruges, deles eller gengives uden tilladelse.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Du kan ændre det når som helst i din profil.",
  "<b>Günün bulmacası</b>": "<b>Dagens opgave</b>",
  "GÜNÜN BULMACASI": "DAGENS OPGAVE",

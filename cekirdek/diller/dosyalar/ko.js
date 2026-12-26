@@ -507,7 +507,7 @@ addLang("ko", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "온라인에서는 클럽 멤버십이 있어야만 계정에 추가됩니다.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "인터넷 연결 없음: 오프라인에서는 연습만 할 수 있어요.",
  "Zeminler": "바닥",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. 모든 권리 보유. 이 게임은 허가 없이 사용, 공유 또는 복제할 수 없습니다.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. 모든 권리 보유. 이 게임은 허가 없이 사용, 공유 또는 복제할 수 없습니다.",
  "Profil'den istediğin zaman değiştirebilirsin.": "프로필에서 언제든 바꿀 수 있어요.",
  "<b>Günün bulmacası</b>": "<b>오늘의 퍼즐</b>",
  "GÜNÜN BULMACASI": "오늘의 퍼즐",

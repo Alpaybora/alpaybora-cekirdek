@@ -507,7 +507,7 @@ addLang("ga", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Ar líne, ní chuirtear é seo le do chuntas ach le ballraíocht an chlub.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Gan cheangal idirlín: as líne ní féidir ach cleachtadh a imirt.",
  "Zeminler": "Dromchlaí",
- "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Gach ceart ar cosaint. Ní ceadmhach an cluiche seo a úsáid, a roinnt ná a atáirgeadh gan chead.",
+ "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Gach ceart ar cosaint. Ní ceadmhach an cluiche seo a úsáid, a roinnt ná a atáirgeadh gan chead.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Is féidir leat é seo a athrú am ar bith i do Phróifíl.",
  "<b>Günün bulmacası</b>": "<b>Dúshlán an lae</b>",
  "GÜNÜN BULMACASI": "DÚSHLÁN AN LAE",
