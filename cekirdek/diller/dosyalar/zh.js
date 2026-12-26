@@ -507,7 +507,7 @@ addLang("zh", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "联网时，只有俱乐部会员才能将其转入你的账户。",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "没有网络连接：离线时只能进行练习。",
  "Zeminler": "桌面",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş。保留所有权利。未经许可，不得使用、分享或复制本游戏。",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora。保留所有权利。未经许可，不得使用、分享或复制本游戏。",
  "Profil'den istediğin zaman değiştirebilirsin.": "可以随时在资料中修改。",
  "<b>Günün bulmacası</b>": "<b>每日谜题</b>",
  "GÜNÜN BULMACASI": "每日谜题",

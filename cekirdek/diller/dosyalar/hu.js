@@ -507,7 +507,7 @@ addLang("hu", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online ez csak klubtagsággal kerül a számládra.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Nincs internetkapcsolat: offline csak gyakorlás játszható.",
  "Zeminler": "Alapok",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Minden jog fenntartva. Ez a játék engedély nélkül nem használható, nem osztható meg és nem sokszorosítható.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Minden jog fenntartva. Ez a játék engedély nélkül nem használható, nem osztható meg és nem sokszorosítható.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Ezt bármikor módosíthatod a Profilban.",
  "<b>Günün bulmacası</b>": "<b>A nap feladványa</b>",
  "GÜNÜN BULMACASI": "A NAP FELADVÁNYA",

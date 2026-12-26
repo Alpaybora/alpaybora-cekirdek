@@ -34,7 +34,7 @@ function ornek() {
   yaz('oyun/game/giris-ornek.js', "const k = 'Geliştirici Alpaybora';");
   yaz('oyun/game/ses/acilis.mp3', 'x');
   ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => yaz('oyun/' + f, 'x'));
-  yaz('TELIF.md', 'Alpay Bora Altıntaş');
+  yaz('TELIF.md', '© 2026 Alpaybora');
   yaz('docs/yayin.md', '#'); yaz('docs/urunler.csv', 'id');
   yaz('docs/MAGAZA.md', ['- **Ad (≤30):** `Örnek`', '- **Alt başlık (≤30):** `Kısa`', '- **Kısa açıklama (≤80):** `Kısa`',
     '- **Tanıtım metni (≤170):** `Kısa`', '- **Anahtar sözcükler (≤100):** `a,b`', '- **Name (≤30):** `Sample`', '- **Subtitle (≤30):** `Short`',

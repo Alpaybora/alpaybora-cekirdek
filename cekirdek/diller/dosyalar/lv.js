@@ -507,7 +507,7 @@ addLang("lv", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Tiešsaistē tas tiek ieskaitīts kontā tikai ar kluba dalību.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Nav interneta savienojuma: bezsaistē var spēlēt tikai treniņu.",
  "Zeminler": "Virsmas",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Visas tiesības aizsargātas. Šo spēli nedrīkst izmantot, kopīgot vai pavairot bez atļaujas.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Visas tiesības aizsargātas. Šo spēli nedrīkst izmantot, kopīgot vai pavairot bez atļaujas.",
  "Profil'den istediğin zaman değiştirebilirsin.": "To vari jebkurā laikā mainīt Profilā.",
  "<b>Günün bulmacası</b>": "<b>Dienas mīkla</b>",
  "GÜNÜN BULMACASI": "DIENAS MĪKLA",

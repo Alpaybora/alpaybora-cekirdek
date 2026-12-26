@@ -14,7 +14,7 @@ Kullanıcının verdiği, her oyunda geçerli kararlar. Yeni karar tarihiyle en 
 
 ## Kimlik ve hak
 - Marka **Alpaybora** ("Aparial" değil; 28 Kas 2026).
-- Bütün içerik Alpay Bora Altıntaş'ındır; izinsiz kullanılamaz, paylaşılamaz, yeniden yaratılamaz. Her depoda telif bildirimi (28 Kas 2026).
+- Bütün içerik Alpaybora'nındır; izinsiz kullanılamaz, paylaşılamaz, yeniden yaratılamaz. Her depoda telif bildirimi (28 Kas 2026). Geliştirici ve hak sahibi bütün oyunlarda **Alpaybora** yazılır (26 Ara 2026); kişi adı yalnız mağaza ve AdMob hesabının sahibi olarak geçer.
 - Apple Developer hesabı Alpay Bora Altıntaş; iOS'ta yalnız IPA hazırlanır, yükleme kullanıcıda.
 - Paket kimliği yeni oyunlarda `com.alpaybora.<oyun>`; yayındaki kimlikler değişmez (bkz. `OYUNLAR.md`).
 - Oyun adı için .com alan adı alınabilir olmalı.

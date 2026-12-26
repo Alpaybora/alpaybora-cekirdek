@@ -507,7 +507,7 @@ addLang("et", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Võrgus kantakse see sinu kontole ainult klubi liikmesusega.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Internetiühendus puudub: võrguühenduseta saab mängida ainult harjutust.",
  "Zeminler": "Alused",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Kõik õigused kaitstud. Seda mängu ei tohi ilma loata kasutada, jagada ega paljundada.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Kõik õigused kaitstud. Seda mängu ei tohi ilma loata kasutada, jagada ega paljundada.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Saad seda igal ajal profiilis muuta.",
  "<b>Günün bulmacası</b>": "<b>Päeva mõistatus</b>",
  "GÜNÜN BULMACASI": "PÄEVA MÕISTATUS",

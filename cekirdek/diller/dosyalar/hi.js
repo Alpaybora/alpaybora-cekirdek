@@ -507,7 +507,7 @@ addLang("hi", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "ऑनलाइन यह केवल क्लब सदस्यता से आपके खाते में जुड़ता है।",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "इंटरनेट कनेक्शन नहीं: ऑफ़लाइन केवल अभ्यास खेला जा सकता है।",
  "Zeminler": "सतहें",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. सर्वाधिकार सुरक्षित। इस गेम का बिना अनुमति उपयोग, साझा या पुनरुत्पादन नहीं किया जा सकता।",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. सर्वाधिकार सुरक्षित। इस गेम का बिना अनुमति उपयोग, साझा या पुनरुत्पादन नहीं किया जा सकता।",
  "Profil'den istediğin zaman değiştirebilirsin.": "आप इसे कभी भी प्रोफ़ाइल में बदल सकते हैं।",
  "<b>Günün bulmacası</b>": "<b>आज की पहेली</b>",
  "GÜNÜN BULMACASI": "आज की पहेली",

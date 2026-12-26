@@ -507,7 +507,7 @@ addLang("lt", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Prisijungus tai į tavo sąskaitą pervedama tik turint klubo narystę.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Nėra interneto ryšio: neprisijungus galima žaisti tik treniruotę.",
  "Zeminler": "Paviršiai",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Visos teisės saugomos. Šio žaidimo negalima naudoti, platinti ar dauginti be leidimo.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Visos teisės saugomos. Šio žaidimo negalima naudoti, platinti ar dauginti be leidimo.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Tai gali bet kada pakeisti Profilyje.",
  "<b>Günün bulmacası</b>": "<b>Dienos galvosūkis</b>",
  "GÜNÜN BULMACASI": "DIENOS GALVOSŪKIS",

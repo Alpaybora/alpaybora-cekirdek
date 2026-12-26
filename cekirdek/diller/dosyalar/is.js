@@ -507,7 +507,7 @@ addLang("is", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Á netinu bætist þetta aðeins við reikninginn þinn með klúbbaðild.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Engin nettenging: án nettengingar er aðeins hægt að spila æfingu.",
  "Zeminler": "Undirlög",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Allur réttur áskilinn. Óheimilt er að nota, deila eða afrita þennan leik án leyfis.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Allur réttur áskilinn. Óheimilt er að nota, deila eða afrita þennan leik án leyfis.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Þú getur breytt þessu hvenær sem er á notandasíðunni.",
  "<b>Günün bulmacası</b>": "<b>Gáta dagsins</b>",
  "GÜNÜN BULMACASI": "GÁTA DAGSINS",

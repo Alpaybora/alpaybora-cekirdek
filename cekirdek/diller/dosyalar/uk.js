@@ -507,7 +507,7 @@ addLang("uk", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Онлайн це зараховується на твій рахунок лише з клубною підпискою.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Немає з’єднання з інтернетом: без мережі доступне лише тренування.",
  "Zeminler": "Підкладки",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Усі права захищено. Цю гру не можна використовувати, поширювати чи копіювати без дозволу.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Усі права захищено. Цю гру не можна використовувати, поширювати чи копіювати без дозволу.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Змінити це можна будь-коли в Профілі.",
  "<b>Günün bulmacası</b>": "<b>Головоломка дня</b>",
  "GÜNÜN BULMACASI": "ГОЛОВОЛОМКА ДНЯ",

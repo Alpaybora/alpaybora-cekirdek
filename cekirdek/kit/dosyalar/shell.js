@@ -549,7 +549,7 @@
       + '</li><li>' + tx('Her oyun ustalık puanı kazandırır. Rütben yükseldikçe ödüllerine eklenen bonus büyür.')
       + '</li><li>' + tx('Üst üste her galibiyet ödüle +%{0} ekler (en çok +%{1}). Üst üste {2} oyun kaybedersen son girişinin %{3}\'i geri verilir.', C.streak.step, C.streak.max, C.solace.after, C.solace.pct)
       + '</li><li>' + tx('Her gün bir hediye seni bekler; art arda girdikçe büyür.') + '</li></ul>'
-      + '<p class="note telif">' + tx('© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.') + '</p>'
+      + '<p class="note telif">' + tx('© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.') + '</p>'
       + '<div class="foot">' + (GAME.tour ? '<button class="btn" data-act="tur" data-val="0" type="button">' + tx('Kısa turu göster') + '</button>' : '') + '<button class="btn pri" data-act="kapat" type="button" data-focus>' + tx('Tamam') + '</button></div>', 'kurallar', { back: backToResult() });
   }
   function showTour(i) {

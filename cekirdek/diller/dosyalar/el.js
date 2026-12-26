@@ -507,7 +507,7 @@ addLang("el", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Online, αυτό μεταφέρεται στον λογαριασμό σου μόνο με συνδρομή λέσχης.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Δεν υπάρχει σύνδεση στο διαδίκτυο: εκτός σύνδεσης παίζεται μόνο εξάσκηση.",
  "Zeminler": "Επιφάνειες",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Με την επιφύλαξη παντός δικαιώματος. Απαγορεύεται η χρήση, η κοινοποίηση ή η αναπαραγωγή αυτού του παιχνιδιού χωρίς άδεια.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Με την επιφύλαξη παντός δικαιώματος. Απαγορεύεται η χρήση, η κοινοποίηση ή η αναπαραγωγή αυτού του παιχνιδιού χωρίς άδεια.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Μπορείς να το αλλάξεις όποτε θέλεις από το Προφίλ.",
  "<b>Günün bulmacası</b>": "<b>Γρίφος της ημέρας</b>",
  "GÜNÜN BULMACASI": "ΓΡΙΦΟΣ ΤΗΣ ΗΜΕΡΑΣ",

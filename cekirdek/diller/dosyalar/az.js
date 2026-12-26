@@ -507,7 +507,7 @@ addLang("az", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Onlayn rejimdə bu, yalnız Klub üzvlüyü ilə hesabına köçürülür.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "İnternet bağlantısı yoxdur: oflayn yalnız məşq oynanılır.",
  "Zeminler": "Zəminlər",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Bütün hüquqlar qorunur. Bu oyun icazəsiz istifadə edilə, paylaşıla və çoxaldıla bilməz.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Bütün hüquqlar qorunur. Bu oyun icazəsiz istifadə edilə, paylaşıla və çoxaldıla bilməz.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Bunu istədiyin vaxt Profildən dəyişə bilərsən.",
  "<b>Günün bulmacası</b>": "<b>Günün tapmacası</b>",
  "GÜNÜN BULMACASI": "GÜNÜN TAPMACASI",

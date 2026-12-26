@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 114 (26 Aralık 2026) · Hak sahibi: Alpaybora
+- Kullanıcı: "geliştirici ve hak sahibi alpaybora. tüm oyunlarda". Oyun içi telif satırı (`kit/shell.js` ve bütün diller), `TELIF.md`, gizlilik sayfası ve belgeler "© 2026 Alpaybora" oldu. Geliştirici künyesi zaten Alpaybora'ydı.
+- `yayin-denetle.js`: `TELIF.md` içinde hak sahibinin Alpaybora olduğu denetlenir.
+- Kişi adı yalnız Apple Developer ve AdMob hesabının sahibi olarak belgelerde kalır.
+
 ## 113 (26 Aralık 2026) · Kural Dışı kaydı güncellendi (hâlâ gizli)
 - Oyun Ağı'ndaki Kural Dışı tanıtımı (TR/EN) yedi kanada ve 192 deneye göre yenilendi; kayıt yayına kadar gizli kalır, kardeş oyunlarda görünmez. Yayın günü: `alpaybora-network.js` satırında `gizli` kalkar, `yayin` ve `ios` dolar; `ag_yerel.py` GIZLI kümesinden çıkar; sonra bütün oyunlara kurulur.
 - `oyunlar.json` ve `disiplin/OYUNLAR.md`: depo `Alpaybora/KuralDisi`, durum güncel. `yayin-sayfalari/surum/kuraldisi.json`: ilk sürüm notu yedi kanat.

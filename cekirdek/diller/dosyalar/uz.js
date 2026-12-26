@@ -507,7 +507,7 @@ addLang("uz", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Onlaynda bu hisobingizga faqat klub a’zoligi bilan o‘tkaziladi.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Internet aloqasi yo‘q: oflaynda faqat mashq o‘ynash mumkin.",
  "Zeminler": "Sirtlar",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Barcha huquqlar himoyalangan. Bu o‘yinni ruxsatsiz ishlatish, tarqatish yoki ko‘paytirish mumkin emas.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Barcha huquqlar himoyalangan. Bu o‘yinni ruxsatsiz ishlatish, tarqatish yoki ko‘paytirish mumkin emas.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Buni istalgan vaqtda Profilda o‘zgartirishing mumkin.",
  "<b>Günün bulmacası</b>": "<b>Kun jumbog‘i</b>",
  "GÜNÜN BULMACASI": "KUN JUMBOG‘I",

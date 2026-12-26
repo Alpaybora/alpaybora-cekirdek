@@ -507,7 +507,7 @@ addLang("fi", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "Verkossa tämä siirtyy tilillesi vain klubijäsenyydellä.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "Ei internetyhteyttä: offline-tilassa voi pelata vain harjoittelua.",
  "Zeminler": "Alustat",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. Kaikki oikeudet pidätetään. Tätä peliä ei saa käyttää, jakaa eikä kopioida ilman lupaa.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. Kaikki oikeudet pidätetään. Tätä peliä ei saa käyttää, jakaa eikä kopioida ilman lupaa.",
  "Profil'den istediğin zaman değiştirebilirsin.": "Voit muuttaa tämän milloin tahansa profiilissa.",
  "<b>Günün bulmacası</b>": "<b>Päivän pulma</b>",
  "GÜNÜN BULMACASI": "PÄIVÄN PULMA",

@@ -507,7 +507,7 @@ addLang("ar", {
  "Bu kazanç çevrimiçinde yalnız Kulüp üyeliğiyle hesabına aktarılır.": "عبر الإنترنت، يُضاف هذا إلى حسابك فقط مع عضوية النادي.",
  "İnternet bağlantısı yok: çevrimdışıyken yalnız alıştırma oynanır.": "لا يوجد اتصال بالإنترنت: دون اتصال يمكنك اللعب التدريبي فقط.",
  "Zeminler": "الأسطح",
- "© 2026 Alpay Bora Altıntaş. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpay Bora Altıntaş. جميع الحقوق محفوظة. لا يجوز استخدام هذه اللعبة أو مشاركتها أو نسخها دون إذن.",
+ "© 2026 Alpaybora. Tüm hakları saklıdır. Bu oyun izinsiz kullanılamaz, paylaşılamaz, çoğaltılamaz.": "© 2026 Alpaybora. جميع الحقوق محفوظة. لا يجوز استخدام هذه اللعبة أو مشاركتها أو نسخها دون إذن.",
  "Profil'den istediğin zaman değiştirebilirsin.": "يمكنك تغيير ذلك في أي وقت من ملفك الشخصي.",
  "<b>Günün bulmacası</b>": "<b>لغز اليوم</b>",
  "GÜNÜN BULMACASI": "لغز اليوم",

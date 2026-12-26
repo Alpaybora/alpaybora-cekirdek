@@ -47,4 +47,4 @@ Ortak depo: `Alpaybora/alpaybora-cekirdek` (6 Aralık 2026'dan beri; `tavlalar` 
 - **Diller en son.** Geliştirme boyunca yalnız TR + EN; oyun bitince kalan diller.
 - İşler **sürekli GitHub'a gönderilir**, her seferinde onay sorulmaz. İletiler `[skip ci]`; derleme yalnız `[derle]` ya da elle Run workflow.
 - **Açılış animasyonu oyuna özeldir**, ortak değildir; en altında "Geliştirici Alpaybora".
-- Bütün içerik **Alpay Bora Altıntaş'ındır**; her depoda `TELIF.md`.
+- Bütün içerik **Alpaybora'nındır**; her depoda `TELIF.md`.

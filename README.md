@@ -24,4 +24,4 @@ node araclar/kur.js --hepsi ..              # oyunlar.json'daki bütün oyunlar
 ```
 Oyunun ayarı `oyun.json`, `masalar.json` ya da `tavla-ortak.json` (eski adlar okunur).
 
-Bütün içerik Alpay Bora Altıntaş'ındır (`TELIF.md`).
+Bütün içerik Alpaybora'nındır (`TELIF.md`).

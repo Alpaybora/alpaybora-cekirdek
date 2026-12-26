@@ -51,7 +51,7 @@ bak(!!gad && !!andApp, 'AdMob uygulama kimliği alanları projelerde var (Info.p
 bak(/NSUserTrackingUsageDescription/.test(plist), 'iOS izleme izni açıklaması (ATT)');
 bak(/SKAdNetworkItems/.test(plist), 'iOS SKAdNetwork listesi');
 // Sesli görüşme (çekirdek ek.js, sunucu ve Kulüp üyeliğiyle açılır) mikrofon ister: açıklama yoksa iOS uygulamayı kapatır, izin yoksa Android sessiz kalır (çekirdek 20).
-// Sesli görüşmesi olmayan oyun (kit kullanmayan oyunlar, ör. Zincirleme Makine) config.js'te SESLI: false yazar; o zaman mikrofon istenmez (�çekirdek 66).
+// Sesli görüşmesi olmayan oyun (kit kullanmayan oyunlar, ör. Zincirleme Makine) config.js'te SESLI: false yazar; o zaman mikrofon istenmez (çekirdek 66).
 if (C.SESLI === false) {
   bak(!/NSMicrophoneUsageDescription/.test(plist) && !/android\.permission\.RECORD_AUDIO/.test(manifest), 'sesli görüşme yok: mikrofon izni istenmiyor');
 } else {
@@ -110,6 +110,7 @@ const n = say(path.join(KOK, WEB)); console.log((n <= 512 ? '  tamam    yayın d
 ['icon-1024.png', 'icon-512.png', 'icon-180.png'].forEach(f => bak(varMi(W(f)), 'simge ' + f));
 bak(varMi('ios/App/App/PrivacyInfo.xcprivacy'), 'iOS gizlilik bildirimi (PrivacyInfo.xcprivacy)');
 bak(varMi('TELIF.md'), 'hak sahipliği belgesi (TELIF.md)');
+bak(varMi('TELIF.md') && /© \d{4} Alpaybora(?![a-z])/.test(oku('TELIF.md')), 'hak sahibi Alpaybora (TELIF.md)');
 ['docs/yayin.md', 'docs/MAGAZA.md', 'docs/urunler.csv'].forEach(f => bak(varMi(f), 'belge ' + f));
 
 console.log('Mağaza metni (docs/MAGAZA.md)');
