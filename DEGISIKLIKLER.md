@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 106 (26 Aralık 2026) · Tintema: DJ kristal portresi, mermer ve sedef taş dokusu
+
+- `tintema-gorsel`: `kp_rect01` (12:7 taş yüzü ve mağaza görseli), `mermer`, `sedef` (kare taş dokusu, 420). Yalnız Tintema'ya kurulur. Kristal dikdörtgenlerin eski, yarısı bulanık kopyaları geldikçe değişir.
+
 ## 105 (26 Aralık 2026) · Canlı manzarada okunur yazı, dar telefonda ezilmeyen düğmeler
 
 - `masa-zemin`: görselli canlı manzara seçiliyken (`body.mnz`) durum yazısı ve orta yazı koyu cam üstünde durur, düğme ve kutuların zemini koyulaşır. Lale ve Ege gibi parlak manzaralarda yazı okunmuyordu.
