@@ -6,6 +6,7 @@
 //   GAME.yuzey: { hedef: ['.plate'], lig: G => LTHEME[ligOf(G)] }
 //     hedef: görselle dolacak SVG parçaları (tahtada ve kurallardaki küçük tahtada aynı seçici).
 //     acik: { hedef: ['.field'], ton: '--field', koyu: .72 }   (isteğe bağlı) aynı görselin setin açık rengiyle örtülmüş hâli: koyu taşın durduğu açık alan
+//           örtünün kuvveti sete göre değişecekse SETS satırında yuzey: { ad, acik: .6 }
 //     lig: 'lig' setinde o an geçerli renkler; hangi setin renkleriyse onun yüzeyi görünür.
 //   game.css: hücreler görseli örtüyorsa html[data-yuzey] .hücre { fill-opacity: … }
 //
@@ -41,7 +42,7 @@ window.TahtaYuzey = (function () {
     }
     desen('ty-' + id, y, Y.hedef, id);
     const a = Y.acik, renk = a && (SETS[id].vars || {})[a.ton];
-    if (renk) desen('ty-' + id + '-a', { ad: y.ad, ton: renk, koyu: a.koyu }, a.hedef, id);
+    if (renk) desen('ty-' + id + '-a', { ad: y.ad, ton: renk, koyu: y.acik == null ? a.koyu : y.acik }, a.hedef, id);
   }
   function desen(ad, y, hedef, id) {
     defs.insertAdjacentHTML('beforeend', '<pattern id="' + ad + '" width="1" height="1" viewBox="0 0 ' + BOY + ' ' + BOY + '" preserveAspectRatio="xMidYMid slice">'

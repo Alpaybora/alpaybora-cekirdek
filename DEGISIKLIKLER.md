@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 112 (26 Aralık 2026) · Tek oyuna özel yüzeyler
+
+- `tahta-yuzey`: muz yaprağı, batik, zellij, tsingy, gümüş ay, fırtına, mercan resifi, tutulma, porfir, mozaik, keçe, otağ, güz, kiraz, akik; 11 oyunda 15 tahta. Kalabalık desenlerin kontrastı taşlar seçilsin diye kısıldı, asılları `kaynak/` içinde.
+- `tahta-yuzey.js`: açık alanın örtüsü sete göre değişebilir (`yuzey: { ad, acik }`).
+- `izkapan-gorsel`: bordo çuha, zümrüt çuha, erguvan ipek dokusu.
+
 ## 111 (26 Aralık 2026) · Sekiz yüzey daha
 
 - `tahta-yuzey`: abanoz, kızıl kaya, lapis, kehribar, dövme bakır, kutup ışığı, kırmızı lake, siyah lake; 14 oyunda 15 tahta. Lakelere cila ışığı ve altın tozu kodla verildi, asılları `kaynak/` içinde.
