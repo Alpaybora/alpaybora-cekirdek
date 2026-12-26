@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 109 (26 Aralık 2026) · Tintema: yüzücü kristal portresi
+
+- `tintema-gorsel`: `kp_rect02` (12:7 taş yüzü ve mağaza görseli).
+
 ## 108 (26 Aralık 2026) · İzkapan: beş gerçek tahta yüzeyi, Tintema: ceviz taş dokusu
 
 - Yeni modül `izkapan-gorsel` (yalnız İzkapan): ceviz balıksırtı parke, gümüş izli arduvaz, laleli bordo kadife, çam dallı yeşil ahşap, altın baklavalı mermer. Asılları `kaynak/` içinde.
