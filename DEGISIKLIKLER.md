@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 116 (28 Aralık 2026) · Mağaza hazırlığı betikleri, 27 masa oyunu Aşama 6'da
+- Yeni: `araclar/magaza/` (`OKU.md`): biten masa oyununu mağaza hazırlığına taşıyan betikler ve tek görselden bütün simge boyutlarını kuran `simge.py`. Kullanıcı onayıyla ("yap").
+- `oyunlar.json`, `disiplin/OYUNLAR.md`, `disiplin/DURUM.md`: 27 masa oyununun durumu mağaza hazırlığı; 22 oyuna yeni simge.
+- Oyunlara giden dosya değişmedi; öteki oyunlara kurmak gerekmez.
+
 ## 115 (26 Aralık 2026) · Hak sahibi: Alpay Bora Altıntaş, geliştirici: Alpaybora
 - Kullanıcı: "hak sahibi alpay bora altıntaş geliştirici alpaybora" (114'teki kararın yerine geçer). Oyun içi telif satırı (`kit/shell.js` ve bütün diller), `TELIF.md`, gizlilik sayfası ve belgeler yeniden "© 2026 Alpay Bora Altıntaş". Geliştirici künyesi Alpaybora olarak kalır.
 - Masaüstü paketinin telif alanı da (`hazirla.js`, `Info.plist`) "© Alpay Bora Altıntaş"; yayıncı Alpaybora.

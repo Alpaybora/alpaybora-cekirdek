@@ -1,8 +1,9 @@
 # Durum özeti (yeni oturumda önce bunu oku)
 
-Son güncelleme: 23 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
+Son güncelleme: 28 Aralık 2026. Kısa tutulur; her önemli işten sonra güncellenir. Ayrıntı: `DEGISIKLIKLER.md`, oyunların `docs/yayin.md`.
 
 ## Çekirdek
+- SURUM 116 (28 Aralık 2026) · Mağaza hazırlığı ve simge betikleri `araclar/magaza/`. Oyunlara giden dosya değişmedi.
 - SURUM 99 (23 Aralık 2026) · `HEDIYE_TAKMA` (Limuzin'in ilk sahnesi yat). Limuzin, Gulbaha ve Ters Tavla'ya kuruldu; ötekilerde görünür fark olmadığından sonraki dağıtımla gider.
 - SURUM 98 (23 Aralık 2026) · Bütün cihaz boyları ve eski sürümler: iOS 15'te görünmeyen tavla tahtası düzeldi, `cihaz-sina.py` eklendi. 48 oyun Chromium 103, 106 ve güncel Chrome'da 19 boyda sınandı; gerçek eski cihaz denemesi bekliyor.
 - SURUM 97 (23 Aralık 2026) · Düşen 3B çizici geri gelir (`Kit.dus3B`); İzkapan hep 3B. Kullanıcı isteğiyle gönderildi ve oyunlara kuruldu; gerçek telefonda arka plan denemesi bekliyor.
@@ -17,6 +18,10 @@ Son güncelleme: 23 Aralık 2026. Kısa tutulur; her önemli işten sonra günce
 - Başka oturumlar da çekirdeğe yazıyor: işe başlamadan `git pull --rebase`, `SURUM` çakışırsa numara yeniden verilir.
 - Çekirdek 45: her oyuna kendi açılış müziği. 46: uyarı ve bildirimler tahtanın dışında. 53: güncelleme bilgisi uygulama içinde. 55: çevrimiçi maç on beş tavla oyununda.
 - Çevrimiçi maç (sunucu hakem) on beş tavla oyununda hazır; sunucu kurulu değil (`sunucu/KURULUM.md`), hepsinde `SERVER` boş, `MAC: false`. Sınama: `cd sunucu && npm test`, `python3 araclar/cevrimici-sina.py <oyun>`. Gerçek cihazda ve barındırılan sunucuyla denenmedi.
+
+## Masa oyunları (27)
+- 28 Aralık 2026: 27'si de Aşama 6'da: Android ve iOS projeleri, mağaza ayarları, simgeler, yazılar (TR + EN), görseller, ürün listeleri depolarında; `npm test` ve `npm run yayin` temiz. Tintema yayında, İzkapan ayrı (aşağıda).
+- Yapılmadı: Android/iOS derlemesi, gerçek telefon denemesi. Sahipte: paket kimliği onayları, mağaza kayıtları, ürünler, imza, AdMob, gizlilik sayfasını herkese açmak (oyunların `docs/yayin.md`).
 
 ## Tavla oyunları (16)
 - **ALPGAMMON (20 Aralık):** on altıncı oyun, `Alpaybora/alpgammon`. Özel zarlı tavla (v0.5.6 prototipinden). Kod ve mağaza malzemesi hazır (ekran görüntüleri, "Atölye" tanıtım seti, ürünler, reklam animasyonu istemi; açılışın önünde stüdyo logosu videosu, yalnız bu oyunda). Eksik: insan denemeleri, gerçek cihaz, imza pulu/zarı/masası ve asıl simge (ChatGPT, `docs/gorsel-istemleri.md`), App Store önizleme videosu, çevrimiçi maç (özel zar için sunucu protokolü). Öteki on beş için kapanan deneme kapıları bu oyunu kapsamaz.

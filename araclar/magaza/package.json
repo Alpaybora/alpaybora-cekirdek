@@ -1,0 +1,5 @@
+{
+  "name": "alpaybora-magaza",
+  "private": true,
+  "dependencies": { "@capacitor/assets": "^4.0.0" }
+}
